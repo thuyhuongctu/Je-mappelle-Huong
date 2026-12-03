@@ -7,6 +7,7 @@
      3. Chan trang dung chung  - .sitefoot
      4. Bao ve anh va video     - chan chuot phai, keo tha, tai video, in trang;
                                   dong dau (c) len anh va video
+     5. Menu chung              - .sc-head (03/12/2026), giong nhau tren moi trang
 
    Chu trong khung nay do JavaScript ve theo thuoc tinh lang cua <html>, khong
    dung cac the .lang-vi/.lang-en cua trang, vi moi trang khai bao bo CSS ngon
@@ -15,7 +16,7 @@
    Cach dung: them <script src="assets/js/site-chrome.js" defer></script>
    vao cuoi <body>. Tep tu nap assets/css/site-chrome.css.
    Trang muon bo mot phan nao thi dat thuoc tinh tren <html>, vi du
-   <html data-chrome="no-foot"> (gia tri: no-map, no-util, no-foot,
+   <html data-chrome="no-foot"> (gia tri: no-menu, no-map, no-util, no-foot,
    no-protect: bo phan 4; cho-in: van cho in trang, nhu cv.html co nut In/PDF).
    ============================================================ */
 (function () {
@@ -333,7 +334,9 @@
         '<div><a href="index.html">' + t('Trang chủ', 'Home', 'Accueil') + '</a></div>' +
         '<div><a href="publications.html">' + t('Công bố', 'Publications', 'Publications') + '</a></div>' +
         '<div><a href="cv.html">CV</a></div>' +
-        '<div><a href="blog.html">Blog</a></div></div>' +
+        '<div><a href="tin-tuc.html">' + t('Tin tức', 'News', 'Actualités') + '</a></div>' +
+        '<div><a href="blog.html">Blog</a></div>' +
+        '<div><a href="lien-he.html">' + t('Liên hệ', 'Contact', 'Contact') + '</a></div></div>' +
 
         '<div class="sf-col"><div class="sf-ch">' + t('Khu vườn', 'The garden', 'Le jardin') + '</div>' +
         '<div><a href="garden.html">' + t('Vườn số', 'Digital garden', 'Jardin numérique') + '</a></div>' +
@@ -364,6 +367,9 @@
         '<div class="sf-fine"><div class="sf-row">' +
         '<span>© ' + nam + ' ' + t('Đỗ Thùy Hương · Cần Thơ, Việt Nam', 'Do Thuy Huong · Can Tho, Vietnam', 'Do Thuy Huong · Cần Thơ, Vietnam') + '</span>' +
         '<span>' + t('HTML/CSS/JS thuần · PWA chạy offline', 'Plain HTML/CSS/JS · offline-capable PWA', 'HTML/CSS/JS · PWA hors ligne') + '</span>' +
+        /* 03/12/2026: hai trang nền theo chuẩn trang quốc tế */
+        '<span><a href="chinh-sach-rieng-tu.html">' + t('Chính sách riêng tư', 'Privacy', 'Confidentialité') + '</a> · ' +
+        '<a href="tiep-can.html">' + t('Tiếp cận', 'Accessibility', 'Accessibilité') + '</a></span>' +
         /* DOI khái niệm của chính trang này (mọi phiên bản), không phải của một bản
            phát hành lẻ. Trước đây chỉ có trong README và CITATION.cff, tức là
            người đọc trang không thấy đường nào để trích dẫn. */
@@ -463,8 +469,112 @@
     }
   }
 
+  /* ============================================================
+     5. MENU CHUNG (03/12/2026)
+     Mot thanh menu giong nhau tren moi trang, kieu trang giang vien dai hoc
+     quoc te: Gioi thieu, Nghien cuu, Cong bo, Giang day, Du an, Blog, nhom
+     "Sang tao" mo ra danh sach; ben phai nut CV va Lien he.
+     Nut ngon ngu / sang-toi cua tung trang (.ctl, .topctl) duoc CHUYEN vao
+     thanh nay (giu nguyen su kien), menu "..." (#menu) cua trang chu cung vay.
+     Thanh cu (.dmnav, .brandmini, header.top) an di bang lop sc-co-menu.
+     Trang 3D toan man (trang vien) dat data-chrome="no-menu".
+     ============================================================ */
+  var TRANG = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (TRANG.indexOf('.') < 0) TRANG += '.html';   // Pages phục vụ cả /blog lẫn /blog.html
+  function laTrang(href) { return href.split('#')[0].toLowerCase() === TRANG; }
+  function veMenu() {
+    if (tat('no-menu') || document.getElementById('sc-head')) return;
+    var h = document.createElement('header');
+    h.className = 'sc-head'; h.id = 'sc-head';
+    var MUC = [
+      ['index.html#about', 'Giới thiệu', 'About', 'À propos'],
+      ['index.html#research', 'Nghiên cứu', 'Research', 'Recherche'],
+      ['publications.html', 'Công bố', 'Publications', 'Publications'],
+      ['index.html#teaching', 'Giảng dạy', 'Teaching', 'Enseignement'],
+      ['apps.html', 'Dự án', 'Projects', 'Projets'],
+      ['tin-tuc.html', 'Tin tức', 'News', 'Actualités'],
+      ['blog.html', 'Blog', 'Blog', 'Blog']
+    ];
+    var SANG_TAO = [
+      ['garden.html', 'Vườn số', 'Digital garden', 'Jardin numérique', 'Lối vào mọi trò chơi và sáng tác', 'Entry to every game and creation', 'Entrée vers jeux et créations'],
+      ['trangvien.html', 'Trang viên 3D', '3D estate', 'Domaine 3D', 'Đi bộ qua tám khu', 'Walk through eight areas', 'Promenade en huit zones'],
+      ['music.html', 'Âm nhạc', 'Music', 'Musique', 'Album và bài hát', 'Albums and songs', 'Albums et chansons'],
+      ['journey.html', 'Hành trình', 'Journey', 'Parcours', 'Chặng đường nghiên cứu', 'The research path', 'Le parcours de recherche'],
+      ['so-luu-niem.html', 'Sổ lưu niệm', 'Guestbook', 'Livre d’or', 'Lời nhắn của khách', 'Notes from visitors', 'Mots des visiteurs']
+    ];
+    function lk(m, cls) {
+      var on = laTrang(m[0]) && m[0].indexOf('#') < 0;
+      var href = (TRANG === 'index.html' && m[0].indexOf('index.html#') === 0) ? m[0].slice(10) : m[0];   // trên trang chủ: #about, không tải lại trang
+      return '<a href="' + href + '"' + (cls ? ' class="' + cls + '"' : '') + (on ? ' aria-current="page"' : '') + '>' + t(m[1], m[2], m[3]) + '</a>';
+    }
+    function noiDung() {
+      var stOn = SANG_TAO.some(function (m) { return laTrang(m[0]); });
+      return '<div class="sch-in">' +
+        '<a class="sch-mark" href="index.html"><img src="assets/img/lr-seal-round-144.webp" alt="" width="34" height="34" onerror="this.style.display=\'none\'">' +
+        '<span><b>Je m\'appelle Hương</b><small>' + t('Giảng viên &amp; Nhà nghiên cứu', 'Lecturer &amp; Researcher', 'Enseignante &amp; Chercheuse') + '</small></span></a>' +
+        '<nav class="sch-nav" id="sch-nav" aria-label="' + t('Mục chính', 'Main', 'Principal') + '"><ul>' +
+        MUC.map(function (m) { return '<li>' + lk(m) + '</li>'; }).join('') +
+        '<li class="sch-grp"><button type="button" class="sch-mo' + (stOn ? ' on' : '') + '" aria-expanded="false" aria-controls="sch-st">' +
+        t('Sáng tạo', 'Creative', 'Création') + ' <span aria-hidden="true">▾</span></button>' +
+        '<ul class="sch-sub" id="sch-st" hidden>' +
+        SANG_TAO.map(function (m) {
+          var on = laTrang(m[0]);
+          return '<li><a href="' + m[0] + '"' + (on ? ' aria-current="page"' : '') + '><b>' + t(m[1], m[2], m[3]) + '</b><small>' + t(m[4], m[5], m[6]) + '</small></a></li>';
+        }).join('') + '</ul></li>' +
+        '<li class="sch-chi-dt">' + lk(['cv.html', 'CV', 'CV', 'CV']) + '</li>' +
+        '<li class="sch-chi-dt">' + lk(['lien-he.html', 'Liên hệ', 'Contact', 'Contact']) + '</li>' +
+        '</ul></nav>' +
+        '<div class="sch-act">' + lk(['cv.html', 'CV', 'CV', 'CV'], 'sch-cv') + lk(['lien-he.html', 'Liên hệ', 'Contact', 'Contact'], 'sch-lh') +
+        '<span class="sch-ctl"></span>' +
+        '<button type="button" class="sch-burger" aria-expanded="false" aria-controls="sch-nav" aria-label="' + t('Mở menu', 'Open menu', 'Ouvrir le menu') + '"><span></span><span></span><span></span></button>' +
+        '</div></div>';
+    }
+    h.innerHTML = noiDung();
+    // Chen sau cac lien ket "toi noi dung" o dau body
+    var dau = document.body.firstElementChild;
+    while (dau && dau.tagName === 'A' && /skip/.test(dau.className)) dau = dau.nextElementSibling;
+    document.body.insertBefore(h, dau);
+    root.classList.add('sc-co-menu');
+
+    // Chuyen nut ngon ngu / sang-toi cua trang vao thanh menu
+    var ctl = document.querySelector('header.top .ctl') || document.querySelector('.topctl');
+    if (!ctl) {   // audio.html: .langtog (và nút làm mới) đứng riêng ngay dưới body
+      var le = [].slice.call(document.querySelectorAll('body > .langtog, body > .toprefresh'));
+      if (le.length) { ctl = document.createElement('span'); ctl.className = 'topctl'; le.forEach(function (x) { ctl.appendChild(x); }); }
+    }
+    function datCtl() { var o = h.querySelector('.sch-ctl'); if (ctl && o && ctl.parentNode !== o) o.appendChild(ctl); }
+    var menuCu = document.querySelector('header.top #menu');
+    function datMenuCu() { if (menuCu && menuCu.parentNode !== h) h.appendChild(menuCu); }
+    datCtl(); datMenuCu();
+
+    function dongHet() {
+      var mo = h.querySelector('.sch-mo'), sub = h.querySelector('#sch-st'), bg = h.querySelector('.sch-burger');
+      if (mo) mo.setAttribute('aria-expanded', 'false'); if (sub) sub.hidden = true;
+      h.classList.remove('mo'); if (bg) bg.setAttribute('aria-expanded', 'false');
+    }
+    // một lần cho cả trang (không gắn lại mỗi lần đổi ngôn ngữ)
+    document.addEventListener('click', function (e) { if (!h.contains(e.target)) dongHet(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dongHet(); });
+    function ganSuKien() {
+      var mo = h.querySelector('.sch-mo'), sub = h.querySelector('#sch-st'), bg = h.querySelector('.sch-burger');
+      if (mo) mo.addEventListener('click', function (e) { e.stopPropagation(); var m = mo.getAttribute('aria-expanded') !== 'true'; mo.setAttribute('aria-expanded', String(m)); sub.hidden = !m; });
+      if (bg) bg.addEventListener('click', function (e) { e.stopPropagation(); var m = !h.classList.contains('mo'); h.classList.toggle('mo', m); bg.setAttribute('aria-expanded', String(m)); });
+      h.querySelectorAll('.sch-nav a').forEach(function (a) { a.addEventListener('click', dongHet); });
+    }
+    ganSuKien();
+    veLai.push(function () {
+      // vẽ lại chữ theo ngôn ngữ mới; nút đang được chọn (thường là nút VI/EN vừa bấm) giữ nguyên focus
+      var dangChon = document.activeElement;
+      var o = h.querySelector('.sch-ctl'); if (ctl && o && ctl.parentNode === o) o.removeChild(ctl);
+      var m = menuCu && menuCu.parentNode === h ? h.removeChild(menuCu) : null;
+      h.innerHTML = noiDung(); datCtl(); if (m) h.appendChild(m); ganSuKien();
+      if (dangChon && dangChon !== document.body && dangChon.isConnected && document.activeElement !== dangChon) { try { dangChon.focus({ preventScroll: true }); } catch (e) { } }
+    });
+  }
+
   /* ---------- khoi dong ---------- */
   function chay() {
+    veMenu();
     veBanDo();
     veNganKeo();
     veChanTrang();
