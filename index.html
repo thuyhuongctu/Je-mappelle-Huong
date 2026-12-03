@@ -483,6 +483,17 @@ footer.wrap{position:relative;overflow:hidden}
 .lhn{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;background:var(--accent-soft,#f3e4da);border-radius:18px;padding:clamp(18px,3vw,28px)}
 @media print{#projects .grid.thu-gon>.tile{display:flex!important}.xem-them{display:none!important}}
 .lhn h2{margin:0 0 6px}.lhn p{margin:0;color:var(--muted);max-width:52ch}
+
+/* 03/12/2026: khối Nghiên cứu thu gọn – chỉ hiện tiêu đề và đoạn dẫn, phần còn lại (#nc-them) sau nút «Xem thêm».
+   Theo lớp html.js đặt sẵn trong <head> nên gọn ngay từ lần vẽ đầu (không giật trang); không JS hoặc khi in thì hiện đủ. */
+.xem-them-nc{display:none}
+@media screen{
+  html.js #research:not(.mo-nc) #nc-them{display:none}
+  html.js #research:not(.mo-nc) .xem-them-nc{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin:14px 0 0;padding:8px 14px;
+    border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:700 .9rem var(--sans,system-ui);cursor:pointer;text-align:center}
+  html.js #research:not(.mo-nc) .xem-them-nc:hover{border-color:var(--accent);color:var(--clay-ink)}
+}
+#nc-them:focus{outline:none}
 </style>
 <script>document.documentElement.className+=" js";</script>
 <script type="application/ld+json">
@@ -639,6 +650,8 @@ footer.wrap{position:relative;overflow:hidden}
       <span class="lang-en">My dissertation asks whether internationalization improves firm performance in Asia, and under which institutional conditions that relationship strengthens or breaks down. I answer it with two bodies of evidence: World Bank Enterprise Survey (WBES) firm-level data, and a quantitative synthesis of the published literature.</span>
       <span class="lang-fr">Ma thèse pose une question : l'internationalisation améliore-t-elle la performance des entreprises en Asie, et sous quelles conditions institutionnelles ? J'y réponds par deux corpus de preuves : les données d'entreprises de la Banque mondiale (WBES) et une synthèse quantitative de la littérature.</span>
     </p>
+    <button class="xem-them-nc" type="button" aria-expanded="false" aria-controls="nc-them"><span class="lang-vi">Xem thêm: đăng ký OSF, bản đồ 50 nền kinh tế, dữ liệu và phương pháp</span><span class="lang-en">Show more: OSF registrations, map of 50 economies, data and methods</span><span class="lang-fr">Voir plus : enregistrements OSF, carte des 50 économies, données et méthodes</span> ▾</button>
+    <div id="nc-them" tabindex="-1">
 
     <div class="pgroup prereg">
       <h3><span class="lang-vi">Đăng ký trên OSF</span><span class="lang-en">Registrations on OSF</span><span class="lang-fr">Enregistrements sur OSF</span></h3>
@@ -905,6 +918,7 @@ footer.wrap{position:relative;overflow:hidden}
       </div>
     </div>
 
+  </div>
   </section>
 
   <!-- 03/12/2026: khối «Công bố tiêu biểu» theo chuẩn trang học giả; chép nguyên từ publications.html (đổi bên ấy thì chép lại) -->
@@ -1337,6 +1351,17 @@ footer.wrap{position:relative;overflow:hidden}
   document.addEventListener('visibilitychange',function(){
     document.hidden ? dung() : (daNap && chay());
   });
+})();
+</script>
+<script>/* 03/12/2026: khối Nghiên cứu thu gọn sau nút «Xem thêm» (CSS theo html.js). Neo # trỏ vào phần đang ẩn (vd. #atlas-chiso) thì tự mở. */
+(function(){
+  var sec=document.getElementById('research'), b=sec&&sec.querySelector('.xem-them-nc'), khung=document.getElementById('nc-them');
+  if(!sec||!b||!khung) return;
+  function mo(){ sec.classList.add('mo-nc'); b.setAttribute('aria-expanded','true'); }
+  b.addEventListener('click',function(){ mo(); khung.focus({preventScroll:false}); });
+  function theoNeo(){ var h=location.hash&&document.getElementById(location.hash.slice(1));
+    if(h&&khung.contains(h)){ mo(); h.scrollIntoView(); } }
+  theoNeo(); addEventListener('hashchange',theoNeo);
 })();
 </script>
 <script data-goatcounter="https://thuyhuongctu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
