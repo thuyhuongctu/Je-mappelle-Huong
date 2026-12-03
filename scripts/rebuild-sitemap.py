@@ -108,6 +108,11 @@ PAGE_CONF = [
     ('/so-luu-niem.html', 'so-luu-niem.html', '0.5', 'monthly'),
     ('/apps.html', 'apps.html', '0.6', 'monthly'),
     ('/journey.html', 'journey.html', '0.5', 'monthly'),
+    # trang nen theo chuan trang quoc te (03/12/2026)
+    ('/tin-tuc.html', 'tin-tuc.html', '0.7', 'weekly'),
+    ('/lien-he.html', 'lien-he.html', '0.6', 'yearly'),
+    ('/chinh-sach-rieng-tu.html', 'chinh-sach-rieng-tu.html', '0.3', 'yearly'),
+    ('/tiep-can.html', 'tiep-can.html', '0.3', 'yearly'),
 ]
 
 

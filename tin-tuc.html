@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Hương">
+<title>Tin tức · News - Je m'appelle Hương</title>
+<meta name="description" content="News and activity from Do Thuy Huong: software releases, Zenodo milestones, classroom labs and press, newest first.">
+<link rel="canonical" href="https://jemappellehuong.com/tin-tuc.html">
+<meta property="og:title" content="Tin tức · News - Je m&#x27;appelle Hương">
+<meta property="og:description" content="News and activity from Do Thuy Huong: software releases, Zenodo milestones, classroom labs and press, newest first.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jemappellehuong.com/tin-tuc.html">
+<meta property="og:site_name" content="Je m'appelle Hương">
+<meta property="og:image" content="https://jemappellehuong.com/assets/img/og-default-2.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tin tức · News - Je m&#x27;appelle Hương">
+<meta name="twitter:description" content="News and activity from Do Thuy Huong: software releases, Zenodo milestones, classroom labs and press, newest first.">
+<meta name="twitter:image" content="https://jemappellehuong.com/assets/img/og-default-2.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--paper:#f6f1e7;--surface:#fffcf5;--ink:#1c1814;--muted:#6f6459;--line:#e2d8c7;
+--accent:#c45c3a;--clay-ink:#a54d31;--on-clay:#fff;--accent-soft:#f3e4da;--gold:#b8842c;--accent2:#3f6f68;
+--serif:"Iowan Old Style",Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--shadow:0 1px 1px rgba(60,40,28,.05),0 10px 22px rgba(90,60,40,.09);
+--ra:cubic-bezier(.23,1,.32,1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#17130f;--surface:#201914;--ink:#efe6d8;--muted:#a6998a;--line:#332a22;--accent:#e08055;--clay-ink:#e08055;--on-clay:#17130f;--accent-soft:#3a251c;--gold:#d6a24e;--accent2:#79b3a6;--shadow:0 1px 1px rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.42)}}
+:root[data-theme=dark]{--paper:#17130f;--surface:#201914;--ink:#efe6d8;--muted:#a6998a;--line:#332a22;--accent:#e08055;--clay-ink:#e08055;--on-clay:#17130f;--accent-soft:#3a251c;--gold:#d6a24e;--accent2:#79b3a6;--shadow:0 1px 1px rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.42)}
+:root[data-theme=light]{--paper:#f6f1e7;--surface:#fffcf5;--ink:#1c1814;--muted:#6f6459;--line:#e2d8c7;--accent:#c45c3a;--clay-ink:#a54d31;--on-clay:#fff;--accent-soft:#f3e4da;--gold:#b8842c;--accent2:#3f6f68;--shadow:0 1px 1px rgba(60,40,28,.05),0 10px 22px rgba(90,60,40,.09)}
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(20px,4vw,48px) 18px;padding-top:96px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+a{color:var(--clay-ink)}
+.skip{position:absolute;left:-999px;top:0;background:var(--clay-ink);color:var(--on-clay);padding:10px 16px;z-index:99}
+.skip:focus{left:12px;top:12px;border-radius:10px;text-decoration:none}
+.skip-link{position:absolute;top:-48px;left:0;background:var(--clay-ink);color:var(--on-clay);font-weight:700;padding:10px 18px;z-index:100;border-radius:0 0 10px 0;text-decoration:none}
+.skip-link:focus{top:0}
+.brandmini{position:fixed;top:10px;left:12px;z-index:6;display:none;width:min(230px,calc(100vw - 190px));height:auto;text-decoration:none;line-height:0}
+.brandmini img{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:560px){.brandmini{top:6px;left:6px;width:96px;background:rgba(255,253,248,.7);border-radius:14px;padding:3px 8px}}
+.topctl{position:fixed;top:58px;right:14px;display:flex;gap:8px;z-index:61;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 24px)}
+@media(max-width:760px){.topctl{top:52px;gap:6px}}
+.toggle{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:6px 13px;font-size:.74rem;cursor:pointer;box-shadow:var(--shadow)}
+.langtog{display:inline-flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.langtog button{border:none;background:transparent;color:var(--muted);font:700 .72rem var(--sans);padding:6px 11px;cursor:pointer}
+.langtog button.active{background:var(--clay-ink);color:var(--on-clay)}
+html[lang="vi"] .lang-en,html[lang="vi"] .lang-fr{display:none}
+html[lang="en"] .lang-vi,html[lang="en"] .lang-fr{display:none}
+html[lang="fr"] .lang-vi,html[lang="fr"] .lang-en{display:none}
+header.page{margin:40px 0 14px;text-align:center;position:relative}
+header.page h1{font-size:clamp(1.7rem,5vw,2.5rem);margin:0 0 8px}
+.page-kicker{margin:0 0 6px;font:700 .7rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--clay-ink)}
+header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent-soft),var(--accent),var(--accent-soft))}
+.sub{color:var(--muted)}
+
+/* ---- lời ngỏ của chủ nhà --------------------------------------------- */
+.ngo{background:var(--accent-soft);border:1px solid var(--line);border-radius:22px;
+  padding:20px 24px;margin:22px 0 30px;display:flex;gap:16px;align-items:flex-start}
+.ngo img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;box-shadow:var(--shadow)}
+.ngo p{margin:0 0 6px;font-family:var(--serif);font-size:1.02rem;line-height:1.55}
+.ngo .ky{font:700 .74rem var(--sans);color:var(--clay-ink);letter-spacing:.04em}
+@media(max-width:520px){.ngo{flex-direction:column;gap:12px;padding:18px}}
+
+/* ---- tường lưu niệm --------------------------------------------------- */
+.dem{font-size:.74rem;color:var(--muted);margin:0 0 14px}
+#tuong{display:grid;gap:14px;margin:0 0 40px;padding:0;list-style:none}
+.loi{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px 24px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 1px 2px rgba(30,20,20,.05),0 8px 24px rgba(30,20,20,.06);
+  transition:transform .18s var(--ra)}
+.loi:hover{transform:translateY(-2px)}
+.loi blockquote{margin:0 0 12px;font-family:var(--serif);font-size:1.04rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.loi blockquote::before{content:"\201C";color:var(--clay-ink);font-size:1.5em;line-height:0;vertical-align:-.28em;margin-right:.08em}
+.loi footer{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:.8rem;color:var(--muted)}
+.loi .ai{font-weight:700;color:var(--ink)}
+.loi .noi::before{content:"·";margin-right:8px}
+.loi .khi{margin-left:auto;font-variant-numeric:tabular-nums}
+.trong{border:1px dashed var(--line);border-radius:22px;padding:30px 24px;text-align:center;color:var(--muted);font-size:.9rem}
+
+/* ---- ô viết ----------------------------------------------------------- */
+.viet{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.viet h2{font-size:1.25rem;margin:0 0 4px}
+.viet .huong-dan{font-size:.84rem;color:var(--muted);margin:0 0 18px}
+.hang{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.hang{grid-template-columns:1fr}}
+.o{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.o label{font:700 .76rem var(--sans);color:var(--ink)}
+.o .phu{font-weight:400;color:var(--muted)}
+.o input,.o textarea{font:inherit;font-size:.92rem;color:var(--ink);background:var(--paper);
+  border:1px solid var(--line);border-radius:14px;padding:10px 13px;width:100%;
+  transition:border-color .18s var(--ra),box-shadow .18s var(--ra)}
+.o textarea{min-height:130px;resize:vertical;line-height:1.55}
+.o input:focus,.o textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.dongy{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--muted);margin:4px 0 18px}
+.dongy input{margin-top:3px;flex:none;width:16px;height:16px;accent-color:var(--accent)}
+.gui{font:700 .88rem var(--sans);background:var(--clay-ink);color:var(--on-clay);border:none;border-radius:999px;
+  padding:11px 26px;cursor:pointer;box-shadow:var(--shadow);
+  transition:transform .16s var(--ra),opacity .16s var(--ra)}
+.gui:hover{transform:translateY(-1px)}
+.gui:active{transform:scale(.97)}
+.gui[disabled]{opacity:.55;cursor:default;transform:none}
+.bao{margin:14px 0 0;font-size:.85rem;min-height:1.4em}
+.bao.xong{color:var(--accent2);font-weight:600}
+.bao.hong{color:#b23b3b;font-weight:600}
+.chua{border:1px dashed var(--line);border-radius:18px;padding:20px;font-size:.88rem;color:var(--muted)}
+.chua a{font-weight:600}
+.rieng{font-size:.76rem;color:var(--muted);margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+</style>
+<style>
+.wrap{padding-top:clamp(20px,4vw,40px)}
+.page-kicker{font:700 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--clay-ink);margin-bottom:8px}
+header.page h1{font-size:clamp(1.9rem,4.5vw,2.6rem)}
+header.page .sub{color:var(--muted);max-width:640px;margin:12px auto 0}
+.khoi{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);margin:22px 0;box-shadow:var(--shadow)}
+.khoi h2{font-size:1.3rem;margin-bottom:10px}
+.khoi p,.khoi li{line-height:1.65}
+.khoi ul{padding-left:1.2em;margin:8px 0}
+.luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.the{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:var(--paper);min-height:44px}
+.the:hover{border-color:var(--accent)}
+.the b{font-size:1rem}.the small{color:var(--muted);font-size:.85rem;word-break:break-word}
+.tin{list-style:none;padding:0;margin:0}
+.tin li{display:grid;grid-template-columns:7.5em 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.tin li:first-child{border-top:0}
+.tin time{font:600 .85rem var(--sans);color:var(--clay-ink);padding-top:2px}
+.tin .loai{display:block;font:700 .66rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.tin a{font-weight:600;text-decoration:none;color:var(--ink)}.tin a:hover{color:var(--clay-ink);text-decoration:underline}
+@media(max-width:520px){.tin li{grid-template-columns:1fr;gap:4px}}
+.cap-nhat{color:var(--muted);font-size:.85rem;text-align:center;margin-top:28px}
+</style>
+<script>/* Lua chon sang/toi dung chung ca site (khoa huong_theme). Dat trong <head>
+   de trang khong nhay mau khi tai. */
+(function(){try{var s=localStorage.getItem('huong_theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
+</head><body>
+<a class="skip" href="#main"><span class="lang-vi">Tới danh sách tin</span><span class="lang-en">Skip to the news list</span><span class="lang-fr">Aller aux actualités</span></a>
+<div class="topctl"><span class="langtog"><button type="button" data-lang="vi">🇻🇳 VI</button><button type="button" data-lang="en">🇬🇧 EN</button><button type="button" data-lang="fr">🇫🇷 FR</button></span><button class="toggle" id="tg"><span class="lang-vi">◐ Sáng / Tối</span><span class="lang-en">◐ Light / Dark</span><span class="lang-fr">◐ Clair / Sombre</span></button></div>
+
+<div class="wrap">
+
+<header class="page">
+  <div class="page-kicker"><span class="lang-vi">Tin tức</span><span class="lang-en">News</span><span class="lang-fr">Actualités</span></div>
+  <h1><span class="lang-vi">Tin tức &amp; hoạt động</span><span class="lang-en">News &amp; activity</span><span class="lang-fr">Actualités &amp; activités</span></h1>
+  <p class="sub"><span class="lang-vi">Phần mềm phát hành, cột mốc trên Zenodo, học liệu mới và báo chí, xếp từ mới đến cũ.</span><span class="lang-en">Software releases, Zenodo milestones, new teaching labs and press, newest first.</span><span class="lang-fr">Logiciels publiés, jalons Zenodo, nouveaux labs et presse, du plus récent au plus ancien.</span></p>
+</header>
+
+<main id="main">
+<section class="khoi" aria-labelledby="tt-ds">
+  <h2 id="tt-ds"><span class="lang-vi">Hoạt động gần đây</span><span class="lang-en">Recent activity</span><span class="lang-fr">Activité récente</span></h2>
+  <ol class="tin" reversed>
+  <li><time datetime="2026-10-13">13/10/2026</time><div><span class="loai"><span class="lang-vi">Hệ sinh thái · Trích dẫn</span><span class="lang-en">Ecosystem · Citation</span><span class="lang-fr">Écosystème · Citation</span></span><a href="blog.html#cac-phong-lab-tach-thanh-kho-rieng-de-co-doi-danh-muc-cong-bo-them-bon-muc"><span class="lang-vi">Các phòng lab tách thành kho riêng để có DOI: danh mục công bố thêm bốn mục</span><span class="lang-en">The labs split into their own repositories to earn a DOI: four more entries in the publication list</span><span class="lang-fr">The labs split into their own repositories to earn a DOI: four more entries in the publication list</span></a></div></li>
+  <li><time datetime="2026-10-11">11/10/2026</time><div><span class="loai"><span class="lang-vi">Văn phòng nghiên cứu · Trích dẫn</span><span class="lang-en">Research Office · Citation</span><span class="lang-fr">Bureau de recherche · Citation</span></span><a href="blog.html#van-phong-nghien-cuu-ban-de-trich-dan-nay-co-loi-vao-tu-trang-chu"><span class="lang-vi">Văn phòng nghiên cứu: bản để trích dẫn nay có lối vào từ trang chủ</span><span class="lang-en">The research office: the citable edition now has a door from the home page</span><span class="lang-fr">The research office: the citable edition now has a door from the home page</span></a></div></li>
+  <li><time datetime="2026-10-11">11/10/2026</time><div><span class="loai"><span class="lang-vi">Học liệu</span><span class="lang-en">Course material</span><span class="lang-fr">Ressources pédagogiques</span></span><a href="blog.html#ba-phong-lab-moi-cho-lop-hoc-gravity-lab-nha-may-fdi-ho-chieu-sau-rieng"><span class="lang-vi">Ba phòng lab mới cho lớp học: Gravity Lab, Nhà máy FDI, Hộ Chiếu Sầu Riêng</span><span class="lang-en">Three new classroom labs: Gravity Lab, FDI Factory, Sầu Riêng Passport</span><span class="lang-fr">Three new classroom labs: Gravity Lab, FDI Factory, Sầu Riêng Passport</span></a></div></li>
+  <li><time datetime="2026-10-07">07/10/2026</time><div><span class="loai"><span class="lang-vi">Phát hành</span><span class="lang-en">Release</span><span class="lang-fr">Publication</span></span><a href="blog.html#enquiz-len-google-play-phan-mem-thu-hai-ra-cua-hang-ung-dung-mo-cho-177-quoc-gia"><span class="lang-vi">EnQuiz lên Google Play: phần mềm thứ hai ra cửa hàng ứng dụng, mở cho 177 quốc gia</span><span class="lang-en">EnQuiz reaches Google Play: the ecosystem’s second app on a public store, open in 177 countries</span><span class="lang-fr">EnQuiz reaches Google Play: the ecosystem’s second app on a public store, open in 177 countries</span></a></div></li>
+  <li><time datetime="2026-10-03">03/10/2026</time><div><span class="loai"><span class="lang-vi">Phát hành</span><span class="lang-en">Release</span><span class="lang-fr">Publication</span></span><a href="blog.html#bizon-len-google-play-phan-mem-dau-tien-cua-he-sinh-thai-ra-cua-hang-ung-dung-cong-khai"><span class="lang-vi">BizOn lên Google Play: phần mềm đầu tiên của hệ sinh thái ra cửa hàng ứng dụng công khai</span><span class="lang-en">BizOn reaches Google Play: the ecosystem's first software on a public app store</span><span class="lang-fr">BizOn reaches Google Play: the ecosystem's first software on a public app store</span></a></div></li>
+  <li><time datetime="2026-08-12">12/08/2026</time><div><span class="loai"><span class="lang-vi">Cột mốc</span><span class="lang-en">Milestone</span><span class="lang-fr">Jalon</span></span><a href="blog.html#enquiz-vuot-100-luot-xem-va-31-luot-tai-chua-day-3-ngay-sau-khi-cong-bo"><span class="lang-vi">EnQuiz vượt 100 lượt xem và 31 lượt tải - chưa đầy 3 ngày sau khi công bố</span><span class="lang-en">EnQuiz passes 100 views and 31 downloads - less than 3 days after release</span><span class="lang-fr">EnQuiz passes 100 views and 31 downloads - less than 3 days after release</span></a></div></li>
+  <li><time datetime="2026-08-11">11/08/2026</time><div><span class="loai"><span class="lang-vi">Cột mốc</span><span class="lang-en">Milestone</span><span class="lang-fr">Jalon</span></span><a href="blog.html#m-aida-can-moc-100-luot-xem-tren-zenodo-phan-mem-dau-tien-cua-he-sinh-thai-cham-ba-chu-so"><span class="lang-vi">M-AIDA cán mốc 100 lượt xem trên Zenodo - phần mềm đầu tiên của hệ sinh thái chạm ba chữ số</span><span class="lang-en">M-AIDA passes 100 views on Zenodo - the ecosystem's first software to reach triple digits</span><span class="lang-fr">M-AIDA passes 100 views on Zenodo - the ecosystem's first software to reach triple digits</span></a></div></li>
+  <li><time datetime="2026-08-11">11/08/2026</time><div><span class="loai"><span class="lang-vi">Bản tin phần mềm</span><span class="lang-en">Software bulletin</span><span class="lang-fr">Bulletin logiciel</span></span><a href="blog.html#enquiz-tang-toc-52-luot-xem-sau-ba-ngay-phien-ban-1-2-vua-phat-hanh"><span class="lang-vi">EnQuiz tăng tốc: 52 lượt xem sau ba ngày, phiên bản 1.2 vừa phát hành</span><span class="lang-en">EnQuiz picks up speed: 52 views in three days, version 1.2 just shipped</span><span class="lang-fr">EnQuiz picks up speed: 52 views in three days, version 1.2 just shipped</span></a></div></li>
+  <li><time datetime="2026-08-11">11/08/2026</time><div><span class="loai"><span class="lang-vi">Số liệu Zenodo</span><span class="lang-en">Zenodo metrics</span><span class="lang-fr">Chiffres Zenodo</span></span><a href="blog.html#bizon-bat-nghiep-tren-zenodo-62-luot-xem-10-luot-tai-du-tep-da-dat-che-do-han-che"><span class="lang-vi">BizOn Bật Nghiệp trên Zenodo: 62 lượt xem, 10 lượt tải - dù tệp đã đặt chế độ hạn chế</span><span class="lang-en">BizOn Bật Nghiệp on Zenodo: 62 views, 10 downloads - even with restricted files</span><span class="lang-fr">BizOn Bật Nghiệp on Zenodo: 62 views, 10 downloads - even with restricted files</span></a></div></li>
+  <li><time datetime="2026-08-09">09/08/2026</time><div><span class="loai"><span class="lang-vi">Phát hành phần mềm</span><span class="lang-en">Software release</span><span class="lang-fr">Publication logicielle</span></span><a href="blog.html#enquiz-1-0-len-zenodo-ung-dung-on-tap-khoi-nghiep-co-doi-chay-offline-song-ngu"><span class="lang-vi">EnQuiz 1.0 lên Zenodo: ứng dụng ôn tập Khởi nghiệp có DOI, chạy offline, song ngữ</span><span class="lang-en">EnQuiz 1.0 lands on Zenodo: a DOI-registered, offline-first, bilingual revision app for Entrepreneurship</span><span class="lang-fr">EnQuiz 1.0 lands on Zenodo: a DOI-registered, offline-first, bilingual revision app for Entrepreneurship</span></a></div></li>
+  <li><time datetime="2026-07-30">30/07/2026</time><div><span class="loai"><span class="lang-vi">Báo chí · Đổi mới sáng tạo</span><span class="lang-en">In the press · Innovation</span><span class="lang-fr">Presse · Innovation</span></span><a href="blog.html#pgs-ts-phan-anh-tu-tren-tap-chi-mot-the-gioi-doi-moi-sang-tao-o-can-tho-diem-sang-va-khoang-trong-phat-trien"><span class="lang-vi">PGS.TS. Phan Anh Tú trên tạp chí Một Thế Giới: Đổi mới sáng tạo ở Cần Thơ: điểm sáng và khoảng trống phát triển</span><span class="lang-en">Assoc. Prof. Phan Anh Tu in Một Thế Giới: Innovation in Can Tho: bright spots and development gaps</span><span class="lang-fr">Assoc. Prof. Phan Anh Tu in Một Thế Giới: Innovation in Can Tho: bright spots and development gaps</span></a></div></li>
+  <li><time datetime="2026-07-27">27/07/2026</time><div><span class="loai"><span class="lang-vi">Báo chí · Đổi mới sáng tạo</span><span class="lang-en">In the press · Innovation</span><span class="lang-fr">Presse · Innovation</span></span><a href="blog.html#tuoi-tre-online-doi-moi-sang-tao-co-the-tao-ra-dong-di-cu-moi-ve-dong-bang-song-cuu-long"><span class="lang-vi">Tuổi Trẻ Online: Đổi mới sáng tạo có thể tạo ra dòng di cư mới về Đồng bằng sông Cửu Long</span><span class="lang-en">Tuổi Trẻ Online: Innovation could create a new migration flow back to the Mekong Delta</span><span class="lang-fr">Tuổi Trẻ Online: Innovation could create a new migration flow back to the Mekong Delta</span></a></div></li>
+  <li><time datetime="2026-07-27">27/07/2026</time><div><span class="loai"><span class="lang-vi">Trò chơi mô phỏng kinh doanh</span><span class="lang-en">Business-simulation game</span><span class="lang-fr">Jeu de simulation d’entreprise</span></span><a href="blog.html#bizon-bat-nghiep-khi-lop-hoc-khoi-nghiep-tro-thanh-mot-ban-co-dat-set"><span class="lang-vi">BizOn Bật Nghiệp: khi lớp học khởi nghiệp trở thành một bàn cờ đất sét</span><span class="lang-en">BizOn Bật Nghiệp: when the entrepreneurship classroom becomes a clay chessboard</span><span class="lang-fr">BizOn Bật Nghiệp: when the entrepreneurship classroom becomes a clay chessboard</span></a></div></li>
+  <li><time datetime="2026-07-19">19/07/2026</time><div><span class="loai"><span class="lang-vi">Phân tích tổng hợp</span><span class="lang-en">Meta-analysis</span><span class="lang-fr">Méta-analyse</span></span><a href="blog.html#vi-sao-toi-xay-m-aida-de-may-doc-con-nguoi-quyet-dinh"><span class="lang-vi">Vì sao tôi xây M-AIDA: để máy đọc, còn người quyết định</span><span class="lang-en">Why I built M-AIDA: let the machine read, but let the human decide</span><span class="lang-fr">Why I built M-AIDA: let the machine read, but let the human decide</span></a></div></li>
+  </ol>
+</section>
+<p class="cap-nhat"><span class="lang-vi">Mỗi tin dẫn về bài đầy đủ trên <a href="blog.html">Blog</a>. Công bố khoa học xem ở <a href="publications.html">Công bố</a>.</span><span class="lang-en">Each item links to the full post on the <a href="blog.html">blog</a>. Scholarly outputs are listed under <a href="publications.html">Publications</a>.</span><span class="lang-fr">Chaque entrée renvoie au billet complet du <a href="blog.html">blog</a>. Les travaux scientifiques sont dans <a href="publications.html">Publications</a>.</span></p>
+</main>
+
+</div>
+
+<script>document.getElementById('tg').addEventListener('click',function(){var r=document.documentElement;var c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('huong_theme',n);}catch(e){}});</script>
+<script>(function(){var r=document.documentElement;var b=document.querySelectorAll(".langtog button[data-lang]");function set(l){r.setAttribute("lang",l);b.forEach(function(x){x.classList.toggle("active",x.getAttribute("data-lang")===l);});try{localStorage.setItem("huong_lang",l);}catch(e){}}b.forEach(function(x){x.addEventListener("click",function(){set(x.getAttribute("data-lang"));});});var s="en";try{s=localStorage.getItem("huong_lang")||"en";}catch(e){}set(s);})();</script>
+<script src="assets/js/site-chrome.js" defer></script>
+</body></html>

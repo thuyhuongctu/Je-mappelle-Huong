@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Hương">
+<title>Tuyên bố tiếp cận · Accessibility - Je m'appelle Hương</title>
+<meta name="description" content="Accessibility statement for Do Thuy Huong&#x27;s site: target WCAG 2.2 AA, what already works, known limitations and how to report a barrier.">
+<link rel="canonical" href="https://jemappellehuong.com/tiep-can.html">
+<meta property="og:title" content="Tuyên bố tiếp cận · Accessibility - Je m&#x27;appelle Hương">
+<meta property="og:description" content="Accessibility statement for Do Thuy Huong&#x27;s site: target WCAG 2.2 AA, what already works, known limitations and how to report a barrier.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jemappellehuong.com/tiep-can.html">
+<meta property="og:site_name" content="Je m'appelle Hương">
+<meta property="og:image" content="https://jemappellehuong.com/assets/img/og-default-2.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tuyên bố tiếp cận · Accessibility - Je m&#x27;appelle Hương">
+<meta name="twitter:description" content="Accessibility statement for Do Thuy Huong&#x27;s site: target WCAG 2.2 AA, what already works, known limitations and how to report a barrier.">
+<meta name="twitter:image" content="https://jemappellehuong.com/assets/img/og-default-2.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--paper:#f6f1e7;--surface:#fffcf5;--ink:#1c1814;--muted:#6f6459;--line:#e2d8c7;
+--accent:#c45c3a;--clay-ink:#a54d31;--on-clay:#fff;--accent-soft:#f3e4da;--gold:#b8842c;--accent2:#3f6f68;
+--serif:"Iowan Old Style",Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--shadow:0 1px 1px rgba(60,40,28,.05),0 10px 22px rgba(90,60,40,.09);
+--ra:cubic-bezier(.23,1,.32,1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#17130f;--surface:#201914;--ink:#efe6d8;--muted:#a6998a;--line:#332a22;--accent:#e08055;--clay-ink:#e08055;--on-clay:#17130f;--accent-soft:#3a251c;--gold:#d6a24e;--accent2:#79b3a6;--shadow:0 1px 1px rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.42)}}
+:root[data-theme=dark]{--paper:#17130f;--surface:#201914;--ink:#efe6d8;--muted:#a6998a;--line:#332a22;--accent:#e08055;--clay-ink:#e08055;--on-clay:#17130f;--accent-soft:#3a251c;--gold:#d6a24e;--accent2:#79b3a6;--shadow:0 1px 1px rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.42)}
+:root[data-theme=light]{--paper:#f6f1e7;--surface:#fffcf5;--ink:#1c1814;--muted:#6f6459;--line:#e2d8c7;--accent:#c45c3a;--clay-ink:#a54d31;--on-clay:#fff;--accent-soft:#f3e4da;--gold:#b8842c;--accent2:#3f6f68;--shadow:0 1px 1px rgba(60,40,28,.05),0 10px 22px rgba(90,60,40,.09)}
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(20px,4vw,48px) 18px;padding-top:96px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+a{color:var(--clay-ink)}
+.skip{position:absolute;left:-999px;top:0;background:var(--clay-ink);color:var(--on-clay);padding:10px 16px;z-index:99}
+.skip:focus{left:12px;top:12px;border-radius:10px;text-decoration:none}
+.skip-link{position:absolute;top:-48px;left:0;background:var(--clay-ink);color:var(--on-clay);font-weight:700;padding:10px 18px;z-index:100;border-radius:0 0 10px 0;text-decoration:none}
+.skip-link:focus{top:0}
+.brandmini{position:fixed;top:10px;left:12px;z-index:6;display:none;width:min(230px,calc(100vw - 190px));height:auto;text-decoration:none;line-height:0}
+.brandmini img{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:560px){.brandmini{top:6px;left:6px;width:96px;background:rgba(255,253,248,.7);border-radius:14px;padding:3px 8px}}
+.topctl{position:fixed;top:58px;right:14px;display:flex;gap:8px;z-index:61;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 24px)}
+@media(max-width:760px){.topctl{top:52px;gap:6px}}
+.toggle{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:6px 13px;font-size:.74rem;cursor:pointer;box-shadow:var(--shadow)}
+.langtog{display:inline-flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.langtog button{border:none;background:transparent;color:var(--muted);font:700 .72rem var(--sans);padding:6px 11px;cursor:pointer}
+.langtog button.active{background:var(--clay-ink);color:var(--on-clay)}
+html[lang="vi"] .lang-en,html[lang="vi"] .lang-fr{display:none}
+html[lang="en"] .lang-vi,html[lang="en"] .lang-fr{display:none}
+html[lang="fr"] .lang-vi,html[lang="fr"] .lang-en{display:none}
+header.page{margin:40px 0 14px;text-align:center;position:relative}
+header.page h1{font-size:clamp(1.7rem,5vw,2.5rem);margin:0 0 8px}
+.page-kicker{margin:0 0 6px;font:700 .7rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--clay-ink)}
+header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent-soft),var(--accent),var(--accent-soft))}
+.sub{color:var(--muted)}
+
+/* ---- lời ngỏ của chủ nhà --------------------------------------------- */
+.ngo{background:var(--accent-soft);border:1px solid var(--line);border-radius:22px;
+  padding:20px 24px;margin:22px 0 30px;display:flex;gap:16px;align-items:flex-start}
+.ngo img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;box-shadow:var(--shadow)}
+.ngo p{margin:0 0 6px;font-family:var(--serif);font-size:1.02rem;line-height:1.55}
+.ngo .ky{font:700 .74rem var(--sans);color:var(--clay-ink);letter-spacing:.04em}
+@media(max-width:520px){.ngo{flex-direction:column;gap:12px;padding:18px}}
+
+/* ---- tường lưu niệm --------------------------------------------------- */
+.dem{font-size:.74rem;color:var(--muted);margin:0 0 14px}
+#tuong{display:grid;gap:14px;margin:0 0 40px;padding:0;list-style:none}
+.loi{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px 24px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 1px 2px rgba(30,20,20,.05),0 8px 24px rgba(30,20,20,.06);
+  transition:transform .18s var(--ra)}
+.loi:hover{transform:translateY(-2px)}
+.loi blockquote{margin:0 0 12px;font-family:var(--serif);font-size:1.04rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.loi blockquote::before{content:"\201C";color:var(--clay-ink);font-size:1.5em;line-height:0;vertical-align:-.28em;margin-right:.08em}
+.loi footer{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:.8rem;color:var(--muted)}
+.loi .ai{font-weight:700;color:var(--ink)}
+.loi .noi::before{content:"·";margin-right:8px}
+.loi .khi{margin-left:auto;font-variant-numeric:tabular-nums}
+.trong{border:1px dashed var(--line);border-radius:22px;padding:30px 24px;text-align:center;color:var(--muted);font-size:.9rem}
+
+/* ---- ô viết ----------------------------------------------------------- */
+.viet{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.viet h2{font-size:1.25rem;margin:0 0 4px}
+.viet .huong-dan{font-size:.84rem;color:var(--muted);margin:0 0 18px}
+.hang{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.hang{grid-template-columns:1fr}}
+.o{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.o label{font:700 .76rem var(--sans);color:var(--ink)}
+.o .phu{font-weight:400;color:var(--muted)}
+.o input,.o textarea{font:inherit;font-size:.92rem;color:var(--ink);background:var(--paper);
+  border:1px solid var(--line);border-radius:14px;padding:10px 13px;width:100%;
+  transition:border-color .18s var(--ra),box-shadow .18s var(--ra)}
+.o textarea{min-height:130px;resize:vertical;line-height:1.55}
+.o input:focus,.o textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.dongy{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--muted);margin:4px 0 18px}
+.dongy input{margin-top:3px;flex:none;width:16px;height:16px;accent-color:var(--accent)}
+.gui{font:700 .88rem var(--sans);background:var(--clay-ink);color:var(--on-clay);border:none;border-radius:999px;
+  padding:11px 26px;cursor:pointer;box-shadow:var(--shadow);
+  transition:transform .16s var(--ra),opacity .16s var(--ra)}
+.gui:hover{transform:translateY(-1px)}
+.gui:active{transform:scale(.97)}
+.gui[disabled]{opacity:.55;cursor:default;transform:none}
+.bao{margin:14px 0 0;font-size:.85rem;min-height:1.4em}
+.bao.xong{color:var(--accent2);font-weight:600}
+.bao.hong{color:#b23b3b;font-weight:600}
+.chua{border:1px dashed var(--line);border-radius:18px;padding:20px;font-size:.88rem;color:var(--muted)}
+.chua a{font-weight:600}
+.rieng{font-size:.76rem;color:var(--muted);margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+</style>
+<style>
+.wrap{padding-top:clamp(20px,4vw,40px)}
+.page-kicker{font:700 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--clay-ink);margin-bottom:8px}
+header.page h1{font-size:clamp(1.9rem,4.5vw,2.6rem)}
+header.page .sub{color:var(--muted);max-width:640px;margin:12px auto 0}
+.khoi{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);margin:22px 0;box-shadow:var(--shadow)}
+.khoi h2{font-size:1.3rem;margin-bottom:10px}
+.khoi p,.khoi li{line-height:1.65}
+.khoi ul{padding-left:1.2em;margin:8px 0}
+.luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.the{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:var(--paper);min-height:44px}
+.the:hover{border-color:var(--accent)}
+.the b{font-size:1rem}.the small{color:var(--muted);font-size:.85rem;word-break:break-word}
+.tin{list-style:none;padding:0;margin:0}
+.tin li{display:grid;grid-template-columns:7.5em 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.tin li:first-child{border-top:0}
+.tin time{font:600 .85rem var(--sans);color:var(--clay-ink);padding-top:2px}
+.tin .loai{display:block;font:700 .66rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.tin a{font-weight:600;text-decoration:none;color:var(--ink)}.tin a:hover{color:var(--clay-ink);text-decoration:underline}
+@media(max-width:520px){.tin li{grid-template-columns:1fr;gap:4px}}
+.cap-nhat{color:var(--muted);font-size:.85rem;text-align:center;margin-top:28px}
+</style>
+<script>/* Lua chon sang/toi dung chung ca site (khoa huong_theme). Dat trong <head>
+   de trang khong nhay mau khi tai. */
+(function(){try{var s=localStorage.getItem('huong_theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
+</head><body>
+<a class="skip" href="#main"><span class="lang-vi">Tới nội dung</span><span class="lang-en">Skip to content</span><span class="lang-fr">Aller au contenu</span></a>
+<div class="topctl"><span class="langtog"><button type="button" data-lang="vi">🇻🇳 VI</button><button type="button" data-lang="en">🇬🇧 EN</button><button type="button" data-lang="fr">🇫🇷 FR</button></span><button class="toggle" id="tg"><span class="lang-vi">◐ Sáng / Tối</span><span class="lang-en">◐ Light / Dark</span><span class="lang-fr">◐ Clair / Sombre</span></button></div>
+
+<div class="wrap">
+
+<header class="page">
+  <div class="page-kicker"><span class="lang-vi">Tiếp cận</span><span class="lang-en">Accessibility</span><span class="lang-fr">Accessibilité</span></div>
+  <h1><span class="lang-vi">Tuyên bố tiếp cận</span><span class="lang-en">Accessibility statement</span><span class="lang-fr">Déclaration d’accessibilité</span></h1>
+  <p class="sub"><span class="lang-vi">Ai cũng đọc được trang này là mục tiêu; đây là chỗ đã làm được và chỗ còn thiếu.</span><span class="lang-en">Everyone should be able to use this site: what works, and what does not yet.</span><span class="lang-fr">Ce site doit être utilisable par tous : ce qui marche, et ce qui manque.</span></p>
+</header>
+
+<main id="main">
+<section class="khoi" aria-labelledby="tc-mt">
+  <h2 id="tc-mt"><span class="lang-vi">Mục tiêu</span><span class="lang-en">Our aim</span><span class="lang-fr">Objectif</span></h2>
+  <p><span class="lang-vi">Hương muốn ai cũng đọc được trang này, kể cả người dùng bàn phím, trình đọc màn hình hay màn hình nhỏ. Mục tiêu là đạt mức AA của WCAG 2.2; trang chưa được đánh giá độc lập.</span><span class="lang-en">I want everyone to be able to use this site, including people who rely on a keyboard, a screen reader or a small screen. The target is WCAG 2.2 level AA; the site has not yet been independently audited.</span><span class="lang-fr">Je souhaite que chacun puisse utiliser ce site, au clavier, avec un lecteur d’écran ou sur petit écran. L’objectif est le niveau AA des WCAG 2.2 ; aucun audit indépendant n’a encore été fait.</span></p>
+</section>
+<section class="khoi" aria-labelledby="tc-co">
+  <h2 id="tc-co"><span class="lang-vi">Những gì trang đã làm</span><span class="lang-en">What the site already does</span><span class="lang-fr">Ce que le site fait déjà</span></h2>
+  <ul>
+    <li><span class="lang-vi">liên kết «Tới nội dung» ở đầu trang để bỏ qua menu;</span><span class="lang-en">a “Skip to content” link at the top to bypass the menu;</span><span class="lang-fr">un lien « Aller au contenu » en haut de page ;</span></li>
+    <li><span class="lang-vi">menu dùng được bằng bàn phím; phím Esc đóng các danh sách mở ra;</span><span class="lang-en">the menu works with a keyboard; Esc closes open lists;</span><span class="lang-fr">le menu fonctionne au clavier ; Échap ferme les listes ouvertes ;</span></li>
+    <li><span class="lang-vi">ba ngôn ngữ (Việt, Anh, Pháp) và chế độ sáng/tối;</span><span class="lang-en">three languages (Vietnamese, English, French) and light/dark mode;</span><span class="lang-fr">trois langues (vietnamien, anglais, français) et mode clair/sombre ;</span></li>
+    <li><span class="lang-vi">tôn trọng cài đặt «giảm chuyển động» của máy: hiệu ứng tắt hoặc dịu đi;</span><span class="lang-en">respect for the device’s “reduce motion” setting: animations stop or soften;</span><span class="lang-fr">respect du réglage « réduire les animations » ;</span></li>
+    <li><span class="lang-vi">ảnh có lời mô tả; nhạc chỉ phát khi bạn bấm.</span><span class="lang-en">images carry text descriptions; music plays only when you press.</span><span class="lang-fr">les images ont une description ; la musique ne démarre que sur votre clic.</span></li>
+  </ul>
+</section>
+<section class="khoi" aria-labelledby="tc-han">
+  <h2 id="tc-han"><span class="lang-vi">Giới hạn đã biết</span><span class="lang-en">Known limitations</span><span class="lang-fr">Limites connues</span></h2>
+  <ul>
+    <li><span class="lang-vi">Trang viên 3D và văn phòng nghiên cứu 3D cần WebGL và điều khiển bằng phím mũi tên hoặc cần điều khiển; trình đọc màn hình chưa đi được trong cảnh 3D. Nội dung chính của các khu ấy cũng có ở trang thường (Công bố, CV, Blog).</span><span class="lang-en">The 3D estate and the 3D research office need WebGL and are driven by arrow keys or an on-screen joystick; screen readers cannot yet move through the 3D scenes. Their main content is also available on regular pages (Publications, CV, Blog).</span><span class="lang-fr">Le domaine 3D et le bureau de recherche 3D demandent WebGL et se pilotent aux flèches ou au joystick ; les lecteurs d’écran ne peuvent pas encore s’y déplacer. Leur contenu principal existe aussi en pages classiques.</span></li>
+    <li><span class="lang-vi">Một số video chưa có phụ đề.</span><span class="lang-en">Some videos do not yet have captions.</span><span class="lang-fr">Certaines vidéos n’ont pas encore de sous-titres.</span></li>
+  </ul>
+</section>
+<section class="khoi" aria-labelledby="tc-bao">
+  <h2 id="tc-bao"><span class="lang-vi">Báo lỗi tiếp cận</span><span class="lang-en">Report a barrier</span><span class="lang-fr">Signaler un obstacle</span></h2>
+  <p><span class="lang-vi">Gặp chỗ không đọc hay không bấm được, xin viết tới</span><span class="lang-en">If something cannot be read or used, please write to</span><span class="lang-fr">Si un élément est inaccessible, écrivez à</span> <a href="mailto:thuyhuongctu@gmail.com">thuyhuongctu@gmail.com</a>
+  <span class="lang-vi">và cho biết trang, thiết bị, trình duyệt bạn dùng. Hương cố trả lời trong vòng một tuần.</span><span class="lang-en">with the page, device and browser you used. I aim to reply within a week.</span><span class="lang-fr">en précisant la page, l’appareil et le navigateur. Je réponds sous une semaine.</span></p>
+</section>
+<p class="cap-nhat"><span class="lang-vi">Cập nhật ngày 03/12/2026.</span><span class="lang-en">Last updated 3 December 2026.</span><span class="lang-fr">Mis à jour le 3 décembre 2026.</span></p>
+</main>
+
+</div>
+
+<script>document.getElementById('tg').addEventListener('click',function(){var r=document.documentElement;var c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('huong_theme',n);}catch(e){}});</script>
+<script>(function(){var r=document.documentElement;var b=document.querySelectorAll(".langtog button[data-lang]");function set(l){r.setAttribute("lang",l);b.forEach(function(x){x.classList.toggle("active",x.getAttribute("data-lang")===l);});try{localStorage.setItem("huong_lang",l);}catch(e){}}b.forEach(function(x){x.addEventListener("click",function(){set(x.getAttribute("data-lang"));});});var s="en";try{s=localStorage.getItem("huong_lang")||"en";}catch(e){}set(s);})();</script>
+<script src="assets/js/site-chrome.js" defer></script>
+</body></html>
