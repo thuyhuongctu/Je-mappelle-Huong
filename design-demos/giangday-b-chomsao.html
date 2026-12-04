@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng B · Chòm sao tri thức</title>
+<!-- Hướng B (04/12/2026): khoa học, dữ liệu dẫn đường. Hero: đồ thị 3D (three.js r128 có sẵn) – học phần là nút đất nung,
+     học liệu là nút xanh sông, cạnh nối học phần với học liệu dùng trong lớp; quay chậm, kéo để xoay, rê để soi.
+     Giảng dạy: ma trận học phần × loại học liệu như một bảng số liệu, bấm hàng thì đồ thị sáng nút tương ứng. -->
+<style>
+:root{--paper:#f6f1e7;--surface:#fffcf5;--ink:#1c1814;--muted:#6f6459;--line:#e2d8c7;--clay:#c45c3a;--clay-ink:#a54d31;--river:#3f6f68;--gold:#b8842c;
+--serif:"Iowan Old Style",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{position:relative;height:min(78vh,640px);margin-top:18px;border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 40px,var(--surface)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.chu{position:absolute;left:28px;top:26px;max-width:420px;pointer-events:none}
+.eyebrow{font:700 .7rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--clay-ink)}
+h1{font:600 clamp(2rem,4.6vw,3.1rem)/1.05 var(--serif);margin:8px 0 10px}
+.chu p{font:400 1.02rem/1.55 var(--serif);color:#3b332c;margin:0}
+.nhan{position:absolute;transform:translate(-50%,-140%);font:600 .7rem var(--sans);white-space:nowrap;padding:3px 7px;border-radius:7px;background:rgba(255,252,245,.9);border:1px solid var(--line);pointer-events:none;transition:opacity .2s}
+.nhan.hp{color:var(--clay-ink)}.nhan.hl{color:var(--river)}.nhan.mo{opacity:.25}
+.chu-giai{position:absolute;right:20px;bottom:16px;font:500 .74rem var(--mono);color:var(--muted);display:flex;gap:14px}
+.chu-giai i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+section{padding:44px 0 60px}
+.k{font:700 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--clay-ink)}
+h2{font:600 clamp(1.6rem,3.2vw,2.2rem)/1.15 var(--serif);margin:8px 0 8px}
+.dan{color:var(--muted);max-width:62ch;line-height:1.6;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:.9rem}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:center}
+th{font:700 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:#f3ecdf}
+td.ten,th.ten{text-align:left}
+td.ten b{font:600 .98rem var(--serif);display:block}td.ten small{color:var(--muted)}
+td .cham{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--river);color:#fff;font:700 .74rem var(--mono)}
+td .rong{color:#cdbfa9}
+td.so{font:600 .9rem var(--mono)}
+tr.hang{cursor:pointer}tr.hang:hover td,tr.hang.chon td{background:#f8efe3}
+tr.hang.chon td.ten b{color:var(--clay-ink)}
+.ma{font:600 .72rem var(--mono);color:var(--muted)}
+.vach{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+@media(max-width:720px){th.an,td.an{display:none}.chu{max-width:none;right:20px}}
+</style></head><body>
+<div class="wrap">
+  <div class="hero" id="hero">
+    <div class="chu">
+      <div class="eyebrow">Giảng dạy · bản đồ học liệu</div>
+      <h1>Đỗ Thùy Hương</h1>
+      <p>Tám học phần nối với các phòng lab, trò chơi và ứng dụng tôi dựng cho lớp học. Kéo để xoay, rê vào một nút để soi.</p>
+    </div>
+    <div class="chu-giai"><span><i style="background:#c45c3a"></i>Học phần</span><span><i style="background:#3f6f68"></i>Học liệu mở</span></div>
+  </div>
+  <section>
+    <span class="k">Giảng dạy · ma trận học liệu</span>
+    <h2>Học phần và học liệu đi kèm</h2>
+    <p class="dan">Mỗi ô là số học liệu theo loại. Bấm một hàng để làm sáng học phần ấy trên đồ thị phía trên.</p>
+    <table id="mt"></table>
+  </section>
+</div>
+<script src="giangday-data.js"></script>
+<script src="../assets/vendor/three-r128.min.js"></script>
+<script>
+(function(){
+  const LOAIS=['web','game','ba','app','doi'];
+  // bảng
+  const mt=document.getElementById('mt');
+  mt.innerHTML='<thead><tr><th class="ten" scope="col">Học phần</th>'+LOAIS.map(l=>`<th scope="col" class="${l==='doi'?'an':''}">${LOAI[l]}</th>`).join('')+'<th scope="col">Tổng</th></tr></thead><tbody>'+
+    HP.map((h,i)=>`<tr class="hang" data-i="${i}"><td class="ten"><span class="ma">HP-${String(i+1).padStart(2,'0')}</span> <span class="vach" style="background:${NHOM[h.nhom][1]}"></span><b>${h.ten}</b><small>${h.en}</small></td>`+
+      LOAIS.map(l=>{const n=h.hl.filter(x=>x[0]===l).length;return `<td class="${l==='doi'?'an':''}">${n?`<span class="cham" title="${h.hl.filter(x=>x[0]===l).map(x=>x[1]).join(', ')}">${n}</span>`:'<span class="rong">·</span>'}</td>`}).join('')+
+      `<td class="so">${h.hl.length}</td></tr>`).join('')+'</tbody>';
+  // đồ thị 3D
+  const hero=document.getElementById('hero');
+  if(typeof THREE==='undefined')return;
+  const R=new THREE.WebGLRenderer({antialias:true,alpha:true}); R.setPixelRatio(Math.min(devicePixelRatio,2)); hero.prepend(R.domElement);
+  const sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(38,1,.1,100); cam.position.set(0,0,15);
+  sc.add(new THREE.HemisphereLight(0xfff7ea,0xb9a98f,1.1)); const dl=new THREE.DirectionalLight(0xffffff,.7); dl.position.set(4,6,8); sc.add(dl);
+  const g=new THREE.Group(); g.position.x=2.2; sc.add(g);
+  // nút học liệu (gộp theo tên gốc, «… trên CH Play» về cùng sản phẩm)
+  const goc=n=>n.replace(/ trên CH Play$/,'').replace(/^DOI .*/,'DOI Văn phòng');
+  const tenHL=[...new Set(HP.flatMap(h=>h.hl.map(x=>goc(x[1]))))];
+  const nut=[], nhan=[];
+  function vitri(i,n,r){const y=1-(i+.5)/n*2,rr=Math.sqrt(1-y*y),t=i*2.399963;return new THREE.Vector3(Math.cos(t)*rr*r,y*r,Math.sin(t)*rr*r);}
+  function taoNut(ten,loai,p,kt){
+    const m=new THREE.Mesh(new THREE.SphereGeometry(kt,28,20),new THREE.MeshStandardMaterial({color:loai==='hp'?0xc45c3a:0x3f6f68,roughness:.85}));
+    m.position.copy(p); g.add(m); const el=document.createElement('div'); el.className='nhan '+loai; el.textContent=ten; hero.appendChild(el);
+    const o={m,el,ten,loai}; nut.push(o); return o;}
+  const hpN=HP.map((h,i)=>taoNut(h.ten,'hp',vitri(i,HP.length,2.2),.34));
+  const hlN=tenHL.map((t,i)=>taoNut(t,'hl',vitri(i,tenHL.length,4.6),.2));
+  const canh=[];
+  HP.forEach((h,i)=>h.hl.forEach(x=>{const j=tenHL.indexOf(goc(x[1]));const geo=new THREE.BufferGeometry().setFromPoints([hpN[i].m.position,hlN[j].m.position]);
+    const l=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0x9c8a72,transparent:true,opacity:.55}));g.add(l);canh.push({l,i,j});}));
+  let chon=-1;
+  function sang(i){chon=i;nut.forEach(o=>o.el.classList.toggle('mo',i>=0&&!(o===hpN[i]||canh.some(c=>c.i===i&&hlN[c.j]===o))));
+    canh.forEach(c=>{c.l.material.opacity=i<0?.55:(c.i===i?1:.08);c.l.material.color.setHex(c.i===i?0xc45c3a:0x9c8a72);});
+    hpN.forEach((o,k)=>o.m.scale.setScalar(k===i?1.45:1));
+    document.querySelectorAll('tr.hang').forEach(tr=>tr.classList.toggle('chon',+tr.dataset.i===i));}
+  document.querySelectorAll('tr.hang').forEach(tr=>tr.addEventListener('click',()=>{sang(chon===+tr.dataset.i?-1:+tr.dataset.i);hero.scrollIntoView({behavior:'smooth'});}));
+  // xoay: tự quay chậm, kéo để xoay
+  let rx=.25,ry=0,keo=null; const giam=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  R.domElement.addEventListener('pointerdown',e=>{keo=[e.clientX,e.clientY,ry,rx];R.domElement.setPointerCapture(e.pointerId);});
+  R.domElement.addEventListener('pointermove',e=>{if(keo){ry=keo[2]+(e.clientX-keo[0])*.008;rx=Math.max(-1,Math.min(1,keo[3]+(e.clientY-keo[1])*.006));}});
+  R.domElement.addEventListener('pointerup',()=>keo=null);
+  // rê chuột: soi nút học phần gần nhất
+  const rc=new THREE.Raycaster(),ms=new THREE.Vector2();
+  R.domElement.addEventListener('mousemove',e=>{if(keo)return;const r=R.domElement.getBoundingClientRect();ms.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(ms,cam);
+    const hit=rc.intersectObjects(hpN.map(o=>o.m))[0];const i=hit?hpN.findIndex(o=>o.m===hit.object):-1;if(i!==chon&&(i>=0||chon>=0&&!document.querySelector('tr.chon')))sang(i);});
+  function co(){const w=hero.clientWidth,h=hero.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;g.position.x=w<720?0:2.2;cam.position.z=w<720?18:15;cam.updateProjectionMatrix();}
+  addEventListener('resize',co);co();
+  const v=new THREE.Vector3();
+  (function ve(){ if(!keo&&!giam) ry+=.0025; g.rotation.set(rx,ry,0); R.render(sc,cam);
+    const w=hero.clientWidth,h=hero.clientHeight;
+    nut.forEach(o=>{o.m.getWorldPosition(v);v.project(cam);o.el.style.left=((v.x+1)/2*w)+'px';o.el.style.top=((1-v.y)/2*h)+'px';o.el.style.zIndex=Math.round((1-v.z)*1000);});
+    requestAnimationFrame(ve);})();
+})();
+</script>
+</body></html>

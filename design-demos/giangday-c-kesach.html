@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng C · Kệ sách đất sét</title>
+<!-- Hướng C (04/12/2026): nhẹ, không cần WebGL. Hero: tranh nhiều lớp chuyển động theo chuột và theo cuộn (parallax),
+     Hương đọc sách giữa những khối đất sét trôi. Giảng dạy: tám học phần là tám cuốn sách 3D (CSS 3D) trên kệ gỗ,
+     rê vào thì sách nhô ra, bấm thì sách mở ra phiếu học phần với học liệu. -->
+<style>
+:root{--paper:#f6f1e7;--surface:#fffcf5;--ink:#1c1814;--muted:#6f6459;--line:#e2d8c7;--clay:#c45c3a;--clay-ink:#a54d31;--river:#3f6f68;--gold:#b8842c;--wood:#8a6242;
+--serif:"Iowan Old Style",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{position:relative;height:min(70vh,560px);margin-top:18px;border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(90% 80% at 70% 30%,#fbe8d2 0%,#f3dcc2 45%,#e6c9a8 100%)}
+.lop{position:absolute;inset:0;will-change:transform;pointer-events:none}
+.khoi{position:absolute;border-radius:40% 55% 45% 60%;box-shadow:inset -10px -14px 20px rgba(0,0,0,.12),inset 8px 10px 16px rgba(255,255,255,.35)}
+.nv{position:absolute;right:6%;bottom:0;height:92%;filter:drop-shadow(0 18px 24px rgba(90,50,20,.25))}
+.chu{position:absolute;left:34px;top:50%;transform:translateY(-50%);max-width:440px}
+.eyebrow{font:700 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--clay-ink)}
+h1{font:600 clamp(2.2rem,5vw,3.4rem)/1.05 var(--serif);margin:10px 0 12px}
+.chu p{font:400 1.08rem/1.6 var(--serif);color:#3b332c;margin:0}
+section{padding:46px 0 70px}
+.k{font:700 .66rem var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--clay-ink)}
+h2{font:600 clamp(1.7rem,3.4vw,2.3rem)/1.15 var(--serif);margin:8px 0 8px}
+.dan{color:var(--muted);max-width:60ch;line-height:1.6;margin:0 0 26px}
+.ke{position:relative;display:flex;gap:14px;justify-content:center;align-items:flex-end;padding:30px 20px 0;perspective:1100px;flex-wrap:wrap}
+.ke::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:20px;background:linear-gradient(#9a7150,#7b5638);border-radius:6px;box-shadow:0 12px 20px rgba(80,50,30,.25)}
+.sach{--w:86px;--h:230px;--d:38px;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateY(-24deg);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);cursor:pointer;border:0;background:none;padding:0}
+.sach:hover,.sach:focus-visible,.sach.mo{transform:rotateY(-6deg) translateZ(40px) translateY(-14px)}
+.sach:focus-visible{outline:none}
+.mat{position:absolute;inset:0;border-radius:4px 8px 8px 4px;padding:14px 10px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:inset 6px 0 10px rgba(0,0,0,.18),inset -3px 0 0 rgba(255,255,255,.2)}
+.mat .so{font:600 1.6rem/1 var(--serif);opacity:.9}.mat .t{font:600 .82rem/1.25 var(--serif);text-align:left}
+.gay{position:absolute;top:0;left:0;width:var(--d);height:var(--h);transform-origin:left;transform:rotateY(90deg) translateX(calc(var(--d) * -1));filter:brightness(.78);border-radius:4px 0 0 4px}
+.dinh{position:absolute;top:0;left:0;width:var(--w);height:var(--d);transform-origin:top;transform:rotateX(90deg);background:repeating-linear-gradient(90deg,#fffaf0 0 2px,#efe5d2 2px 4px)}
+.phieu{margin:48px auto 0;max-width:760px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:0 14px 30px rgba(90,60,40,.12);min-height:150px;transition:opacity .3s}
+.phieu .nhom{font:700 .68rem var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.phieu h3{font:600 1.4rem/1.2 var(--serif);margin:6px 0 2px}.phieu .en{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+.phieu .ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.phieu .ds a,.phieu .ds span{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--paper)}
+.phieu .ds a:hover{border-color:var(--clay)}.phieu .ds small{color:var(--muted);font-size:.74rem}
+@media(max-width:640px){.sach{--w:64px;--h:180px;--d:28px}.nv{opacity:.35;right:-10%}.chu{left:20px;right:20px}}
+@media(prefers-reduced-motion:reduce){.sach{transition:none}.lop{transform:none!important}}
+</style></head><body>
+<div class="wrap">
+  <div class="hero" id="hero">
+    <div class="lop" data-sau="0.15">
+      <span class="khoi" style="left:8%;top:12%;width:120px;height:90px;background:#e9b48f"></span>
+      <span class="khoi" style="left:46%;top:64%;width:80px;height:70px;background:#9cc3b5"></span>
+    </div>
+    <div class="lop" data-sau="0.35">
+      <span class="khoi" style="left:54%;top:10%;width:64px;height:54px;background:#d98b62"></span>
+      <span class="khoi" style="left:30%;top:78%;width:46px;height:42px;background:#e8cf8f"></span>
+      <span class="khoi" style="left:88%;top:16%;width:54px;height:50px;background:#7fa79b"></span>
+    </div>
+    <div class="lop" data-sau="0.6"><img class="nv" src="../assets/img/huong-ai-doc-sach.webp" alt=""></div>
+    <div class="chu">
+      <div class="eyebrow">Giảng viên & nhà nghiên cứu · Cần Thơ</div>
+      <h1>Đỗ Thùy Hương</h1>
+      <p>Mỗi học phần tôi dạy là một cuốn sách mở: có phòng lab, trò chơi mô phỏng và ứng dụng để sinh viên tự tay thử.</p>
+    </div>
+  </div>
+  <section>
+    <span class="k">Giảng dạy</span>
+    <h2>Kệ học phần</h2>
+    <p class="dan">Rê chuột vào một cuốn để rút ra, bấm để mở phiếu học phần và học liệu đi kèm.</p>
+    <div class="ke" id="ke"></div>
+    <div class="phieu" id="phieu" aria-live="polite"></div>
+  </section>
+</div>
+<script src="giangday-data.js"></script>
+<script>
+(function(){
+  const ke=document.getElementById('ke'),phieu=document.getElementById('phieu');
+  ke.innerHTML=HP.map((h,i)=>{const m=NHOM[h.nhom][1];
+    return `<button type="button" class="sach" data-i="${i}" aria-label="${h.ten}"><span class="gay" style="background:${m}"></span><span class="dinh"></span>
+      <span class="mat" style="background:linear-gradient(160deg,${m},${m}cc)"><span class="so">${String(i+1).padStart(2,'0')}</span><span class="t">${h.ten}</span></span></button>`}).join('');
+  function mo(i){const h=HP[i];document.querySelectorAll('.sach').forEach(b=>b.classList.toggle('mo',+b.dataset.i===i));
+    phieu.innerHTML=`<div class="nhom" style="color:${NHOM[h.nhom][1]}">${NHOM[h.nhom][0]}</div><h3>${h.ten}</h3><div class="en">${h.en}</div><div class="ds">`+
+      (h.hl.length?h.hl.map(x=>`<a href=${JSON.stringify(x[2])} target="_blank" rel="noopener"><small>${LOAI[x[0]]}</small><b>${x[1]}</b></a>`).join(''):'<span><small>Học liệu mở</small><b>Đang soạn</b></span>')+'</div>';}
+  ke.addEventListener('click',e=>{const b=e.target.closest('.sach');if(b)mo(+b.dataset.i);});
+  mo(3);
+  // parallax theo chuột và theo cuộn
+  const hero=document.getElementById('hero'),lop=[...document.querySelectorAll('.lop')];
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    let mx=0,my=0;
+    hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;ve();});
+    addEventListener('scroll',ve,{passive:true});
+    function ve(){const s=scrollY;lop.forEach(l=>{const k=+l.dataset.sau;l.style.transform=`translate3d(${(-mx*60*k).toFixed(1)}px,${(-my*40*k+s*k*.25).toFixed(1)}px,0)`;});}
+  }
+})();
+</script>
+</body></html>
