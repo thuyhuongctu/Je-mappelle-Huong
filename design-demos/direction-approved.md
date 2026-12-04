@@ -49,4 +49,5 @@
 
 - Chị: «Có lẽ xem xét video cầm cờ với vị trí đặt trên trang và kích cỡ phù hợp» (sau khi có địa cầu ở đầu trang).
 - Đã cho xem ảnh laptop 1366×620: hiện tại (932×524) · A phim vừa (640×360, ngay dưới đầu trang) · B phim cạnh lời kể · C khúc dạo tràn mép sau khối Nghiên cứu.
-- Chị trả lời «Ok» kèm ảnh chụp đúng phương án A → làm A.
+- Chị trả lời «Ok» kèm ảnh chụp đúng phương án A → làm A (commit đầu của PR #179).
+- Sau đó chị chốt lại «Chọn c» → bỏ A, làm **C**: phim chuyển xuống sau khối Nghiên cứu, tràn hết bề ngang màn hình, cao 16:9 nhưng không quá một màn, `object-fit: cover`, tâm ảnh 50% 40% để còn khoảng trên đầu mà vẫn giữ lá cờ; rộng trừ thanh cuộn, cao trừ thanh menu. Ảnh bìa nạp lười vì phim không còn ở màn đầu.
