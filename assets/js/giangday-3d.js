@@ -6,7 +6,7 @@
    học liệu (nút xanh sông, gộp theo địa chỉ). Cạnh nối học phần với học liệu
    dùng trong lớp. Bảng vẫn là nội dung chính; đồ thị chỉ là lớp minh hoạ.
 
-   Tăng cường lũy tiến, cùng lối với clayhero.js:
+   Tăng cường lũy tiến:
    - Chỉ chạy khi có THREE và WebGL; không thì khung #gd-3d giữ thuộc tính hidden.
    - prefers-reduced-motion: không tự quay, vẫn kéo xoay được.
    - Tạm dừng khi khung ra khỏi màn hình hoặc tab ẩn.

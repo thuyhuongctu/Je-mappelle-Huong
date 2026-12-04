@@ -172,20 +172,18 @@ html:not([lang="fr"]) .lang-fr{display:none}
 .byline .eyebrow{margin:0}
 .avatar{width:62px;height:62px;flex:none;border-radius:50%;object-fit:cover;background:var(--sunk);
   border:1px solid var(--line);box-shadow:var(--lift)}
-/* khoi dat set 3D: cai dia tren ban lam viec.
+/* khung anh chan dung dat set ben phai ten (04/12/2026: khong con canh 3D thay anh).
    Chieu cao co tran de first fold con cho cho ten va ba nut - tren dien thoai
    anh khong duoc an het man hinh. */
 .heroart{position:relative;width:100%;max-width:340px;max-height:360px;justify-self:end;border-radius:24px;overflow:hidden;
   border:1px solid var(--line);box-shadow:var(--press),var(--lift);
   background:radial-gradient(118% 96% at 28% 16%,var(--surface) 8%,var(--sunk))}
 #claysan{position:relative;width:100%;aspect-ratio:1/1}
-.claypost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease}
+.claypost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* Chan dung nho canh chuc danh (.avatar) va anh lon ben phai (.heroart) la CUNG MOT tep
    huong_clay_portrait.webp. Truoc 08/11/2026 hai ban hien canh nhau. May tinh giu anh lon, dien thoai giu anh nho.
-   04/12/2026: may tinh nap clayhero.js (canh 3D dat set thay anh lon, co Hoang Sa, Truong Sa); dien thoai khong nap. */
+   04/12/2026: chi bo canh 3D ban do dat set (clayhero.js) khoi trang chu; khung lon tro lai anh chan dung. */
 @media(min-width:721px){.byline .avatar{display:none}}
-/* 04/12/2026: khi canh 3D dat set thay anh lon tren may tinh, hien lai chan dung nho canh chuc danh */
-@media(min-width:721px){.hero:has(#claysan.co-3d) .byline .avatar{display:block}}
 @media(max-width:720px){.heroart{display:none}}
 @media(max-width:560px){.avatar{width:54px;height:54px}}
 
@@ -481,9 +479,7 @@ footer.wrap{position:relative;overflow:hidden}
 }
 #nc-them:focus{outline:none}
 
-/* ===== 04/12/2026 – Giảng dạy dạng ma trận + đồ thị 3D, hero 3D đất sét (hướng «Ghép A + B») ===== */
-#claysan canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
-#claysan.co-3d .claypost{opacity:0}
+/* ===== 04/12/2026 – Giảng dạy dạng ma trận + đồ thị 3D (hướng «Ghép A + B») ===== */
 .gd-so{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 16px}
 .gd-so div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .gd-so b{display:block;font:600 1.7rem/1 var(--serif);color:var(--clay-ink)}
@@ -1447,22 +1443,20 @@ footer.wrap{position:relative;overflow:hidden}
 })();
 </script>
 <script>/* 04/12/2026: nạp 3D lười. three.js chỉ tải khi cần:
-   - hero (cảnh đất sét clayhero.js) khi màn rộng ≥ 721 px – điện thoại đã ẩn khung .heroart;
-   - đồ thị Giảng dạy (giangday-3d.js) khi khối ấy sắp vào màn hình.
-   Bật «Tiết kiệm dữ liệu» hoặc mạng 2G/3G thì giữ ảnh tĩnh và bảng (đúng như clayhero.js đã hứa). */
+   đồ thị Giảng dạy (giangday-3d.js) khi khối ấy sắp vào màn hình. Cảnh bản đồ đất sét ở hero đã bỏ (chị yêu cầu, 04/12/2026).
+   Bật «Tiết kiệm dữ liệu» hoặc mạng 2G/3G thì giữ bảng tĩnh. */
 (function(){
   var c=navigator.connection; if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||''))) return;
   try{var t=document.createElement('canvas'); if(!(t.getContext('webgl')||t.getContext('experimental-webgl'))) return;}catch(e){return;}
   var cho={};
   function nap(src){ if(!cho[src]) cho[src]=new Promise(function(ok,loi){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=loi;document.body.appendChild(s);}); return cho[src]; }
   function three(){ return nap('assets/vendor/three-r128.min.js'); }
-  if(matchMedia('(min-width:721px)').matches && document.getElementById('claysan'))
-    three().then(function(){return nap('assets/js/vn-shape.js');}).then(function(){return nap('assets/js/clayhero.js');}).catch(function(){});
   var gd=document.getElementById('gd-3d');
+  var khoiGd=document.getElementById('teaching')||gd;
   if(gd&&'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ io.disconnect();
       three().then(function(){return nap('assets/js/giangday-3d.js');}).catch(function(){}); } },{rootMargin:'400px 0px'});
-    io.observe(document.getElementById('teaching'));
+    io.observe(khoiGd);
   }
 })();
 </script>

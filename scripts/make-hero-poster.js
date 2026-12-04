@@ -1,4 +1,6 @@
-/* Chụp ảnh tĩnh dự phòng cho cảnh đất sét 3D ở hero trang chủ.
+/* Chụp ảnh tĩnh dự phòng cho cảnh đất sét 3D (clayhero.js).
+   04/12/2026: trang chủ đã bỏ cảnh này; script chụp từ bản thử design-demos/giangday-a-bandatset.html,
+   trang duy nhất còn nạp clayhero.js.
 
    Ảnh này là thứ khách thấy ngay khi mở trang, và là thứ duy nhất khách
    thấy khi máy không có WebGL, khi bật tiết kiệm dữ liệu, hoặc khi người
@@ -34,7 +36,7 @@ const RA = path.join(__dirname, '..', 'assets', 'img', 'hero-clay.webp');
     const u = r.request().url();
     (u.startsWith(GOC) || u.startsWith('data:') || u.startsWith('blob:')) ? r.continue() : r.abort();
   });
-  await page.goto(GOC + '/index.html', { waitUntil: 'domcontentloaded' });
+  await page.goto(GOC + '/design-demos/giangday-a-bandatset.html', { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#claysan canvas.claycanvas', { timeout: 30000 });
   await page.waitForTimeout(1200);
 
