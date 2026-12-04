@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-chrome="cho-in">
+<html lang="en" data-chrome="cho-in" data-khoa-email-nguon="cv">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -91,7 +91,7 @@ a{color:var(--clay-ink)}
 </head>
 <body>
 <div class="tools">
-  <button onclick="window.print()"><span class="lang-vi">🖨 In / Lưu PDF</span><span class="lang-en">🖨 Print / Save PDF</span></button>
+  <button type="button" data-khoa-email-nut onclick="window.print()"><span class="lang-vi">🖨 In / Lưu PDF</span><span class="lang-en">🖨 Print / Save PDF</span></button>
   <button onclick="location.href='index.html'"><span class="lang-vi">↩ Trang chủ</span><span class="lang-en">↩ Home</span></button>
   <button id="cv-theme" type="button"><span class="lang-vi">◐ Sáng / Tối</span><span class="lang-en">◐ Light / Dark</span></button>
   <span class="langtog" id="cv-lang">
@@ -100,7 +100,7 @@ a{color:var(--clay-ink)}
   </span>
 </div>
 <script>(function(){var r=document.documentElement;try{var s0=localStorage.getItem('huong_theme');if(s0)r.setAttribute('data-theme',s0);}catch(e0){}var t=document.getElementById('cv-theme');if(t)t.addEventListener('click',function(){var c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('huong_theme',n);}catch(e1){}});var b=document.querySelectorAll('#cv-lang button');function set(l){r.setAttribute('lang',l);b.forEach(function(x){x.classList.toggle('active',x.getAttribute('data-lang')===l);});try{localStorage.setItem('huong_lang',l);}catch(e){}}b.forEach(function(x){x.addEventListener('click',function(){set(x.getAttribute('data-lang'));});});try{set(localStorage.getItem('huong_lang')||'en');}catch(e){set('en');}})();</script>
-<div class="cv" id="main">
+<div class="cv" id="main" data-khoa-email="p.venue">
   <header>
     <h1>Do Thuy Huong<span class="lang-vi"> · Đỗ Thùy Hương</span>
       <small>«Je m'appelle Hương» · Lecturer &amp; Researcher</small>
@@ -143,6 +143,7 @@ a{color:var(--clay-ink)}
   </footer>
 </div>
 <script src="assets/js/music.js" defer></script>
+<script src="assets/js/khoa-email.js" defer></script>
 <script src="assets/js/site-chrome.js" defer></script>
 </body>
 </html>
