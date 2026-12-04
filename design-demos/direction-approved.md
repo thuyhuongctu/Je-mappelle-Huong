@@ -51,3 +51,4 @@
 - Đã cho xem ảnh laptop 1366×620: hiện tại (932×524) · A phim vừa (640×360, ngay dưới đầu trang) · B phim cạnh lời kể · C khúc dạo tràn mép sau khối Nghiên cứu.
 - Chị trả lời «Ok» kèm ảnh chụp đúng phương án A → làm A (commit đầu của PR #179).
 - Sau đó chị chốt lại «Chọn c» → bỏ A, làm **C**: phim chuyển xuống sau khối Nghiên cứu, tràn hết bề ngang màn hình, cao 16:9 nhưng không quá một màn, `object-fit: cover`, tâm ảnh 50% 40% để còn khoảng trên đầu mà vẫn giữ lá cờ; rộng trừ thanh cuộn, cao trừ thanh menu. Ảnh bìa nạp lười vì phim không còn ở màn đầu.
+- Sau khi C lên web (#179), chị gửi lại ảnh chụp cách A (phim cỡ vừa, bo góc, ngay dưới tên và địa cầu) kèm lời «Tôi chọn mẫu này. Bạn xem lại có phải mẫu này được triển khai không» → «Chọn c» trước đó là hiểu nhầm; trả về **A** (bản ở commit 02547a1).
