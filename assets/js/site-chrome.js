@@ -57,7 +57,8 @@
         chạy script, mở khung nhúng và gọi mạng tới các máy chủ trang thật sự dùng
         (GoatCounter, Supabase, Zenodo, World Bank, Google Form, YouTube không cookie).
         Script quảng cáo do mạng, wifi công cộng hay mã lạ chèn vào bị chặn ngay.
-        (vanphong.html, trangvien.html chưa có thẻ này: hai trang có bản sinh đôi ở kho khác.)
+        (vanphong.html, trangvien.html có thẻ riêng từ 04/12/2026, chép giống hệt sang bản sinh đôi ở
+        kho Research-Office và Le-Domaine-de-Huong: thêm máy chủ mới thì sửa cả hai kho.)
      2) Đoạn dưới đây: theo dõi trang, gỡ khung nhúng lạ, khối quảng cáo quen (adsbygoogle, gpt)
         và nút quảng bá mà tiện ích trình duyệt chèn vào (vd. Jenni AI «Se connecter à Jenni»
         cạnh mã DOI). Khung của tiện ích hữu ích (mật khẩu, dịch, đọc màn hình) để yên.

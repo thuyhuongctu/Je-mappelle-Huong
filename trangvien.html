@@ -2,6 +2,8 @@
 <html lang="en" data-chrome="no-menu no-foot no-util" data-khoa-email-nguon="tai-lieu">
 <head>
 <meta charset="utf-8">
+<!-- 04/12/2026: CSP chặn kịch bản, khung nhúng và quảng cáo từ nguồn lạ (cùng nếp với trang chủ, #177; bản ở kho Le-Domaine-de-Huong cùng thẻ, trừ Supabase vì bản ấy không có khóa email). Chỉ cho phép đúng các nguồn trang này dùng. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://ceytblfelodpnudomccn.supabase.co; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
