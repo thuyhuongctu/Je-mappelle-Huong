@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v301';
+const CACHE = 'jshuong-v302';
 const CORE = [
   './',
   'index.html',
@@ -40,6 +40,18 @@ const CORE = [
   // Ca sau tep cong lai 203 KB, tuc CORE tang 4,2%.
   'assets/css/fonts.css',
   'assets/fonts/baloo2-vn.woff2',
+  // 04/12/2026: bảng màu chung (Aqua 2027 / Đất sét) và phông Lora cho tiêu đề giao diện Đất sét
+  // (9 tệp, khoảng 190 KB) để ngoại tuyến chữ có dấu vẫn đều.
+  'assets/css/bang-mau.css',
+  'assets/fonts/lora-400-vietnamese.woff2',
+  'assets/fonts/lora-400-latin.woff2',
+  'assets/fonts/lora-400-latin-ext.woff2',
+  'assets/fonts/lora-400i-vietnamese.woff2',
+  'assets/fonts/lora-400i-latin.woff2',
+  'assets/fonts/lora-400i-latin-ext.woff2',
+  'assets/fonts/lora-600-vietnamese.woff2',
+  'assets/fonts/lora-600-latin.woff2',
+  'assets/fonts/lora-600-latin-ext.woff2',
   'assets/fonts/bevietnampro-400-vn.woff2',
   'assets/fonts/bevietnampro-500-vn.woff2',
   'assets/fonts/bevietnampro-600-vn.woff2',

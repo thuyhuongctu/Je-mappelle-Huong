@@ -88,6 +88,9 @@ a{color:var(--clay-ink)}
 <script>/* Lua chon sang/toi dung chung ca site (khoa huong_theme). Dat trong <head>
    de trang khong nhay mau khi tai. */
 (function(){try{var s=localStorage.getItem('huong_theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
+<script>try{if(localStorage.getItem('huong_bang_mau')==='dat-set')document.documentElement.setAttribute('data-bang-mau','dat-set')}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/bang-mau.css">
 </head>
 <body>
 <div class="tools">

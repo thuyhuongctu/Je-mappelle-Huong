@@ -40,10 +40,21 @@
     var y = 1 - (i + 0.5) / n * 2, rr = Math.sqrt(1 - y * y), t = i * 2.399963;
     return new THREE.Vector3(Math.cos(t) * rr * r, y * r, Math.sin(t) * rr * r);
   }
+  /* Màu lấy từ biến CSS của giao diện đang dùng (Aqua 2027 hay Đất sét, sáng hay tối):
+     học phần = --clay, học liệu = --river, cạnh = --muted. Đổi giao diện thì tô lại (apMau). */
+  function bien(ten, du) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue(ten).trim();
+    try { return new THREE.Color(v || du); } catch (e) { return new THREE.Color(du); }
+  }
+  var MAU = {};
+  function docBien(ten) { return getComputedStyle(document.documentElement).getPropertyValue(ten).trim(); }
+  // --gd-hp: Aqua khai sắc đậm hơn --clay vì quả cầu được chiếu sáng nên trông nhạt hơn ô màu phẳng
+  function docMau() { MAU = { hp: bien(docBien('--gd-hp') ? '--gd-hp' : '--clay', '#c45c3a'), hl: bien('--river', '#3f6f68'), canh: bien('--muted', '#9c8a72') }; }
+  docMau();
   var nut = [];
   function taoNut(loai, p, kt) {
     var m = new THREE.Mesh(new THREE.SphereGeometry(kt, 24, 18),
-      new THREE.MeshStandardMaterial({ color: loai === 'hp' ? 0xc45c3a : 0x3f6f68, roughness: 0.85 }));
+      new THREE.MeshStandardMaterial({ color: (loai === 'hp' ? MAU.hp : MAU.hl).clone(), roughness: 0.85 }));
     m.position.copy(p); g.add(m);
     var el = document.createElement('span'); el.className = 'gd-nut ' + loai; el.setAttribute('aria-hidden', 'true'); san.appendChild(el);
     var o = { m: m, el: el, loai: loai }; nut.push(o); return o;
@@ -67,7 +78,7 @@
     [].forEach.call(tr.querySelectorAll('a.mat'), function (a) {
       var o2 = theoDiaChi[a.getAttribute('href')].o;
       var geo = new THREE.BufferGeometry().setFromPoints([hp[i].m.position, o2.m.position]);
-      var l = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0x9c8a72, transparent: true, opacity: 0.5 }));
+      var l = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: MAU.canh.clone(), transparent: true, opacity: 0.5 }));
       g.add(l); canh.push({ l: l, i: i, o: o2 });
     });
   });
@@ -97,7 +108,7 @@
     });
     canh.forEach(function (c) {
       c.l.material.opacity = i < 0 ? 0.5 : (c.i === i ? 1 : 0.07);
-      c.l.material.color.setHex(c.i === i ? 0xc45c3a : 0x9c8a72);
+      c.l.material.color.copy(c.i === i ? MAU.hp : MAU.canh);
     });
     hp.forEach(function (o, k) { o.m.scale.setScalar(k === i ? 1.45 : 1); });
     hangs.forEach(function (tr, k) { tr.classList.toggle('chon', k === i); var b = tr.querySelector('.gd-chon'); if (b) b.setAttribute('aria-pressed', String(k === i)); });
@@ -152,9 +163,18 @@
     new IntersectionObserver(function (es) { hien = es[0].isIntersecting; if (hien) yeuCau(); }).observe(khung);
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) yeuCau(); });
-  if ('MutationObserver' in window) {
-    new MutationObserver(function () { veNhan(); yeuCau(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  function apMau() {
+    docMau();
+    nut.forEach(function (o) { o.m.material.color.copy(o.loai === 'hp' ? MAU.hp : MAU.hl); });
+    sang(chon);
   }
+  if ('MutationObserver' in window) {
+    new MutationObserver(function (ms) {
+      if (ms.some(function (m) { return m.attributeName !== 'lang'; })) apMau();
+      veNhan(); yeuCau();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-theme', 'data-bang-mau'] });
+  }
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', apMau); } catch (e) {}
   co();
   window.__giangDay3D = { sang: sang, soNut: function () { return { hocPhan: hp.length, hocLieu: hl.length, canh: canh.length }; } };
 })();
