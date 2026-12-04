@@ -110,27 +110,23 @@ html:not([lang="fr"]) .lang-fr{display:none}
 @media(max-width:860px){.mainnav{display:none}.menu .navdup{display:flex}.mark small{display:none}}
 @media(max-width:400px){.mark b{font-size:.84rem}}
 
-/* ===== dai phim dau trang: clip la co, tu phat, khong tieng =============
-   Chieu cao co gioi han de ten nguoi van nam trong man hinh dau tien. */
-/* ===== dai phim dau trang: clip la co, tu phat, khong tieng =============
-   Dat SAU khoi ten (.hero), khong phai truoc. Truoc 08/11/2026 phim dung dau va
-   cao 461px o 1280x800, nen ten nam o 660-709px va nut Cong bo/CV o 915px:
-   khach mo trang thay anh truoc, phai cuon moi biet day la ai. */
-.herofilm{position:relative;aspect-ratio:16/9;margin:0 0 clamp(8px,2vw,18px);border-radius:22px;overflow:hidden;
-  border:1px solid var(--line);box-shadow:var(--press),var(--lift);background:var(--sunk)}
-/* contain, khong cover: thu nho cho vua khung chu khong cat mat phan nao cua hinh.
-   04/12/2026: chi muon tra lai phim cam co tron khung 16:9 nhu truoc #170 (dai ngang cat mat la co). */
-.herofilm img,.herofilm video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-/* 04/12/2026: chi muon phim to hon tren laptop. Tu 721 px: khung tran ra ngoai cot chu (toi da 1240 px),
-   nhung khong cao qua man hinh (tru thanh dau trang; svh = phan thay duoc khi thanh trinh duyet hien) nen tron hinh 16:9 van nam gon trong mot man. */
-@media(min-width:721px){.herofilm{width:min(1240px,calc(100vw - 48px),max(480px,calc((100vh - 96px) * 16 / 9)));
-  width:min(1240px,calc(100vw - 48px),max(480px,calc((100svh - 96px) * 16 / 9)));
-  margin-left:50%;transform:translateX(-50%)}}
+/* ===== dai phim la co: «khuc dao» tran mep giua trang, tu phat, khong tieng =====
+   04/12/2026: chi chon cach C. Phim nam sau khoi Nghien cuu (truoc do o ngay duoi ten, roi co luc thu cach A
+   640x360), tran het be ngang khung nhin, khong bo goc, khong vien hai ben.
+   - Rong = 100vw tru thanh cuon doc (--sbw, script phim dat): tren Windows/Linux thanh cuon chiem ~15px,
+     dung 100vw tron thi trang lech ngang ~8px.
+   - Cao = 16:9 cua be ngang nhung khong qua phan man con lai duoi thanh menu dinh (--head-h), de luc cuon toi
+     luon thay tron khung, ca nut tieng o goc duoi.
+   - cover (khong phai contain): khung tran mep khong co vien den; tam anh 50% 40% chua khoang tren dau va giu ca la co
+     (#170 tung cat mat la co vi dai qua thap; o day khung chi thap hon 16:9 khi man rat dep ngang). */
+.herofilm{position:relative;overflow:hidden;background:var(--sunk);border-block:1px solid var(--line);
+  width:calc(100vw - var(--sbw,0px));margin:clamp(28px,5vw,56px) 0 clamp(28px,5vw,56px) 50%;transform:translateX(-50%);
+  height:min(56.25vw,calc(100vh - var(--head-h,64px)));height:min(56.25vw,calc(100svh - var(--head-h,64px)))}
+.herofilm img,.herofilm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
 .herofilm video{opacity:0;transition:opacity .9s ease}
 .herofilm.dangchay video{opacity:1}
 .herofilm::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(28,24,20,.14),transparent 42%,rgba(28,24,20,.2))}
-@media(max-width:560px){.herofilm{border-radius:18px}}
 /* Nut tieng cua dai phim. Trinh duyet chi cho tu chay khi khong co tieng, nen clip
    mo ra van tat tieng va chi bat khi nguoi xem bam - cu chi cua ho la thu cho phep.
    Vung cham 44px theo WCAG 2.2 SC 2.5.8; nut nam goc phai duoi nen khong che ten. */
@@ -672,15 +668,6 @@ footer.wrap{position:relative;overflow:hidden}
     </figure>
 </div>
 
-  <figure class="herofilm">
-    <img src="assets/img/hero-co-poster.webp" width="854" height="480" fetchpriority="high"
-         alt="Do Thuy Huong in a white ao dai holding the Vietnamese flag on a riverbank lined with clay pots at sunset">
-    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-    <button class="filmsound" id="filmsound" type="button" hidden aria-pressed="false">
-      <span class="fsico" aria-hidden="true">🔇</span>
-      <span class="fslabel"><span class="lang-vi">Bật tiếng</span><span class="lang-en">Sound on</span><span class="lang-fr">Activer le son</span></span>
-    </button>
-  </figure>
 
   <section class="tour rv" id="tour">
     <h2><span class="lang-vi">Một phút đi qua trang này</span><span class="lang-en">One minute through this site</span><span class="lang-fr">Une minute à travers ce site</span></h2>
@@ -974,6 +961,17 @@ footer.wrap{position:relative;overflow:hidden}
 
   </div>
   </section>
+
+  <!-- 04/12/2026: chị chọn cách C – phim cầm cờ thành «khúc dạo» tràn mép giữa trang, sau khối Nghiên cứu. -->
+  <figure class="herofilm">
+    <img src="assets/img/hero-co-poster.webp" width="854" height="480" loading="lazy" decoding="async"
+         alt="Do Thuy Huong in a white ao dai holding the Vietnamese flag on a riverbank lined with clay pots at sunset">
+    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <button class="filmsound" id="filmsound" type="button" hidden aria-pressed="false">
+      <span class="fsico" aria-hidden="true">🔇</span>
+      <span class="fslabel"><span class="lang-vi">Bật tiếng</span><span class="lang-en">Sound on</span><span class="lang-fr">Activer le son</span></span>
+    </button>
+  </figure>
 
     <section id="teaching" class="rv">
     <div class="shead">
@@ -1361,8 +1359,8 @@ footer.wrap{position:relative;overflow:hidden}
 })();
 </script>
 <script>
-/* ---- dai phim dau trang ----
-   Anh tinh hien ngay; tep mp4 chi tai khi dai phim vao khung nhin, va bo han
+/* ---- dai phim la co (giua trang, sau khoi Nghien cuu) ----
+   Anh bia nap luoi; tep mp4 chi tai khi dai phim vao khung nhin, va bo han
    khi nguoi dung tat hieu ung hoac may dang tiet kiem du lieu.
    Clip co mot doan nhac cua chinh tac gia («Le ciel que tu n'as jamais quitte»,
    cat tu 2:00). Doan tieng noi lien mach: 15,2 giay cat ra roi cheo 1,2 giay
@@ -1374,6 +1372,14 @@ footer.wrap{position:relative;overflow:hidden}
 (function(){
   var box=document.querySelector('.herofilm');
   if(!box) return;
+  /* do be rong thanh cuon doc va chieu cao thanh menu dinh cho CSS cua dai phim tran mep */
+  var goc=document.documentElement;
+  function doKhung(){
+    goc.style.setProperty('--sbw',Math.max(0,innerWidth-goc.clientWidth)+'px');
+    var dau=document.querySelector('.sc-head');
+    if(dau) goc.style.setProperty('--head-h',dau.offsetHeight+'px');
+  }
+  doKhung(); addEventListener('resize',doKhung); addEventListener('load',doKhung);
   var v=box.querySelector('video');
   if(!v) return;
   var nut=document.getElementById('filmsound');
@@ -1465,7 +1471,7 @@ footer.wrap{position:relative;overflow:hidden}
   var cho={};
   function nap(src){ if(!cho[src]) cho[src]=new Promise(function(ok,loi){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=loi;document.body.appendChild(s);}); return cho[src]; }
   function three(){ return nap('assets/vendor/three-r128.min.js'); }
-  /* địa cầu: đợi trang tải xong và trình duyệt rảnh, để three.js (khoảng 600 KB) không giành băng thông với ảnh, phim đầu trang */
+  /* địa cầu: đợi trang tải xong và trình duyệt rảnh, để three.js (khoảng 600 KB) không giành băng thông với ảnh đầu trang */
   if(matchMedia('(min-width:1024px)').matches && document.getElementById('dia-cau')){
     var napCau=function(){ three().then(function(){return nap('assets/js/dia-cau-3d.js');}).catch(function(){}); };
     var ranh=function(){ if('requestIdleCallback' in window) requestIdleCallback(napCau,{timeout:2500}); else setTimeout(napCau,600); };
