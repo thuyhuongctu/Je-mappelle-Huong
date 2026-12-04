@@ -134,15 +134,22 @@ html:not([lang="fr"]) .lang-fr{display:none}
 /* Nut tieng cua dai phim. Trinh duyet chi cho tu chay khi khong co tieng, nen clip
    mo ra van tat tieng va chi bat khi nguoi xem bam - cu chi cua ho la thu cho phep.
    Vung cham 44px theo WCAG 2.2 SC 2.5.8; nut nam goc phai duoi nen khong che ten. */
-.filmsound{position:absolute;right:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:7px;
+/* 04/12/2026: them nut tam dung canh nut tieng (WCAG 2.2 SC 2.2.2: noi dung chuyen dong tu chay qua 5 giay
+   phai co cach dung). Hai nut nam chung mot hang o goc phai duoi. */
+.filmnut{position:absolute;right:10px;bottom:10px;z-index:2;display:flex;gap:8px;align-items:center}
+.filmsound,.filmpause{display:inline-flex;align-items:center;justify-content:center;gap:7px;
   min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.5);border-radius:999px;cursor:pointer;
   background:rgba(28,24,20,.62);color:#fff;font:600 .76rem var(--sans);backdrop-filter:blur(4px)}
-.filmsound:hover{background:rgba(28,24,20,.78)}
+.filmsound:hover,.filmpause:hover{background:rgba(28,24,20,.78)}
+.filmsound:focus-visible,.filmpause:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.filmpause{min-width:44px;padding:0}
+.filmpause .fpico{font-size:.95rem;line-height:1}
+.fplabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* [hidden] mac dinh la display:none, nhung inline-flex o tren de len no:
    phai noi ro, khong thi nut van hien khi trinh duyet khong phat duoc clip. */
-.filmsound[hidden]{display:none}
+.filmsound[hidden],.filmpause[hidden]{display:none}
 .filmsound .fsico{font-size:1rem;line-height:1}
-@media(max-width:560px){.filmsound{right:8px;bottom:8px;padding:0 12px;font-size:.72rem}
+@media(max-width:560px){.filmnut{right:8px;bottom:8px;gap:6px}.filmsound{padding:0 12px;font-size:.72rem}
   .filmsound .fslabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
 /* ===== hero: name, one sentence, three ways to reach the work =========== */
@@ -676,10 +683,16 @@ footer.wrap{position:relative;overflow:hidden}
     <img src="assets/img/hero-co-poster.webp" width="854" height="480" fetchpriority="high"
          alt="Do Thuy Huong in a white ao dai holding the Vietnamese flag on a riverbank lined with clay pots at sunset">
     <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-    <button class="filmsound" id="filmsound" type="button" hidden aria-pressed="false">
+    <div class="filmnut">
+    <button class="filmpause" id="filmpause" type="button" hidden>
+      <span class="fpico" aria-hidden="true">⏸</span>
+      <span class="fplabel"><span class="lang-vi">Tạm dừng phim</span><span class="lang-en">Pause video</span><span class="lang-fr">Mettre la vidéo en pause</span></span>
+    </button>
+    <button class="filmsound" id="filmsound" type="button" hidden>
       <span class="fsico" aria-hidden="true">🔇</span>
       <span class="fslabel"><span class="lang-vi">Bật tiếng</span><span class="lang-en">Sound on</span><span class="lang-fr">Activer le son</span></span>
     </button>
+    </div>
   </figure>
 
   <section class="tour rv" id="tour">
@@ -1378,11 +1391,31 @@ footer.wrap{position:relative;overflow:hidden}
   if(!v) return;
   var nut=document.getElementById('filmsound');
   var ico=nut&&nut.querySelector('.fsico');
+  /* nut tam dung: ve theo trang thai that cua video (v.paused), khong theo co rieng, nen khi trinh duyet chan
+     tu chay thi nut hien ▶ «Phat» ngay tu dau. dungTay chi de chay() (cuon toi, doi tab) khong tu phat lai
+     sau khi nguoi xem da dung. Nhan doi theo trang thai, khong dung aria-pressed (tranh doc «Phat, da nhan»). */
+  var nutDung=document.getElementById('filmpause');
+  var dungTay=false;
+  function veNutDung(){
+    if(!nutDung) return;
+    var dung=v.paused;
+    var icd=nutDung.querySelector('.fpico'); if(icd) icd.textContent = dung?'▶':'⏸';
+    nutDung.querySelectorAll('.fplabel span').forEach(function(sp,i){
+      sp.textContent = dung ? ['Phát phim','Play video','Lire la vidéo'][i]
+                            : ['Tạm dừng phim','Pause video','Mettre la vidéo en pause'][i];
+    });
+  }
+  /* video chi hien (opacity) khi that su dang chay, du play() goi tu dau */
+  v.addEventListener('playing',function(){ box.classList.add('dangchay'); veNutDung(); });
+  v.addEventListener('pause',veNutDung);
+  function hienNut(){
+    if(nut){ nut.hidden=false; veNut(); }
+    if(nutDung){ nutDung.hidden=false; veNutDung(); }
+  }
   function nhac(){ return window.HUONG_MUSIC; }
   function veNut(){
     if(!nut) return;
     var tat=v.muted;
-    nut.setAttribute('aria-pressed', tat?'false':'true');
     if(ico) ico.textContent = tat?'🔇':'🔊';
     nut.querySelectorAll('.fslabel span').forEach(function(sp,i){
       sp.textContent = tat ? ['Bật tiếng','Sound on','Activer le son'][i]
@@ -1395,9 +1428,23 @@ footer.wrap{position:relative;overflow:hidden}
       if(!v.muted){
         /* mot nguon tieng mot luc: tat nhac nen truoc khi clip len tieng */
         try{ var M=nhac(); if(M&&M.dungNhacNen) M.dungNhacNen(); if(M&&M.stopAll) M.stopAll(); }catch(e){}
-        v.play().catch(function(){});
+        /* bat tieng nghia la muon xem: bo trang thai dung tay */
+        dungTay=false;
+        if(!v.currentSrc && typeof chay==='function'){ chay(); } else { v.play().catch(function(){}); }
       }
       veNut();
+    });
+  }
+  if(nutDung){
+    nutDung.addEventListener('click',function(){
+      if(v.paused){
+        dungTay=false;
+        if(!v.currentSrc){ chay(); } else { v.play().catch(function(){}); }
+      }else{
+        dungTay=true;
+        try{ v.pause(); }catch(e){}
+      }
+      veNutDung();
     });
   }
   /* Nhac nen bat len thi clip tro lai im lang. music.js phat nhac bang mot the
@@ -1422,14 +1469,19 @@ footer.wrap{position:relative;overflow:hidden}
   var daNap=false;
   /* Hien nut tieng ngay khi clip nap duoc du de phat - khong doi play() thanh cong,
      vi neu trinh duyet chan ca video tat tieng thi nguoi xem van can mot cach bat. */
-  v.addEventListener('loadeddata',function(){ if(nut){ nut.hidden=false; veNut(); } });
+  v.addEventListener('loadeddata',hienNut);
   function chay(){
+    if(dungTay) return;
     if(!daNap){ daNap=true; v.src='assets/video/hero-co.mp4'; }
     var p=v.play();
     if(p && p.then) p.then(function(){
       box.classList.add('dangchay');
-      if(nut){ nut.hidden=false; veNut(); }
-    }).catch(function(){});
+      hienNut();
+    }).catch(function(e){
+      /* trinh duyet chan tu chay (vd. iPhone tiet kiem pin): van hien nut, nut dung luc nay la ▶ «Phat phim»
+         de nguoi xem tu bam. Loi AbortError (bi pause() cat ngang) thi khong can. */
+      if(!e || e.name!=='AbortError') hienNut();
+    });
   }
   function dung(){ try{ v.pause(); }catch(e2){} }
   if('IntersectionObserver' in window){
