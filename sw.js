@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v303';
+const CACHE = 'jshuong-v304';
 const CORE = [
   './',
   'index.html',
@@ -26,6 +26,7 @@ const CORE = [
   'assets/js/huong3d.js',
   'assets/js/khoa-email.js',
   'assets/js/giangday-3d.js',
+  'assets/js/dia-cau-3d.js',
   'assets/js/dongho.js',
   'assets/js/music.js',
   'assets/js/loi-dong-bo.js',

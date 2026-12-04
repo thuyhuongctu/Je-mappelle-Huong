@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng B · Thẻ nổi và cuộn kể chuyện</title>
+<!-- Hướng B (04/12/2026): «Thẻ nổi, cuộn kể chuyện». Không cần WebGL (CSS 3D), nhẹ cho điện thoại.
+     Đầu trang: ba tấm thẻ dự án (M-AIDA, BizOn, EnQuiz) xếp chồng nghiêng 3D, nổi theo chuột như
+     cầm trên tay; cuộn xuống thì thẻ tách lớp bay ra. Dải chữ chạy nhỏ các từ khóa nghiên cứu. -->
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+:root{--paper:#F2F9F9;--ink:#0F2E30;--muted:#4A6668;--aqua:#85CED1;--deep:#0E6A6F;--line:#CBE5E5;--sans:'Be Vietnam Pro',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+.hero{min-height:92vh;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;max-width:1180px;margin:0 auto;padding:40px 24px}
+.k{font:700 .72rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--deep)}
+h1{font:700 clamp(2.4rem,6vw,4.4rem)/1.02 var(--sans);letter-spacing:-.03em;margin:14px 0 16px}
+p{font-size:1.12rem;line-height:1.6;color:var(--muted);max-width:44ch;margin:0 0 24px}
+.nut a{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--deep);color:#fff;text-decoration:none;font-weight:600;margin-right:8px}
+.san{perspective:1200px;height:480px;position:relative;overflow:hidden}
+.chong{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .2s ease-out}
+.the{position:absolute;left:50%;top:50%;width:300px;height:380px;margin:-190px 0 0 -150px;border-radius:24px;padding:24px;
+  background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px rgba(15,46,48,.18);display:flex;flex-direction:column;justify-content:flex-end;transform-style:preserve-3d}
+.the img{position:absolute;inset:0;width:100%;height:62%;object-fit:cover;border-radius:24px 24px 0 0}
+.the b{font-size:1.3rem}.the span{font-size:.86rem;color:var(--muted)}
+.the i{position:absolute;top:16px;right:16px;font:700 .68rem var(--sans);letter-spacing:.12em;background:var(--deep);color:#fff;padding:5px 10px;border-radius:999px;font-style:normal;z-index:2}
+.bang{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;white-space:nowrap}
+.bang div{display:inline-block;animation:chay 26s linear infinite;font-weight:600;color:var(--deep);font-size:1.05rem}
+.bang div span{margin:0 26px;color:var(--aqua)}
+@keyframes chay{to{transform:translateX(-50%)}}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.san{height:420px}}
+@media(prefers-reduced-motion:reduce){.bang div{animation:none}.chong{transition:none}}
+</style></head><body>
+<section class="hero">
+  <div>
+    <div class="k">Nghiên cứu sinh · Trường Kinh tế, Đại học Cần Thơ</div>
+    <h1>Đỗ Thùy Hương</h1>
+    <p>Nghiên cứu quốc tế hóa doanh nghiệp châu Á, và dựng phần mềm mở cho lớp học: M-AIDA, BizOn, EnQuiz.</p>
+    <div class="nut"><a href="#">Xem các dự án</a></div>
+  </div>
+  <div class="san"><div class="chong" id="chong">
+    <div class="the" style="transform:translateZ(-80px) rotateZ(-9deg) translateX(-70px)"><img src="../assets/img/enquiz-intro-poster.webp" alt=""><i>EnQuiz</i><b>EnQuiz</b><span>Ôn tập Khởi nghiệp · Google Play</span></div>
+    <div class="the" style="transform:translateZ(-30px) rotateZ(6deg) translateX(70px)"><img src="../assets/img/bizon-intro-en-poster.webp" alt=""><i>BizOn</i><b>BizOn</b><span>Mô phỏng kinh doanh · 5 đội</span></div>
+    <div class="the" style="transform:translateZ(30px)"><img src="../assets/img/maida-film-poster.webp" alt=""><i>M-AIDA</i><b>M-AIDA</b><span>Trích xuất mức ảnh hưởng · Zenodo DOI</span></div>
+  </div></div>
+</section>
+<div class="bang" aria-hidden="true"><div>Quốc tế hóa <span>●</span> WBES 50 nền kinh tế <span>●</span> Phân tích tổng hợp <span>●</span> Thể chế <span>●</span> Mekong <span>●</span> Phòng lab mở <span>●</span> Quốc tế hóa <span>●</span> WBES 50 nền kinh tế <span>●</span> Phân tích tổng hợp <span>●</span> Thể chế <span>●</span> Mekong <span>●</span> Phòng lab mở <span>●</span></div></div>
+<div style="height:60vh"></div>
+<script>
+(function(){
+  var ch=document.getElementById('chong'), the=[].slice.call(ch.children), goc=the.map(function(t){return t.style.transform;});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var rx=0,ry=0;
+  function ve(){ var s=Math.min(1,scrollY/400);
+    ch.style.transform='rotateX('+(12-ry*14)+'deg) rotateY('+(-18+rx*24)+'deg)';
+    the.forEach(function(t,i){ t.style.transform=goc[i]+' translateZ('+(s*(i-1)*120)+'px) translateY('+(-s*(i-1)*40)+'px)'; }); }
+  addEventListener('pointermove',function(e){rx=e.clientX/innerWidth-.5;ry=e.clientY/innerHeight-.5;ve();});
+  addEventListener('scroll',ve,{passive:true}); ve();
+})();
+</script>
+</body></html>

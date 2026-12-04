@@ -32,3 +32,13 @@
 - Chị chọn (nguyên văn): «A và giữ giao diện màu đất sét cũ : chỗ cài đặt cho tùy chọn giao diện».
 - Thực hiện: assets/css/bang-mau.css (Aqua mặc định, sáng/tối), menu «···» → Giao diện: Aqua 2027 / Đất sét (localStorage huong_bang_mau). Chữ đều: Be Vietnam Pro tự chứa cho cả hai; tiêu đề Đất sét dùng Lora.
 - Mã hex #85CED1 là giá trị gần đúng (Pantone Connect mới có mã chính thức).
+
+---
+
+## Hiệu ứng động 3D đầu trang (04/12/2026)
+
+- Chị muốn «thêm một số yếu tố động 3D trên web đột phá, hiện đại, thu hút khách».
+- Ba hướng đã cho xem (ảnh chụp từng bản): A Dòng sông hạt (design-demos/dong3d-a-dong-song.html),
+  B Thẻ nổi + cuộn kể chuyện (dong3d-b-the-noi.html), C Địa cầu dữ liệu (dong3d-c-dia-cau.html).
+- Chị chọn (nguyên văn): «Hiệu ứng động 3D cho đầu trang chọn c».
+- Thực hiện: assets/js/dia-cau-3d.js, khung #dia-cau ở .hero của index.html (từ 1024 px), đúng 50 nền kinh tế khung WBES.

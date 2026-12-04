@@ -473,6 +473,23 @@ footer.wrap{position:relative;overflow:hidden}
 }
 #nc-them:focus{outline:none}
 
+/* ===== 04/12/2026 – Địa cầu dữ liệu ở đầu trang (hướng C) ===== */
+.dia-cau{display:none;margin:0}
+@media(min-width:1024px){
+  .hero{position:relative}
+  .dia-cau:not([hidden]){display:block;position:absolute;top:50%;right:-60px;transform:translateY(-50%);width:300px;aspect-ratio:1/1;z-index:0}
+}
+@media(min-width:1280px){.dia-cau:not([hidden]){right:-150px;width:410px}}
+.dia-cau-san{position:relative;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.dia-cau-san.keo{cursor:grabbing}
+.dia-cau-san canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.dia-cau figcaption{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font:500 .72rem var(--sans);color:var(--muted)}
+.dc-nhan{position:absolute;transform:translate(-50%,-150%);font:600 .74rem var(--sans);white-space:nowrap;padding:3px 8px;border-radius:8px;
+  background:var(--surface);border:1px solid var(--line);color:var(--clay-ink);pointer-events:none;opacity:0;transition:opacity .15s}
+.dc-nhan.hien{opacity:1}
+.hero > div:first-child{position:relative;z-index:1}
+/* cột chữ hẹp lại để không phủ lên quả cầu (cho kéo, rê được) và câu giới thiệu không chạm mép cầu */
+@media(min-width:1024px){.hero > div:first-child{max-width:550px}}
 /* ===== 04/12/2026 – Giảng dạy dạng ma trận + đồ thị 3D (hướng «Ghép A + B») ===== */
 .gd-so{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 16px}
 .gd-so div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -647,7 +664,13 @@ footer.wrap{position:relative;overflow:hidden}
         <a class="btn" href="mailto:thuyhuongctu@gmail.com">✉ <span class="lang-vi">Email</span><span class="lang-en">Email</span><span class="lang-fr">Courriel</span></a>
       </div>
     </div>
-  </div>
+      <!-- 04/12/2026: hướng C «Địa cầu dữ liệu» (assets/js/dia-cau-3d.js): 50 nền kinh tế khung WBES nối về Cần Thơ.
+         Chỉ hiện từ 1024 px, đặt tuyệt đối bên phải nên không đẩy chữ; không WebGL / tiết kiệm dữ liệu thì giữ hidden. -->
+    <figure class="dia-cau" id="dia-cau" hidden>
+      <div class="dia-cau-san" id="dia-cau-san" role="img" aria-label="3D globe: the 50 Asia-Pacific economies in the dissertation’s WBES data, linked to Can Tho."></div>
+      <figcaption><span class="lang-vi">50 nền kinh tế trong dữ liệu luận án · kéo để xoay</span><span class="lang-en">50 economies in the dissertation data · drag to rotate</span><span class="lang-fr">50 économies des données de thèse · glisser pour tourner</span></figcaption>
+    </figure>
+</div>
 
   <figure class="herofilm">
     <img src="assets/img/hero-co-poster.webp" width="854" height="480" fetchpriority="high"
@@ -1432,8 +1455,9 @@ footer.wrap{position:relative;overflow:hidden}
   theoNeo(); addEventListener('hashchange',theoNeo);
 })();
 </script>
-<script>/* 04/12/2026: nạp 3D lười. three.js chỉ tải khi cần:
-   đồ thị Giảng dạy (giangday-3d.js) khi khối ấy sắp vào màn hình. Cảnh bản đồ đất sét ở hero đã bỏ (chị yêu cầu, 04/12/2026).
+<script>/* 04/12/2026: nạp 3D lười. three.js chỉ tải khi cần (địa cầu: sau khi trang tải xong):
+   đồ thị Giảng dạy (giangday-3d.js) khi khối ấy sắp vào màn hình; địa cầu dữ liệu (dia-cau-3d.js) ở đầu trang khi màn ≥ 1024 px.
+   Cảnh bản đồ đất sét ở hero đã bỏ (chị yêu cầu, 04/12/2026).
    Bật «Tiết kiệm dữ liệu» hoặc mạng 2G/3G thì giữ bảng tĩnh. */
 (function(){
   var c=navigator.connection; if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||''))) return;
@@ -1441,6 +1465,12 @@ footer.wrap{position:relative;overflow:hidden}
   var cho={};
   function nap(src){ if(!cho[src]) cho[src]=new Promise(function(ok,loi){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=loi;document.body.appendChild(s);}); return cho[src]; }
   function three(){ return nap('assets/vendor/three-r128.min.js'); }
+  /* địa cầu: đợi trang tải xong và trình duyệt rảnh, để three.js (khoảng 600 KB) không giành băng thông với ảnh, phim đầu trang */
+  if(matchMedia('(min-width:1024px)').matches && document.getElementById('dia-cau')){
+    var napCau=function(){ three().then(function(){return nap('assets/js/dia-cau-3d.js');}).catch(function(){}); };
+    var ranh=function(){ if('requestIdleCallback' in window) requestIdleCallback(napCau,{timeout:2500}); else setTimeout(napCau,600); };
+    if(document.readyState==='complete') ranh(); else addEventListener('load',ranh,{once:true});
+  }
   var gd=document.getElementById('gd-3d');
   var khoiGd=document.getElementById('teaching')||gd;
   if(gd&&'IntersectionObserver' in window){

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng A · Dòng sông hạt</title>
+<!-- Hướng A (04/12/2026): «Dòng sông hạt». Nền đầu trang là mặt nước dựng bằng hàng nghìn hạt (three.js r128),
+     gợn sóng chậm như sông Mekong, nghiêng theo chuột; cuộn xuống thì mặt nước lặng dần và tan vào nền.
+     Màu Aqua Splash 2027. Ý: Aqua Splash là màu của nước + Hương lớn lên bên sông. -->
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+:root{--paper:#F2F9F9;--ink:#0F2E30;--muted:#4A6668;--aqua:#85CED1;--deep:#0E6A6F;--line:#CBE5E5;--sans:'Be Vietnam Pro',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+.hero{position:relative;min-height:92vh;display:grid;align-items:center;overflow:hidden}
+#nuoc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chu{text-shadow:0 0 18px var(--paper),0 0 6px var(--paper)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,var(--paper));pointer-events:none}
+.chu{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 24px;width:100%}
+.k{font:700 .72rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--deep)}
+h1{font:700 clamp(2.6rem,7vw,5.2rem)/1 var(--sans);letter-spacing:-.03em;margin:14px 0 16px}
+h1 span{display:block;color:var(--deep)}
+p{font-size:clamp(1.02rem,1.8vw,1.22rem);line-height:1.6;max-width:46ch;color:var(--muted);margin:0 0 24px}
+.nut{display:flex;gap:10px;flex-wrap:wrap}.nut a{padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.nut a:first-child{background:var(--deep);color:#fff;border-color:var(--deep)}
+.so{display:flex;gap:28px;margin-top:34px}.so b{display:block;font-size:2rem;color:var(--deep)}.so span{font-size:.82rem;color:var(--muted)}
+</style></head><body>
+<section class="hero">
+  <canvas id="nuoc" aria-hidden="true"></canvas>
+  <div class="chu">
+    <div class="k">Nghiên cứu sinh · Trường Kinh tế, Đại học Cần Thơ</div>
+    <h1>Đỗ Thùy Hương<span>quốc tế hóa & doanh nghiệp châu Á</span></h1>
+    <p>Tôi nghiên cứu quan hệ giữa quốc tế hóa và hiệu quả kinh doanh của doanh nghiệp ở 50 nền kinh tế châu Á, và dạy bằng những phòng lab, trò chơi tự dựng.</p>
+    <div class="nut"><a href="#">Công bố</a><a href="#">CV</a><a href="#">Liên hệ</a></div>
+    <div class="so"><div><b>50</b><span>nền kinh tế</span></div><div><b>8</b><span>học phần</span></div><div><b>15</b><span>học liệu mở</span></div></div>
+  </div>
+</section>
+<script src="../assets/vendor/three-r128.min.js"></script>
+<script>
+(function(){
+  var c=document.getElementById('nuoc'), R=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  var sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(50,1,.1,100); cam.position.set(0,3.2,9); cam.lookAt(0,0,0);
+  var NX=140,NZ=70,g=new THREE.BufferGeometry(),pos=new Float32Array(NX*NZ*3),col=new Float32Array(NX*NZ*3);
+  var a=new THREE.Color('#85CED1'),d=new THREE.Color('#0E6A6F');
+  for(var i=0;i<NX;i++)for(var j=0;j<NZ;j++){var k=(i*NZ+j)*3;pos[k]=(i/NX-.5)*22;pos[k+2]=(j/NZ-.5)*12;var m=a.clone().lerp(d,j/NZ);col[k]=m.r;col[k+1]=m.g;col[k+2]=m.b;}
+  g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+  var pts=new THREE.Points(g,new THREE.PointsMaterial({size:.06,vertexColors:true,transparent:true,opacity:.9}));pts.position.set(2.5,-1.9,0);sc.add(pts);
+  var mx=0,my=0;addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+  function co(){var w=c.clientWidth,h=c.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  addEventListener('resize',co);co();
+  var giam=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function ve(t){t=(t||0)/1000;var lang=Math.max(0,1-scrollY/innerHeight);
+    for(var i=0;i<NX;i++)for(var j=0;j<NZ;j++){var k=(i*NZ+j)*3,x=pos[k],z=pos[k+2];
+      pos[k+1]=lang*(Math.sin(x*.55+t*.9)*.35+Math.sin(z*.8+t*1.3)*.22+Math.sin((x+z)*.3+t*.5)*.3);}
+    g.attributes.position.needsUpdate=true;
+    pts.rotation.y+=((mx*.35)-pts.rotation.y)*.04;cam.position.y+=((3.2-my*1.2)-cam.position.y)*.04;cam.lookAt(0,0,0);
+    R.render(sc,cam); if(!giam) requestAnimationFrame(ve);})();
+})();
+</script>
+</body></html>
