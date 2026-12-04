@@ -118,8 +118,10 @@ html:not([lang="fr"]) .lang-fr{display:none}
 .herofilm{position:relative;aspect-ratio:16/9;margin:0 0 clamp(8px,2vw,18px);border-radius:22px;overflow:hidden;
   border:1px solid var(--line);box-shadow:var(--press),var(--lift);background:var(--sunk)}
 /* contain, khong cover: thu nho cho vua khung chu khong cat mat phan nao cua hinh.
-   03/12/2026: trang chu doi thanh dai ngang (xem cuoi khoi style), dung cover voi tam anh lech len tren. */
+   04/12/2026: chi muon tra lai phim cam co tron khung 16:9 nhu truoc #170 (dai ngang cat mat la co). */
 .herofilm img,.herofilm video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+/* man hinh thap: ha chieu cao, khung co theo hinh 16:9 va dung giua, nen nut tieng nam tren hinh chu khong lech ra le */
+@media(max-height:700px) and (min-width:721px){.herofilm{width:auto;height:46vh;margin-inline:auto}}
 .herofilm video{opacity:0;transition:opacity .9s ease}
 .herofilm.dangchay video{opacity:1}
 .herofilm::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -447,8 +449,6 @@ footer.wrap{position:relative;overflow:hidden}
 @media print{.rv{opacity:1!important;transform:none!important}}
 
 /* 03/12/2026 – trang chủ theo chuẩn trang học giả (PR sau #169) */
-.herofilm{aspect-ratio:auto;width:100%;height:clamp(170px,24vw,300px)}
-.herofilm img,.herofilm video{object-fit:cover;object-position:center 18%}
 .vnmap3d{max-width:300px;margin-inline:auto}
 @media(min-width:720px){
   #tour{display:grid;grid-template-columns:1fr minmax(0,1.15fr);grid-template-rows:auto 1fr;column-gap:22px;align-items:start}
@@ -459,12 +459,6 @@ footer.wrap{position:relative;overflow:hidden}
 }
 .xemhet{display:inline-block;margin-top:12px;font:600 .92rem var(--sans);color:var(--clay-ink);text-decoration:none}
 .xemhet:hover{text-decoration:underline}
-.cbtb-ds{display:grid;gap:10px}
-.cbtb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.cbtb .pub-head{display:flex;gap:8px;align-items:center;font:600 .74rem var(--sans);color:var(--muted)}
-.cbtb .pub-type{text-transform:uppercase;letter-spacing:.1em;color:var(--clay-ink)}
-.cbtb .pub-title{font:600 1.02rem/1.4 var(--serif);margin:6px 0 4px}
-.cbtb .pub-authors,.cbtb .pub-venue{font-size:.88rem;color:var(--muted)}
 .tinmoi{list-style:none;margin:0;padding:0}
 .tinmoi li{display:grid;grid-template-columns:7em 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
 .tinmoi li:first-child{border-top:0}
@@ -970,32 +964,6 @@ footer.wrap{position:relative;overflow:hidden}
     </div>
 
   </div>
-  </section>
-
-  <!-- 03/12/2026: khối «Công bố tiêu biểu» theo chuẩn trang học giả; chép nguyên từ publications.html (đổi bên ấy thì chép lại) -->
-  <section id="cong-bo-tieu-bieu" class="rv">
-    <div class="shead">
-      <span class="k"><span class="lang-vi">Công bố</span><span class="lang-en">Publications</span><span class="lang-fr">Publications</span></span>
-      <h2><span class="lang-vi">Công bố tiêu biểu</span><span class="lang-en">Selected publications</span><span class="lang-fr">Publications choisies</span></h2>
-    </div>
-    <div class="cbtb-ds">
-      <article class="cbtb"><div class="pub-head"><span class="pub-year">2026</span><span class="pub-type pub-journal"><span class="lang-vi">Bài báo tạp chí</span><span class="lang-en">Journal Article</span><span class="lang-fr">Article de revue</span></span></div>
-      <h3 class="pub-title">Unveiling the impact of Chinese Manufacturing SMEs’ Internationalization on Performance</h3>
-      <div class="pub-authors"><b>Do Thuy Huong</b> · Phan Anh Tu</div>
-      <div class="pub-venue">Journal of Finance and Accounting Research</div>
-      </article>
-      <article class="cbtb"><div class="pub-head"><span class="pub-year">2026</span><span class="pub-type pub-journal"><span class="lang-vi">Bài báo tạp chí</span><span class="lang-en">Journal Article</span><span class="lang-fr">Article de revue</span></span></div>
-      <h3 class="pub-title">Firm performance heterogeneity in emerging Asia</h3>
-      <div class="pub-authors"><b>Do Thuy Huong</b> · Phan Anh Tu</div>
-      <div class="pub-venue">Vietnam Economic &amp; Financial Review</div>
-      </article>
-      <article class="cbtb"><div class="pub-head"><span class="pub-year">2026</span><span class="pub-type pub-preprint"><span class="lang-vi">Bản thảo / Working paper</span><span class="lang-en">Preprint / Working Paper</span><span class="lang-fr">Prépublication / Document de travail</span></span></div>
-      <h3 class="pub-title">Institutional Completeness and the Internationalization - Performance Relationship: Capability Ceiling and Dual Substitution Evidence from Singapore</h3>
-      <div class="pub-authors"><b>Do Thuy Huong</b> · Phan Anh Tu</div>
-      <div class="pub-venue"><a href="https://doi.org/10.2139/ssrn.6620124" target="_blank" rel="noopener">DOI: 10.2139/ssrn.6620124</a></div>
-      </article>
-    </div>
-    <a class="xemhet" href="publications.html"><span class="lang-vi">Xem đủ danh mục công bố →</span><span class="lang-en">See the full list of publications →</span><span class="lang-fr">Voir toutes les publications →</span></a>
   </section>
 
     <section id="teaching" class="rv">
