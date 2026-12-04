@@ -50,6 +50,75 @@
     document.head.appendChild(l);
   })();
 
+  /* ============================================================
+     LÁ CHẮN QUẢNG CÁO (04/12/2026)
+     Chị muốn trang có cơ chế chặn quảng cáo, nút quảng bá bị chèn vào trang. Hai lớp:
+     1) Thẻ <meta http-equiv="Content-Security-Policy"> ở đầu mỗi trang: trình duyệt chỉ cho
+        chạy script, mở khung nhúng và gọi mạng tới các máy chủ trang thật sự dùng
+        (GoatCounter, Supabase, Zenodo, World Bank, Google Form, YouTube không cookie).
+        Script quảng cáo do mạng, wifi công cộng hay mã lạ chèn vào bị chặn ngay.
+        (vanphong.html, trangvien.html chưa có thẻ này: hai trang có bản sinh đôi ở kho khác.)
+     2) Đoạn dưới đây: theo dõi trang, gỡ khung nhúng lạ, khối quảng cáo quen (adsbygoogle, gpt)
+        và nút quảng bá mà tiện ích trình duyệt chèn vào (vd. Jenni AI «Se connecter à Jenni»
+        cạnh mã DOI). Khung của tiện ích hữu ích (mật khẩu, dịch, đọc màn hình) để yên.
+     Giới hạn: tiện ích trình duyệt chạy với quyền cao hơn trang; trang chỉ gỡ được những gì
+     chúng chèn vào trang, không tắt được tiện ích. Gỡ liên tục quá nhiều lần thì dừng lại để
+     không giành giật với tiện ích làm nặng máy.
+     ============================================================ */
+  (function () {
+    if (!('MutationObserver' in window)) return;
+    try {
+      /* Chỉ gỡ khung nhúng qua http(s) tới máy chủ lạ và khung srcdoc (trang không dùng); khung của
+         tiện ích trình duyệt (chrome-extension:…, moz-extension:…) như trình quản lý mật khẩu, trình
+         dịch, công cụ đọc màn hình thì để yên. Script lạ không gỡ ở đây: một thẻ <script> đã chèn
+         vẫn chạy dù bị gỡ, nên việc chặn script là của CSP. */
+      var CHO = [location.origin, 'https://www.youtube-nocookie.com'];
+      var QUEN = 'ins.adsbygoogle,[id^="google_ads"],[id^="div-gpt-ad"],[data-jenni]';
+      var dem = 0, moc = Date.now();
+      function goc(src) { try { return new URL(src, location.href).origin; } catch (e) { return ''; } }
+      function tenCo(el, chu) {
+        var c = ((el.getAttribute && (el.getAttribute('class') || '')) + ' ' + (el.id || '')).toLowerCase();
+        return c.indexOf(chu) > -1 || el.tagName.toLowerCase().indexOf(chu) > -1;
+      }
+      function la(el) {
+        if (!el || el.nodeType !== 1) return false;
+        var tg = el.tagName;
+        if (tg === 'IFRAME') {
+          if (el.hasAttribute('srcdoc')) return true;
+          var src = el.getAttribute('src') || '';
+          if (/^https?:/i.test(src) || src.indexOf('//') === 0) return CHO.indexOf(goc(src)) < 0;
+          return false;
+        }
+        if (tenCo(el, 'jenni')) return true;
+        if (el.matches && el.matches(QUEN)) return true;
+        // nút nhỏ mới chèn chỉ ghi tên tiện ích quảng bá (không có trong mã trang)
+        if ((tg === 'BUTTON' || tg === 'A' || tg === 'DIV' || tg === 'SPAN') && el.children.length <= 3 && !el.querySelector('img,video,canvas') &&
+            /\bjenni\b/i.test(el.textContent || '') && (el.textContent || '').length < 80) return true;
+        return false;
+      }
+      function go(el) { if (el.parentNode) el.parentNode.removeChild(el); dem++; }
+      function quet(n) {
+        if (la(n)) { go(n); return; }
+        if (!n.querySelectorAll) return;
+        var con = n.querySelectorAll('iframe,' + QUEN + ',[class],[id]');
+        for (var k = 0; k < con.length; k++) if (la(con[k])) go(con[k]);
+      }
+      var ob = new MutationObserver(function (ms) {
+        if (Date.now() - moc > 5000) { dem = 0; moc = Date.now(); }
+        for (var i = 0; i < ms.length; i++) {
+          var m = ms[i];
+          if (m.type === 'attributes') { if (la(m.target)) go(m.target); continue; }
+          for (var j = 0; j < m.addedNodes.length; j++) quet(m.addedNodes[j]);
+        }
+        if (dem > 60) ob.disconnect();   // bị chèn lại liên tục: thôi, đừng giành giật làm nặng máy
+      });
+      // dọn một lượt những gì đã bị chèn trước khi tệp này chạy (tệp nạp kiểu defer)
+      var co = document.querySelectorAll('iframe,' + QUEN);
+      for (var c = 0; c < co.length; c++) if (la(co[c])) go(co[c]);
+      ob.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'srcdoc', 'class', 'id'] });
+    } catch (e) { /* trình duyệt cũ: bỏ lá chắn, phần còn lại của khung trang vẫn chạy */ }
+  })();
+
   /* Giao diện đổi ở thẻ khác (cùng trang web) thì thẻ này đổi theo, kể cả trang không có ngăn kéo. */
   window.addEventListener('storage', function (e) {
     if (e.key !== 'huong_bang_mau') return;
