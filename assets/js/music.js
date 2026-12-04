@@ -18,8 +18,9 @@
     track03:       { t: 'The Lamp Still Burns',          f: A + 'track03.mp3' },
     track04:       { t: 'Hai Mươi Sáu Năm Sau',          f: A + 'track04-hai-muoi-sau-nam-sau.mp3' },
     track04_v2:    { t: 'Hai Mươi Sáu Năm Sau (v2)',     f: A + 'track04-26-nam-sau-v2.mp3' },
-    // Track 05 «Ba gọi con về» - ba bản thu, đúng như trang Âm nhạc liệt kê
-    track05_vi:    { t: 'Ba gọi con về (Tiếng Việt)', f: A + 'track05-father-song-vi.mp3' },
+    // Track 05 «A Father’s Song» - hai bản thu đang dùng, đúng như trang Âm nhạc liệt kê
+    // 04/12/2026: chị ẩn bản tiếng Việt «Ba gọi con về»; không còn trong danh sách phát nào.
+    // track05_vi:    { t: 'Ba gọi con về (Tiếng Việt)', f: A + 'track05-father-song-vi.mp3' },
     track05_v2:    { t: 'A Father’s Song (v2)',        f: A + 'track05-father-song-v2.mp3' },
     track05_v1:    { t: 'A Father’s Song (v1)',        f: A + 'track05-father-song-v1.mp3' },
     // Track 07 co hai ban dung cua CUNG mot ban thu; ban duoi la ban dung truoc.
@@ -68,7 +69,7 @@
       vi: { tieude: 'Hôm nay có chút buồn?', noi: 'Để Hương hát một bài sưởi lòng nhé - nghe nhẹ, rồi ngày mai lại sáng.' },
       en: { tieude: 'A little sad today?', noi: 'Let Huong sing something warm - gentle listening, brighter tomorrow.' },
       fr: { tieude: 'Un peu triste aujourd\u2019hui ?', noi: 'Laissez Huong vous chanter une chanson chaleureuse \u2014 une \u00e9coute douce, demain sera plus lumineux.' },
-      bai: ['track01', 'track02', 'track05_vi', 'track05_v2', 'official']
+      bai: ['track01', 'track02', 'track05_v2', 'official']
     },
     vui: {
       icon: '\u{1F60A}',
@@ -82,7 +83,7 @@
       vi: { tieude: 'Một ngày bình yên', noi: 'Bài mặc định trang chủ chọn cho bạn - nghe thoải mái nhé.' },
       en: { tieude: 'A peaceful day', noi: 'The homepage’s default pick for you - enjoy.' },
       fr: { tieude: 'Une journée paisible', noi: 'Le choix par défaut de la page d’accueil pour vous - bonne écoute.' },
-      bai: ['mekong_rise', 'track04_v2', 'official', 'track05_vi', 'track01']
+      bai: ['mekong_rise', 'track04_v2', 'official', 'track05_v2', 'track01']
     }
   };
 
@@ -207,7 +208,7 @@
       ds = MOODS[dangMood].bai;
     } else {
       // nếu không trong mood, lấy danh sách bài official/songbook làm mặc định
-      ds = ['mekong_rise', 'track04_v2', 'official', 'track05_vi', 'track01', 'track02', 'track03'];
+      ds = ['mekong_rise', 'track04_v2', 'official', 'track05_v2', 'track01', 'track02', 'track03'];
     }
 
     var idx = ds.indexOf(dangPhat);

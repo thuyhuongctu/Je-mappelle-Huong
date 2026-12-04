@@ -174,27 +174,21 @@ def check_links() -> list[str]:
 
 
 def check_trang_chu_dong_bo() -> list[str]:
-    """Trang chủ chép tay ba tin mới nhất (tin-tuc.html) và ba công bố tiêu biểu
-    (publications.html), 03/12/2026. Thêm tin mà quên chép lại thì trang chủ đứng
-    yên ở tin cũ mà không ai hay, nên kiểm ở đây."""
+    """Trang chủ chép tay ba tin mới nhất của tin-tuc.html (03/12/2026). Thêm tin mà
+    quên chép lại thì trang chủ đứng yên ở tin cũ mà không ai hay, nên kiểm ở đây.
+    04/12/2026: khối «Công bố tiêu biểu» đã bỏ khỏi trang chủ (danh mục ở publications.html)."""
     import re
     errors = []
     def doc(f):
         with open(os.path.join(REPO, f), encoding='utf-8') as fh:
             return fh.read()
-    chu, tin, cb = doc('index.html'), doc('tin-tuc.html'), doc('publications.html')
+    chu, tin = doc('index.html'), doc('tin-tuc.html')
     li_chu = re.findall(r'<li><time.*?</li>', chu.split('<ol class="tinmoi">', 1)[-1].split('</ol>', 1)[0])
     li_tin = re.findall(r'<li><time.*?</li>', tin)[:3]
     if li_chu != li_tin:
         errors.append('index.html: khoi «Tin moi» khac 3 tin dau cua tin-tuc.html — chep lai')
-    ten = lambda h: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', h)).strip()
-    tieu_de_cb = {ten(t) for t in re.findall(r'<h3 class="pub-title">(.*?)</h3>', cb, re.S)}
-    khoi = chu.split('id="cong-bo-tieu-bieu"', 1)[-1].split('</section>', 1)[0]
-    for t in re.findall(r'<h3 class="pub-title">(.*?)</h3>', khoi, re.S):
-        if ten(t) not in tieu_de_cb:
-            errors.append(f'index.html: cong bo tieu bieu khong con trong publications.html — {ten(t)[:60]}')
     if not errors:
-        print(f'  trang chu: {len(li_chu)} tin moi va cong bo tieu bieu khop trang goc')
+        print(f'  trang chu: {len(li_chu)} tin moi khop tin-tuc.html')
     return errors
 
 
