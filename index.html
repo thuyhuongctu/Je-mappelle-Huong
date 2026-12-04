@@ -142,9 +142,8 @@ html:not([lang="fr"]) .lang-fr{display:none}
   .filmsound .fslabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
 /* ===== hero: name, one sentence, three ways to reach the work =========== */
-.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,40px);align-items:center;
+.hero{
   padding-block:clamp(30px,6vw,54px) clamp(24px,4vw,38px)}
-@media(max-width:720px){.hero{grid-template-columns:1fr;gap:24px}}
 .eyebrow{font:700 .68rem var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--clay-ink);margin:0 0 10px}
 .hero h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.06;margin:0 0 12px}
 .affil{color:var(--muted);font-size:.94rem;margin:0 0 18px}
@@ -172,19 +171,10 @@ html:not([lang="fr"]) .lang-fr{display:none}
 .byline .eyebrow{margin:0}
 .avatar{width:62px;height:62px;flex:none;border-radius:50%;object-fit:cover;background:var(--sunk);
   border:1px solid var(--line);box-shadow:var(--lift)}
-/* khung anh chan dung dat set ben phai ten (04/12/2026: khong con canh 3D thay anh).
-   Chieu cao co tran de first fold con cho cho ten va ba nut - tren dien thoai
-   anh khong duoc an het man hinh. */
-.heroart{position:relative;width:100%;max-width:340px;max-height:360px;justify-self:end;border-radius:24px;overflow:hidden;
-  border:1px solid var(--line);box-shadow:var(--press),var(--lift);
-  background:radial-gradient(118% 96% at 28% 16%,var(--surface) 8%,var(--sunk))}
-#claysan{position:relative;width:100%;aspect-ratio:1/1}
-.claypost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-/* Chan dung nho canh chuc danh (.avatar) va anh lon ben phai (.heroart) la CUNG MOT tep
-   huong_clay_portrait.webp. Truoc 08/11/2026 hai ban hien canh nhau. May tinh giu anh lon, dien thoai giu anh nho.
-   04/12/2026: chi bo canh 3D ban do dat set (clayhero.js) khoi trang chu; khung lon tro lai anh chan dung. */
+/* 04/12/2026: bo khung anh chan dung lon (.heroart/#claysan) ben phai ten, truoc do la canh 3D ban do dat set.
+   Hero con mot cot (khoi thuong, khong con grid); khong con gioi han chieu cao anh cho first fold.
+   Chan dung nho (.avatar) nap luoi: may tinh an no nen khong tai. May tinh khong hien chan dung; dien thoai giu chan dung nho canh chuc danh nhu cu. */
 @media(min-width:721px){.byline .avatar{display:none}}
-@media(max-width:720px){.heroart{display:none}}
 @media(max-width:560px){.avatar{width:54px;height:54px}}
 
 /* ===== clip gioi thieu trong the du an =================================
@@ -623,7 +613,7 @@ footer.wrap{position:relative;overflow:hidden}
     <div>
       <div class="byline">
         <img class="avatar" src="assets/img/huong_clay_portrait.webp" width="760" height="760"
-             alt="Clay-modelled portrait of Do Thuy Huong in a white ao dai with a lotus in her hair" fetchpriority="high">
+             alt="Clay-modelled portrait of Do Thuy Huong in a white ao dai with a lotus in her hair" loading="lazy" decoding="async">
         <p class="eyebrow"><span class="lang-vi">Nghiên cứu sinh · Trường Kinh tế, Đại học Cần Thơ</span><span class="lang-en">PhD Candidate · School of Economics, CTU</span><span class="lang-fr">Doctorante · École d'économie, Université de Cần Thơ</span></p>
       </div>
       <h1><span class="lang-vi">Đỗ Thùy Hương</span><span class="lang-en">Do Thuy Huong</span><span class="lang-fr">Do Thuy Huong</span></h1>
@@ -650,13 +640,6 @@ footer.wrap{position:relative;overflow:hidden}
         <a class="btn" href="mailto:thuyhuongctu@gmail.com">✉ <span class="lang-vi">Email</span><span class="lang-en">Email</span><span class="lang-fr">Courriel</span></a>
       </div>
     </div>
-    <figure class="heroart">
-      <div id="claysan">
-        <img class="claypost" src="assets/img/huong_clay_portrait.webp" width="760" height="760"
-             fetchpriority="high" decoding="async"
-             alt="Clay-modelled portrait of Do Thuy Huong in a white ao dai with a lotus in her hair">
-      </div>
-    </figure>
   </div>
 
   <figure class="herofilm">
