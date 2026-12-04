@@ -179,9 +179,11 @@ html:not([lang="fr"]) .lang-fr{display:none}
 #claysan{position:relative;width:100%;aspect-ratio:1/1}
 .claypost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease}
 /* Chan dung nho canh chuc danh (.avatar) va anh lon ben phai (.heroart) la CUNG MOT tep
-   huong_clay_portrait.webp. clayhero.js (canh 3D thay anh) khong duoc nap o trang nay, nen
-   truoc 08/11/2026 hai ban hien canh nhau. May tinh giu anh lon, dien thoai giu anh nho. */
+   huong_clay_portrait.webp. Truoc 08/11/2026 hai ban hien canh nhau. May tinh giu anh lon, dien thoai giu anh nho.
+   04/12/2026: may tinh nap clayhero.js (canh 3D dat set thay anh lon, co Hoang Sa, Truong Sa); dien thoai khong nap. */
 @media(min-width:721px){.byline .avatar{display:none}}
+/* 04/12/2026: khi canh 3D dat set thay anh lon tren may tinh, hien lai chan dung nho canh chuc danh */
+@media(min-width:721px){.hero:has(#claysan.co-3d) .byline .avatar{display:block}}
 @media(max-width:720px){.heroart{display:none}}
 @media(max-width:560px){.avatar{width:54px;height:54px}}
 
@@ -359,41 +361,31 @@ section[id],span[id]{scroll-margin-top:76px}
 .puball{margin:4px 0 0}
 .morelink{font:600 .86rem var(--sans);text-decoration:none;display:inline-block;padding:7px 3px;margin:-7px -3px}
 
-/* teaching - moi hoc lieu la mot the co bieu tuong noi ro no la loai gi.
+/* teaching - moi hoc lieu la mot the co bieu tuong noi ro no la loai gi (04/12/2026: nam trong o cua ma tran .gd-bang).
    Truoc day ca muoi lam lien ket deu la chu xanh kem mui ten, nen mot phong
    lab web, mot app Android va mot ban ghi DOI nhin y het nhau. */
-.courses{list-style:none;margin:0;padding:0}
-.courses li{display:grid;grid-template-columns:minmax(min(100%,14rem),1fr) auto;gap:10px 18px;
-  align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}
-.courses li:last-child{border-bottom:0}
-.courses .c-ten{font:600 .95rem/1.35 var(--sans)}
-.courses .mats{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}
-.courses .mat{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+.gd-bang .mat{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
   font:600 .78rem/1 var(--sans);text-decoration:none;color:var(--ink);
   padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);
   transition:border-color .16s,transform .16s,box-shadow .16s}
-.courses .mat .ico{width:13px;height:13px;flex:none;fill:var(--accent2)}
-.courses .mat:hover,.courses .mat:focus-visible{border-color:var(--accent2);transform:translateY(-1px);
+.gd-bang .mat .ico{width:13px;height:13px;flex:none;fill:var(--accent2)}
+.gd-bang .mat:hover,.gd-bang .mat:focus-visible{border-color:var(--accent2);transform:translateY(-1px);
   box-shadow:0 3px 10px rgba(0,0,0,.08)}
 /* bon loai hoc lieu, moi loai mot mau lay tu bo mau dat set san co */
-.courses .mat[data-loai=ba] .ico{fill:var(--accent)}
-.courses .mat[data-loai=ba]:hover,.courses .mat[data-loai=ba]:focus-visible{border-color:var(--accent)}
+.gd-bang .mat[data-loai=ba] .ico{fill:var(--accent)}
+.gd-bang .mat[data-loai=ba]:hover,.gd-bang .mat[data-loai=ba]:focus-visible{border-color:var(--accent)}
 /* Tro choi dung chung mau dat nung voi canh 3D: bang mau da dong,
    va hinh tay cam da du de phan biet voi khoi 3D. */
-.courses .mat[data-loai=game] .ico{fill:var(--accent)}
-.courses .mat[data-loai=game]:hover,.courses .mat[data-loai=game]:focus-visible{border-color:var(--accent)}
-.courses .mat[data-loai=app] .ico{fill:var(--gold)}
-.courses .mat[data-loai=app]:hover,.courses .mat[data-loai=app]:focus-visible{border-color:var(--gold)}
-.courses .mat[data-loai=doi]{font-weight:500;font-size:.72rem;color:var(--muted);border-style:dashed}
-.courses .mat[data-loai=doi] .ico{fill:var(--muted)}
-.courses .mat[data-loai=doi]:hover,.courses .mat[data-loai=doi]:focus-visible{border-color:var(--muted)}
+.gd-bang .mat[data-loai=game] .ico{fill:var(--accent)}
+.gd-bang .mat[data-loai=game]:hover,.gd-bang .mat[data-loai=game]:focus-visible{border-color:var(--accent)}
+.gd-bang .mat[data-loai=app] .ico{fill:var(--gold)}
+.gd-bang .mat[data-loai=app]:hover,.gd-bang .mat[data-loai=app]:focus-visible{border-color:var(--gold)}
+.gd-bang .mat[data-loai=doi]{font-weight:500;font-size:.72rem;color:var(--muted);border-style:dashed}
+.gd-bang .mat[data-loai=doi] .ico{fill:var(--muted)}
+.gd-bang .mat[data-loai=doi]:hover,.gd-bang .mat[data-loai=doi]:focus-visible{border-color:var(--muted)}
 /* hoc phan chua co hoc lieu mo: noi thang ra, dung de dong trong nhin nhu hong */
-.courses .mat.none{color:var(--muted);font-weight:500;font-size:.74rem;
+.gd-bang .mat.none{color:var(--muted);font-weight:500;font-size:.74rem;
   border-style:dashed;background:transparent;cursor:default}
-@media(max-width:560px){
-  .courses li{grid-template-columns:1fr;gap:9px;padding:14px 2px}
-  .courses .mats{justify-content:flex-start}
-}
 
 /* projects - clay objects on the desk */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -494,6 +486,65 @@ footer.wrap{position:relative;overflow:hidden}
   html.js #research:not(.mo-nc) .xem-them-nc:hover{border-color:var(--accent);color:var(--clay-ink)}
 }
 #nc-them:focus{outline:none}
+
+/* ===== 04/12/2026 – Giảng dạy dạng ma trận + đồ thị 3D, hero 3D đất sét (hướng «Ghép A + B») ===== */
+#claysan canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+#claysan.co-3d .claypost{opacity:0}
+.gd-so{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 16px}
+.gd-so div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.gd-so b{display:block;font:600 1.7rem/1 var(--serif);color:var(--clay-ink)}
+.gd-so span{display:block;margin-top:4px;font-size:.78rem;line-height:1.3;color:var(--muted)}
+@media(max-width:720px){.gd-so{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.gd-so{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gd-3d{position:relative;margin:0 0 16px;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/36px 36px,var(--surface)}
+.gd-3d[hidden]{display:none}
+.gd-3d-san{position:relative;height:clamp(260px,40vw,360px);cursor:grab;touch-action:pan-y}
+.gd-3d-san canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gd-nut{position:absolute;transform:translate(-50%,-150%);font:600 .68rem/1.2 var(--sans);white-space:nowrap;padding:2px 6px;border-radius:6px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--line);pointer-events:none;transition:opacity .2s}
+.gd-nut.hp{color:var(--clay-ink)}.gd-nut.hl{color:var(--accent2)}.gd-nut.mo{opacity:.18}
+.gd-3d figcaption{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 14px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted);background:var(--surface)}
+.gd-cg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.gd-hd{margin-left:auto}
+.gd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.gd-bang-wrap{border:1px solid var(--line);border-radius:16px;overflow-x:auto;background:var(--surface)}
+.gd-bang{width:100%;border-collapse:collapse;font-size:.86rem}
+.gd-bang th,.gd-bang td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.gd-bang thead th{font:700 .62rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--sunk,#f3ecdf);white-space:nowrap}
+.gd-bang tbody tr:last-child>*{border-bottom:0}
+.gd-bang tbody tr{cursor:pointer;transition:background .15s}
+.gd-bang tbody tr:hover>*,.gd-bang tbody tr.chon>*{background:color-mix(in srgb,var(--m) 8%,var(--surface))}
+.gd-ten{min-width:11rem}
+.gd-bang th.gd-ten{border-left:4px solid var(--m,transparent)}
+.gd-ma{font:600 .68rem ui-monospace,Menlo,Consolas,monospace;color:var(--muted);margin-right:6px}
+.gd-mach{display:block;margin-top:2px;font:700 .6rem/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--m)}
+.gd-ten b{display:block;margin-top:3px;font:600 .95rem/1.3 var(--serif);color:var(--ink)}
+.gd-chon{display:block;margin:0;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.gd-chon:focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:4px}
+.gd-bang tr.chon .gd-ten b{color:var(--clay-ink)}
+.gd-bang td .mat{display:flex;width:fit-content;max-width:100%;margin:0 0 6px;font-size:.76rem;white-space:normal}
+.gd-bang td .mat[data-loai=doi]{white-space:normal;word-break:break-all;max-width:100%}
+.gd-bang td .mat:last-child{margin-bottom:0}
+.gd-cham{color:#cbbda7;font-weight:700}
+.gd-tong{font:600 .9rem ui-monospace,Menlo,Consolas,monospace;text-align:center!important;white-space:nowrap}
+.gd-tong .lang-vi,.gd-tong .lang-en,.gd-tong .lang-fr{font:500 .72rem var(--sans);color:var(--muted)}
+.gd-nhan{display:none}
+@media(max-width:900px){
+  .gd-bang thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .gd-bang,.gd-bang tbody,.gd-bang tr,.gd-bang th,.gd-bang td{display:block}
+  .gd-bang tr{padding:12px 14px;border-bottom:1px solid var(--line);border-left:4px solid var(--m)}
+  .gd-bang tbody tr:last-child{border-bottom:0}
+  .gd-bang th.gd-ten{border-left:0;padding:0 0 6px;min-width:0}
+  .gd-bang th,.gd-bang td{border-bottom:0;padding:3px 0}
+  .gd-bang td.gd-rong{display:none}
+  .gd-bang td{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .gd-bang td .mat{margin:0}
+  .gd-nhan{display:inline-block;min-width:6.5rem;font:700 .6rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .gd-tong{display:none!important}
+  .gd-hd{margin-left:0}
+}
+@media print{.gd-3d{display:none}}
 </style>
 <script>document.documentElement.className+=" js";</script>
 <script type="application/ld+json">
@@ -950,8 +1001,8 @@ footer.wrap{position:relative;overflow:hidden}
     <section id="teaching" class="rv">
     <div class="shead">
       <span class="k"><span class="lang-vi">Giảng dạy</span><span class="lang-en">Teaching</span><span class="lang-fr">Enseignement</span></span>
-      <h2><span class="lang-vi">Học phần giảng dạy</span><span class="lang-en">Courses taught</span><span class="lang-fr">Cours enseignés</span></h2>
-      <p><span class="lang-vi">Học phần nào có học liệu mở thì được liên kết kèm theo.</span><span class="lang-en">Where open course material exists, it is linked with the course.</span><span class="lang-fr">Le matériel ouvert, s'il existe, est lié au cours.</span></p>
+      <h2><span class="lang-vi">Tám học phần, bốn mạch chương trình</span><span class="lang-en">Eight courses, four strands</span><span class="lang-fr">Huit cours, quatre axes</span></h2>
+      <p><span class="lang-vi">Bảy trên tám học phần đi kèm học liệu mở do tôi xây dựng: phòng lab trên web, trò chơi mô phỏng, cảnh 3D và ứng dụng di động. Đồ thị cho thấy học liệu nào phục vụ học phần nào; bảng liệt kê đầy đủ, có liên kết.</span><span class="lang-en">Seven of the eight courses come with open materials I built: web labs, simulation games, 3D scenes and mobile apps. The graph shows which material serves which course; the table lists them all, with links.</span><span class="lang-fr">Sept cours sur huit s’accompagnent de ressources ouvertes que j’ai créées : labos web, jeux de simulation, scènes 3D et applications. Le graphe relie ressources et cours ; le tableau les liste toutes, avec liens.</span></p>
     </div>
     <!-- Bon bieu tuong hoc lieu, khai mot lan roi dung lai bang <use>.
          Hinh ve bang mang DAC chu khong dung net: o co that 13px thi net
@@ -963,16 +1014,79 @@ footer.wrap{position:relative;overflow:hidden}
       <symbol id="i-app" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4 1h8v14H4zM5.6 3.2v9.6h4.8V3.2z"/></symbol>
       <symbol id="i-doi" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M3 1h6.5L13 4.5V15H3zM5 7h6v1.4H5zM5 10h6v1.4H5z"/></symbol>
     </svg>
-    <ul class="courses">
-      <li><span class="c-ten"><span class="lang-vi">Kinh tế lượng</span><span class="lang-en">Econometrics</span><span class="lang-fr">Économétrie</span></span><span class="mats"><a class="mat" data-loai="web" href="https://gravity.bizonland.com/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg>Gravity Lab ↗</a></span></li>
-      <li><span class="c-ten"><span class="lang-vi">Phương pháp nghiên cứu trong kinh tế</span><span class="lang-en">Research Methods in Economics</span><span class="lang-fr">Méthodes de recherche</span></span><span class="mats"><a class="mat" data-loai="web" href="https://maida.jemappellehuong.com/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg>M-AIDA ↗</a></span></li>
-      <li><span class="c-ten"><span class="lang-vi">Phân tích hoạt động kinh doanh</span><span class="lang-en">Business Performance Analysis</span><span class="lang-fr">Analyse de la performance</span></span><span class="mats"><a class="mat" data-loai="web" href="https://bizonland.com/lab/cvp-studio.html" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg>CVP Studio ↗</a><a class="mat" data-loai="web" href="https://bizonland.com/lab/cmr-lab.html" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg>CMR Lab ↗</a></span></li>
-      <li><span class="c-ten"><span class="lang-vi">Kinh doanh quốc tế</span><span class="lang-en">International Business</span><span class="lang-fr">Commerce international</span></span><span class="mats"><a class="mat" data-loai="web" href="https://bizonland.com/brand-passport.html" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg>Brand Passport ↗</a><a class="mat" data-loai="ba" href="https://bizonland.com/Ho%20Chieu%20Thuong%20Hieu%203D.html" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ba"/></svg>Brand Passport 3D ↗</a><a class="mat" data-loai="game" href="https://bizonland.com/lab/nha-may-fdi.html" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-game"/></svg><span class="lang-vi">Nhà máy FDI ↗</span><span class="lang-en">FDI Factory ↗</span><span class="lang-fr">Usine IDE ↗</span></a><a class="mat" data-loai="web" href="https://gravity.bizonland.com/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg>Gravity Lab ↗</a><a class="mat" data-loai="ba" href="vanphong.html"><svg class="ico" aria-hidden="true"><use href="#i-ba"/></svg><span class="lang-vi">Văn phòng ↗</span><span class="lang-en">Office ↗</span><span class="lang-fr">Bureau ↗</span></a><a class="mat" data-loai="doi" href="https://doi.org/10.5281/zenodo.22971293" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-doi"/></svg>DOI: 10.5281/zenodo.22971293 ↗</a></span></li>
-      <li><span class="c-ten"><span class="lang-vi">Thương mại điện tử</span><span class="lang-en">E-commerce</span><span class="lang-fr">Commerce électronique</span></span><span class="mats"><span class="mat none"><span class="lang-vi">Chưa có học liệu mở</span><span class="lang-en">No open material yet</span><span class="lang-fr">Pas encore de matériel ouvert</span></span></span></li>
-      <li><span class="c-ten"><span class="lang-vi">Mô phỏng tình huống trong kinh doanh</span><span class="lang-en">Business Simulation</span><span class="lang-fr">Simulation d'entreprise</span></span><span class="mats"><a class="mat" data-loai="game" href="https://bizonland.com/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-game"/></svg>BizOn ↗</a><a class="mat" data-loai="app" href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.bizon" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-app"/></svg><span class="lang-vi">BizOn trên CH Play ↗</span><span class="lang-en">BizOn on Google Play ↗</span><span class="lang-fr">BizOn sur Google Play ↗</span></a><a class="mat" data-loai="game" href="https://bizonland.com/lab/ho-chieu-sau-rieng.html" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-game"/></svg><span class="lang-vi">Hộ Chiếu Sầu Riêng ↗</span><span class="lang-en">Sầu Riêng Passport ↗</span><span class="lang-fr">Passeport Durian ↗</span></a></span></li>
-      <li><span class="c-ten"><span class="lang-vi">Khởi nghiệp &amp; khởi sự doanh nghiệp</span><span class="lang-en">Entrepreneurship &amp; New Venture Creation</span><span class="lang-fr">Entrepreneuriat</span></span><span class="mats"><a class="mat" data-loai="web" href="https://enquiz.bizonland.com/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg>EnQuiz ↗</a><a class="mat" data-loai="app" href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.enquiz" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-app"/></svg><span class="lang-vi">EnQuiz trên CH Play ↗</span><span class="lang-en">EnQuiz on Google Play ↗</span><span class="lang-fr">EnQuiz sur Google Play ↗</span></a></span></li>
-      <li><span class="c-ten"><span class="lang-vi">Kỹ năng giao tiếp &amp; soạn thảo văn bản</span><span class="lang-en">Communication &amp; Document Drafting Skills</span><span class="lang-fr">Communication &amp; rédaction</span></span><span class="mats"><a class="mat" data-loai="web" href="https://comdraft.jemappellehuong.com/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg>ComDraft ↗</a></span></li>
-    </ul>
+    <!-- 04/12/2026: khối Giảng dạy theo hướng «Ghép A + B» (design-demos/direction-approved.md):
+         dải số liệu, đồ thị 3D học phần – học liệu (assets/js/giangday-3d.js, chỉ nạp khi cuộn tới và có WebGL),
+         ma trận học phần × loại học liệu. Điện thoại: mỗi hàng thành một thẻ. -->
+    <div class="gd-so"><div><b>8</b><span><span class="lang-vi">học phần</span><span class="lang-en">courses</span><span class="lang-fr">cours</span></span></div><div><b>15</b><span><span class="lang-vi">học liệu mở</span><span class="lang-en">open materials</span><span class="lang-fr">ressources ouvertes</span></span></div><div><b>3</b><span><span class="lang-vi">trò chơi mô phỏng</span><span class="lang-en">simulation games</span><span class="lang-fr">jeux de simulation</span></span></div><div><b>2</b><span><span class="lang-vi">cảnh 3D</span><span class="lang-en">3D scenes</span><span class="lang-fr">scènes 3D</span></span></div><div><b>2</b><span><span class="lang-vi">ứng dụng trên CH Play</span><span class="lang-en">apps on Google Play</span><span class="lang-fr">applications Google Play</span></span></div></div>
+    <figure class="gd-3d" id="gd-3d" hidden>
+      <div class="gd-3d-san" id="gd-3d-san" role="img" aria-label="Đồ thị 3D nối tám học phần với học liệu mở; bảng bên dưới có cùng nội dung."></div>
+      <figcaption><span class="gd-cg"><i style="background:#c45c3a"></i><span class="lang-vi">Học phần</span><span class="lang-en">Course</span><span class="lang-fr">Cours</span></span><span class="gd-cg"><i style="background:#3f6f68"></i><span class="lang-vi">Học liệu mở</span><span class="lang-en">Open material</span><span class="lang-fr">Ressource ouverte</span></span>
+        <span class="gd-hd"><span class="lang-vi">Kéo để xoay · bấm một hàng trong bảng để làm sáng học phần</span><span class="lang-en">Drag to rotate · click a table row to highlight a course</span><span class="lang-fr">Glisser pour tourner · cliquer une ligne pour mettre un cours en évidence</span></span></figcaption>
+    </figure>
+    <div class="gd-bang-wrap">
+    <table class="gd-bang">
+      <caption class="gd-sr"><span class="lang-vi">Học phần và học liệu mở theo loại</span><span class="lang-en">Courses and open materials by type</span><span class="lang-fr">Cours et ressources ouvertes par type</span></caption>
+      <thead><tr><th scope="col" class="gd-ten"><span class="lang-vi">Học phần</span><span class="lang-en">Course</span><span class="lang-fr">Cours</span></th><th scope="col"><span class="lang-vi">Phòng lab web</span><span class="lang-en">Web lab</span><span class="lang-fr">Labo web</span></th><th scope="col"><span class="lang-vi">Trò chơi &amp; cảnh 3D</span><span class="lang-en">Games &amp; 3D scenes</span><span class="lang-fr">Jeux &amp; scènes 3D</span></th><th scope="col"><span class="lang-vi">Ứng dụng &amp; DOI</span><span class="lang-en">Apps &amp; DOI</span><span class="lang-fr">Applications &amp; DOI</span></th><th scope="col"><span class="lang-vi">Tổng</span><span class="lang-en">Total</span><span class="lang-fr">Total</span></th></tr></thead>
+      <tbody>
+      <tr data-nhom="dl" data-i="0" style="--m:#3f6f68">
+        <th scope="row" class="gd-ten"><span class="gd-ma">HP-01</span><span class="gd-mach"><span class="lang-vi">Định lượng &amp; phương pháp</span><span class="lang-en">Quantitative methods</span><span class="lang-fr">Méthodes quantitatives</span></span><button type="button" class="gd-chon" aria-pressed="false"><b><span class="lang-vi">Kinh tế lượng</span><span class="lang-en">Econometrics</span><span class="lang-fr">Économétrie</span></b></button></th>
+        <td data-cot="web"><span class="gd-nhan"><span class="lang-vi">Phòng lab web</span><span class="lang-en">Web lab</span><span class="lang-fr">Labo web</span></span><a class="mat" data-loai="web" href="https://gravity.bizonland.com/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg>Gravity Lab ↗</a></td>
+        <td data-cot="game" class="gd-rong"><span class="gd-nhan"><span class="lang-vi">Trò chơi &amp; cảnh 3D</span><span class="lang-en">Games &amp; 3D scenes</span><span class="lang-fr">Jeux &amp; scènes 3D</span></span><span class="gd-cham" aria-hidden="true">·</span></td>
+        <td data-cot="app" class="gd-rong"><span class="gd-nhan"><span class="lang-vi">Ứng dụng &amp; DOI</span><span class="lang-en">Apps &amp; DOI</span><span class="lang-fr">Applications &amp; DOI</span></span><span class="gd-cham" aria-hidden="true">·</span></td>
+        <td class="gd-tong">1</td>
+      </tr>
+      <tr data-nhom="dl" data-i="1" style="--m:#3f6f68">
+        <th scope="row" class="gd-ten"><span class="gd-ma">HP-02</span><span class="gd-mach"><span class="lang-vi">Định lượng &amp; phương pháp</span><span class="lang-en">Quantitative methods</span><span class="lang-fr">Méthodes quantitatives</span></span><button type="button" class="gd-chon" aria-pressed="false"><b><span class="lang-vi">Phương pháp nghiên cứu trong kinh tế</span><span class="lang-en">Research Methods in Economics</span><span class="lang-fr">Méthodes de recherche</span></b></button></th>
+        <td data-cot="web"><span class="gd-nhan"><span class="lang-vi">Phòng lab web</span><span class="lang-en">Web lab</span><span class="lang-fr">Labo web</span></span><a class="mat" data-loai="web" href="https://maida.jemappellehuong.com/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg>M-AIDA ↗</a></td>
+        <td data-cot="game" class="gd-rong"><span class="gd-nhan"><span class="lang-vi">Trò chơi &amp; cảnh 3D</span><span class="lang-en">Games &amp; 3D scenes</span><span class="lang-fr">Jeux &amp; scènes 3D</span></span><span class="gd-cham" aria-hidden="true">·</span></td>
+        <td data-cot="app" class="gd-rong"><span class="gd-nhan"><span class="lang-vi">Ứng dụng &amp; DOI</span><span class="lang-en">Apps &amp; DOI</span><span class="lang-fr">Applications &amp; DOI</span></span><span class="gd-cham" aria-hidden="true">·</span></td>
+        <td class="gd-tong">1</td>
+      </tr>
+      <tr data-nhom="dl" data-i="2" style="--m:#3f6f68">
+        <th scope="row" class="gd-ten"><span class="gd-ma">HP-03</span><span class="gd-mach"><span class="lang-vi">Định lượng &amp; phương pháp</span><span class="lang-en">Quantitative methods</span><span class="lang-fr">Méthodes quantitatives</span></span><button type="button" class="gd-chon" aria-pressed="false"><b><span class="lang-vi">Phân tích hoạt động kinh doanh</span><span class="lang-en">Business Performance Analysis</span><span class="lang-fr">Analyse de la performance</span></b></button></th>
+        <td data-cot="web"><span class="gd-nhan"><span class="lang-vi">Phòng lab web</span><span class="lang-en">Web lab</span><span class="lang-fr">Labo web</span></span><a class="mat" data-loai="web" href="https://bizonland.com/lab/cvp-studio.html" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg>CVP Studio ↗</a><a class="mat" data-loai="web" href="https://bizonland.com/lab/cmr-lab.html" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg>CMR Lab ↗</a></td>
+        <td data-cot="game" class="gd-rong"><span class="gd-nhan"><span class="lang-vi">Trò chơi &amp; cảnh 3D</span><span class="lang-en">Games &amp; 3D scenes</span><span class="lang-fr">Jeux &amp; scènes 3D</span></span><span class="gd-cham" aria-hidden="true">·</span></td>
+        <td data-cot="app" class="gd-rong"><span class="gd-nhan"><span class="lang-vi">Ứng dụng &amp; DOI</span><span class="lang-en">Apps &amp; DOI</span><span class="lang-fr">Applications &amp; DOI</span></span><span class="gd-cham" aria-hidden="true">·</span></td>
+        <td class="gd-tong">2</td>
+      </tr>
+      <tr data-nhom="qt" data-i="3" style="--m:#c45c3a">
+        <th scope="row" class="gd-ten"><span class="gd-ma">HP-04</span><span class="gd-mach"><span class="lang-vi">Kinh doanh quốc tế</span><span class="lang-en">International business</span><span class="lang-fr">Commerce international</span></span><button type="button" class="gd-chon" aria-pressed="false"><b><span class="lang-vi">Kinh doanh quốc tế</span><span class="lang-en">International Business</span><span class="lang-fr">Commerce international</span></b></button></th>
+        <td data-cot="web"><span class="gd-nhan"><span class="lang-vi">Phòng lab web</span><span class="lang-en">Web lab</span><span class="lang-fr">Labo web</span></span><a class="mat" data-loai="web" href="https://bizonland.com/brand-passport.html" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg>Brand Passport ↗</a><a class="mat" data-loai="web" href="https://gravity.bizonland.com/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg>Gravity Lab ↗</a></td>
+        <td data-cot="game"><span class="gd-nhan"><span class="lang-vi">Trò chơi &amp; cảnh 3D</span><span class="lang-en">Games &amp; 3D scenes</span><span class="lang-fr">Jeux &amp; scènes 3D</span></span><a class="mat" data-loai="ba" href="https://bizonland.com/Ho%20Chieu%20Thuong%20Hieu%203D.html" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ba"/></svg>Brand Passport 3D ↗</a><a class="mat" data-loai="game" href="https://bizonland.com/lab/nha-may-fdi.html" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-game"/></svg><span class="lang-vi">Nhà máy FDI ↗</span><span class="lang-en">FDI Factory ↗</span><span class="lang-fr">Usine IDE ↗</span></a><a class="mat" data-loai="ba" href="vanphong.html"><svg class="ico" aria-hidden="true"><use href="#i-ba"/></svg><span class="lang-vi">Văn phòng ↗</span><span class="lang-en">Office ↗</span><span class="lang-fr">Bureau ↗</span></a></td>
+        <td data-cot="app"><span class="gd-nhan"><span class="lang-vi">Ứng dụng &amp; DOI</span><span class="lang-en">Apps &amp; DOI</span><span class="lang-fr">Applications &amp; DOI</span></span><a class="mat" data-loai="doi" href="https://doi.org/10.5281/zenodo.22971293" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-doi"/></svg>DOI: 10.5281/zenodo.22971293 ↗</a></td>
+        <td class="gd-tong">6</td>
+      </tr>
+      <tr data-nhom="qt" data-i="4" style="--m:#c45c3a">
+        <th scope="row" class="gd-ten"><span class="gd-ma">HP-05</span><span class="gd-mach"><span class="lang-vi">Kinh doanh quốc tế</span><span class="lang-en">International business</span><span class="lang-fr">Commerce international</span></span><button type="button" class="gd-chon" aria-pressed="false"><b><span class="lang-vi">Thương mại điện tử</span><span class="lang-en">E-commerce</span><span class="lang-fr">Commerce électronique</span></b></button></th>
+        <td data-cot="web" class="gd-rong"><span class="gd-nhan"><span class="lang-vi">Phòng lab web</span><span class="lang-en">Web lab</span><span class="lang-fr">Labo web</span></span><span class="gd-cham" aria-hidden="true">·</span></td>
+        <td data-cot="game" class="gd-rong"><span class="gd-nhan"><span class="lang-vi">Trò chơi &amp; cảnh 3D</span><span class="lang-en">Games &amp; 3D scenes</span><span class="lang-fr">Jeux &amp; scènes 3D</span></span><span class="gd-cham" aria-hidden="true">·</span></td>
+        <td data-cot="app" class="gd-rong"><span class="gd-nhan"><span class="lang-vi">Ứng dụng &amp; DOI</span><span class="lang-en">Apps &amp; DOI</span><span class="lang-fr">Applications &amp; DOI</span></span><span class="gd-cham" aria-hidden="true">·</span></td>
+        <td class="gd-tong"><span class="lang-vi">Đang soạn</span><span class="lang-en">In preparation</span><span class="lang-fr">En préparation</span></td>
+      </tr>
+      <tr data-nhom="kn" data-i="5" style="--m:#b8842c">
+        <th scope="row" class="gd-ten"><span class="gd-ma">HP-06</span><span class="gd-mach"><span class="lang-vi">Khởi nghiệp &amp; mô phỏng</span><span class="lang-en">Entrepreneurship &amp; simulation</span><span class="lang-fr">Entrepreneuriat &amp; simulation</span></span><button type="button" class="gd-chon" aria-pressed="false"><b><span class="lang-vi">Mô phỏng tình huống trong kinh doanh</span><span class="lang-en">Business Simulation</span><span class="lang-fr">Simulation d'entreprise</span></b></button></th>
+        <td data-cot="web" class="gd-rong"><span class="gd-nhan"><span class="lang-vi">Phòng lab web</span><span class="lang-en">Web lab</span><span class="lang-fr">Labo web</span></span><span class="gd-cham" aria-hidden="true">·</span></td>
+        <td data-cot="game"><span class="gd-nhan"><span class="lang-vi">Trò chơi &amp; cảnh 3D</span><span class="lang-en">Games &amp; 3D scenes</span><span class="lang-fr">Jeux &amp; scènes 3D</span></span><a class="mat" data-loai="game" href="https://bizonland.com/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-game"/></svg>BizOn ↗</a><a class="mat" data-loai="game" href="https://bizonland.com/lab/ho-chieu-sau-rieng.html" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-game"/></svg><span class="lang-vi">Hộ Chiếu Sầu Riêng ↗</span><span class="lang-en">Sầu Riêng Passport ↗</span><span class="lang-fr">Passeport Durian ↗</span></a></td>
+        <td data-cot="app"><span class="gd-nhan"><span class="lang-vi">Ứng dụng &amp; DOI</span><span class="lang-en">Apps &amp; DOI</span><span class="lang-fr">Applications &amp; DOI</span></span><a class="mat" data-loai="app" href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.bizon" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-app"/></svg><span class="lang-vi">BizOn trên CH Play ↗</span><span class="lang-en">BizOn on Google Play ↗</span><span class="lang-fr">BizOn sur Google Play ↗</span></a></td>
+        <td class="gd-tong">3</td>
+      </tr>
+      <tr data-nhom="kn" data-i="6" style="--m:#b8842c">
+        <th scope="row" class="gd-ten"><span class="gd-ma">HP-07</span><span class="gd-mach"><span class="lang-vi">Khởi nghiệp &amp; mô phỏng</span><span class="lang-en">Entrepreneurship &amp; simulation</span><span class="lang-fr">Entrepreneuriat &amp; simulation</span></span><button type="button" class="gd-chon" aria-pressed="false"><b><span class="lang-vi">Khởi nghiệp &amp; khởi sự doanh nghiệp</span><span class="lang-en">Entrepreneurship &amp; New Venture Creation</span><span class="lang-fr">Entrepreneuriat</span></b></button></th>
+        <td data-cot="web"><span class="gd-nhan"><span class="lang-vi">Phòng lab web</span><span class="lang-en">Web lab</span><span class="lang-fr">Labo web</span></span><a class="mat" data-loai="web" href="https://enquiz.bizonland.com/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg>EnQuiz ↗</a></td>
+        <td data-cot="game" class="gd-rong"><span class="gd-nhan"><span class="lang-vi">Trò chơi &amp; cảnh 3D</span><span class="lang-en">Games &amp; 3D scenes</span><span class="lang-fr">Jeux &amp; scènes 3D</span></span><span class="gd-cham" aria-hidden="true">·</span></td>
+        <td data-cot="app"><span class="gd-nhan"><span class="lang-vi">Ứng dụng &amp; DOI</span><span class="lang-en">Apps &amp; DOI</span><span class="lang-fr">Applications &amp; DOI</span></span><a class="mat" data-loai="app" href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.enquiz" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-app"/></svg><span class="lang-vi">EnQuiz trên CH Play ↗</span><span class="lang-en">EnQuiz on Google Play ↗</span><span class="lang-fr">EnQuiz sur Google Play ↗</span></a></td>
+        <td class="gd-tong">2</td>
+      </tr>
+      <tr data-nhom="kh" data-i="7" style="--m:#7a5a8c">
+        <th scope="row" class="gd-ten"><span class="gd-ma">HP-08</span><span class="gd-mach"><span class="lang-vi">Kỹ năng nghề nghiệp</span><span class="lang-en">Professional skills</span><span class="lang-fr">Compétences professionnelles</span></span><button type="button" class="gd-chon" aria-pressed="false"><b><span class="lang-vi">Kỹ năng giao tiếp &amp; soạn thảo văn bản</span><span class="lang-en">Communication &amp; Document Drafting Skills</span><span class="lang-fr">Communication &amp; rédaction</span></b></button></th>
+        <td data-cot="web"><span class="gd-nhan"><span class="lang-vi">Phòng lab web</span><span class="lang-en">Web lab</span><span class="lang-fr">Labo web</span></span><a class="mat" data-loai="web" href="https://comdraft.jemappellehuong.com/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg>ComDraft ↗</a></td>
+        <td data-cot="game" class="gd-rong"><span class="gd-nhan"><span class="lang-vi">Trò chơi &amp; cảnh 3D</span><span class="lang-en">Games &amp; 3D scenes</span><span class="lang-fr">Jeux &amp; scènes 3D</span></span><span class="gd-cham" aria-hidden="true">·</span></td>
+        <td data-cot="app" class="gd-rong"><span class="gd-nhan"><span class="lang-vi">Ứng dụng &amp; DOI</span><span class="lang-en">Apps &amp; DOI</span><span class="lang-fr">Applications &amp; DOI</span></span><span class="gd-cham" aria-hidden="true">·</span></td>
+        <td class="gd-tong">1</td>
+      </tr>
+      </tbody>
+    </table>
+    </div>
     <p style="font-size:.86rem;color:var(--muted);margin:16px 0 0">
       <span class="lang-vi"><b>Phản biện tạp chí:</b> International Journal of Economics, Management and Accounting (IJEMA).</span>
       <span class="lang-en"><b>Peer review:</b> International Journal of Economics, Management and Accounting (IJEMA).</span>
@@ -1362,6 +1476,26 @@ footer.wrap{position:relative;overflow:hidden}
   function theoNeo(){ var h=location.hash&&document.getElementById(location.hash.slice(1));
     if(h&&khung.contains(h)){ mo(); h.scrollIntoView(); } }
   theoNeo(); addEventListener('hashchange',theoNeo);
+})();
+</script>
+<script>/* 04/12/2026: nạp 3D lười. three.js chỉ tải khi cần:
+   - hero (cảnh đất sét clayhero.js) khi màn rộng ≥ 721 px – điện thoại đã ẩn khung .heroart;
+   - đồ thị Giảng dạy (giangday-3d.js) khi khối ấy sắp vào màn hình.
+   Bật «Tiết kiệm dữ liệu» hoặc mạng 2G/3G thì giữ ảnh tĩnh và bảng (đúng như clayhero.js đã hứa). */
+(function(){
+  var c=navigator.connection; if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||''))) return;
+  try{var t=document.createElement('canvas'); if(!(t.getContext('webgl')||t.getContext('experimental-webgl'))) return;}catch(e){return;}
+  var cho={};
+  function nap(src){ if(!cho[src]) cho[src]=new Promise(function(ok,loi){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=loi;document.body.appendChild(s);}); return cho[src]; }
+  function three(){ return nap('assets/vendor/three-r128.min.js'); }
+  if(matchMedia('(min-width:721px)').matches && document.getElementById('claysan'))
+    three().then(function(){return nap('assets/js/vn-shape.js');}).then(function(){return nap('assets/js/clayhero.js');}).catch(function(){});
+  var gd=document.getElementById('gd-3d');
+  if(gd&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ io.disconnect();
+      three().then(function(){return nap('assets/js/giangday-3d.js');}).catch(function(){}); } },{rootMargin:'400px 0px'});
+    io.observe(document.getElementById('teaching'));
+  }
 })();
 </script>
 <script data-goatcounter="https://thuyhuongctu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

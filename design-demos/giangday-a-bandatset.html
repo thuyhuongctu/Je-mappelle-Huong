@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng A · Bàn đất sét chuyển động</title>
+<!-- Hướng A (04/12/2026): giữ chất đất sét ấm của trang. Hero: bật lại cảnh 3D clayhero.js (bản đồ Việt Nam đắp nổi,
+     hoa sen, con dấu sáp quay chậm). Giảng dạy: «bản đồ chương trình» bốn nhóm, thẻ nghiêng 3D theo con trỏ, hiện dần khi cuộn. -->
+<style>
+:root{--paper:#f6f1e7;--surface:#fffcf5;--ink:#1c1814;--muted:#6f6459;--line:#e2d8c7;--clay:#c45c3a;--clay-ink:#a54d31;--river:#3f6f68;--gold:#b8842c;--sunk:#efe7d8;
+--serif:"Iowan Old Style",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--lift:0 1px 1px rgba(60,40,28,.05),0 14px 30px rgba(90,60,40,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:56px 0 40px}
+.eyebrow{font:700 .7rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--clay-ink)}
+h1{font:600 clamp(2.2rem,5vw,3.4rem)/1.05 var(--serif);margin:10px 0 14px}
+.st{font:400 1.15rem/1.6 var(--serif);color:#3b332c;max-width:46ch}
+.heroart{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--lift);background:radial-gradient(118% 96% at 28% 16%,var(--surface) 8%,var(--sunk))}
+#claysan{position:relative;width:100%;aspect-ratio:1/1}
+.claypost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease}
+#claysan canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+#claysan.co-3d .claypost{opacity:0}
+.nhan3d{position:absolute;left:14px;bottom:12px;font:600 .72rem var(--sans);background:rgba(255,252,245,.86);border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted)}
+section{padding:40px 0 60px}
+.k{font:700 .66rem var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--clay-ink)}
+h2{font:600 clamp(1.7rem,3.4vw,2.3rem)/1.15 var(--serif);margin:8px 0 10px}
+.dan{color:var(--muted);max-width:60ch;line-height:1.6}
+.so{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+.so div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;min-width:120px}
+.so b{display:block;font:600 1.8rem/1 var(--serif);color:var(--clay-ink)}.so span{font-size:.8rem;color:var(--muted)}
+.ban{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cot h3{font:700 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.cot h3 i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.the{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;margin-bottom:14px;box-shadow:var(--lift);
+  transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease,opacity .6s ease,translate .6s ease;opacity:0;translate:0 18px}
+.the.hien{opacity:1;translate:0 0}
+.the:hover{box-shadow:0 2px 2px rgba(60,40,28,.06),0 22px 40px rgba(90,60,40,.18)}
+.the .stt{font:600 .78rem var(--serif);color:var(--muted)}
+.the .viten{font:600 1.04rem/1.3 var(--serif);margin:4px 0 2px;transform:translateZ(24px)}
+.the .enten{font-size:.78rem;color:var(--muted);margin-bottom:10px}
+.the .vach{position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0}
+.hl{display:flex;flex-wrap:wrap;gap:6px;transform:translateZ(14px)}
+.hl a,.hl span{font:600 .74rem var(--sans);padding:5px 9px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.hl a:hover{border-color:var(--clay);color:var(--clay-ink)}.hl span{color:var(--muted);border-style:dashed}
+@media(max-width:900px){.ban{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}}
+@media(max-width:560px){.ban{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.the{opacity:1;translate:none;transition:none}}
+</style></head><body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Nghiên cứu sinh · Trường Kinh tế, Đại học Cần Thơ</div>
+      <h1>Đỗ Thùy Hương</h1>
+      <p class="st">Tôi nghiên cứu quan hệ giữa quốc tế hóa và hiệu quả hoạt động kinh doanh của doanh nghiệp ở châu Á, và dạy bằng những phòng lab, trò chơi mô phỏng do chính mình dựng.</p>
+    </div>
+    <figure class="heroart" style="margin:0">
+      <div id="claysan"><img class="claypost" src="../assets/img/huong_clay_portrait.webp" alt=""></div>
+      <span class="nhan3d">Cảnh 3D: bản đồ Việt Nam · hoa sen · con dấu — quay chậm</span>
+    </figure>
+  </div>
+
+  <section>
+    <span class="k">Giảng dạy</span>
+    <h2>Tám học phần, bốn mạch chương trình</h2>
+    <p class="dan">Mỗi học phần đi kèm học liệu mở do tôi xây dựng: phòng lab trên web, trò chơi mô phỏng, cảnh 3D và ứng dụng di động.</p>
+    <div class="so" id="so"></div>
+    <div class="ban" id="ban"></div>
+  </section>
+</div>
+<script src="giangday-data.js"></script>
+<script>
+(function(){
+  const nhomTT=['dl','qt','kn','kh'];
+  const tat=HP.flatMap(h=>h.hl);
+  const dem=l=>tat.filter(x=>x[0]===l).length;
+  document.getElementById('so').innerHTML=[[HP.length,'học phần'],[tat.length,'học liệu mở'],[dem('game'),'trò chơi mô phỏng'],[dem('ba'),'cảnh 3D'],[dem('app'),'ứng dụng CH Play']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
+  let i=0;
+  document.getElementById('ban').innerHTML=nhomTT.map(k=>{
+    const [ten,mau]=NHOM[k];
+    return `<div class="cot"><h3><i style="background:${mau}"></i>${ten}</h3>`+HP.filter(h=>h.nhom===k).map(h=>{i++;
+      return `<article class="the"><span class="vach" style="background:${mau}"></span><div class="stt">${String(HP.indexOf(h)+1).padStart(2,'0')}</div><div class="viten">${h.ten}</div><div class="enten">${h.en}</div><div class="hl">`+
+      (h.hl.length?h.hl.map(x=>`<a href=${JSON.stringify(x[2])} target="_blank" rel="noopener">${LOAI[x[0]]} · ${x[1]}</a>`).join(''):'<span>Học liệu mở đang soạn</span>')+`</div></article>`}).join('')+'</div>';
+  }).join('');
+  // hiện dần khi cuộn
+  const io=new IntersectionObserver(es=>es.forEach((e,j)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('hien'),j*70);io.unobserve(e.target);}}),{threshold:.15});
+  document.querySelectorAll('.the').forEach(t=>io.observe(t));
+  // nghiêng 3D theo con trỏ
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.the').forEach(t=>{
+    t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`perspective(700px) rotateX(${(-y*8).toFixed(2)}deg) rotateY(${(x*10).toFixed(2)}deg)`;});
+    t.addEventListener('pointerleave',()=>{t.style.transform='';});
+  });
+})();
+</script>
+<script src="../assets/vendor/three-r128.min.js"></script>
+<script src="../assets/js/vn-shape.js"></script>
+<script src="../assets/js/clayhero.js"></script>
+</body></html>

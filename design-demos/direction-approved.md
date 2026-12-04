@@ -14,3 +14,11 @@
   sau tin nhắn «a» mơ hồ, người dùng vẫn chốt B, 12/08/2026)
 - Đã áp vào index.html: hero = bản đồ Garden Hub tương tác 7 trạm, Hương đạp xe tới trạm
   rồi cuộn/mở trang tương ứng.
+
+# Khối Giảng dạy + trang chủ động/3D — hướng đã chọn
+
+- Ba hướng đã trình bày (04/12/2026): A Bàn đất sét chuyển động · B Chòm sao tri thức · C Kệ sách đất sét
+  (demo: giangday-a-bandatset.html / giangday-b-chomsao.html / giangday-c-kesach.html, dữ liệu giangday-data.js)
+- Ảnh chụp: scratchpad gd/gd-*-m.png (đã gửi người dùng)
+- **Người dùng chọn: «Ghép A + B»** (AskUserQuestion, 04/12/2026): hero có cảnh 3D đất sét của A (clayhero.js),
+  khối Giảng dạy dùng ma trận học phần × loại học liệu của B, kèm đồ thị 3D nhỏ đặt cùng bảng.

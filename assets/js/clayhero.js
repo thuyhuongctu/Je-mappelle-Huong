@@ -41,6 +41,10 @@
 
   khung.appendChild(canvas);
   khung.classList.add('co-3d');   // CSS ẩn ảnh tĩnh khi đã có canvas
+  // Ảnh tĩnh đã ẩn: đừng để trình đọc màn hình còn đọc lời tả chân dung; khung mang lời tả của cảnh 3D.
+  var anhTinh = khung.querySelector('.claypost'); if (anhTinh) anhTinh.setAttribute('aria-hidden', 'true');
+  khung.setAttribute('role', 'img');
+  khung.setAttribute('aria-label', 'Clay desk scene: a relief map of Vietnam with the Hoàng Sa and Trường Sa archipelagos, a lotus and a wax seal');
 
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
@@ -139,13 +143,24 @@
       shapes.push(s);
     }
     if (!shapes.length) return;
+    /* Quần đảo Hoàng Sa và Trường Sa: chùm điểm tròn, cùng toạ độ với hình chìm
+       vn-outline.svg (04/12/2026). Phóng to bán kính 1,8 lần để đọc được ở cỡ hero. */
+    (VN.dao || []).forEach(function (d) {
+      var s = new THREE.Shape();
+      s.absarc(d[0] * tl, -d[1] * tl, d[2] * tl * 1.8, 0, Math.PI * 2, false);
+      shapes.push(s);
+    });
     var hh = new THREE.ExtrudeGeometry(shapes, {
       depth: 0.22, bevelEnabled: true, bevelThickness: 0.035,
-      bevelSize: 0.035, bevelSegments: 2, curveSegments: 1
+      bevelSize: 0.035, bevelSegments: 2, curveSegments: 6
     });
-    hh.computeBoundingBox();
-    var bb = hh.boundingBox;
-    hh.translate(-(bb.min.x + bb.max.x) / 2, -(bb.min.y + bb.max.y) / 2, 0);
+    // Canh giữa theo ĐẤT LIỀN (không tính chùm quần đảo), như scripts/make-vn-outline.py:
+    // hình chữ S giữ chỗ cũ trên đĩa, Hoàng Sa và Trường Sa nằm đúng vị trí về phía đông.
+    var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    VN.rings.forEach(function (r) { r.forEach(function (p) {
+      if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1];
+    }); });
+    hh.translate(-(x0 + x1) / 2 * tl, (y0 + y1) / 2 * tl, 0);
     hh.computeVertexNormals();
 
     banDo = new THREE.Mesh(hh, matBanDo);
@@ -190,7 +205,7 @@
     dau.add(than);
     var vanh = new THREE.Mesh(new THREE.TorusGeometry(0.47, 0.055, 8, 40), matDau);
     vanh.rotation.x = Math.PI / 2; vanh.position.y = 0.09; dau.add(vanh);
-    dau.position.set(1.4, -0.13, 1.18);
+    dau.position.set(1.5, -0.13, 1.42);   // 04/12/2026: kéo ra trước, nhường chỗ chùm Trường Sa phía sau
     dau.rotation.z = 0.06;
     ban.add(dau);
   })();

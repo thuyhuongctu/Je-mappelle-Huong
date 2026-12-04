@@ -132,9 +132,12 @@ def main():
     js = (
         '/* Toa do duong vien Viet Nam cho khoi dat set 3D o hero trang chu.\n'
         '   Sinh boi scripts/make-vn-outline.py tu Natural Earth 1:10m (public domain).\n'
-        '   Cung mot hinh voi assets/img/vn-outline.svg, he toa do 0..%.0f x 0..%.0f. */\n'
-        'window.VN_SHAPE = {w: %.0f, h: %.0f, rings: %s};\n'
-        % (W, H, W, H, json.dumps(toado3d, separators=(',', ':'))))
+        '   Cung mot hinh voi assets/img/vn-outline.svg, he toa do 0..%.0f x 0..%.0f.\n'
+        '   dao: chum diem quan dao Hoang Sa (4) va Truong Sa (7), [x, y, ban kinh], cung toa do. */\n'
+        'window.VN_SHAPE = {w: %.0f, h: %.0f, rings: %s, dao: %s};\n'
+        % (W, H, W, H, json.dumps(toado3d, separators=(',', ':')),
+           json.dumps([[round(dat(p)[0], 1), round(dat(p)[1], 1), round(5.5 + 5.5 * p[2], 1)] for p in diem_dao],
+                      separators=(',', ':'))))
     open('assets/js/vn-shape.js', 'w', encoding='utf-8').write(js)
 
     print('viewBox 0 0 %.0f %.0f' % (W, H))
