@@ -50,6 +50,12 @@
     document.head.appendChild(l);
   })();
 
+  /* Giao diện đổi ở thẻ khác (cùng trang web) thì thẻ này đổi theo, kể cả trang không có ngăn kéo. */
+  window.addEventListener('storage', function (e) {
+    if (e.key !== 'huong_bang_mau') return;
+    if (e.newValue === 'dat-set') root.setAttribute('data-bang-mau', 'dat-set'); else root.removeAttribute('data-bang-mau');
+  });
+
   /* danh sach ham ve lai khi doi ngon ngu */
   var veLai = [];
 
@@ -169,6 +175,14 @@
 
     function noiDung() {
       return '<div class="sc-sec">' +
+        '<span class="sc-k" id="sc-gd-k">' + t('Giao diện', 'Theme', 'Thème') + '</span>' +
+        '<div class="sc-row sc-bang" role="group" aria-labelledby="sc-gd-k">' +
+        '<button type="button" class="sc-mau" data-bang="aqua"><i style="background:#85CED1"></i><i style="background:#0E6A6F"></i>' + t('Aqua 2027', 'Aqua 2027', 'Aqua 2027') + '</button>' +
+        '<button type="button" class="sc-mau" data-bang="dat-set"><i style="background:#c45c3a"></i><i style="background:#f3e4da"></i>' + t('Đất sét', 'Clay', 'Argile') + '</button>' +
+        '</div>' +
+        '<p class="sc-note">' + t('Aqua Splash là màu của năm 2027; Đất sét là giao diện cũ.', 'Aqua Splash is the 2027 colour of the year; Clay is the original look.', 'Aqua Splash est la couleur 2027 ; Argile est l’apparence d’origine.') + '</p>' +
+        '</div>' +
+        '<div class="sc-sec">' +
         '<span class="sc-k">' + t('Âm thanh &amp; tour', 'Audio &amp; guided tour', 'Audio &amp; visite guidée') + '</span>' +
         '<div class="sc-row">' +
         '<button type="button" class="sc-btn" id="sc-nhac" title="' + t('Mở bảng nhạc', 'Open the music panel', 'Ouvrir le panneau musique') + '" aria-label="' + t('Mở bảng nhạc', 'Open the music panel', 'Ouvrir le panneau musique') + '">&#9834;</button>' +
@@ -198,8 +212,29 @@
       }).join('');
     }
 
+    /* Giao diện: Aqua 2027 (mặc định) hoặc Đất sét. Lưu 'huong_bang_mau'; đoạn script đầu
+       mỗi trang đọc khóa này trước khi vẽ (xem assets/css/bang-mau.css). */
+    function bangMau() { try { return localStorage.getItem('huong_bang_mau') === 'dat-set' ? 'dat-set' : 'aqua'; } catch (e) { return 'aqua'; } }
+    function datBang(b) {
+      if (b === 'dat-set') root.setAttribute('data-bang-mau', 'dat-set'); else root.removeAttribute('data-bang-mau');
+      try { if (b === 'dat-set') localStorage.setItem('huong_bang_mau', 'dat-set'); else localStorage.removeItem('huong_bang_mau'); } catch (e) {}
+      danhDauBang();
+    }
+    function danhDauBang() {
+      var b = root.getAttribute('data-bang-mau') === 'dat-set' ? 'dat-set' : 'aqua';
+      [].forEach.call(hop.querySelectorAll('.sc-mau'), function (n) {
+        n.setAttribute('aria-pressed', String(n.getAttribute('data-bang') === b));
+      });
+    }
+    if (bangMau() === 'dat-set') root.setAttribute('data-bang-mau', 'dat-set');
+    window.addEventListener('storage', function (e) { if (e.key === 'huong_bang_mau') danhDauBang(); });
+
     function noiDay() {
       hop.innerHTML = noiDung();
+      [].forEach.call(hop.querySelectorAll('.sc-mau'), function (n) {
+        n.addEventListener('click', function () { datBang(n.getAttribute('data-bang')); });
+      });
+      danhDauBang();
       var nn = document.getElementById('sc-nhac');
       if (nn) nn.addEventListener('click', function () {
         /* assets/js/music.js dung nut nhac noi #hm-nut; bam ho nguoi doc. */
@@ -223,7 +258,7 @@
       nut.setAttribute('aria-controls', 'sc-drawer');
       nut.innerHTML = '&#8943;';
       function nhan() {
-        var s = t('Nhạc, tour, đồng hồ, chia sẻ', 'Music, tour, clocks, share', 'Musique, visite, horloges, partage');
+        var s = t('Giao diện, nhạc, tour, đồng hồ, chia sẻ', 'Theme, music, tour, clocks, share', 'Thème, musique, visite, horloges, partage');
         nut.title = s; nut.setAttribute('aria-label', s);
       }
       nhan();

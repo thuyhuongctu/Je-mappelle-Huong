@@ -22,3 +22,13 @@
 - Ảnh chụp: scratchpad gd/gd-*-m.png (đã gửi người dùng)
 - **Người dùng chọn: «Ghép A + B»** (AskUserQuestion, 04/12/2026): hero có cảnh 3D đất sét của A (clayhero.js),
   khối Giảng dạy dùng ma trận học phần × loại học liệu của B, kèm đồ thị 3D nhỏ đặt cùng bảng.
+
+---
+
+## Bảng màu 2027 (04/12/2026)
+
+- Nguồn: video phối màu «hai màu, đừng thêm màu» chị gửi, và bản tin Advertising Vietnam 04/12/2026: Pantone công bố màu của năm 2027 là PANTONE 14-4812 Aqua Splash.
+- Đã cho chị xem ba hướng (ảnh chụp trang chủ thật, đè biến màu): A Aqua Splash 2027 + Be Vietnam Pro; B Đỏ rượu #790B13 & kem #FFF0DC + Playfair Display; C Xanh rêu #789575 & kem xanh #E5E8CE + Lora.
+- Chị chọn (nguyên văn): «A và giữ giao diện màu đất sét cũ : chỗ cài đặt cho tùy chọn giao diện».
+- Thực hiện: assets/css/bang-mau.css (Aqua mặc định, sáng/tối), menu «···» → Giao diện: Aqua 2027 / Đất sét (localStorage huong_bang_mau). Chữ đều: Be Vietnam Pro tự chứa cho cả hai; tiêu đề Đất sét dùng Lora.
+- Mã hex #85CED1 là giá trị gần đúng (Pantone Connect mới có mã chính thức).
