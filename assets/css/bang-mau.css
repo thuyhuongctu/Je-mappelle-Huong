@@ -87,3 +87,12 @@ html:not([data-bang-mau="dat-set"]):not([data-theme=dark]) :is(.lang button.on,.
 /* nhãn mạch học phần (chữ in hoa rất nhỏ) ở khối Giảng dạy: --m giờ là các sắc Aqua, có sắc quá nhạt
    cho chữ; chữ dùng màu nhấn đủ tương phản, --m chỉ còn cho vạch màu và nền nhạt */
 html:not([data-bang-mau="dat-set"]) .gd-mach{color:var(--clay-ink)}
+
+/* ---------- ngắt dòng không để chữ lẻ (cả hai giao diện) — 04/12/2026 ----------
+   Chị thấy vài đoạn rớt một chữ xuống dòng cuối (vd. «Nam.» dưới chú thích bản đồ BizOn).
+   text-wrap:pretty: trình duyệt cân lại vài dòng cuối để dòng chót không chỉ một chữ.
+   text-wrap:balance: chú thích, tiêu đề, trích dẫn ngắn chia đều các dòng.
+   :where() giữ độ ưu tiên bằng 0 nên trang nào tự đặt text-wrap vẫn thắng.
+   Trình duyệt chưa hỗ trợ thì bỏ qua, chữ ngắt như cũ. */
+:where(p,li,dd,td,blockquote,.lead,.statement){text-wrap:pretty}
+:where(h1,h2,h3,h4,figcaption,caption,.eyebrow,.k){text-wrap:balance}
