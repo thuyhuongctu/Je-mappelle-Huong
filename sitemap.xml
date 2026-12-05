@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://jemappellehuong.com/vanphong.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.5</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -91,9 +91,16 @@
     <changefreq>yearly</changefreq>
   </url>
   <url>
+    <loc>https://jemappellehuong.com/blog.html#comdraft-vao-lop-tuan-dau-tien-hoc-lieu-duoc-dung-chinh-thuc-o-261b</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+    <changefreq>yearly</changefreq>
+    <!-- ComDraft vào lớp: tuần đầu tiên học liệu được dùng chính thức ở 261b -->
+  </url>
+  <url>
     <loc>https://jemappellehuong.com/blog.html#cac-phong-lab-tach-thanh-kho-rieng-de-co-doi-danh-muc-cong-bo-them-bon-muc</loc>
     <lastmod>2026-10-13</lastmod>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
     <changefreq>yearly</changefreq>
     <!-- Các phòng lab tách thành kho riêng để có DOI: danh mục công bố thêm bốn mục -->
   </url>
