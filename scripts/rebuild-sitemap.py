@@ -111,6 +111,7 @@ PAGE_CONF = [
     # trang nen theo chuan trang quoc te (03/12/2026)
     ('/tin-tuc.html', 'tin-tuc.html', '0.7', 'weekly'),
     ('/lien-he.html', 'lien-he.html', '0.6', 'yearly'),
+    ('/hop-tac.html', 'hop-tac.html', '0.7', 'monthly'),
     ('/chinh-sach-rieng-tu.html', 'chinh-sach-rieng-tu.html', '0.3', 'yearly'),
     ('/tiep-can.html', 'tiep-can.html', '0.3', 'yearly'),
 ]
