@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v309';
+const CACHE = 'jshuong-v310';
 const CORE = [
   './',
   'index.html',
