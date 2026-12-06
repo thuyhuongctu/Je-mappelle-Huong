@@ -58,10 +58,9 @@ header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:
 .sub{color:var(--muted)}
 
 /* filters */
-.pub-filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.pub-filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 18px}
 .pub-filters button{font:600 .74rem var(--sans);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;box-shadow:inset 0 2px 0 rgba(255,255,255,.5)}
 .pub-filters button.active{background:var(--clay-ink);color:var(--on-clay);border-color:var(--clay-ink)}
-.pub-count{font-size:.74rem;color:var(--muted);margin:8px 0 14px}
 /* pub list. Nhan loai an pham chu trang: nen phai >= 4,5 voi trang.
    Vang #b8842c (3,29), xanh #5c7fbf (4,0), xanh la #7fb88f (2,29) va --muted o che do toi (2,78)
    deu duoi nguong nen sam xuong cung sac do. */
@@ -476,7 +475,6 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:6px}
   <button type="button" data-f="Preprint"><span class="lang-vi">Preprint</span><span class="lang-en">Preprints</span><span class="lang-fr">Prépublications</span></button>
   <button type="button" data-f="Software"><span class="lang-vi">Phần mềm</span><span class="lang-en">Software</span><span class="lang-fr">Logiciels</span></button>
 </div>
-<div class="pub-count" id="pub-count"></div>
 <main id="main">
 <article class="pub" data-year="2026" data-type="Preprint">
       <div class="pub-head"><span class="pub-year">2026</span><span class="pub-type pub-preprint">Preprint / Working Paper</span></div>
@@ -569,17 +567,16 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:6px}
 <script>document.getElementById('tg').addEventListener('click',function(){var r=document.documentElement;var c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('huong_theme',n);}catch(e){}});</script>
 <script>(function(){var r=document.documentElement;var b=document.querySelectorAll(".langtog button[data-lang]");function set(l){r.setAttribute("lang",l);b.forEach(function(x){x.classList.toggle("active",x.getAttribute("data-lang")===l);});try{localStorage.setItem("huong_lang",l);}catch(e){}}b.forEach(function(x){x.addEventListener("click",function(){set(x.getAttribute("data-lang"));});});var s="en";try{s=localStorage.getItem("huong_lang")||"en";}catch(e){}set(s);})();
 (function(){
-  var arts=document.querySelectorAll('article.pub'), cnt=document.getElementById('pub-count');
+  var arts=document.querySelectorAll('article.pub');
   function filter(f){
-    var n=0;arts.forEach(function(a){
+    arts.forEach(function(a){
       /* data-f có thể là danh sách ngăn bằng dấu phẩy, để một nút gom được
          mấy loại lẻ (working paper, review) mà nếu không thì không nút nào
          với tới - trước đây hai mục ấy chỉ thấy khi bấm «Tất cả». */
       var t=a.getAttribute('data-type');
       var hop=f==='all'||f.split(',').some(function(x){return t===x||t.indexOf(x)===0;});
-      if(hop){a.style.display='';n++;}else{a.style.display='none';}
+      a.style.display=hop?'':'none';
     });
-    cnt.textContent=n+' / '+arts.length;
   }
   document.querySelectorAll('.pub-filters button').forEach(function(btn){
     btn.addEventListener('click',function(){
