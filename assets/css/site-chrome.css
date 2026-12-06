@@ -274,6 +274,14 @@ html.sc-co-menu .dmnav ~ .wrap{padding-top:clamp(20px,4vw,40px)}
 .sch-burger{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line,#e2d8c7);background:var(--surface,#fffdf8);
   flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0}
 .sch-burger span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink,#2b2420)}
+/* 06/12/2026: thanh tràn ngang trên laptop. Hộp .sch-in bị giữ ở 1 180 px trong khi hàng mục + cụm nút cần ~1 320 px (tiếng Việt)
+   và ~1 390 px (tiếng Pháp), nên ở 1 321–1 599 px phần thừa lòi khỏi mép phải (đo: 28 px ở 1 366 px tiếng Việt, 103 px tiếng Pháp).
+   Nới hộp lên 1 420 px (đủ cho cả ba thứ tiếng); riêng tiếng Pháp ở 1 321–1 400 px thu đệm mục cho vừa. */
+.sch-in{max-width:1420px}
+@media (min-width:1321px) and (max-width:1400px){
+  html[lang="fr"] .sch-nav > ul > li > a,html[lang="fr"] .sch-mo{padding:0 5px}
+  html[lang="fr"] .sch-in{gap:8px}
+}
 @media (max-width:1320px){
   .sch-nav{position:absolute;left:0;right:0;top:100%;margin:0;display:none;background:var(--surface,#fffdf8);
     border-bottom:1px solid var(--line,#e2d8c7);box-shadow:0 14px 30px rgba(60,30,20,.14);max-height:calc(100vh - 60px);overflow:auto}
