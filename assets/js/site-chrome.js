@@ -441,6 +441,7 @@
         '<div><a href="cv.html">CV</a></div>' +
         '<div><a href="tin-tuc.html">' + t('Tin tức', 'News', 'Actualités') + '</a></div>' +
         '<div><a href="blog.html">Blog</a></div>' +
+        '<div><a href="hop-tac.html">' + t('Hợp tác &amp; dịch vụ', 'Workshops &amp; services', 'Ateliers &amp; services') + '</a></div>' +
         '<div><a href="lien-he.html">' + t('Liên hệ', 'Contact', 'Contact') + '</a></div></div>' +
 
         '<div class="sf-col"><div class="sf-ch">' + t('Khu vườn', 'The garden', 'Le jardin') + '</div>' +
@@ -627,6 +628,7 @@
           return '<li><a href="' + m[0] + '"' + (on ? ' aria-current="page"' : '') + '><b>' + t(m[1], m[2], m[3]) + '</b><small>' + t(m[4], m[5], m[6]) + '</small></a></li>';
         }).join('') + '</ul></li>' +
         '<li class="sch-chi-dt">' + lk(['cv.html', 'CV', 'CV', 'CV']) + '</li>' +
+        '<li class="sch-chi-dt">' + lk(['hop-tac.html', 'Hợp tác &amp; dịch vụ', 'Workshops &amp; services', 'Ateliers &amp; services']) + '</li>' +
         '<li class="sch-chi-dt">' + lk(['lien-he.html', 'Liên hệ', 'Contact', 'Contact']) + '</li>' +
         '</ul></nav>' +
         '<div class="sch-act">' + lk(['cv.html', 'CV', 'CV', 'CV'], 'sch-cv') + lk(['lien-he.html', 'Liên hệ', 'Contact', 'Contact'], 'sch-lh') +
