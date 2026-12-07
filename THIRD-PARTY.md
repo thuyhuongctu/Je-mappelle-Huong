@@ -489,7 +489,10 @@ dạo» ở trang Vườn (`garden.html`, tờ `huong-di-ngang`, 23 khung, 24 kh
 ảnh cũ `huong-ai-sen.webp` giữ nguyên.
 Hai tờ `huong-sen-dung-v2`, `huong-di-ngang-v2` là bản tác giả chỉnh màu (tăng độ
 tươi và độ sáng cho khớp ảnh tĩnh, vì đoạn phim gốc ra màu xám); trang dùng hai
-tờ này, tờ gốc giữ nguyên. Như mục 4 và 4e, **phần hình không phải
+tờ này, tờ gốc giữ nguyên.
+Tờ `huong-sen-dung-v3` (07/12/2026) cắt lại từ chính các khung đã tách nền ở độ phân
+giải gốc, cao 768 điểm ảnh mỗi khung thay vì 384, làm trơn viền và khử viền ám xanh (công
+cụ `scripts/3d/lam-muot-vien-sprite.py` của kho BizOn), rồi chỉnh tông như bản -v2. Như mục 4 và 4e, **phần hình không phải
 tác phẩm của tác giả**; tạo hình nhân vật BizOn nằm trong phần đồng sở hữu với
 Phan Anh Tú ở mục 8.
 
