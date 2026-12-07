@@ -486,7 +486,10 @@ Dùng ở hai chỗ: Hương cầm sen đứng thở ở trang Âm nhạc (`musi
 `huong-sen-dung`, 24 khung, 8 khung/giây, phát xuôi rồi ngược) và dải «Hương đi
 dạo» ở trang Vườn (`garden.html`, tờ `huong-di-ngang`, 23 khung, 24 khung/giây).
 Ảnh tĩnh `huong-ai-sen-v2.webp` là bản đã chỉnh trong BizOn, khớp với tờ đứng thở;
-ảnh cũ `huong-ai-sen.webp` giữ nguyên. Như mục 4 và 4e, **phần hình không phải
+ảnh cũ `huong-ai-sen.webp` giữ nguyên.
+Hai tờ `huong-sen-dung-v2`, `huong-di-ngang-v2` là bản tác giả chỉnh màu (tăng độ
+tươi và độ sáng cho khớp ảnh tĩnh, vì đoạn phim gốc ra màu xám); trang dùng hai
+tờ này, tờ gốc giữ nguyên. Như mục 4 và 4e, **phần hình không phải
 tác phẩm của tác giả**; tạo hình nhân vật BizOn nằm trong phần đồng sở hữu với
 Phan Anh Tú ở mục 8.
 

@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v314';
+const CACHE = 'jshuong-v315';
 const CORE = [
   './',
   'index.html',
@@ -33,12 +33,13 @@ const CORE = [
   // 07/12/2026: Hương cử động ở trang Âm nhạc (tranh-dong-2d.js) và dải «Hương đi dạo» ở trang Vườn.
   'assets/js/tranh-dong-2d.js',
   'assets/js/huong-di-dao.js',
+  // 07/12/2026: hai tờ -v2 chỉnh màu tươi khớp ảnh gốc (tờ cũ xám, giữ nguyên tệp).
   // Ảnh tĩnh mới và hai tờ sprite (khoảng 450 KB): thiếu thì ngoại tuyến trang Âm nhạc vỡ ảnh album, dải đi dạo trống.
   'assets/img/huong-ai-sen-v2.webp',
-  'assets/img/tranh-dong/huong-sen-dung.json',
-  'assets/img/tranh-dong/huong-sen-dung.webp',
-  'assets/img/tranh-dong/huong-di-ngang.json',
-  'assets/img/tranh-dong/huong-di-ngang.webp',
+  'assets/img/tranh-dong/huong-sen-dung-v2.json',
+  'assets/img/tranh-dong/huong-sen-dung-v2.webp',
+  'assets/img/tranh-dong/huong-di-ngang-v2.json',
+  'assets/img/tranh-dong/huong-di-ngang-v2.webp',
   'assets/js/loi-dong-bo.js',
   'assets/js/hat-theo.js',
   'assets/js/atlas.js',
