@@ -472,6 +472,24 @@ Huong». Nên phim này và ảnh bìa cắt từ nó nằm trong phần đồng
 cùng loại với tạo hình nhân vật BizOn và hai mươi bản thu trong
 `assets/audio/bizon/`.
 
+## 4h. Hương cử động — tờ tranh động chép từ BizOn
+
+### `assets/img/tranh-dong/huong-sen-dung.webp`, `huong-di-ngang.webp` (kèm `.json`), `assets/img/huong-ai-sen-v2.webp`, `assets/js/tranh-dong-2d.js`
+
+| | |
+| --- | --- |
+| Nguồn | Kho [`thuyhuongctu/BizOn`](https://github.com/thuyhuongctu/BizOn): `assets/character/tranh-dong/lumina-trangchu-dung`, `lumina-di-ngang`, `assets/character/huong-ao-dai-sen-v2.webp`, `js/tranh-dong-2d.js` — chép nguyên, chỉ đổi tên tệp (07/12/2026) |
+| Phần **hình** | Mỗi tờ là một đoạn 3 giây nền xanh do **Google Gemini Reference to Video** (360p, qua Agensi) vẽ từ ảnh Hương áo dài đất sét đã duyệt; tách nền, cắt khung, ghép tờ bằng `scripts/3d/tach-nen-sprite.py` của kho BizOn |
+| Phần **mã** | `tranh-dong-2d.js` viết cho BizOn; `assets/js/huong-di-dao.js` viết riêng cho trang này |
+
+Dùng ở hai chỗ: Hương cầm sen đứng thở ở trang Âm nhạc (`music.html`, tờ
+`huong-sen-dung`, 24 khung, 8 khung/giây, phát xuôi rồi ngược) và dải «Hương đi
+dạo» ở trang Vườn (`garden.html`, tờ `huong-di-ngang`, 23 khung, 24 khung/giây).
+Ảnh tĩnh `huong-ai-sen-v2.webp` là bản đã chỉnh trong BizOn, khớp với tờ đứng thở;
+ảnh cũ `huong-ai-sen.webp` giữ nguyên. Như mục 4 và 4e, **phần hình không phải
+tác phẩm của tác giả**; tạo hình nhân vật BizOn nằm trong phần đồng sở hữu với
+Phan Anh Tú ở mục 8.
+
 ---
 
 ## 5. Bộ chữ

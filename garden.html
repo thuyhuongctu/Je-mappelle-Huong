@@ -157,6 +157,16 @@ section{padding-block:clamp(26px,4vw,40px);border-top:1px solid var(--line)}
 .claychar .claynote{color:var(--muted);font-size:.86rem;margin:0}
 @media(max-width:640px){.claychar{grid-template-columns:1fr;text-align:center;padding:18px}
   .claychar img{max-width:190px;margin:0 auto}}
+/* Hương đi dạo (07/12/2026): Hương áo dài đi qua đi lại dưới thẻ đất sét; JS ở assets/js/huong-di-dao.js.
+   Không JS hoặc giảm chuyển động: đứng yên giữa dải ở khung đầu của tờ. */
+.hdd-khung{max-width:740px;margin:18px auto 0}
+.hdd{position:relative;height:clamp(120px,24vw,168px);overflow:hidden;border-bottom:2px dashed rgba(140,110,80,.35)}
+.hdd-nv{position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:150/256;transform:translateX(-50%)}
+.hdd-nv::before{content:"";position:absolute;left:24%;right:24%;bottom:2%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,45,20,.28),transparent)}
+.hdd-to{position:absolute;inset:0;background:url(assets/img/tranh-dong/huong-di-ngang.webp) 0 0/800% 300% no-repeat}
+.hdd-khung figcaption{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:.86rem}
+.hdd-nut{font:inherit;font-size:.82rem;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid rgba(140,110,80,.45);background:transparent;color:inherit;cursor:pointer}
+.hdd-nut[data-dung="1"] .khi-chay,.hdd-nut:not([data-dung="1"]) .khi-dung{display:none}
 
 /* workshop scenes */
 .scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
@@ -400,6 +410,13 @@ footer.wrap{position:relative;overflow:hidden}
         <p class="claynote"><span class="lang-vi">Các tư thế bên dưới được dùng trong EnQuiz, M-AIDA, BizOn, ComDraft và trang âm nhạc.</span><span class="lang-en">The poses below are the ones used across EnQuiz, M-AIDA, BizOn, ComDraft and the music page.</span><span class="lang-fr">Les poses ci-dessous sont utilisées dans EnQuiz, M-AIDA, BizOn, ComDraft et la page musique.</span></p>
       </div>
     </div>
+    <figure class="hdd-khung">
+      <div class="hdd" data-to="assets/img/tranh-dong/huong-di-ngang">
+        <span class="hdd-nv"><span class="hdd-to" role="img" aria-label="Clay-modelled Huong AI in a white ao dai walking back and forth"></span></span>
+      </div>
+      <figcaption><span><span class="lang-vi">Hương đi dạo</span><span class="lang-en">Huong out for a stroll</span><span class="lang-fr">Hương en promenade</span></span>
+        <button type="button" class="hdd-nut" hidden><span class="khi-chay"><span class="lang-vi">Tạm dừng</span><span class="lang-en">Pause</span><span class="lang-fr">Pause</span></span><span class="khi-dung"><span class="lang-vi">Đi tiếp</span><span class="lang-en">Keep walking</span><span class="lang-fr">Reprendre</span></span></button></figcaption>
+    </figure>
     <div class="gal">
       <figure><img src="assets/img/greet_hero.webp" alt="Huong AI greeting, 3D render in a white ao dai" loading="lazy"><figcaption><span class="lang-vi">Chào mừng</span><span class="lang-en">Welcome</span><span class="lang-fr">Bienvenue</span></figcaption></figure>
       <figure><img src="assets/img/pose_gioithieu2_fix.webp" alt="Huong AI pointing to introduce a place" loading="lazy"><figcaption><span class="lang-vi">Hướng dẫn công nghệ</span><span class="lang-en">Tech guide</span><span class="lang-fr">Guide tech</span></figcaption></figure>
@@ -968,6 +985,7 @@ addEventListener('DOMContentLoaded', function(){
 </script>
 
 <script src="assets/js/music.js" defer></script>
+<script src="assets/js/huong-di-dao.js" defer></script>
 <script data-goatcounter="https://thuyhuongctu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="assets/js/site-chrome.js" defer></script>
 </body></html>
