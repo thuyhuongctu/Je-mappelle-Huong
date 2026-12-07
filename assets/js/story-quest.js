@@ -4,11 +4,11 @@
   /* Chân dung vuông cắt sát đầu-vai. Ô tròn 39px dùng object-fit:cover, nên
      ảnh toàn thân cao 900px bị cắt đúng khúc giữa - tức tà áo dài, không phải
      khuôn mặt. Tấm này cắt từ ảnh gốc độ phân giải đầy đủ. */
-  const portrait='assets/img/huong-ai-chan-dung.webp';
+  const portrait='assets/img/huong-ai-chan-dung-v2.webp';
   /* Trước đây cả sáu người dùng chung một ảnh, nên Linh, Minh, Mai, An và Tùng
      mở hội thoại ra đều mang khuôn mặt của Hương. */
-  const ANH={huong:portrait, linh:'assets/img/npc-linh.webp', minh:'assets/img/npc-minh.webp',
-             mai:'assets/img/npc-mai.webp', an:'assets/img/npc-an.webp', tung:'assets/img/npc-tung.webp'};
+  const ANH={huong:portrait, linh:'assets/img/npc-linh-v2.webp', minh:'assets/img/npc-minh-v2.webp',
+             mai:'assets/img/npc-mai-v2.webp', an:'assets/img/npc-an-v2.webp', tung:'assets/img/npc-tung-v2.webp'};
   /* Song ngữ: đọc thuộc tính lang của trang ngay lúc vẽ, không nhớ lại, để
      đổi ngôn ngữ giữa chừng là vẽ lại đúng. */
   const NG=()=>document.documentElement.lang==='en'?'en':'vi';

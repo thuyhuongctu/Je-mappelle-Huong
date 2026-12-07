@@ -425,7 +425,7 @@
         '<path d="M20 36.4c4.2-1.2 6-4.4 9.4-4.4-1.2 4.4-4.4 6.4-9.4 6.4z"/></g></svg>' +
         '<span class="sl">La vie en rose</span></div>' +
         '<div class="sf-card">' +
-        '<img src="assets/img/huong-ai-chan-dung.webp" width="360" height="360" loading="lazy" decoding="async" alt="" onerror="this.style.display=\'none\'">' +
+        '<img src="assets/img/huong-ai-chan-dung-v2.webp" width="360" height="360" loading="lazy" decoding="async" alt="" onerror="this.style.display=\'none\'">' +
         '<div>' +
         '<div class="an">' + t('Đỗ Thùy Hương', 'Do Thuy Huong', 'Do Thuy Huong') + '</div>' +
         '<div class="ar">' + t('Giảng viên &amp; Nhà nghiên cứu', 'Lecturer &amp; Researcher', 'Enseignante &amp; Chercheuse') + '</div>' +
