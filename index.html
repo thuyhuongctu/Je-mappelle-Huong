@@ -487,6 +487,9 @@ footer.wrap{position:relative;overflow:hidden}
   .dia-cau:not([hidden]){display:block;position:absolute;top:50%;right:-60px;transform:translateY(-50%);width:300px;aspect-ratio:1/1;z-index:0}
 }
 @media(min-width:1280px){.dia-cau:not([hidden]){right:-150px;width:410px}}
+/* 08/12/2026 (chị: «Trên điện thoại k thấy ảnh động của quả địa cầu»): dưới 1024 px quả cầu nằm giữa, ngay dưới hàng nút */
+@media(max-width:1023px){.dia-cau:not([hidden]),.dia-cau.se-hien{display:block;position:relative;width:min(280px,74vw);aspect-ratio:1/1;margin:14px auto 26px}}
+/* .se-hien: trình nạp bên dưới gắn ngay khi máy đủ điều kiện, để giữ chỗ trước, trang không bị đẩy xuống khi quả cầu hiện */
 .dia-cau-san{position:relative;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 .dia-cau-san.keo{cursor:grabbing}
 .dia-cau-san canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
@@ -672,7 +675,8 @@ footer.wrap{position:relative;overflow:hidden}
       </div>
     </div>
       <!-- 04/12/2026: hướng C «Địa cầu dữ liệu» (assets/js/dia-cau-3d.js): 50 nền kinh tế khung WBES nối về Cần Thơ.
-         Chỉ hiện từ 1024 px, đặt tuyệt đối bên phải nên không đẩy chữ; không WebGL / tiết kiệm dữ liệu thì giữ hidden. -->
+         Từ 1024 px đặt tuyệt đối bên phải nên không đẩy chữ; dưới 1024 px (08/12/2026) nằm giữa, dưới hàng nút.
+         Không WebGL / tiết kiệm dữ liệu / mạng 2G-3G thì giữ hidden. -->
     <figure class="dia-cau" id="dia-cau" hidden>
       <div class="dia-cau-san" id="dia-cau-san" role="img" aria-label="3D globe: the 50 Asia-Pacific economies in the dissertation’s WBES data, linked to Can Tho."></div>
       <figcaption><span class="lang-vi">50 nền kinh tế trong dữ liệu luận án · kéo để xoay</span><span class="lang-en">50 economies in the dissertation data · drag to rotate</span><span class="lang-fr">50 économies des données de thèse · glisser pour tourner</span></figcaption>
@@ -1508,7 +1512,8 @@ footer.wrap{position:relative;overflow:hidden}
 })();
 </script>
 <script>/* 04/12/2026: nạp 3D lười. three.js chỉ tải khi cần (địa cầu: sau khi trang tải xong):
-   đồ thị Giảng dạy (giangday-3d.js) khi khối ấy sắp vào màn hình; địa cầu dữ liệu (dia-cau-3d.js) ở đầu trang khi màn ≥ 1024 px.
+   đồ thị Giảng dạy (giangday-3d.js) khi khối ấy sắp vào màn hình; địa cầu dữ liệu (dia-cau-3d.js) ở đầu trang, mọi cỡ màn
+   (trước 08/12/2026 chỉ từ 1024 px; điện thoại đợi lâu hơn một chút để phim đầu trang tải trước).
    Cảnh bản đồ đất sét ở hero đã bỏ (chị yêu cầu, 04/12/2026).
    Bật «Tiết kiệm dữ liệu» hoặc mạng 2G/3G thì giữ bảng tĩnh. */
 (function(){
@@ -1518,9 +1523,12 @@ footer.wrap{position:relative;overflow:hidden}
   function nap(src){ if(!cho[src]) cho[src]=new Promise(function(ok,loi){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=loi;document.body.appendChild(s);}); return cho[src]; }
   function three(){ return nap('assets/vendor/three-r128.min.js'); }
   /* địa cầu: đợi trang tải xong và trình duyệt rảnh, để three.js (khoảng 600 KB) không giành băng thông với ảnh, phim đầu trang */
-  if(matchMedia('(min-width:1024px)').matches && document.getElementById('dia-cau')){
+  var dc=document.getElementById('dia-cau'), lon=matchMedia('(min-width:1024px)').matches;
+  // điện thoại bật «giảm chuyển động»: quả cầu chỉ là một khung đứng yên, không đáng tải ~600 KB
+  if(dc && (lon || !matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    if(!lon) dc.classList.add('se-hien');
     var napCau=function(){ three().then(function(){return nap('assets/js/dia-cau-3d.js');}).catch(function(){}); };
-    var ranh=function(){ if('requestIdleCallback' in window) requestIdleCallback(napCau,{timeout:2500}); else setTimeout(napCau,600); };
+    var ranh=function(){ setTimeout(function(){ if('requestIdleCallback' in window) requestIdleCallback(napCau,{timeout:2500}); else setTimeout(napCau,600); }, lon?0:800); };
     if(document.readyState==='complete') ranh(); else addEventListener('load',ranh,{once:true});
   }
   var gd=document.getElementById('gd-3d');
