@@ -35,6 +35,13 @@ kéo nhánh ấy tiến lên nhánh chính rồi làm tiếp.
    dòng (ví dụ chỉ nâng số đệm) thì bỏ qua bước này — nó tốn token thật, dành
    cho thay đổi có mã hoặc có logic.
 
+## Chrome DevTools MCP
+
+`.mcp.json` khai máy chủ `chrome-devtools` (github.com/ChromeDevTools/chrome-devtools-mcp, Apache-2.0), ghim
+`chrome-devtools-mcp@1.14.0`, giống kho BizOn: đo tốc độ (trace, Lighthouse), xem console, yêu cầu mạng, chụp màn trên
+Chrome thật. Chạy ngầm (`--headless`), hồ sơ trình duyệt tạm (`--isolated`), không gửi số liệu sử dụng hay URL về Google
+(`--no-usage-statistics`, `--no-performance-crux`). Nâng phiên bản thì chọn bản đã ra ít nhất hai tuần.
+
 ## Xem thử tại chỗ
 
 ```bash
