@@ -62,6 +62,9 @@ background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:
 .links a:hover{border-color:var(--accent);color:var(--clay-ink)}
 .links a.home{background:var(--clay-ink);color:var(--on-clay);border-color:var(--clay-ink)}
 .links a.home:hover{opacity:.9;color:#fff}
+/* 08/12/2026: Hương AI chỉ đường về trang chủ (tranh động, /assets/js/tranh-dong-2d.js). Tờ cử động ~227 KB, chấp nhận vì
+   đã nằm trong bộ nhớ đệm của sw.js (CORE) nên khách cũ không tải lại; máy giảm chuyển động chỉ tải ảnh tĩnh 10 KB. */
+.chi-duong{display:block;height:170px;width:auto;margin:0 auto 6px}
 </style>
 <script>/* Lua chon sang/toi dung chung ca site (khoa huong_theme). Dat trong <head>
    de trang khong nhay mau khi tai. */
@@ -72,6 +75,7 @@ background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:
 </head>
 <body>
 <main class="card">
+  <img class="chi-duong" src="/assets/img/lumina-aodai-gioi-thieu-tinh.webp" width="178" height="384" alt="" decoding="async" data-tranh-dong="/assets/img/tranh-dong/lumina-aodai-gioi-thieu">
   <p class="code">404</p>
   <h1>Không tìm thấy trang này</h1>
   <p>Đường dẫn bạn mở không tồn tại hoặc đã được đổi tên. Mời bạn quay về trang học thuật cá nhân của Đỗ Thùy Hương.</p>
@@ -85,4 +89,5 @@ background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:
 </main>
 <script src="/assets/js/music.js" defer></script>
 <script src="/assets/js/site-chrome.js" defer></script>
+<script src="/assets/js/tranh-dong-2d.js" defer></script>
 </body></html>

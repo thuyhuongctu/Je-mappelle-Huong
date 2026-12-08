@@ -180,6 +180,11 @@ section{padding-block:clamp(26px,4vw,40px);border-top:1px solid var(--line)}
 .gal figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--press),var(--lift)}
 .gal img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:11px;display:block}
 .gal figcaption{font-size:.74rem;color:var(--muted);text-align:center;padding:7px 2px 2px}
+/* 08/12/2026: Hương AI cử động (tờ tranh động Lumina chép từ BizOn, assets/js/tranh-dong-2d.js). Ảnh tĩnh là khung đầu của tờ nên khung phát khớp đúng chỗ. */
+.gal-dong{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px 0 0}
+.gal-dong figure{margin:0;flex:0 0 auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 14px 4px;box-shadow:var(--press),var(--lift)}
+.gal-dong img{display:block;height:clamp(150px,40vw,210px);width:auto;margin:0 auto}
+.gal-dong figcaption{font-size:.74rem;color:var(--muted);text-align:center;padding:7px 2px 2px}
 
 /* world data */
 .globe-wrap{display:flex;flex-direction:column;align-items:center;margin:6px 0 22px}
@@ -428,6 +433,11 @@ footer.wrap{position:relative;overflow:hidden}
       <figure><img src="assets/img/huong-ao-dai-sen.webp" alt="Huong AI in a white ao dai holding a pink lotus" loading="lazy"><figcaption><span class="lang-vi">Sen trên tay</span><span class="lang-en">Lotus in hand</span><span class="lang-fr">Lotus à la main</span></figcaption></figure>
       <figure><img src="assets/img/huong-nghe-nhac-ngoi.webp" alt="Huong AI seated on a bench listening to music through headphones" loading="lazy"><figcaption><span class="lang-vi">Nghe nhạc</span><span class="lang-en">Listening</span><span class="lang-fr">À l’écoute</span></figcaption></figure>
       <figure><img src="assets/img/comdraft-character.webp" alt="Huong AI in a cream ao dai embroidered with a gold sunrise, drafting on a tablet" loading="lazy"><figcaption><span class="lang-vi">Soạn thảo</span><span class="lang-en">Drafting</span><span class="lang-fr">Rédaction</span></figcaption></figure>
+    </div>
+    <div class="gal-dong">
+      <figure><img src="assets/img/lumina-aodai-gioi-thieu-tinh.webp" width="178" height="384" alt="Huong AI in a cream ao dai gesturing to introduce" loading="lazy" decoding="async" data-tranh-dong="assets/img/tranh-dong/lumina-aodai-gioi-thieu"><figcaption><span class="lang-vi">Mời vào</span><span class="lang-en">Come in</span><span class="lang-fr">Bienvenue</span></figcaption></figure>
+      <figure><img src="assets/img/lumina-aodai-ngon-cai-tinh.webp" width="134" height="384" alt="Huong AI giving a thumbs-up" loading="lazy" decoding="async" data-tranh-dong="assets/img/tranh-dong/lumina-aodai-ngon-cai"><figcaption><span class="lang-vi">Làm tốt lắm</span><span class="lang-en">Well done</span><span class="lang-fr">Bravo</span></figcaption></figure>
+      <figure><img src="assets/img/lumina-aodai-reo-mung-v2-tinh.webp" width="177" height="384" alt="Huong AI cheering with both arms raised" loading="lazy" decoding="async" data-tranh-dong="assets/img/tranh-dong/lumina-aodai-reo-mung-v2"><figcaption><span class="lang-vi">Reo mừng</span><span class="lang-en">Cheering</span><span class="lang-fr">Hourra</span></figcaption></figure>
     </div>
   </section>
 
@@ -986,6 +996,7 @@ addEventListener('DOMContentLoaded', function(){
 
 <script src="assets/js/music.js" defer></script>
 <script src="assets/js/huong-di-dao.js" defer></script>
+<script src="assets/js/tranh-dong-2d.js" defer></script>
 <script data-goatcounter="https://thuyhuongctu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="assets/js/site-chrome.js" defer></script>
 </body></html>

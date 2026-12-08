@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v320';
+const CACHE = 'jshuong-v321';
 const CORE = [
   './',
   'index.html',
@@ -38,6 +38,16 @@ const CORE = [
   'assets/img/huong-ai-sen-v2.webp',
   'assets/img/tranh-dong/huong-sen-dung-v3.json',
   'assets/img/tranh-dong/huong-sen-dung-v3.webp',
+  // 08/12/2026: Hương AI cử động ở trang Vườn và trang 404 (tờ Lumina chép từ BizOn)
+  'assets/img/lumina-aodai-gioi-thieu-tinh.webp',
+  'assets/img/tranh-dong/lumina-aodai-gioi-thieu.json',
+  'assets/img/tranh-dong/lumina-aodai-gioi-thieu.webp',
+  'assets/img/lumina-aodai-ngon-cai-tinh.webp',
+  'assets/img/tranh-dong/lumina-aodai-ngon-cai.json',
+  'assets/img/tranh-dong/lumina-aodai-ngon-cai.webp',
+  'assets/img/lumina-aodai-reo-mung-v2-tinh.webp',
+  'assets/img/tranh-dong/lumina-aodai-reo-mung-v2.json',
+  'assets/img/tranh-dong/lumina-aodai-reo-mung-v2.webp',
   'assets/img/tranh-dong/huong-di-ngang-v2.json',
   'assets/img/tranh-dong/huong-di-ngang-v2.webp',
   'assets/js/loi-dong-bo.js',

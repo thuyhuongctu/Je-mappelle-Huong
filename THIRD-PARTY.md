@@ -492,7 +492,16 @@ tươi và độ sáng cho khớp ảnh tĩnh, vì đoạn phim gốc ra màu x�
 tờ này, tờ gốc giữ nguyên.
 Tờ `huong-sen-dung-v3` (07/12/2026) cắt lại từ chính các khung đã tách nền ở độ phân
 giải gốc, cao 768 điểm ảnh mỗi khung thay vì 384, làm trơn viền và khử viền ám xanh (công
-cụ `scripts/3d/lam-muot-vien-sprite.py` của kho BizOn), rồi chỉnh tông như bản -v2. Như mục 4 và 4e, **phần hình không phải
+cụ `scripts/3d/lam-muot-vien-sprite.py` của kho BizOn), rồi chỉnh tông như bản -v2.
+Ngày 08/12/2026 chép thêm nguyên ba tờ Lumina áo dài của BizOn
+(`assets/character/tranh-dong/lumina-aodai-gioi-thieu`, `lumina-aodai-ngon-cai`,
+`lumina-aodai-reo-mung-v2`) vào `assets/img/tranh-dong/`. Theo `assets/models/SOURCES.md` của BizOn:
+dáng giới thiệu cử động từ ảnh tĩnh `lumina-ao-dai-present-cut`; dáng giơ ngón cái và reo mừng
+có ảnh tĩnh vẽ lại bằng **Alibaba Qwen Image 3.0 Pro** (qua Agensi) từ Lumina đất sét và dáng cũ;
+cả ba cử động bằng **Google Gemini Reference to Video** 360p (qua Agensi), tách nền và ghép tờ
+bằng `scripts/3d/tach-nen-sprite.py`. Kèm ảnh
+tĩnh `assets/img/<tên>-tinh.webp` là khung đầu của mỗi tờ: hàng «Hương AI cử động» ở trang
+Vườn (`garden.html`) và Hương chỉ đường ở trang `404.html`. Như mục 4 và 4e, **phần hình không phải
 tác phẩm của tác giả**; tạo hình nhân vật BizOn nằm trong phần đồng sở hữu với
 Phan Anh Tú ở mục 8.
 
