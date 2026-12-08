@@ -20,8 +20,10 @@
         cau hoi co mot so rieng, vi du entry.1234567890. Gan dung so ay
         cho dung o ben duoi.
 
-   Khi MA con rong, o viet tu an di va trang bay loi nhan qua thu - nen
-   trang van dung duoc ngay ca truoc khi bieu mau san sang.
+   Khi MA con rong (08/12/2026, chi chon "Tam an"): ca khung "Viet doi
+   dong" an san trong HTML, dau trang chi hien cau noi ve tuong kem dia chi
+   thu (#moi-doc). Dien du BIEU_MAU thi JS mo khung viet ra va doi cau dau
+   trang ve loi moi viet (#moi-viet).
    ===================================================================== */
 (function () {
   'use strict';
@@ -132,7 +134,6 @@
   /* === 2. O VIET ======================================================= */
 
   var mau   = document.getElementById('mau');
-  var chua  = document.getElementById('chua-noi');
   var bao   = document.getElementById('bao');
   var nut   = document.getElementById('nut-gui');
 
@@ -193,13 +194,14 @@
     });
   }
 
-  if (mau && chua) {
-    if (san()) {
-      mau.hidden = false;
-      mau.addEventListener('submit', gui);
-    } else {
-      chua.hidden = false;
-    }
+  // Mặc định (HTML) khung viết ẩn sẵn, đầu trang hiện câu về tường kèm địa chỉ thư; bỏ ẩn tại đây khi đã có biểu mẫu
+  // nên trang không loé khung viết rồi mới tắt. Chưa có biểu mẫu thì để nguyên.
+  if (mau && san()) {
+    var khung = mau.closest('section'), moiViet = document.getElementById('moi-viet'), moiDoc = document.getElementById('moi-doc');
+    if (khung) khung.hidden = false;
+    if (moiViet && moiDoc) { moiViet.hidden = false; moiDoc.hidden = true; }
+    mau.hidden = false;
+    mau.addEventListener('submit', gui);
   }
 
   /* === 3. Doi ngon ngu thi ve lai phan do JavaScript sinh ra ============ */
