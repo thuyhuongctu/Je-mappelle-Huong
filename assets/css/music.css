@@ -70,9 +70,12 @@
 .hm-volume input { flex: 1; accent-color: var(--accent,#c45c3a); }
 .hm-volume span:last-child { font-family: var(--sans,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif); font-size: .66rem; color: var(--muted,#6f6459); min-width: 28px; text-align: right; }
 @media (max-width: 560px) {
-  #hm-widget{ right: auto; left: 50%; transform: translateX(-50%); bottom: 0.8rem; z-index:9000 !important; }
+  /* 08/12/2026: nút nằm giữa đáy màn hình đè lên giữa dòng chữ khi đọc; dời về góc phải (trang viên 3D có luật riêng bên dưới). */
+  #hm-widget{ right: calc(0.8rem + env(safe-area-inset-right,0px)); left: auto; transform: none; bottom: calc(0.8rem + env(safe-area-inset-bottom,0px)); z-index:9000 !important; }
   #hm-nut { width: 46px; height: 46px; font-size: 1.15rem; }
-  #hm-panel{ bottom: 54px; right: auto; left: 50%; transform: translateX(-50%); width: min(300px, calc(100vw - 1.2rem)); z-index:9000 !important; }
+  #hm-panel{ bottom: 54px; right: 0; left: auto; transform: none; width: min(300px, calc(100vw - 1.6rem)); z-index:9000 !important; }
+  body.cham #hm-panel, #nut-ref ~ #hm-widget #hm-panel{ right: auto; left: 50%; transform: translateX(-50%); }
+  #nut-ref ~ #hm-widget{ bottom: 0.8rem; left: 50%; transform: translateX(-50%); right: auto; }   /* trang viên 3D giữ chỗ cũ */
   .hm-bar span { width: 3.5px; }
 }
 #hm-panel{ max-height: 62vh; overflow-y: auto;  z-index:1010 !important; }

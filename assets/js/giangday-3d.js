@@ -95,11 +95,14 @@
     nut.forEach(function (o) {
       if (o.loai === 'hp') o.el.textContent = tenHien(o.ma) + (o.k === chon ? ' · ' + tenHien(o.nguon) : '');
       else o.el.textContent = o.nguon.getAttribute('data-loai') === 'doi' ? 'DOI' : tenHien(o.nguon);
+      o.w = o.el.offsetWidth; o.h = o.el.offsetHeight;   // cỡ nhãn cho bước tránh chồng chữ trong ve()
     });
   }
   // làm sáng một học phần (−1: bỏ chọn)
   var chon = -1;
   veNhan();
+  // phông chữ nạp xong thì nhãn rộng ra: đo lại cỡ cho bước tránh chồng chữ
+  try { document.fonts.ready.then(function () { veNhan(); yeuCau(); }); } catch (e) {}
   function sang(i) {
     chon = i;
     nut.forEach(function (o) {
@@ -152,11 +155,29 @@
     var w = san.clientWidth, h = san.clientHeight;
     nut.forEach(function (o) {
       o.m.getWorldPosition(v); v.project(cam);
-      o.el.style.left = ((v.x + 1) / 2 * w) + 'px';
-      o.el.style.top = ((1 - v.y) / 2 * h) + 'px';
+      o.x = (v.x + 1) / 2 * w; o.y = (1 - v.y) / 2 * h; o.z = v.z;
+      o.el.style.left = o.x + 'px';
+      o.el.style.top = o.y + 'px';
       o.el.style.zIndex = String(Math.round((1 - v.z) * 1000));
     });
+    tranhChong();
     if (hien && !document.hidden && !giamDong) raf = requestAnimationFrame(ve);
+  }
+  /* 08/12/2026: trên điện thoại (và cả máy tính, khi quay tới góc dày nút) nhãn chồng lên nhau thành một đám chữ
+     không đọc được. Mỗi khung: xếp nhãn theo thứ tự ưu tiên (nút không bị làm mờ trước; trong cùng nhóm thì nút gần
+     máy quay hơn trước, để nhãn phía sau không che mất nhãn phía trước), nhãn nào đè lên nhãn đã đặt thì ẩn đi.
+     Học phần đang chọn đặt sau các học liệu của nó: nhãn ấy dài (mã + tên) mà tên đã sáng trong bảng, còn học liệu
+     liên quan mới là thứ người xem cần đọc. Quả cầu vẫn còn, quay tiếp là nhãn hiện lại. */
+  function uuTien(o) { return o.el.classList.contains('mo') ? 0 : (chon >= 0 && o === hp[chon] ? 1 : 2); }
+  function tranhChong() {
+    var dat = [], thu = nut.slice().sort(function (a, b) { return uuTien(b) - uuTien(a) || a.z - b.z; });
+    thu.forEach(function (o) {
+      if (!o.w) { o.w = o.el.offsetWidth; o.h = o.el.offsetHeight; }
+      var x0 = o.x - o.w / 2 - 2, x1 = o.x + o.w / 2 + 2, y0 = o.y - 1.5 * o.h - 2, y1 = o.y - 0.5 * o.h + 2;
+      var de = dat.some(function (d) { return x0 < d[2] && x1 > d[0] && y0 < d[3] && y1 > d[1]; });
+      o.el.classList.toggle('an', de);
+      if (!de) dat.push([x0, y0, x1, y1]);
+    });
   }
   function yeuCau() { if (!raf) raf = requestAnimationFrame(ve); }
   if ('IntersectionObserver' in window) {
