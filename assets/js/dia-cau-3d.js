@@ -120,18 +120,31 @@
     if (!h || h.object === loi) { nhan.classList.remove('hien'); return; }
     var o = cham.filter(function (x) { return x.m === h.object; })[0], n = NUOC[o.k];
     var l = ng(); nhan.textContent = (l === 'vi' ? n[1] : l === 'fr' ? (FR[n[0]] || n[0]) : n[0]) + (o.k === IVN ? ' · Cần Thơ' : '');
-    nhan.style.left = (e.clientX - r.left) + 'px'; nhan.style.top = (e.clientY - r.top) + 'px';
+    // giữ nhãn trong khung quả cầu (tên dài ở mép phải/trái không đẩy trang tràn ngang trên điện thoại)
+    var nw = nhan.offsetWidth / 2, x = Math.max(nw, Math.min(r.width - nw, e.clientX - r.left));
+    nhan.style.left = x + 'px'; nhan.style.top = (e.clientY - r.top) + 'px';
     nhan.classList.add('hien');
   }
-  R.domElement.addEventListener('pointerdown', function (e) { keo = [e.clientX, e.clientY, ry, rx]; R.domElement.setPointerCapture(e.pointerId); san.classList.add('keo'); });
+  var anNhan = 0;
+  R.domElement.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') nhan.classList.remove('hien'); keo = [e.clientX, e.clientY, ry, rx]; R.domElement.setPointerCapture(e.pointerId); san.classList.add('keo'); });
   R.domElement.addEventListener('pointermove', function (e) {
     if (keo) { ry = keo[2] + (e.clientX - keo[0]) * 0.008; rx = Math.max(-1, Math.min(1, keo[3] + (e.clientY - keo[1]) * 0.006)); yeuCau(); }
     else if (e.pointerType === 'mouse') soi(e);
   });
   function tha() { keo = null; san.classList.remove('keo'); }
-  R.domElement.addEventListener('pointerup', tha);
+  // màn cảm ứng không có rê chuột: chạm một chấm (không kéo) thì hiện tên nước (08/12/2026)
+  R.domElement.addEventListener('pointerup', function (e) {
+    var cham1 = keo && Math.abs(e.clientX - keo[0]) < 8 && Math.abs(e.clientY - keo[1]) < 8;
+    tha();
+    if (cham1 && e.pointerType !== 'mouse') {
+      soi(e);
+      // quả cầu vẫn quay nên chấm chạy khỏi nhãn: ẩn nhãn sau một lúc
+      clearTimeout(anNhan); anNhan = setTimeout(function () { nhan.classList.remove('hien'); }, 2500);
+    }
+  });
   R.domElement.addEventListener('pointercancel', tha);
-  R.domElement.addEventListener('pointerleave', function () { nhan.classList.remove('hien'); });
+  // cảm ứng: trình duyệt bắn pointerleave ngay sau pointerup, nên chỉ ẩn nhãn khi rời chuột
+  R.domElement.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') nhan.classList.remove('hien'); });
 
   function co() {
     var w = san.clientWidth, h = san.clientHeight; if (!w || !h) return;
