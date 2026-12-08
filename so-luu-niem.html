@@ -163,17 +163,25 @@ header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:
 <a class="skip-link" href="#main">Skip to content</a>
 <a class="skip" href="#main"><span class="lang-vi">Nhảy đến sổ lưu niệm</span><span class="lang-en">Skip to the guest book</span><span class="lang-fr">Aller au livre d'or</span></a>
 <a class="brandmini" href="./" aria-label="Je m'appelle Hương · Lecturer &amp; Researcher" title="Je m'appelle Hương · Lecturer &amp; Researcher"><img loading="lazy" src="assets/img/lr-je-mappelle-huong-480.webp" alt="Logo LR - Je m'appelle Hương, Lecturer &amp; Researcher" fetchpriority="high"></a>
-<div class="topctl"><span class="langtog"><button type="button" data-lang="vi" class="active">🇻🇳 VI</button><button type="button" data-lang="en">🇬🇧 EN</button><button type="button" data-lang="fr">🇫🇷 FR</button></span><button class="toggle" id="tg"><span class="lang-vi">◐ Sáng / Tối</span><span class="lang-en">◐ Light / Dark</span><span class="lang-fr">◐ Clair / Sombre</span></button></div>
+<div class="topctl"><span class="langtog"><button type="button" data-lang="vi" class="active">🇻🇳 VI</button><button type="button" data-lang="en">🇬🇧 EN</button><button type="button" data-lang="fr">🇫🇷 FR</button></span><button type="button" class="toggle" id="tg"><span class="lang-vi">◐ Sáng / Tối</span><span class="lang-en">◐ Light / Dark</span><span class="lang-fr">◐ Clair / Sombre</span></button></div>
 
 <div class="wrap">
 
 <header class="page">
   <div class="page-kicker"><span class="lang-vi">Khách đến chơi nhà</span><span class="lang-en">Visitors</span><span class="lang-fr">Les visiteurs</span></div>
   <h1><span class="lang-vi">Sổ lưu niệm</span><span class="lang-en">Guest book</span><span class="lang-fr">Livre d'or</span></h1>
-  <p class="sub">
+  <p class="sub" id="moi-viet" hidden>
     <span class="lang-vi">Ai ghé qua đây, nếu muốn để lại đôi dòng thì xin viết vào cuối trang. Lời nhắn về thẳng hộp thư của Hương; Hương đọc rồi mới chép lên tường, nên có thể vài hôm mới thấy.</span>
     <span class="lang-en">If you have passed by and would like to leave a few words, please write them at the bottom of this page. Messages go straight to Hương's inbox; she reads them before copying any onto the wall, so a few days may pass before one appears.</span>
     <span class="lang-fr">Si vous passez par ici et souhaitez laisser quelques mots, écrivez-les en bas de page. Les messages arrivent directement dans la boîte de Hương ; elle les lit avant d'en recopier sur le mur, quelques jours peuvent donc s'écouler.</span>
+  </p>
+  <!-- 08/12/2026: ô viết chưa nối biểu mẫu thì tạm ẩn (chị chọn). Mặc định hiện câu này, ẩn #moi-viet và khung viết;
+       assets/js/so-luu-niem.js đổi lại khi BIEU_MAU đã điền. -->
+  <p class="sub" id="moi-doc">
+    <span class="lang-vi">Tường dưới đây giữ những lời khách ghé thăm đã để lại cho Hương. Muốn nhắn đôi dòng, xin gửi thư về </span>
+    <span class="lang-en">The wall below keeps the words visitors have left for Hương. To send a few words, please write to </span>
+    <span class="lang-fr">Le mur ci-dessous garde les mots que les visiteurs ont laissés pour Hương. Pour envoyer quelques mots, écrivez à </span>
+    <a href="mailto:thuyhuongctu@gmail.com?subject=S%E1%BB%95%20l%C6%B0u%20ni%E1%BB%87m">thuyhuongctu@gmail.com</a>.
   </p>
 </header>
 
@@ -193,20 +201,13 @@ header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:
   <p class="dem" id="dem"></p>
   <ul id="tuong" aria-live="polite"></ul>
 
-  <section class="viet" aria-labelledby="tieu-de-viet">
+  <section class="viet" aria-labelledby="tieu-de-viet" hidden>
     <h2 id="tieu-de-viet"><span class="lang-vi">Viết đôi dòng</span><span class="lang-en">Leave a few words</span><span class="lang-fr">Laisser quelques mots</span></h2>
     <p class="huong-dan">
       <span class="lang-vi">Không cần tài khoản gì cả. Lời nhắn đi thẳng về hộp thư của Hương.</span>
       <span class="lang-en">No account of any kind is needed. Your message goes straight to Hương's inbox.</span>
       <span class="lang-fr">Aucun compte n'est nécessaire. Votre message arrive directement dans la boîte de Hương.</span>
     </p>
-
-    <div id="chua-noi" class="chua" hidden>
-      <span class="lang-vi">Ô viết còn đang chờ nối vào biểu mẫu. Trong lúc chờ, xin gửi lời nhắn qua thư: </span>
-      <span class="lang-en">The writing box is still waiting to be connected to its form. In the meantime, please send a message by email: </span>
-      <span class="lang-fr">La zone d'écriture attend encore d'être reliée à son formulaire. En attendant, envoyez un message par courriel : </span>
-      <a href="mailto:thuyhuongctu@gmail.com?subject=S%E1%BB%95%20l%C6%B0u%20ni%E1%BB%87m">thuyhuongctu@gmail.com</a>
-    </div>
 
     <form id="mau" hidden novalidate>
       <div class="hang">
@@ -238,15 +239,6 @@ header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:
       <button class="gui" type="submit" id="nut-gui"><span class="lang-vi">Gửi</span><span class="lang-en">Send</span><span class="lang-fr">Envoyer</span></button>
       <p class="bao" id="bao" role="status" aria-live="polite"></p>
     </form>
-
-    <noscript>
-      <div class="chua">
-        <span class="lang-vi">Ô viết cần JavaScript. Nếu bạn tắt JavaScript, xin gửi thư về </span>
-        <span class="lang-en">The writing box needs JavaScript. If you have it switched off, please write to </span>
-        <span class="lang-fr">La zone d'écriture a besoin de JavaScript. S'il est désactivé, écrivez à </span>
-        <a href="mailto:thuyhuongctu@gmail.com?subject=S%E1%BB%95%20l%C6%B0u%20ni%E1%BB%87m">thuyhuongctu@gmail.com</a>
-      </div>
-    </noscript>
 
     <p class="rieng">
       <span class="lang-vi">Về chuyện riêng tư: lời nhắn đi qua một biểu mẫu Google và về hộp thư của Hương, không qua máy chủ nào khác. Thư điện tử không bao giờ hiện trên trang. Muốn xoá lời đã đăng thì nhắn một câu, Hương gỡ xuống.</span>
