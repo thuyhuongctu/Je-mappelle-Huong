@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v325';
+const CACHE = 'jshuong-v326';
 const CORE = [
   './',
   'index.html',
@@ -86,6 +86,7 @@ const CORE = [
   'assets/img/bizon-intro-en-poster.webp',
   'assets/img/trang-web-intro-poster.webp',
   'assets/img/enquiz-intro-poster.webp',
+  'assets/img/chansonia-app-poster.webp',
   'assets/img/wct-trailer-poster.webp',
   'assets/img/comdraft-character.webp',
   'assets/img/comdraft-app.webp',
