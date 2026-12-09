@@ -542,6 +542,15 @@ Khai báo `@font-face` nằm ở `assets/css/fonts.css`.
 
 ---
 
+### Cormorant Garamond (chỉ trong ảnh logo)
+
+| | |
+| --- | --- |
+| Tác giả | Christian Thalmann (Catharsis Fonts) — Copyright 2015 The Cormorant Project Authors |
+| Nguồn | Google Fonts (`ofl/cormorantgaramond`) |
+| Trong kho | Không chép tệp phông. Chữ «Je m'appelle Hương» trong `assets/img/logo-huong-chu.webp` được vẽ sẵn thành ảnh bằng phông này (09/12/2026); dòng «Lecturer & Researcher» dùng Be Vietnam Pro |
+| Giấy phép | SIL Open Font License 1.1 — cho phép dùng phông để tạo ảnh, logo |
+
 ## 6. Dịch vụ ngoài
 
 ### GoatCounter

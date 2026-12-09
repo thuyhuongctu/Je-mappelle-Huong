@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/img/lr-seal-round.webp" alt="" width="104" height="104">
+<img src="assets/img/logo-huong-512.webp" alt="" width="104" height="104">
 
 <h1>Je m'appelle Hương</h1>
 

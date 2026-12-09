@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v322';
+const CACHE = 'jshuong-v323';
 const CORE = [
   './',
   'index.html',
@@ -99,9 +99,9 @@ const CORE = [
   'assets/img/vn-outline.svg',
   'assets/img/huong_clay_full.webp',
   'assets/img/huong-ai-chan-dung-v2.webp',
-  'assets/img/lr-je-mappelle-huong-480.webp',
-  'assets/img/lr-seal-round.webp',
-  'assets/img/lr-seal-round-144.webp',
+  'assets/img/logo-huong-chu.webp',
+  'assets/img/logo-huong-512.webp',
+  'assets/img/logo-huong-144.webp',
   'assets/img/garden_hub.webp',
   'assets/img/greet_hero-v2.webp',
   'assets/img/huong-ai-chan-dung-v2.webp',
@@ -139,12 +139,12 @@ const CORE = [
   'assets/img/khu-loi-ke-den-long.webp',
   'assets/img/khu-gioi-thieu-chong-tra.webp',
   'assets/img/khu-tuong-lai-xe-dap.webp',
-  'favicon.ico',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'icons/icon-maskable-192.png',
-  'icons/icon-maskable-512.png',
-  'icons/apple-touch-icon.png',
+  'favicon-v2.ico',
+  'icons/icon-192-v2.png',
+  'icons/icon-512-v2.png',
+  'icons/icon-maskable-192-v2.png',
+  'icons/icon-maskable-512-v2.png',
+  'icons/apple-touch-icon-v2.png',
   'icons/shortcut-trangvien.png',
   'icons/shortcut-vanphong.png',
   'icons/shortcut-garden.png',
