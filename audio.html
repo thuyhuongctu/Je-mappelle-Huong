@@ -52,6 +52,9 @@ a{color:var(--clay-ink);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:760px;margin:0 auto;padding:72px 20px 40px}
 .brand{display:block;text-align:center;margin-bottom:26px}
 .brand img{height:46px;width:auto;object-fit:contain}
+/* Logo LR vẽ trên nền trắng: ở giao diện tối đặt trên thẻ màu kem để viền chữ không lộ quầng trắng. */
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand img{background:#fbf3ea;border-radius:12px;padding:3px 10px}}
+:root[data-theme=dark] .brand img{background:#fbf3ea;border-radius:12px;padding:3px 10px}
 h1{font-family:var(--serif);font-weight:800;font-size:1.7rem;margin:0 0 4px;text-align:center}
 .sub{color:var(--muted);font-size:.9rem;text-align:center;margin:0 0 26px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin:0 0 16px;box-shadow:0 8px 18px rgba(140,90,70,.07)}

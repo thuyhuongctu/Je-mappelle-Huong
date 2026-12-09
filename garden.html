@@ -179,6 +179,7 @@ section{padding-block:clamp(26px,4vw,40px);border-top:1px solid var(--line)}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .gal figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--press),var(--lift)}
 .gal img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:11px;display:block}
+.gal img.vua{object-fit:contain;object-position:center bottom}
 .gal figcaption{font-size:.74rem;color:var(--muted);text-align:center;padding:7px 2px 2px}
 /* 08/12/2026: Hương AI cử động (tờ tranh động Lumina chép từ BizOn, assets/js/tranh-dong-2d.js). Ảnh tĩnh là khung đầu của tờ nên khung phát khớp đúng chỗ. */
 .gal-dong{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px 0 0}
@@ -423,13 +424,13 @@ footer.wrap{position:relative;overflow:hidden}
         <button type="button" class="hdd-nut" hidden><span class="khi-chay"><span class="lang-vi">Tạm dừng</span><span class="lang-en">Pause</span><span class="lang-fr">Pause</span></span><span class="khi-dung"><span class="lang-vi">Đi tiếp</span><span class="lang-en">Keep walking</span><span class="lang-fr">Reprendre</span></span></button></figcaption>
     </figure>
     <div class="gal">
-      <figure><img src="assets/img/greet_hero.webp" alt="Huong AI greeting, 3D render in a white ao dai" loading="lazy"><figcaption><span class="lang-vi">Chào mừng</span><span class="lang-en">Welcome</span><span class="lang-fr">Bienvenue</span></figcaption></figure>
-      <figure><img src="assets/img/pose_gioithieu2_fix.webp" alt="Huong AI pointing to introduce a place" loading="lazy"><figcaption><span class="lang-vi">Hướng dẫn công nghệ</span><span class="lang-en">Tech guide</span><span class="lang-fr">Guide tech</span></figcaption></figure>
-      <figure><img src="assets/img/pose_gioithieu_fix.webp" alt="Huong AI gesturing while presenting" loading="lazy"><figcaption><span class="lang-vi">Thuyết trình</span><span class="lang-en">Presenting</span><span class="lang-fr">Présentation</span></figcaption></figure>
-      <figure><img src="assets/img/pose_reo_fix.webp" alt="Huong AI raising both arms enthusiastically" loading="lazy"><figcaption><span class="lang-vi">Giảng dạy</span><span class="lang-en">Teaching</span><span class="lang-fr">Enseignement</span></figcaption></figure>
+      <figure><img class="vua" src="assets/img/greet_hero-v2.webp" alt="Huong AI greeting, 3D render in a white ao dai" loading="lazy"><figcaption><span class="lang-vi">Chào mừng</span><span class="lang-en">Welcome</span><span class="lang-fr">Bienvenue</span></figcaption></figure>
+      <figure><img src="assets/img/pose_gioithieu2_fix-v2.webp" alt="Huong AI pointing to introduce a place" loading="lazy"><figcaption><span class="lang-vi">Hướng dẫn công nghệ</span><span class="lang-en">Tech guide</span><span class="lang-fr">Guide tech</span></figcaption></figure>
+      <figure><img src="assets/img/pose_gioithieu_fix-v2.webp" alt="Huong AI gesturing while presenting" loading="lazy"><figcaption><span class="lang-vi">Thuyết trình</span><span class="lang-en">Presenting</span><span class="lang-fr">Présentation</span></figcaption></figure>
+      <figure><img src="assets/img/pose_reo_fix-v2.webp" alt="Huong AI raising both arms enthusiastically" loading="lazy"><figcaption><span class="lang-vi">Giảng dạy</span><span class="lang-en">Teaching</span><span class="lang-fr">Enseignement</span></figcaption></figure>
       <figure><img src="assets/img/huong_silver_tablet-480.webp" alt="Huong AI holding a holographic tablet" loading="lazy"><figcaption><span class="lang-vi">Phân tích dữ liệu</span><span class="lang-en">Data analysis</span><span class="lang-fr">Analyse</span></figcaption></figure>
       <figure><img src="assets/img/huong_silver_room-480.webp" alt="Huong AI presenting at the command room" loading="lazy"><figcaption><span class="lang-vi">Phòng chỉ huy</span><span class="lang-en">Command room</span><span class="lang-fr">Salle de commande</span></figcaption></figure>
-      <figure><img src="assets/img/pose_teo2_fix.webp" alt="Huong AI standing calmly in quiet reflection" loading="lazy"><figcaption><span class="lang-vi">Suy ngẫm</span><span class="lang-en">Reflection</span><span class="lang-fr">Réflexion</span></figcaption></figure>
+      <figure><img src="assets/img/pose_teo2_fix-v2.webp" alt="Huong AI standing calmly in quiet reflection" loading="lazy"><figcaption><span class="lang-vi">Suy ngẫm</span><span class="lang-en">Reflection</span><span class="lang-fr">Réflexion</span></figcaption></figure>
       <figure><img src="assets/img/huong-ao-dai-sen.webp" alt="Huong AI in a white ao dai holding a pink lotus" loading="lazy"><figcaption><span class="lang-vi">Sen trên tay</span><span class="lang-en">Lotus in hand</span><span class="lang-fr">Lotus à la main</span></figcaption></figure>
       <figure><img src="assets/img/huong-nghe-nhac-ngoi.webp" alt="Huong AI seated on a bench listening to music through headphones" loading="lazy"><figcaption><span class="lang-vi">Nghe nhạc</span><span class="lang-en">Listening</span><span class="lang-fr">À l’écoute</span></figcaption></figure>
       <figure><img src="assets/img/comdraft-character.webp" alt="Huong AI in a cream ao dai embroidered with a gold sunrise, drafting on a tablet" loading="lazy"><figcaption><span class="lang-vi">Soạn thảo</span><span class="lang-en">Drafting</span><span class="lang-fr">Rédaction</span></figcaption></figure>
@@ -513,7 +514,7 @@ footer.wrap{position:relative;overflow:hidden}
 
 <button id="tourbtn" type="button" hidden>🚲 <span class="lang-vi">Dạo cùng Hương</span><span class="lang-en">Take the tour</span><span class="lang-fr">Faire le tour</span></button>
 <div id="hg" hidden>
-  <img id="hg-img" src="assets/img/huong_chi.webp" alt="">
+  <img id="hg-img" src="assets/img/huong_chi-v2.webp" alt="">
   <div id="hg-bien"><button type="button" id="hg-next" title="Đi tiếp"><span id="hg-ten"></span><small id="hg-phu"></small></button><button type="button" id="hg-loi" title="Nghe lời dẫn">🔊</button><button type="button" id="hg-tat" aria-label="Đóng tour">✕</button></div>
 </div>
 
@@ -577,7 +578,7 @@ addEventListener('DOMContentLoaded', function(){
   var co=null;
   if(bd && typeof Huong3D!=='undefined'){
     co=Huong3D.gan({khung:bd,cao:.285,duong:.93,batDau:.5,zIndex:2,
-      anh:{xedap:'assets/img/huong_xedap_full.webp',chi:'assets/img/huong_chi.webp'}});
+      anh:{xedap:'assets/img/huong_xedap_full-v2.webp',chi:'assets/img/huong_chi-v2.webp'}});
   }
   var busy=false;
   function mo(den){
@@ -600,7 +601,7 @@ addEventListener('DOMContentLoaded', function(){
 (function(){
   var hg=document.getElementById('hg'), btn=document.getElementById('tourbtn');
   var anh=document.getElementById('hg-img'), ten=document.getElementById('hg-ten'), phu=document.getElementById('hg-phu');
-  var XE='assets/img/huong_xedap_full.webp', CHI='assets/img/huong_chi.webp';
+  var XE='assets/img/huong_xedap_full-v2.webp', CHI='assets/img/huong_chi-v2.webp';
   var KHU=[
     ['estate',{vi:'🏡 Trang viên',en:'🏡 The estate',fr:'🏡 Le domaine'},{vi:'Đi tiếp →',en:'Ride on →',fr:'Pédalez →'},
       {vi:'Đây là những nơi bạn có thể ghé trong vườn: trang viên đất sét 3D, trò chơi lịch sử, nhật ký sáng tạo và blog.',
