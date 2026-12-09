@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v321';
+const CACHE = 'jshuong-v322';
 const CORE = [
   './',
   'index.html',
@@ -103,7 +103,7 @@ const CORE = [
   'assets/img/lr-seal-round.webp',
   'assets/img/lr-seal-round-144.webp',
   'assets/img/garden_hub.webp',
-  'assets/img/greet_hero.webp',
+  'assets/img/greet_hero-v2.webp',
   'assets/img/huong-ai-chan-dung-v2.webp',
   'assets/img/npc-linh-v2.webp',
   'assets/img/npc-minh-v2.webp',
@@ -117,14 +117,14 @@ const CORE = [
   'assets/img/npc-an-dung-v2.webp',
   'assets/img/nhom-nhan-vat.webp',
   'assets/img/cheo-xuong-dong-sen.webp',
-  'assets/img/huong_chi.webp',
-  'assets/img/huong_xedap_full.webp',
+  'assets/img/huong_chi-v2.webp',
+  'assets/img/huong_xedap_full-v2.webp',
   'assets/img/huong_silver_tablet-480.webp',
   'assets/img/huong_silver_room-480.webp',
-  'assets/img/pose_gioithieu_fix.webp',
-  'assets/img/pose_gioithieu2_fix.webp',
-  'assets/img/pose_reo_fix.webp',
-  'assets/img/pose_teo2_fix.webp',
+  'assets/img/pose_gioithieu_fix-v2.webp',
+  'assets/img/pose_gioithieu2_fix-v2.webp',
+  'assets/img/pose_reo_fix-v2.webp',
+  'assets/img/pose_teo2_fix-v2.webp',
   'assets/img/huong-ai-sen-v3.webp',
   'assets/img/huong-ai-chao-v2.webp',
   'assets/img/huong-ai-cuon-thu-v2.webp',
