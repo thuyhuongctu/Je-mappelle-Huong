@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v329';
+const CACHE = 'jshuong-v330';
 const CORE = [
   './',
   'index.html',
@@ -141,11 +141,11 @@ const CORE = [
   'assets/img/khu-gioi-thieu-chong-tra.webp',
   'assets/img/khu-tuong-lai-xe-dap.webp',
   'favicon-v2.ico',
-  'icons/icon-192-v2.png',
-  'icons/icon-512-v2.png',
-  'icons/icon-maskable-192-v2.png',
-  'icons/icon-maskable-512-v2.png',
-  'icons/apple-touch-icon-v2.png',
+  'icons/icon-192-v3.png',
+  'icons/icon-512-v3.png',
+  'icons/icon-maskable-192-v3.png',
+  'icons/icon-maskable-512-v3.png',
+  'icons/apple-touch-icon-v3.png',
   'icons/shortcut-trangvien.png',
   'icons/shortcut-vanphong.png',
   'icons/shortcut-garden.png',
