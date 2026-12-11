@@ -1,0 +1,24 @@
+/* Đầu trang chung cho các trang con (11/12/2026): chữ bên trái, ảnh Hương minh họa bên phải; điện thoại thì ảnh nằm
+   trên tiêu đề. Ảnh lấy từ bộ ảnh Hương AI đã duyệt trong assets/img/, không tạo ảnh mới.
+   Dùng: <header class="page co-anh"><div class="dau-chu">…kicker, h1, .sub…</div><figure class="dau-anh"><img …></figure></header>.
+   Ảnh phụ giữa trang: <section class="khoi co-anh-phu"><figure class="anh-phu"><img …></figure>…</section>. */
+header.page.co-anh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(16px,4vw,40px);
+  text-align:left;margin:24px 0 14px;padding:clamp(20px,3vw,30px) clamp(20px,3.5vw,34px) 0;border-radius:24px;
+  border:1px solid var(--line);overflow:hidden;
+  background:radial-gradient(120% 140% at 100% 100%,var(--accent-soft) 0%,transparent 62%),var(--surface)}
+header.page.co-anh::after{display:none}
+header.page.co-anh .dau-chu{padding-bottom:clamp(20px,3vw,30px);min-width:0}
+header.page.co-anh .sub{margin:12px 0 0;max-width:46ch}
+header.page.co-anh .dau-anh{margin:0;align-self:end;justify-self:center}
+header.page.co-anh .dau-anh img{display:block;height:clamp(180px,24vw,250px);width:auto;max-width:42vw;object-fit:contain;
+  object-position:center bottom;filter:drop-shadow(0 12px 14px rgba(15,46,48,.16))}
+@media(max-width:600px){
+  header.page.co-anh{grid-template-columns:1fr;text-align:center;justify-items:center}
+  header.page.co-anh .dau-anh{order:-1}
+  header.page.co-anh .dau-anh img{height:150px;max-width:70vw}
+  header.page.co-anh .sub{margin-left:auto;margin-right:auto}
+}
+.khoi.co-anh-phu{display:flow-root}
+.anh-phu{float:right;margin:0 0 10px 18px;width:clamp(88px,16vw,140px)}
+.anh-phu img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px rgba(15,46,48,.14))}
+@media(max-width:520px){.anh-phu{width:80px;margin-left:12px}}
