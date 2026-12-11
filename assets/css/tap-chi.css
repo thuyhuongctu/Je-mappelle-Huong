@@ -1,0 +1,91 @@
+/* Kiểu «Tạp chí» cho trang con (11/12/2026): đầu trang chữ có chân lớn, Hương AI đứng cao bên phải, các mục đánh số
+   01, 02… ngăn bằng đường kẻ mảnh thay cho thẻ trắng. Mỗi trang thêm một điểm nhấn lấy từ nội dung của trang.
+   Dùng: <div class="wrap tap-chi"> bao đầu trang (header.page.co-anh của dau-trang.css) và <main>. Chỉ dùng màu
+   trong bang-mau.css nên tự theo bản tối và bảng màu Đất sét. */
+.wrap.tap-chi{max-width:1160px}
+.tap-chi{--tc-rule:color-mix(in oklab,var(--ink) 85%,transparent);--tc-serif:'Lora','Iowan Old Style',Georgia,serif}
+
+/* Đầu trang */
+.tap-chi header.page.co-anh{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(12px,4vw,48px);margin:8px 0 0;
+  padding:0;border:0;border-radius:0;background:none;overflow:visible;border-bottom:2px solid var(--tc-rule)}
+.tap-chi header.page.co-anh .dau-chu{padding-bottom:clamp(28px,4vw,48px)}
+.tap-chi .page-kicker{display:flex;align-items:center;gap:14px;font:700 .78rem/1 var(--sans);letter-spacing:.24em;color:var(--accent)}
+.tap-chi .page-kicker::after{content:"";flex:0 0 64px;height:1px;background:currentColor}
+.tap-chi header.page h1{font:600 clamp(2.9rem,7.4vw,6.4rem)/.95 var(--tc-serif);letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance}
+.tap-chi header.page .sub{font:italic 400 clamp(1.08rem,1.7vw,1.32rem)/1.55 var(--tc-serif);color:var(--muted);max-width:40ch;margin:22px 0 0}
+.tap-chi header.page.co-anh .dau-anh{position:relative;justify-self:center}
+.tap-chi header.page.co-anh .dau-anh::before{content:"";position:absolute;left:50%;bottom:6%;width:min(380px,34vw);aspect-ratio:1;
+  transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--surface) 0,var(--accent-soft) 55%,transparent 72%)}
+.tap-chi header.page.co-anh .dau-anh img{position:relative;height:clamp(300px,34vw,470px);max-width:none}
+
+/* Các mục: nhãn và số bên trái, nội dung bên phải */
+.tap-chi main{counter-reset:muc}
+.tap-chi .khoi{display:grid;grid-template-columns:minmax(180px,250px) minmax(0,1fr);column-gap:clamp(24px,4vw,56px);align-content:start;
+  margin:0;padding:clamp(28px,4vw,46px) 0;background:none;border:0;border-radius:0;box-shadow:none;border-bottom:1px solid var(--line)}
+.tap-chi .khoi>*{grid-column:2;min-width:0}
+.tap-chi .khoi>h2{grid-column:1;grid-row:1/span 30;align-self:start;font:600 clamp(1.4rem,2.2vw,1.8rem)/1.2 var(--tc-serif);margin:0}
+.tap-chi .khoi>h2::before{counter-increment:muc;content:counter(muc,decimal-leading-zero);display:block;margin-bottom:10px;
+  font:700 .78rem/1 var(--sans);letter-spacing:.2em;color:var(--clay-ink)}
+.tap-chi .khoi>p:first-of-type{margin-top:0}
+.tap-chi .khoi p,.tap-chi .khoi li{font-size:1.06rem;line-height:1.7}
+.tap-chi .khoi ul{list-style:none;padding:0;margin:0}
+.tap-chi .khoi ul li{position:relative;padding:10px 0 10px 30px;font:400 1.14rem/1.55 var(--tc-serif)}
+.tap-chi .khoi ul li::before{content:"—";position:absolute;left:0;color:var(--clay-ink)}
+
+.tap-chi .khoi .ghi{margin:16px 0 0}
+.tap-chi .buoc{gap:12px}
+
+/* Ảnh phụ giữa mục: cột thứ ba */
+.tap-chi .khoi.co-anh-phu{grid-template-columns:minmax(180px,250px) minmax(0,1fr) auto}
+.tap-chi .khoi.co-anh-phu>.anh-phu{grid-column:3;grid-row:1/span 30;float:none;margin:0;width:clamp(110px,15vw,190px);align-self:center}
+
+/* Hồ sơ học thuật: hàng như mục lục */
+.tap-chi .luoi{display:block;margin:0}
+.tap-chi .luoi .the{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr) 24px;align-items:baseline;gap:4px 16px;
+  padding:15px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.tap-chi .luoi .the:first-child{padding-top:0}
+.tap-chi .luoi .the b{font:600 1.22rem var(--tc-serif)}
+.tap-chi .luoi .the small{font-size:.92rem}
+.tap-chi .luoi .the::after{content:"↗";color:var(--accent);font-size:1.1rem;text-align:right;transition:transform .2s}
+.tap-chi .luoi .the:hover::after,.tap-chi .luoi .the:focus-visible::after{transform:translate(2px,-2px)}
+
+/* Dịch vụ (Hợp tác): bỏ thẻ, mỗi dịch vụ một dòng kẻ */
+.tap-chi .dv{display:block;margin:0}
+.tap-chi .dv-the{padding:16px 0 18px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.tap-chi .dv-the:first-child{padding-top:0}
+.tap-chi .dv-the:last-child{border-bottom:0;padding-bottom:0}
+.tap-chi .dv-the h3{font:600 1.24rem/1.3 var(--tc-serif);margin:0 0 6px}
+.tap-chi .dv-the p{font-size:1rem}
+.tap-chi .buoc li{padding-left:52px;font:400 1.1rem/1.55 var(--tc-serif)}
+.tap-chi .buoc li::before{width:36px;height:36px;line-height:36px;font-size:.8rem;background:none;color:var(--clay-ink);border:1.5px solid var(--clay-ink)}
+
+/* Điểm nhấn trang Liên hệ: thư điện tử viết lớn kèm dấu bưu điện Cần Thơ */
+.tap-chi .thu-lon{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;margin:4px 0 14px}
+.tap-chi .thu-lon a{font:400 clamp(1.45rem,3.2vw,2.3rem)/1.2 var(--tc-serif);color:var(--ink);text-decoration:none;
+  border-bottom:2px solid var(--clay-ink);padding-bottom:4px;overflow-wrap:anywhere}
+.tap-chi .thu-lon a:hover{color:var(--accent)}
+.tap-chi .dau-buu-dien{width:96px;height:96px;flex:none;color:var(--clay-ink);opacity:.8;transform:rotate(-12deg)}
+
+/* Điểm nhấn trang Hợp tác: bản đồ đất sét có ghim Cần Thơ */
+.tap-chi .ban-do{position:relative}
+.tap-chi .ban-do .ghim{position:absolute;left:30%;top:84%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.tap-chi .ban-do .ghim b{background:var(--clay-ink);color:var(--on-clay);font:600 .72rem/1 var(--sans);padding:5px 8px;border-radius:7px;white-space:nowrap}
+.tap-chi .ban-do .ghim i{width:2px;height:16px;background:var(--clay-ink)}
+.tap-chi .ban-do .ghim u{width:11px;height:11px;border-radius:50%;background:var(--clay-ink);box-shadow:0 0 0 6px color-mix(in oklab,var(--clay-ink) 22%,transparent)}
+
+@media (max-width:760px){
+  .tap-chi header.page.co-anh{grid-template-columns:1fr;text-align:left;justify-items:stretch}
+  .tap-chi header.page.co-anh .dau-anh{order:-1;justify-self:center}
+  .tap-chi header.page.co-anh .dau-anh img{height:clamp(240px,62vw,320px);max-width:80vw}
+  .tap-chi header.page.co-anh .dau-anh::before{width:min(280px,70vw)}
+  .tap-chi header.page .sub{margin-left:0}
+  .tap-chi .khoi,.tap-chi .khoi.co-anh-phu{grid-template-columns:minmax(0,1fr) auto;row-gap:14px;padding:28px 0}
+  .tap-chi .khoi>*{grid-column:1/-1}
+  .tap-chi .khoi>h2{grid-column:1;grid-row:auto}
+  .tap-chi .khoi.co-anh-phu>.anh-phu{grid-column:2;grid-row:1/span 2;width:96px;align-self:start}
+  .tap-chi .luoi .the{grid-template-columns:minmax(0,1fr) 24px}
+  .tap-chi .luoi .the small{grid-column:1;grid-row:2}
+  .tap-chi .luoi .the::after{grid-column:2;grid-row:1/3;align-self:center}
+  .tap-chi .dau-buu-dien{width:72px;height:72px}
+}
+@media (prefers-reduced-motion:reduce){.tap-chi .luoi .the::after{transition:none}}

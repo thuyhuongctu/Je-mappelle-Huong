@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v333';
+const CACHE = 'jshuong-v334';
 const CORE = [
   './',
   'index.html',
@@ -76,6 +76,7 @@ const CORE = [
   // (9 tệp, khoảng 190 KB) để ngoại tuyến chữ có dấu vẫn đều.
   'assets/css/bang-mau.css',
   'assets/css/dau-trang.css',
+  'assets/css/tap-chi.css',
   'assets/fonts/lora-400-vietnamese.woff2',
   'assets/fonts/lora-400-latin.woff2',
   'assets/fonts/lora-400-latin-ext.woff2',
