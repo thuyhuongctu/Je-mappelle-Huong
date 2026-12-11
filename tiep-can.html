@@ -145,11 +145,12 @@ header.page .sub{color:var(--muted);max-width:640px;margin:12px auto 0}
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/bang-mau.css">
 <link rel="stylesheet" href="assets/css/dau-trang.css">
+<link rel="stylesheet" href="assets/css/tap-chi.css">
 </head><body>
 <a class="skip" href="#main"><span class="lang-vi">Tới nội dung</span><span class="lang-en">Skip to content</span><span class="lang-fr">Aller au contenu</span></a>
-<div class="topctl"><span class="langtog"><button type="button" data-lang="vi">🇻🇳 VI</button><button type="button" data-lang="en">🇬🇧 EN</button><button type="button" data-lang="fr">🇫🇷 FR</button></span><button class="toggle" id="tg"><span class="lang-vi">◐ Sáng / Tối</span><span class="lang-en">◐ Light / Dark</span><span class="lang-fr">◐ Clair / Sombre</span></button></div>
+<div class="topctl"><span class="langtog"><button type="button" data-lang="vi">🇻🇳 VI</button><button type="button" data-lang="en">🇬🇧 EN</button><button type="button" data-lang="fr">🇫🇷 FR</button></span><button type="button" class="toggle" id="tg"><span class="lang-vi">◐ Sáng / Tối</span><span class="lang-en">◐ Light / Dark</span><span class="lang-fr">◐ Clair / Sombre</span></button></div>
 
-<div class="wrap">
+<div class="wrap tap-chi">
 
 <header class="page co-anh">
 <div class="dau-chu">
@@ -161,6 +162,15 @@ header.page .sub{color:var(--muted);max-width:640px;margin:12px auto 0}
 </header>
 
 <main id="main">
+<nav class="khoi muc-luc" aria-labelledby="tc-ml">
+<h2 id="tc-ml"><span class="lang-vi">Mục lục</span><span class="lang-en">Contents</span><span class="lang-fr">Sommaire</span></h2>
+<ol>
+<li><a href="#tc-mt"><span class="lang-vi">Mục tiêu</span><span class="lang-en">Our aim</span><span class="lang-fr">Objectif</span></a></li>
+<li><a href="#tc-co"><span class="lang-vi">Những gì trang đã làm</span><span class="lang-en">What the site already does</span><span class="lang-fr">Ce que le site fait déjà</span></a></li>
+<li><a href="#tc-han"><span class="lang-vi">Giới hạn đã biết</span><span class="lang-en">Known limitations</span><span class="lang-fr">Limites connues</span></a></li>
+<li><a href="#tc-bao"><span class="lang-vi">Báo lỗi tiếp cận</span><span class="lang-en">Report a barrier</span><span class="lang-fr">Signaler un obstacle</span></a></li>
+</ol>
+</nav>
 <section class="khoi" aria-labelledby="tc-mt">
   <h2 id="tc-mt"><span class="lang-vi">Mục tiêu</span><span class="lang-en">Our aim</span><span class="lang-fr">Objectif</span></h2>
   <p><span class="lang-vi">Hương muốn ai cũng đọc được trang này, kể cả người dùng bàn phím, trình đọc màn hình hay màn hình nhỏ. Mục tiêu là đạt mức AA của WCAG 2.2; trang chưa được đánh giá độc lập.</span><span class="lang-en">I want everyone to be able to use this site, including people who rely on a keyboard, a screen reader or a small screen. The target is WCAG 2.2 level AA; the site has not yet been independently audited.</span><span class="lang-fr">Je souhaite que chacun puisse utiliser ce site, au clavier, avec un lecteur d’écran ou sur petit écran. L’objectif est le niveau AA des WCAG 2.2 ; aucun audit indépendant n’a encore été fait.</span></p>
