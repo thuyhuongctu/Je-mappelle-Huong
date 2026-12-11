@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v330';
+const CACHE = 'jshuong-v332';
 const CORE = [
   './',
   'index.html',
@@ -39,15 +39,25 @@ const CORE = [
   'assets/img/tranh-dong/huong-sen-dung-v3.json',
   'assets/img/tranh-dong/huong-sen-dung-v3.webp',
   // 08/12/2026: Hương AI cử động ở trang Vườn và trang 404 (tờ Lumina chép từ BizOn)
-  'assets/img/lumina-aodai-gioi-thieu-tinh.webp',
-  'assets/img/tranh-dong/lumina-aodai-gioi-thieu.json',
-  'assets/img/tranh-dong/lumina-aodai-gioi-thieu.webp',
-  'assets/img/lumina-aodai-ngon-cai-tinh.webp',
-  'assets/img/tranh-dong/lumina-aodai-ngon-cai.json',
-  'assets/img/tranh-dong/lumina-aodai-ngon-cai.webp',
-  'assets/img/lumina-aodai-reo-mung-v2-tinh.webp',
-  'assets/img/tranh-dong/lumina-aodai-reo-mung-v2.json',
-  'assets/img/tranh-dong/lumina-aodai-reo-mung-v2.webp',
+  'assets/img/lumina-aodai-gioi-thieu-v2-tinh.webp',
+  'assets/img/tranh-dong/lumina-aodai-gioi-thieu-v2.json',
+  'assets/img/tranh-dong/lumina-aodai-gioi-thieu-v2.webp',
+  'assets/img/lumina-aodai-ngon-cai-v2-tinh.webp',
+  'assets/img/tranh-dong/lumina-aodai-ngon-cai-v2.json',
+  'assets/img/tranh-dong/lumina-aodai-ngon-cai-v2.webp',
+  'assets/img/lumina-aodai-reo-mung-v3-tinh.webp',
+  'assets/img/tranh-dong/lumina-aodai-reo-mung-v3.json',
+  'assets/img/tranh-dong/lumina-aodai-reo-mung-v3.webp',
+  // 11/12/2026: đầu trang các trang con có Hương AI cử động (tờ làm mượt viền, gấp đôi độ phân giải).
+  'assets/img/lumina-somi-gioi-thieu-v2-tinh.webp',
+  'assets/img/tranh-dong/lumina-somi-gioi-thieu-v2.json',
+  'assets/img/tranh-dong/lumina-somi-gioi-thieu-v2.webp',
+  'assets/img/lumina-aodai-nhac-v2-tinh.webp',
+  'assets/img/tranh-dong/lumina-aodai-nhac-v2.json',
+  'assets/img/tranh-dong/lumina-aodai-nhac-v2.webp',
+  'assets/img/lumina-ao-len-v3-tinh.webp',
+  'assets/img/tranh-dong/lumina-ao-len-v3.json',
+  'assets/img/tranh-dong/lumina-ao-len-v3.webp',
   'assets/img/tranh-dong/huong-di-ngang-v2.json',
   'assets/img/tranh-dong/huong-di-ngang-v2.webp',
   'assets/js/loi-dong-bo.js',
@@ -65,6 +75,7 @@ const CORE = [
   // 04/12/2026: bảng màu chung (Aqua 2027 / Đất sét) và phông Lora cho tiêu đề giao diện Đất sét
   // (9 tệp, khoảng 190 KB) để ngoại tuyến chữ có dấu vẫn đều.
   'assets/css/bang-mau.css',
+  'assets/css/dau-trang.css',
   'assets/fonts/lora-400-vietnamese.woff2',
   'assets/fonts/lora-400-latin.woff2',
   'assets/fonts/lora-400-latin-ext.woff2',
@@ -95,7 +106,7 @@ const CORE = [
   'assets/img/music-cover-ba-cong-con.webp',
   'assets/img/ba-goi-con-ve-poster.webp',
   'assets/img/huong-nghe-nhac-dung.webp',
-  'assets/img/huong-nghe-nhac-ngoi.webp',
+  'assets/img/huong-nghe-nhac-ngoi-v2.webp',
   'assets/img/huong-ao-dai-sen.webp',
   'assets/img/vn-outline.svg',
   'assets/img/huong_clay_full.webp',

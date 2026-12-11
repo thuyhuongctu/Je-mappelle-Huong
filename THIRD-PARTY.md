@@ -493,6 +493,16 @@ tờ này, tờ gốc giữ nguyên.
 Tờ `huong-sen-dung-v3` (07/12/2026) cắt lại từ chính các khung đã tách nền ở độ phân
 giải gốc, cao 768 điểm ảnh mỗi khung thay vì 384, làm trơn viền và khử viền ám xanh (công
 cụ `scripts/3d/lam-muot-vien-sprite.py` của kho BizOn), rồi chỉnh tông như bản -v2.
+
+Đợt 11/12/2026 (chị: «Lấy các ảnh động của huong bên kho bizonland.com»): chép thêm ba tờ từ BizOn
+(`lumina-somi-gioi-thieu`, `lumina-aodai-nhac`, `lumina-ao-len-v2`) cho đầu trang Hợp tác, Tin tức, Tiếp cận.
+Cả sáu tờ Lumina áo dài/áo sơ mi/áo len trên trang này được làm mượt viền bằng `scripts/3d/lam-muot-vien-sprite.py`
+của kho BizOn (hệ số 2, mờ 1,6): khung gấp đôi (cao 768 điểm ảnh), mép tóc và vai hết răng cưa. Tệp mới:
+`lumina-aodai-gioi-thieu-v2`, `lumina-aodai-ngon-cai-v2`, `lumina-aodai-reo-mung-v3`, `lumina-somi-gioi-thieu-v2`,
+`lumina-aodai-nhac-v2`, `lumina-ao-len-v3` (kèm `.json`) và ảnh tĩnh `-tinh.webp` là khung đầu của mỗi tờ; tờ cũ giữ nguyên.
+Cùng đợt, `huong-nghe-nhac-ngoi-v2.webp`, `huong-nghe-nhac-ngoi-sat-v2.webp`: bỏ đường viền tối quanh áo và ghế (khử viền hai
+vòng điểm ảnh, lấy màu từ phần lõi), ảnh cũ giữ nguyên.
+
 Ngày 08/12/2026 chép thêm nguyên ba tờ Lumina áo dài của BizOn
 (`assets/character/tranh-dong/lumina-aodai-gioi-thieu`, `lumina-aodai-ngon-cai`,
 `lumina-aodai-reo-mung-v2`) vào `assets/img/tranh-dong/`. Theo `assets/models/SOURCES.md` của BizOn:
