@@ -415,6 +415,9 @@
        solfeggio_432 trong 6 giay dau, ~38 MB tai thua. Nay xet theo dangPhat co
        nam trong danh sach nhac khuon vien khong, khong dung audio.paused. */
     if (khuDangChoi === '__khuon-vien__' && NHAC_KHUONVIEN.indexOf(dangPhat) > -1) return;
+    /* 11/12/2026: chưa chạm trang thì trình duyệt chặn tự phát, nhưng gán src vẫn làm tải tệp 2 MB vô ích.
+       Chờ lần chạm đầu; vòng quét của trang viên gọi lại hàm này nên nhạc vẫn bật sau khi khách chạm. */
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
     if (!nhacNenActive) { nhacNenActive = true; }
     var key = NHAC_KHUONVIEN[kvChiSo % NHAC_KHUONVIEN.length];
     kvChiSo++;
