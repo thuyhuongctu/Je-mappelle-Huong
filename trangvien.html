@@ -4835,9 +4835,12 @@ window.__capNhatBoiCanh = function(t){
 let amCtx = null, amBat = localStorage.getItem('tv_amthanh') !== 'tat';
 const amNut = {chinh:null, gio:null, nuoc:null};
 let amChimHen = null, amDeNodes = [], amChuongHen = null;
+/* 11/12/2026: tạo với preload='none' để hai tệp (~5 MB) chỉ tải khi amKhoiTao() bấm phát sau lần chạm đầu,
+   không tải ngay lúc mở trang (new Audio(url) mặc định tải trước cả tệp). */
+function taoAmMoiTruong(src){ const a = new Audio(); a.preload = 'none'; a.src = src; return a; }
 let ambientAudio = {
-  birds: new Audio('assets/audio/ambient/birds.mp3'),
-  stream: new Audio('assets/audio/ambient/stream.mp3')
+  birds: taoAmMoiTruong('assets/audio/ambient/birds.mp3'),
+  stream: taoAmMoiTruong('assets/audio/ambient/stream.mp3')
 };
 
 function amKhoiTao(){
