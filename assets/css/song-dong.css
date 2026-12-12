@@ -1,0 +1,87 @@
+/* Trang con sinh động hơn (12/12/2026), lấy cách làm của bizonland.com cho đồng bộ hai trang:
+   - đầu trang là một tấm bảng bo tròn, nền là cảnh khu vườn của Hương (garden-rong.webp) làm mờ, mép dưới là dải sóng
+     màu ngọc có con thuyền Hương chèo chạy ngang (assets/js/song-dong.js chèn thuyền);
+   - số thứ tự mục thành nhãn tròn nhiều màu (ngọc, cát, hồng, lá), xoay vòng theo thứ tự mục;
+   - hồ sơ, dịch vụ, tin, ứng dụng có ô màu nhỏ và hiệu ứng khi rê chuột;
+   - các mục hiện dần khi cuộn tới (song-dong.js), tắt hết khi người xem chọn giảm chuyển động.
+   Màu lấy từ bang-mau.css cộng bốn màu phấn, có bản tối riêng. */
+.tap-chi{--sd-ngoc:#d9efef;--sd-ngoc-chu:#0e6a6f;--sd-cat:#ffe8b8;--sd-cat-chu:#8a5a00;--sd-hong:#fbd9e2;--sd-hong-chu:#9b2c4f;
+  --sd-la:#d6f1e1;--sd-la-chu:#1f6b48;--sd-song:#5fb3b9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tap-chi{--sd-ngoc:#16393b;--sd-ngoc-chu:#9fe0e2;--sd-cat:#3d321a;
+  --sd-cat-chu:#f3cf86;--sd-hong:#3d2230;--sd-hong-chu:#f2a9c0;--sd-la:#1b3a2b;--sd-la-chu:#9ddcb7;--sd-song:#2c7d83}}
+:root[data-theme=dark] .tap-chi{--sd-ngoc:#16393b;--sd-ngoc-chu:#9fe0e2;--sd-cat:#3d321a;--sd-cat-chu:#f3cf86;--sd-hong:#3d2230;
+  --sd-hong-chu:#f2a9c0;--sd-la:#1b3a2b;--sd-la-chu:#9ddcb7;--sd-song:#2c7d83}
+
+/* 1. Đầu trang thành tấm bảng có cảnh nền và dải sóng */
+.tap-chi header.page.co-anh{position:relative;isolation:isolate;margin-top:14px;border-bottom:0;border-radius:32px;overflow:hidden;
+  padding:clamp(22px,3.5vw,44px) clamp(20px,4vw,52px) 30px}
+.tap-chi header.page.co-anh::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(100deg,color-mix(in oklab,var(--paper) 94%,transparent) 0%,color-mix(in oklab,var(--paper) 78%,transparent) 48%,color-mix(in oklab,var(--accent-soft) 55%,transparent) 100%),
+    url(../img/garden-rong.webp) center 40%/cover no-repeat;filter:saturate(1.05)}
+.tap-chi header.page.co-anh::after{display:block;content:"";position:absolute;left:0;right:0;bottom:0;height:30px;z-index:2;
+  background:radial-gradient(circle at 20px -4px,transparent 17px,var(--sd-song) 18px) 0 0/40px 30px repeat-x}
+.tap-chi header.page.co-anh .dau-chu{position:relative;z-index:3;padding-bottom:clamp(64px,7vw,84px)}
+.tap-chi header.page.co-anh .dau-anh{z-index:1}
+.tap-chi .page-kicker{display:inline-flex;padding:7px 14px;border-radius:999px;background:var(--surface);
+  box-shadow:0 4px 14px rgba(15,46,48,.08)}
+.tap-chi .page-kicker::after{display:none}
+
+/* Thuyền Hương chèo chạy trên dải sóng */
+.tap-chi .thuyen-chay{position:absolute;bottom:6px;left:0;z-index:3;width:clamp(64px,7vw,96px);height:auto;pointer-events:none;
+  filter:drop-shadow(0 4px 4px rgba(15,46,48,.25));transform:translateX(4vw)}
+@media (prefers-reduced-motion:no-preference){
+  .tap-chi .thuyen-chay{animation:sd-thuyen 46s linear infinite,sd-nhap 3.2s ease-in-out infinite}
+}
+@keyframes sd-thuyen{from{left:-8%}to{left:104%}}
+@keyframes sd-nhap{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}
+
+/* 2. Số thứ tự mục thành nhãn màu xoay vòng */
+.tap-chi .khoi>h2::before,.tap-chi .nhom>h2::before{display:flex;width:fit-content;align-items:center;justify-content:center;min-width:44px;height:30px;
+  padding:0 12px;margin:0 12px 10px 0;border-radius:999px;background:var(--nhan,var(--sd-ngoc));color:var(--nhan-chu,var(--sd-ngoc-chu));letter-spacing:.12em}
+.tap-chi main>:nth-child(4n+2){--nhan:var(--sd-cat);--nhan-chu:var(--sd-cat-chu)}
+.tap-chi main>:nth-child(4n+3){--nhan:var(--sd-hong);--nhan-chu:var(--sd-hong-chu)}
+.tap-chi main>:nth-child(4n+4){--nhan:var(--sd-la);--nhan-chu:var(--sd-la-chu)}
+.tap-chi .muc-luc>h2::before{content:"≡"}
+
+/* Mỗi mục: nền màu rất nhạt khi rê chuột, bo tròn như bizonland */
+.tap-chi .khoi,.tap-chi .nhom{border-radius:26px;padding-left:clamp(0px,1.6vw,22px);padding-right:clamp(0px,1.6vw,22px);
+  transition:background-color .35s ease}
+@media (hover:hover){.tap-chi .khoi:hover,.tap-chi .nhom:hover{background:color-mix(in oklab,var(--nhan,var(--sd-ngoc)) 38%,transparent)}}
+
+/* 3. Ô màu nhỏ cho hồ sơ học thuật, dịch vụ, tin, ứng dụng */
+.tap-chi .luoi .the{position:relative;padding-left:58px;transition:transform .2s ease}
+.tap-chi .luoi .the::before{content:"";position:absolute;left:0;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:13px;
+  background:var(--o,var(--sd-ngoc));box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
+.tap-chi .luoi .the:first-child::before{margin-top:-27px}
+.tap-chi .luoi .the:nth-child(4n+2){--o:var(--sd-cat)}
+.tap-chi .luoi .the:nth-child(4n+3){--o:var(--sd-hong)}
+.tap-chi .luoi .the:nth-child(4n+4){--o:var(--sd-la)}
+@media (hover:hover){.tap-chi .luoi .the:hover{transform:translateX(4px)}}
+.tap-chi .dv-the{position:relative;padding-left:22px}
+.tap-chi .dv-the::before{content:"";position:absolute;left:0;top:4px;bottom:18px;width:6px;border-radius:6px;background:var(--o,var(--sd-song))}
+.tap-chi .dv-the:first-child::before{top:0}
+.tap-chi .dv-the:nth-child(3n+2){--o:#e7b45a}
+.tap-chi .dv-the:nth-child(3n+3){--o:#d77a99}
+.tap-chi .tin li:nth-child(3n+2)::before{border-color:#c9902e}
+.tap-chi .tin li:nth-child(3n+3)::before{border-color:#c25b7e}
+.tap-chi .tin li:hover::before{background:var(--sd-song)}
+.tap-chi .app>.app-anh{transition:transform .35s ease,box-shadow .35s ease}
+@media (hover:hover){.tap-chi .app:hover>.app-anh{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 18px 30px rgba(15,46,48,.18)}}
+.tap-chi .buoc li::before{background:var(--sd-cat);border-color:transparent;color:var(--sd-cat-chu)}
+.tap-chi .buoc li:nth-child(2)::before{background:var(--sd-hong);color:var(--sd-hong-chu)}
+.tap-chi .buoc li:nth-child(3)::before{background:var(--sd-la);color:var(--sd-la-chu)}
+.tap-chi .buoc li:nth-child(4)::before{background:var(--sd-ngoc);color:var(--sd-ngoc-chu)}
+
+/* 4. Hiện dần khi cuộn tới (lớp do song-dong.js gắn, nên không có JS thì mọi thứ hiện như thường) */
+@media (prefers-reduced-motion:no-preference){
+  .tap-chi .sd-cho{opacity:.25;transform:translateY(26px)}
+  .tap-chi .sd-cho.sd-hien{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+}
+
+@media (max-width:760px){
+  .tap-chi header.page.co-anh{border-radius:24px;padding:18px 16px 30px}
+  .tap-chi header.page.co-anh::before{background:linear-gradient(180deg,color-mix(in oklab,var(--paper) 70%,transparent),color-mix(in oklab,var(--paper) 92%,transparent) 55%),
+    url(../img/garden-rong.webp) center top/cover no-repeat}
+  .tap-chi .khoi,.tap-chi .nhom{padding-left:0;padding-right:0}
+}
+@media print{.tap-chi .sd-cho{opacity:1;transform:none}.tap-chi .thuyen-chay{display:none}.tap-chi header.page.co-anh::before,.tap-chi header.page.co-anh::after{display:none}}
