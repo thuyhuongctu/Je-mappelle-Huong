@@ -35,7 +35,7 @@
     { vi: 'QĐ. Hoàng Sa', en: 'Hoàng Sa (VN)', fr: 'Hoàng Sa (VN)', at: [112.0, 16.6], dy: -9, cham: [[111.6, 16.5], [112.3, 16.8], [111.2, 15.8]] },
     { vi: 'QĐ. Trường Sa', en: 'Trường Sa (VN)', fr: 'Trường Sa (VN)', at: [114.3, 10.2], dy: 16, cham: [[114.3, 10.4], [112.9, 9.9], [115.8, 10.7], [114.4, 11.4]] }
   ];
-  var MAU = { bienSang: '#3c6f86', bienSau: '#070b1c', dat: '#c9b48d', vienDat: '#6d5a3a', vn: '#c47a62', dao: '#c9a35a' };
+  var MAU = { bienSang: '#6cc3c8', bienSau: '#0d4a55', dat: '#c9b48d', vienDat: '#6d5a3a', vn: '#c47a62', dao: '#c9a35a' };
 
   function vec(lon, lat) { var p = lat * RAD, l = lon * RAD; return [Math.cos(p) * Math.sin(l), Math.sin(p), Math.cos(p) * Math.cos(l)]; }
   var nhin = { lon: 140, lat: 12 };
