@@ -1,0 +1,74 @@
+/* ============================================================
+   Vũ trụ 3D · cảnh mở đầu trang chủ (12/12/2026, hướng B «Hành trình từ Cần Thơ»).
+   Chị chọn: trời đêm CHỈ ở cảnh mở đầu; các khu bên dưới giữ giao diện đang dùng
+   (Aqua sáng/tối, Đất sét). Vì vậy mọi màu ở đây cố định, không theo biến giao diện.
+   Cảnh 3D: assets/js/vu-tru-trang-chu.js. Không có cảnh thì hiện ảnh tĩnh vu-tru-poster.webp.
+   ============================================================ */
+html{overflow-x:clip}
+.hero.vu-tru{
+  --vt-chu:#f4ead7; --vt-mo:#d3cde3; --vt-cam:#f2a33a; --vt-ngoc:#9fdfe0; --vt-dem:#0a0f24;
+  position:relative;isolation:isolate;
+  margin-inline:calc(50% - 50vw);
+  padding:clamp(40px,8vh,96px) max(16px,calc(50vw - 520px)) clamp(230px,34vh,330px);
+  min-height:min(calc(100vh - 64px),940px);
+  min-height:min(calc(100svh - 64px),940px);
+  color:var(--vt-chu);text-align:center;
+  background:linear-gradient(180deg,#05081a 0%,#120f33 34%,#2a1f4d 56%,#6b3a5c 74%,#c0703f 86%,#f2a33a 94%,#ffd08a 100%);
+  border-bottom:1px solid #000;
+}
+/* lớp ảnh tĩnh: hiện khi chưa có / không có cảnh 3D */
+.vt-san{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.vt-san::before{content:"";position:absolute;inset:0;background:url(../img/vu-tru-poster.webp) center bottom/cover no-repeat;transition:opacity .8s ease}
+.vt-san canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;opacity:0;transition:opacity .9s ease}
+.vu-tru.vt-san-sang .vt-san canvas{opacity:1}
+.vu-tru.vt-san-sang .vt-san::before{opacity:0}
+.vt-nhan{position:absolute;left:0;top:0;font:600 .7rem/1 var(--sans);letter-spacing:.02em;white-space:nowrap;color:#1a1530;
+  background:rgba(244,234,215,.92);border-radius:999px;padding:4px 9px;opacity:0;transition:opacity .2s}
+.vt-nhan.hien{opacity:1}
+
+.hero.vu-tru > div:first-child{max-width:none;margin:0 auto}
+.vu-tru .byline{justify-content:center}
+.vu-tru .avatar{box-shadow:0 0 0 3px rgba(244,234,215,.25)}
+.vu-tru .eyebrow{color:var(--vt-cam)}
+.vu-tru h1{color:var(--vt-chu);font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 6px}
+.vt-cau{font:800 clamp(2rem,5vw,4.1rem)/1.04 var(--sans);letter-spacing:-.02em;margin:0 auto 16px;max-width:17ch;text-wrap:balance;
+  text-shadow:0 2px 24px rgba(5,8,26,.55)}
+.vt-cau em{font-style:normal;background:linear-gradient(90deg,#ffd08a,#f2a33a 55%,#9fdfe0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vu-tru .affil,.vu-tru .affil.sup{color:var(--vt-mo)}
+.vu-tru .affil a{color:var(--vt-ngoc)}
+.vu-tru .statement{color:#e9e4f2;margin:0 auto 18px;text-shadow:0 1px 10px rgba(5,8,26,.8)}
+.vu-tru .chips,.vu-tru .acts{justify-content:center}
+.vu-tru .chips li{background:rgba(244,234,215,.1);border-color:rgba(244,234,215,.22);color:var(--vt-chu)}
+.vu-tru .btn{background:rgba(10,15,36,.45);border-color:rgba(244,234,215,.3);color:var(--vt-chu);box-shadow:none;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vu-tru .btn:hover{border-color:var(--vt-cam);color:#fff}
+.vu-tru .btn.primary{background:var(--vt-chu);border-color:var(--vt-chu);color:#1a1530}
+.vu-tru .btn.primary:hover{filter:brightness(.95);color:#1a1530}
+.vu-tru a:focus-visible,.vu-tru .btn:focus-visible{outline:3px solid var(--vt-cam);outline-offset:3px}
+
+/* nút dừng chuyển động (WCAG 2.2.2), góc dưới phải, tránh nút nhạc nổi */
+.vt-dung{position:absolute;right:max(12px,calc(50vw - 640px));bottom:84px;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:36px;
+  font:600 .75rem var(--sans);color:var(--vt-chu);background:rgba(10,15,36,.55);border:1px solid rgba(244,234,215,.3);border-radius:999px;padding:6px 13px;cursor:pointer;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vt-dung:hover{border-color:var(--vt-cam)}
+.vt-dung:focus-visible{outline:3px solid var(--vt-cam);outline-offset:3px}
+.vt-dung[hidden]{display:none}
+
+/* Hương chèo thuyền, góc dưới trái */
+.vt-thuyen{position:absolute;left:max(12px,calc(50vw - 640px));bottom:18px;z-index:1;display:flex;align-items:flex-end;gap:10px;margin:0;text-align:left}
+.vt-thuyen img{width:clamp(96px,11vw,150px);height:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.45))}
+.vt-thuyen figcaption{background:var(--vt-chu);color:#1a1530;border-radius:16px 16px 16px 4px;padding:10px 13px;max-width:240px;
+  font:500 .82rem/1.45 var(--sans);margin-bottom:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.vt-thuyen figcaption b{display:block;font:700 .62rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#9a5b08;margin-bottom:2px}
+
+/* phim Hương bên sông nằm ngay sau cảnh mở đầu, cách ra một chút */
+.hero.vu-tru + .herofilm{margin-top:clamp(18px,3vw,30px)}
+
+@media(max-width:720px){
+  .hero.vu-tru{padding-bottom:clamp(190px,30vh,250px)}
+  .vt-thuyen figcaption{display:none}
+  .vt-thuyen{bottom:8px}
+  .vt-thuyen img{width:88px}
+  .vu-tru .acts{gap:7px}
+}
+@media(prefers-reduced-motion:reduce){.vt-san canvas,.vt-san::before{transition:none}}
