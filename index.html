@@ -480,7 +480,27 @@ footer.wrap{position:relative;overflow:hidden}
 }
 #nc-them:focus{outline:none}
 
-.hero > div:first-child{position:relative;z-index:1}
+.hero > div:first-of-type{position:relative;z-index:1}
+/* ===== 04/12/2026 – Địa cầu dữ liệu ở đầu trang (hướng C); từ 12/12/2026 chỉ dùng cho «Giao diện cổ điển» ===== */
+.dia-cau{display:none;margin:0}
+@media(min-width:1024px){
+  .hero{position:relative}
+  .dia-cau:not([hidden]){display:block;position:absolute;top:50%;right:-60px;transform:translateY(-50%);width:300px;aspect-ratio:1/1;z-index:0}
+}
+@media(min-width:1280px){.dia-cau:not([hidden]){right:-150px;width:410px}}
+/* 08/12/2026 (chị: «Trên điện thoại k thấy ảnh động của quả địa cầu»): dưới 1024 px quả cầu nằm giữa, ngay dưới hàng nút */
+@media(max-width:1023px){.dia-cau:not([hidden]),.dia-cau.se-hien{display:block;position:relative;width:min(280px,74vw);aspect-ratio:1/1;margin:14px auto 26px}}
+/* .se-hien: trình nạp bên dưới gắn ngay khi máy đủ điều kiện, để giữ chỗ trước, trang không bị đẩy xuống khi quả cầu hiện */
+.dia-cau-san{position:relative;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.dia-cau-san.keo{cursor:grabbing}
+.dia-cau-san canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.dia-cau figcaption{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font:500 .72rem var(--sans);color:var(--muted)}
+.dc-nhan{position:absolute;transform:translate(-50%,-150%);font:600 .74rem var(--sans);white-space:nowrap;padding:3px 8px;border-radius:8px;
+  background:var(--surface);border:1px solid var(--line);color:var(--clay-ink);pointer-events:none;opacity:0;transition:opacity .15s}
+.dc-nhan.hien{opacity:1}
+/* cột chữ hẹp lại để không phủ lên quả cầu (giao diện cổ điển) */
+@media(min-width:1024px){.hero:not(.vu-tru) > div:first-of-type{max-width:550px}}
+.hero.vu-tru .dia-cau{display:none!important}
 /* ===== 04/12/2026 – Giảng dạy dạng ma trận + đồ thị 3D (hướng «Ghép A + B») ===== */
 .gd-so{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 16px}
 .gd-so div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -638,18 +658,20 @@ footer.wrap{position:relative;overflow:hidden}
   </nav>
   <!-- 12/12/2026: cảnh mở đầu «Hành trình từ bến Phù Sa» (hướng B, docs/vu-tru-3d/ke-hoach.md); cảnh 3D ở assets/js/vu-tru-trang-chu.js -->
   <div class="hero vu-tru" id="vu-tru">
+    <script>/* bố cục chị chọn lần trước (Vũ trụ mặc định / Cổ điển): đặt trước khi vẽ để khỏi nháy */try{if(localStorage.getItem('jshuong_bo_cuc')==='co-dien'){document.currentScript.parentNode.classList.remove('vu-tru');document.documentElement.setAttribute('data-bo-cuc','co-dien');}}catch(e){}</script>
     <div>
       <div class="byline">
         <img class="avatar" src="assets/img/huong_clay_portrait.webp" width="760" height="760"
              alt="Clay-modelled portrait of Do Thuy Huong in a white ao dai with a lotus in her hair" loading="lazy" decoding="async">
-        <p class="eyebrow"><span class="lang-vi">Nghiên cứu sinh · Trường Kinh tế, Đại học Cần Thơ</span><span class="lang-en">PhD Candidate · School of Economics, CTU</span><span class="lang-fr">Doctorante · École d'économie, Université de Cần Thơ</span></p>
+        <p class="eyebrow"><svg class="co-vn" viewBox="0 0 30 20" width="18" height="12" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#da251d"/><path fill="#ffcd00" d="M15 4.2l1.6 4.9h5.1l-4.1 3 1.6 4.9-4.2-3-4.2 3 1.6-4.9-4.1-3h5.1z"/></svg> <span class="lang-vi">Từ đồng bằng sông Cửu Long, Việt Nam</span><span class="lang-en">From the Mekong Delta, Viet Nam</span><span class="lang-fr">Du delta du Mékong, Viêt Nam</span></p>
       </div>
       <h1><span class="lang-vi">Đỗ Thùy Hương</span><span class="lang-en">Do Thuy Huong</span><span class="lang-fr">Do Thuy Huong</span></h1>
+      <p class="vt-vai"><span class="lang-vi">Giảng viên · Nhà nghiên cứu · Nhà phát triển phần mềm</span><span class="lang-en">Lecturer · Researcher · Developer</span><span class="lang-fr">Enseignante · Chercheuse · Développeuse</span></p>
       <p class="vt-cau"><span class="lang-vi">Từ bến Phù Sa tới <em>năm mươi nền kinh tế</em></span><span class="lang-en">From the Phù Sa wharf to <em>fifty economies</em></span><span class="lang-fr">Du quai de Phù Sa à <em>cinquante économies</em></span></p>
       <p class="affil sup">
-        <span class="lang-vi">Hướng dẫn khoa học: <a href="https://patueconomics.com/" target="_blank" rel="noopener">PGS.TS. Phan Anh Tú</a></span>
-        <span class="lang-en">Supervisor: <a href="https://patueconomics.com/" target="_blank" rel="noopener">Assoc. Prof. Dr. Phan Anh Tu</a></span>
-        <span class="lang-fr">Direction : <a href="https://patueconomics.com/" target="_blank" rel="noopener">Pr. Phan Anh Tú</a></span>
+        <span class="lang-vi">Nghiên cứu sinh, Trường Kinh tế, Đại học Cần Thơ · Hướng dẫn: <a href="https://patueconomics.com/" target="_blank" rel="noopener">PGS.TS. Phan Anh Tú</a></span>
+        <span class="lang-en">PhD candidate, School of Economics, Can Tho University · Supervisor: <a href="https://patueconomics.com/" target="_blank" rel="noopener">Assoc. Prof. Dr. Phan Anh Tu</a></span>
+        <span class="lang-fr">Doctorante, École d’économie, Université de Cần Thơ · Direction : <a href="https://patueconomics.com/" target="_blank" rel="noopener">Pr. Phan Anh Tú</a></span>
       </p>
       <p class="statement">
         <span class="lang-vi">Tôi nghiên cứu quan hệ giữa quốc tế hóa và hiệu quả hoạt động kinh doanh của doanh nghiệp ở châu Á, bằng dữ liệu doanh nghiệp WBES trên 50 nền kinh tế và phân tích tổng hợp.</span>
@@ -673,6 +695,13 @@ footer.wrap{position:relative;overflow:hidden}
     <figure class="vt-thuyen">
       <img src="assets/img/huong-ai-thuyen-v3.webp" width="851" height="820" alt="" loading="lazy" decoding="async">
       <figcaption><b>Bến Phù Sa · Cần Thơ</b><span class="lang-vi">Mọi chuyến đi của tôi bắt đầu từ bến Phù Sa.</span><span class="lang-en">Every journey of mine starts from the Phù Sa wharf.</span><span class="lang-fr">Chacun de mes voyages part du quai de Phù Sa.</span></figcaption>
+    </figure>
+    <button type="button" class="vt-bo-cuc" id="vt-bo-cuc"><span class="vt-bc-vutru"><span aria-hidden="true">◱</span> <span class="lang-vi">Giao diện cổ điển</span><span class="lang-en">Classic layout</span><span class="lang-fr">Mise en page classique</span></span><span class="vt-bc-codien"><span aria-hidden="true">✦</span> <span class="lang-vi">Giao diện vũ trụ</span><span class="lang-en">Cosmos layout</span><span class="lang-fr">Mise en page cosmos</span></span></button>
+    <!-- Giao diện cổ điển (12/12/2026, chị: «vẫn giữ layout cũ của trang web như 1 sự lựa chọn giao diện»):
+         địa cầu dữ liệu cũ (assets/js/dia-cau-3d.js, hướng C 04/12/2026) chỉ hiện khi bỏ lớp .vu-tru. -->
+    <figure class="dia-cau" id="dia-cau" hidden>
+      <div class="dia-cau-san" id="dia-cau-san" role="img" aria-label="3D globe: the 50 Asia-Pacific economies in the dissertation’s WBES data, linked to Can Tho."></div>
+      <figcaption><span class="lang-vi">50 nền kinh tế trong dữ liệu luận án · kéo để xoay</span><span class="lang-en">50 economies in the dissertation data · drag to rotate</span><span class="lang-fr">50 économies des données de thèse · glisser pour tourner</span></figcaption>
     </figure>
 </div>
 
@@ -1516,6 +1545,21 @@ footer.wrap{position:relative;overflow:hidden}
   theoNeo(); addEventListener('hashchange',theoNeo);
 })();
 </script>
+<script>/* 12/12/2026: nút đổi giao diện Vũ trụ ⇄ Cổ điển ở đầu trang (chị: «vẫn giữ layout cũ của trang web như 1 sự lựa chọn
+   giao diện»). Nhớ lựa chọn trong localStorage «jshuong_bo_cuc»; đoạn script ngay trong .hero đọc lại trước khi vẽ. */
+(function(){
+  var vt=document.getElementById('vu-tru'), b=document.getElementById('vt-bo-cuc');
+  if(!vt||!b) return;
+  function ghi(){ document.documentElement.setAttribute('data-bo-cuc', vt.classList.contains('vu-tru')?'vu-tru':'co-dien'); }
+  ghi();
+  b.addEventListener('click',function(){
+    var coDien=!vt.classList.toggle('vu-tru');
+    try{ localStorage.setItem('jshuong_bo_cuc', coDien?'co-dien':'vu-tru'); }catch(e){}
+    ghi();
+    document.dispatchEvent(new CustomEvent('vt-bo-cuc',{detail:coDien?'co-dien':'vu-tru'}));
+  });
+})();
+</script>
 <script>/* 04/12/2026: nạp 3D lười. three.js chỉ tải khi cần (cảnh mở đầu: sau khi trang tải xong):
    đồ thị Giảng dạy (giangday-3d.js) khi khối ấy sắp vào màn hình; cảnh mở đầu vũ trụ (vu-tru-trang-chu.js, từ 12/12/2026; trước đó là địa cầu dữ liệu dia-cau-3d.js) ở đầu trang, mọi cỡ màn
    (trước 08/12/2026 chỉ từ 1024 px; điện thoại đợi lâu hơn một chút để phim đầu trang tải trước).
@@ -1527,15 +1571,24 @@ footer.wrap{position:relative;overflow:hidden}
   var cho={};
   function nap(src){ if(!cho[src]) cho[src]=new Promise(function(ok,loi){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=loi;document.body.appendChild(s);}); return cho[src]; }
   function three(){ return nap('assets/vendor/three-r128.min.js'); }
-  /* cảnh mở đầu vũ trụ (12/12/2026): đợi trang tải xong rồi mới nạp three.js (khoảng 600 KB) để không giành băng thông
-     với chữ và ảnh tĩnh; trong lúc chờ, khung hiện ảnh tĩnh vu-tru-poster-v2.webp (bản đất sét; vu-tru-poster.webp là bản đêm cũ, giữ lại).
-     Bật «giảm chuyển động» (mọi cỡ màn) thì giữ ảnh tĩnh, không đáng tải three.js chỉ để vẽ một khung đứng yên. */
-  var vt=document.getElementById('vu-tru'), lon=matchMedia('(min-width:1024px)').matches;
-  if(vt && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var napCanh=function(){ three().then(function(){return nap('assets/js/vu-tru-trang-chu.js');}).catch(function(){}); };
-    var ranh=function(){ setTimeout(function(){ if('requestIdleCallback' in window) requestIdleCallback(napCanh,{timeout:1500}); else setTimeout(napCanh,300); }, lon?0:600); };
-    if(document.readyState==='complete') ranh(); else addEventListener('load',ranh,{once:true});
+  /* cảnh mở đầu (12/12/2026): đợi trang tải xong rồi mới nạp three.js (khoảng 600 KB) để không giành băng thông
+     với chữ và ảnh tĩnh; trong lúc chờ, khung hiện ảnh tĩnh vu-tru-poster-v2.webp.
+     Giao diện vũ trụ (mặc định): vu-tru-trang-chu.js; bật «giảm chuyển động» thì giữ ảnh tĩnh.
+     Giao diện cổ điển (chị chọn bằng nút trên đầu trang): địa cầu dữ liệu cũ dia-cau-3d.js, như trước 12/12/2026.
+     Đổi giao diện giữa chừng (sự kiện «vt-bo-cuc») thì nạp cảnh của giao diện mới nếu chưa nạp. */
+  var vt=document.getElementById('vu-tru'), lon=matchMedia('(min-width:1024px)').matches, giamCD=matchMedia('(prefers-reduced-motion: reduce)').matches, daSan=false;
+  function napCanh(){
+    if(!vt) return;
+    if(vt.classList.contains('vu-tru')){ if(!giamCD) three().then(function(){return nap('assets/js/vu-tru-trang-chu.js');}).catch(function(){}); return; }
+    var dc=document.getElementById('dia-cau');
+    // điện thoại bật «giảm chuyển động»: quả cầu chỉ là một khung đứng yên, không đáng tải ~600 KB
+    if(!dc || !(lon || !giamCD)) return;
+    if(!lon) dc.classList.add('se-hien');
+    three().then(function(){return nap('assets/js/dia-cau-3d.js');}).catch(function(){ dc.classList.remove('se-hien'); });
   }
+  var ranh=function(){ daSan=true; setTimeout(function(){ if('requestIdleCallback' in window) requestIdleCallback(napCanh,{timeout:1500}); else setTimeout(napCanh,300); }, lon?0:600); };
+  if(document.readyState==='complete') ranh(); else addEventListener('load',ranh,{once:true});
+  document.addEventListener('vt-bo-cuc',function(){ if(daSan) napCanh(); });
   var gd=document.getElementById('gd-3d');
   var khoiGd=document.getElementById('teaching')||gd;
   if(gd&&'IntersectionObserver' in window){

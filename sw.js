@@ -29,6 +29,7 @@ const CORE = [
   'assets/js/giangday-3d.js',
   'assets/js/vu-tru-trang-chu.js',
   'assets/js/vu-tru-chuong.js',
+  'assets/js/dia-cau-3d.js',
   'assets/css/vu-tru.css',
   'assets/img/vu-tru-poster-v2.webp',
   'assets/js/dongho.js',

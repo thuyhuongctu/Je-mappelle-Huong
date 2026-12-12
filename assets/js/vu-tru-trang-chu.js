@@ -3,9 +3,11 @@
 
    Chị dặn (12/12/2026): «Dạng 3D đất sét vẫn chủ đạo cho thiết kế. Phối màu hiện đại, phù hợp.»
    Nên mọi vật trong cảnh nặn bằng đất sét: Trái Đất nhám, đất liền nổi gờ tròn như đắp tay, cung
-   bay là những sợi đất sét tròn, nước bạn là hạt đất sét, Cần Thơ là viên vàng có vòng. Bảng màu theo
-   Aqua 2027 của trang: biển ngọc, đất cát, Việt Nam đất nung; trời hoàng hôn tím pastel – đào
-   (cùng họ với chế độ «Vũ trụ» pastel của app M-AIDA Lab 8.0).
+   bay là những sợi đất sét tròn, nước bạn là hạt đất sét, Cần Thơ là viên vàng có vòng.
+   Lần chỉnh sau (12/12/2026, chị: «phối hạt mịn cho layout vũ trụ», «cách phối màu hiện tại chưa ổn»):
+   bảng màu và hạt mịn lấy theo chế độ Vũ trụ «pastel» của app M-AIDA Lab 8.0 (cùng tác giả): sao chấm
+   mềm, thiên hà xoắn bốn nhánh kem – hồng – xanh phấn, tinh vân pastel, bụi sáng chạy dọc các sợi;
+   Trái Đất đất sét biển xanh phấn, đất hồng kem, Việt Nam vàng.
 
    Chị chọn hướng B (design-demos/vutru-b-hanh-trinh.html, kế hoạch docs/vu-tru-3d/ke-hoach.md).
    Ý lấy từ Gravity Lab (thuyhuongctu/Gravity-Lab, src/lib/journey3d.ts, cùng tác giả): nhìn từ
@@ -40,8 +42,13 @@
     { vi: 'QĐ. Hoàng Sa (VN)', en: 'Hoàng Sa (VN)', fr: 'Hoàng Sa (VN)', at: [112.0, 16.6], cham: [[111.6, 16.5], [112.3, 16.8], [111.2, 15.8]] },
     { vi: 'QĐ. Trường Sa (VN)', en: 'Trường Sa (VN)', fr: 'Trường Sa (VN)', at: [114.3, 10.2], cham: [[114.3, 10.4], [112.9, 9.9], [115.8, 10.7], [114.4, 11.4]] }
   ];
-  var MAU = { bien: '#2f8c95', bienSang: '#46a7ad', dat: '#e6cf9f', vienDat: '#b8955f', vn: '#d07a5c', dao: '#e8a65a',
-    vang: 0xf2b45a, san: 0xe58e73, ngoc: 0x9fdfe0, kem: 0xf6ead6 };
+  // Bảng màu «pastel» của chế độ Vũ trụ trong app M-AIDA Lab 8.0 (cùng tác giả): biển xanh phấn, đất hồng
+  // kem, Việt Nam vàng; sợi bay theo màu các hành tinh pastel; thiên hà kem – hồng – xanh phấn
+  var MAU = { bien: '#8fbedd', bienSang: '#a9d0ea', dat: '#f3dfe6', vienDat: '#cfa9bb', vn: '#ffd27a', vienVN: '#d9a63c', dao: '#ffc46b',
+    vang: 0xffd27a, hong: 0xf6b8c8, kem: 0xfff4e4,
+    soi: [0xf6b8c8, 0xf8d1a8, 0xf3e4a0, 0xb8e6c9, 0xb6d8f2, 0xcdbaf0],
+    gIn: '#ffe6c7', gGiua: '#f6b8c8', gNgoai: '#b6d8f2', tinhVan: ['#f6b8c8', '#cdbaf0', '#b6d8f2', '#f8d1a8', '#b8e6c9'] };
+  var HEP = window.innerWidth < 720, HE = HEP ? 0.45 : 1; // điện thoại: ít hạt hơn, như M-AIDA
   var VN = [[107.97,21.51],[107.81,21.5],[107.64,21.37],[107.41,21.29],[107.37,21.13],[107.17,20.95],[107.08,21.0],[106.98,20.97],[106.89,20.95],[106.76,20.99],[106.68,21],[106.74,20.81],[106.55,20.53],[106.52,20.29],[106.17,19.99],[105.98,19.94],[105.81,19.47],[105.79,19.29],[105.64,19.06],[105.73,18.78],[105.81,18.65],[105.89,18.5],[106.14,18.26],[106.41,18.05],[106.46,17.87],[106.36,17.77],[106.52,17.66],[106.93,17.22],[107.18,16.9],[107.55,16.64],[107.59,16.57],[107.8,16.4],[107.88,16.31],[107.99,16.34],[108.09,16.24],[108.21,16.09],[108.27,16.09],[108.29,15.99],[108.45,15.76],[108.67,15.48],[108.82,15.38],[108.94,15.0],[109.08,14.72],[109.14,14.38],[109.21,14.15],[109.25,14.05],[109.29,13.77],[109.25,13.59],[109.27,13.28],[109.38,13.03],[109.42,12.72],[109.38,12.67],[109.27,12.71],[109.31,12.39],[109.22,12.07],[109.26,11.96],[109.22,11.96],[109.2,12.0],[109.17,11.91],[109.19,11.77],[109.17,11.66],[109.04,11.59],[108.99,11.34],[108.7,11.2],[108.42,11.04],[108.18,10.92],[108.0,10.72],[107.56,10.55],[107.38,10.46],[107.23,10.42],[107.09,10.5],[107.02,10.63],[106.98,10.62],[106.95,10.4],[106.81,10.43],[106.61,10.46],[106.7,10.46],[106.78,10.38],[106.76,10.3],[106.49,10.3],[106.6,10.23],[106.78,10.15],[106.71,10.06],[106.66,9.95],[106.6,9.86],[106.45,9.94],[106.18,10.14],[106.56,9.72],[106.54,9.6],[106.38,9.56],[105.93,9.96],[106.11,9.67],[106.21,9.5],[106.17,9.4],[105.4,8.96],[105.19,8.71],[104.89,8.58],[104.9,8.75],[104.81,9.19],[104.9,9.82],[105.09,9.9],[105.08,10.0],[104.97,10.1],[104.8,10.2],[104.66,10.17],[104.59,10.27],[104.43,10.41],[104.51,10.46],[104.69,10.52],[104.85,10.53],[104.98,10.66],[105.06,10.73],[105.02,10.89],[105.16,10.9],[105.31,10.85],[105.41,10.95],[105.58,10.97],[105.75,10.99],[105.85,10.86],[105.94,10.88],[106.1,10.8],[106.13,10.92],[106.16,11.04],[105.89,11.24],[105.86,11.37],[105.83,11.56],[105.85,11.63],[105.93,11.65],[106.01,11.76],[106.24,11.71],[106.4,11.69],[106.41,11.74],[106.41,11.95],[106.63,11.97],[106.77,12.05],[107.05,12.18],[107.21,12.3],[107.33,12.32],[107.45,12.3],[107.54,12.43],[107.54,12.71],[107.48,12.93],[107.55,13.22],[107.59,13.52],[107.46,13.82],[107.36,14.02],[107.33,14.13],[107.36,14.37],[107.49,14.55],[107.52,14.71],[107.53,14.87],[107.48,14.98],[107.56,15.06],[107.63,15.19],[107.62,15.31],[107.46,15.47],[107.28,15.62],[107.19,15.75],[107.19,15.84],[107.39,15.95],[107.4,16.04],[107.3,16.08],[107.07,16.28],[106.93,16.35],[106.85,16.52],[106.79,16.49],[106.7,16.46],[106.64,16.54],[106.55,16.65],[106.53,16.88],[106.47,16.98],[106.33,17.14],[106.01,17.41],[105.9,17.53],[105.69,17.74],[105.6,17.92],[105.52,18.08],[105.4,18.18],[105.27,18.23],[105.11,18.41],[105.09,18.5],[105.14,18.62],[105.11,18.68],[104.72,18.8],[104.52,18.93],[104.11,19.2],[103.92,19.27],[103.9,19.34],[104.03,19.42],[104.05,19.56],[104.03,19.68],[104.13,19.68],[104.55,19.61],[104.74,19.75],[104.81,19.9],[104.93,20.02],[104.89,20.17],[104.81,20.22],[104.68,20.23],[104.66,20.33],[104.5,20.41],[104.37,20.44],[104.48,20.53],[104.58,20.6],[104.53,20.69],[104.35,20.82],[104.1,20.95],[103.88,20.86],[103.71,20.72],[103.56,20.74],[103.21,20.84],[102.88,21.2],[102.87,21.34],[102.91,21.51],[102.96,21.63],[102.92,21.71],[102.84,21.73],[102.8,21.8],[102.74,21.68],[102.66,21.68],[102.63,21.77],[102.58,21.9],[102.44,22.03],[102.18,22.28],[102.18,22.41],[102.3,22.55],[102.41,22.71],[102.47,22.75],[102.6,22.7],[102.83,22.59],[102.94,22.47],[103.0,22.45],[103.14,22.54],[103.19,22.64],[103.3,22.76],[103.36,22.75],[103.49,22.59],[103.57,22.73],[103.64,22.77],[103.94,22.54],[103.99,22.59],[104.05,22.75],[104.21,22.81],[104.3,22.71],[104.53,22.8],[104.63,22.82],[104.74,22.86],[104.81,23.01],[104.86,23.14],[105.0,23.19],[105.24,23.32],[105.35,23.31],[105.5,23.18],[105.55,23.07],[105.78,22.97],[105.9,22.93],[106.0,22.98],[106.15,22.97],[106.25,22.87],[106.34,22.86],[106.54,22.91],[106.78,22.78],[106.7,22.64],[106.58,22.57],[106.54,22.39],[106.59,22.32],[106.65,22.24],[106.66,22.02],[106.7,21.99],[106.79,21.98],[106.92,21.92],[107.01,21.89],[107.06,21.79],[107.27,21.71],[107.43,21.64],[107.64,21.61],[107.8,21.64],[107.97,21.51]];
 
   var R = 60;
@@ -56,24 +63,73 @@
   r.domElement.setAttribute('aria-hidden', 'true');
 
   var sc = new THREE.Scene();
-  var cam = new THREE.PerspectiveCamera(38, 1, 0.1, 600);
+  var cam = new THREE.PerspectiveCamera(38, 1, 0.1, 1600);
 
-  // Sao: chỉ ở nửa trời phía trên
+  // ---- Hạt mịn, phối như chế độ Vũ trụ của M-AIDA Lab 8.0 ----
+  // chấm mềm: một vệt sáng tròn mờ dần, dùng cho mọi hạt
+  function chamMem(trong, giua) {
+    var c = document.createElement('canvas'); c.width = c.height = 64;
+    var x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, trong); g.addColorStop(0.25, giua); g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(c);
+  }
+  var CHAM = chamMem('rgba(255,255,255,1)', 'rgba(255,255,255,.35)');
+  // Lớp trời đi theo máy quay (như nền xa vô tận): sao, thiên hà, tinh vân luôn nằm trong khung, ở nửa trên
+  var nenTroi = new THREE.Group(); cam.add(nenTroi); sc.add(cam);
+  var CONG = THREE.AdditiveBlending;
+  function tronMau(a, b, t) { return new THREE.Color(a).lerp(new THREE.Color(b), t); }
+  // sao: vỏ cầu xa, chỉ nửa trời phía trên
   (function () {
-    var g = new THREE.BufferGeometry(), p = [];
-    for (var i = 0; i < 700; i++) {
-      var t = Math.random() * Math.PI * 2, u = Math.random() * 1.15, D = 260;
-      p.push(D * Math.sin(u) * Math.cos(t), D * Math.cos(u), D * Math.sin(u) * Math.sin(t) - 60);
+    var n = Math.round(4200 * HE), p = new Float32Array(n * 3);
+    for (var i = 0; i < n; i++) {
+      var D = 700 + Math.random() * 500, nuaCao = D * 0.42;
+      p.set([(Math.random() - 0.5) * nuaCao * 5, (Math.random() * 1.15 - 0.35) * nuaCao, -D], i * 3);
     }
-    g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
-    sc.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xfff3e6, size: 1.1, transparent: true, opacity: 0.55, depthWrite: false })));
+    var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+    nenTroi.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 3.4, map: CHAM, color: 0xf6f1ff, transparent: true, opacity: 0.9, depthWrite: false })));
+  })();
+  // thiên hà xoắn bốn nhánh lơ lửng sau chân trời, quay rất chậm
+  var thienHa = new THREE.Group(); thienHa.position.set(330, 170, -1000); thienHa.rotation.set(1.15, 0.2, -0.45); thienHa.scale.setScalar(1.9); nenTroi.add(thienHa);
+  (function () {
+    var n = Math.round(15000 * HE), p = new Float32Array(n * 3), m = new Float32Array(n * 3);
+    for (var i = 0; i < n; i++) {
+      var r0 = Math.pow(Math.random(), 1.6) * 150, goc = (i % 4) / 4 * Math.PI * 2 + r0 * 0.042;
+      p.set([Math.cos(goc) * r0 + (Math.random() - 0.5) * (4 + r0 * 0.18), (Math.random() - 0.5) * (2 + 12 / (1 + r0 * 0.1)), Math.sin(goc) * r0 + (Math.random() - 0.5) * (4 + r0 * 0.18)], i * 3);
+      var cl = r0 < 55 ? tronMau(MAU.gIn, MAU.gGiua, r0 / 55) : tronMau(MAU.gGiua, MAU.gNgoai, Math.min(1, (r0 - 55) / 95));
+      m.set([cl.r, cl.g, cl.b], i * 3);
+    }
+    var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('color', new THREE.BufferAttribute(m, 3));
+    thienHa.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 2.2, map: CHAM, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false, blending: CONG })));
+    var loi = new THREE.Sprite(new THREE.SpriteMaterial({ map: chamMem('rgba(255,240,215,1)', 'rgba(240,185,104,.45)'), blending: CONG, depthWrite: false, transparent: true }));
+    loi.scale.set(70, 70, 1); thienHa.add(loi);
+  })();
+  // tinh vân pastel: những đám mây mờ ghép từ nhiều vệt tròn
+  (function () {
+    function may(mau, hat) {
+      var c = document.createElement('canvas'); c.width = c.height = 256; var x = c.getContext('2d');
+      var col = new THREE.Color(mau), s0 = hat * 131 + 7, rnd = function () { return (s0 = s0 * 16807 % 2147483647) / 2147483647; };
+      for (var k = 0; k < 22; k++) {
+        var u = 128 + (rnd() - 0.5) * 120, v = 128 + (rnd() - 0.5) * 120, rr = 30 + rnd() * 70, g = x.createRadialGradient(u, v, 0, u, v, rr);
+        g.addColorStop(0, 'rgba(' + (col.r * 255 | 0) + ',' + (col.g * 255 | 0) + ',' + (col.b * 255 | 0) + ',' + (0.08 + rnd() * 0.12) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+      }
+      return new THREE.CanvasTexture(c);
+    }
+    var so = HEP ? 4 : 7;
+    for (var i = 0; i < so; i++) {
+      var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: may(MAU.tinhVan[i % MAU.tinhVan.length], i), transparent: true, opacity: 0.34, depthWrite: false, blending: CONG }));
+      var to = 420 + (i % 3) * 160; sp.scale.set(to, to, 1);
+      sp.position.set((i - so / 2) * 170 + (i % 2 ? 60 : -60), 120 + (i % 4) * 70, -1100 - (i % 3) * 60);
+      nenTroi.add(sp);
+    }
   })();
 
   // Ánh sáng như studio nặn đất sét: trời tím nhạt phủ trên, đất phản đào phía dưới, đèn chính ấm từ
   // trước bên trái để gờ đất nổi bóng, đèn viền hoàng hôn phía sau
-  sc.add(new THREE.HemisphereLight(0xe9e2ff, 0xf3c4a2, 0.55));
-  var mt = new THREE.DirectionalLight(0xfff1dc, 0.75); mt.position.set(-40, 50, 35); sc.add(mt);
-  var vien = new THREE.DirectionalLight(0xffc8a0, 0.55); vien.position.set(10, 8, -70); sc.add(vien);
+  sc.add(new THREE.HemisphereLight(0xf1ecff, 0xf6c8d8, 0.62));
+  var mt = new THREE.DirectionalLight(0xfff4e8, 0.72); mt.position.set(-40, 50, 35); sc.add(mt);
+  var vien = new THREE.DirectionalLight(0xf6b8c8, 0.5); vien.position.set(10, 8, -70); sc.add(vien);
 
   // Trái Đất: nhóm "tdat" đặt tâm dưới khung hình; nhóm con "dia" theo toạ độ địa lý
   var tdat = new THREE.Group(); tdat.position.set(0, -R - 11, 0); sc.add(tdat);
@@ -97,14 +153,14 @@
   }
   var cau = new THREE.Mesh(new THREE.SphereGeometry(R, 128, 96), datSet(0xffffff, { roughness: 1 }));
   dia.add(cau);
-  var khi = new THREE.Mesh(new THREE.SphereGeometry(R * 1.03, 96, 64), new THREE.MeshBasicMaterial({ color: 0xffe3d2, transparent: true, opacity: 0.22, side: THREE.BackSide, depthWrite: false }));
+  var khi = new THREE.Mesh(new THREE.SphereGeometry(R * 1.03, 96, 64), new THREE.MeshBasicMaterial({ color: 0xf6d6e6, transparent: true, opacity: 0.24, side: THREE.BackSide, depthWrite: false }));
   tdat.add(khi);
 
   // Bến Phù Sa (Cần Thơ): viên đất sét vàng nhô lên, vòng đất sét san hô thở nhịp quanh chân
   var vCT = vec(CT[0], CT[1]);
   var den = new THREE.Mesh(new THREE.SphereGeometry(0.75, 32, 24), datSet(MAU.vang, { emissive: new THREE.Color(0x7a4a10), emissiveIntensity: 0.35 }));
   den.position.copy(vCT).multiplyScalar(R + 0.45); dia.add(den);
-  var quang = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.2, 14, 48), datSet(MAU.san));
+  var quang = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.2, 14, 48), datSet(MAU.hong));
   quang.position.copy(vCT).multiplyScalar(R + 0.15); quang.lookAt(vCT.clone().multiplyScalar(R * 2)); dia.add(quang);
 
   // 49 cung theo vòng lớn, cao dần theo khoảng cách
@@ -123,16 +179,17 @@
     var g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(diem), SO_DIEM, 0.16, 6, false);
     var tong = g.index.count;
     g.setDrawRange(0, giam ? tong : 0);
-    dia.add(new THREE.Mesh(g, datSet([MAU.ngoc, MAU.san, MAU.kem][i % 3])));
+    dia.add(new THREE.Mesh(g, datSet(MAU.soi[i % MAU.soi.length])));
     var cham = new THREE.Mesh(hatGeo, datSet(MAU.kem));
     cham.position.copy(b).multiplyScalar(R + 0.3); dia.add(cham);
     CUNG.push({ g: g, tong: tong, diem: diem, tre: 0.5 + (CUNG.length % 25) * 0.05, pha: Math.random() });
   });
-  // Hạt đất sét vàng lăn dọc sợi từ nước bạn về bến Phù Sa
-  var hat = new THREE.InstancedMesh(new THREE.SphereGeometry(0.24, 12, 8), datSet(MAU.vang), CUNG.length);
-  // three r128 chưa tính khung bao cho từng hạt của InstancedMesh: tắt cắt khung để hạt không bị ẩn oan
-  hat.frustumCulled = false; hat.visible = !giam; dia.add(hat);
-  var mtx = new THREE.Matrix4();
+  // Bụi sáng (hạt mịn) chạy dọc mỗi sợi từ nước bạn về bến Phù Sa, như dòng dữ liệu đổ về
+  var MOI = HEP ? 6 : 12, nBui = CUNG.length * MOI, buiP = new Float32Array(nBui * 3), buiPha = new Float32Array(nBui);
+  for (var q = 0; q < nBui; q++) buiPha[q] = Math.random();
+  var buiG = new THREE.BufferGeometry(); buiG.setAttribute('position', new THREE.BufferAttribute(buiP, 3));
+  var bui = new THREE.Points(buiG, new THREE.PointsMaterial({ size: 1.1, map: CHAM, color: 0xfff1d6, transparent: true, opacity: 0.95, depthWrite: false, blending: CONG }));
+  bui.frustumCulled = false; bui.visible = !giam; dia.add(bui);
 
   // Nhãn quần đảo (HTML, chiếu từ 3D)
   var NHAN = DAO.map(function (d) {
@@ -176,8 +233,8 @@
       }
       veVong(pts, true);
     });
-    // Việt Nam tô đất nung
-    x.fillStyle = MAU.vn; x.strokeStyle = '#a9583f';
+    // Việt Nam tô vàng
+    x.fillStyle = MAU.vn; x.strokeStyle = MAU.vienVN;
     veVong(VN.map(function (p) { return [(p[0] + 180) / 360 * W, (90 - p[1]) / 180 * H]; }), true);
     x.fillStyle = MAU.dao; xb.fillStyle = '#fff';
     DAO.forEach(function (dd) { dd.cham.forEach(function (p) {
@@ -246,11 +303,14 @@
     for (var i = 0; i < CUNG.length; i++) {
       var c = CUNG[i];
       if (!giam) c.g.setDrawRange(0, Math.floor(Math.max(0, Math.min(1, (t - c.tre) / 1.8)) * c.tong / 6) * 6);
-      var tien = ((t * 0.22 + c.pha) % 1), j = Math.floor((1 - tien) * SO_DIEM);
-      var p = (t - c.tre) > 1.8 ? c.diem[j] : c.diem[SO_DIEM];
-      mtx.makeTranslation(p.x, p.y, p.z); hat.setMatrixAt(i, mtx);
+      var daXong = (t - c.tre) > 1.8;
+      for (var m = 0; m < MOI; m++) {
+        var o = i * MOI + m, tien = (t * 0.16 + buiPha[o]) % 1, p = c.diem[daXong ? Math.floor((1 - tien) * SO_DIEM) : SO_DIEM];
+        buiP[o * 3] = p.x + Math.sin(o * 12.9 + t) * 0.12; buiP[o * 3 + 1] = p.y + Math.cos(o * 7.3) * 0.12; buiP[o * 3 + 2] = p.z;
+      }
     }
-    hat.instanceMatrix.needsUpdate = true;
+    buiG.attributes.position.needsUpdate = true;
+    thienHa.rotation.y = 0.2 + t * 0.01;
     quang.scale.setScalar(1 + 0.18 * Math.sin(t * 2.2));
     r.render(sc, cam);
     // nhãn quần đảo: ẩn khi điểm quay ra sau chân trời
@@ -277,7 +337,7 @@
   }
   function batTat() {
     if (giam) return;
-    var nen = hien && !document.hidden && !tamDung && cau.material.map;
+    var nen = hien && khung.classList.contains('vu-tru') && !document.hidden && !tamDung && cau.material.map;
     if (nen && !chay) { chay = true; t0 = 0; if (!raf) raf = requestAnimationFrame(khungHinh); }
     else if (!nen && chay) { chay = false; }
   }
@@ -289,6 +349,7 @@
     nutDung.addEventListener('click', function () {
       tamDung = !tamDung;
       nutDung.setAttribute('aria-pressed', String(tamDung));
+      khung.classList.toggle('vt-tam-dung', tamDung); // dừng cả thuyền nhấp nhô (CSS)
       nutDung.firstChild.textContent = tamDung ? '▶' : '⏸';
       batTat();
     });
@@ -311,6 +372,7 @@
   if ('ResizeObserver' in window) new ResizeObserver(doi).observe(san); else window.addEventListener('resize', doi);
   document.addEventListener('visibilitychange', batTat);
   document.addEventListener('vt-cuon', function (e) { tienCuon = +e.detail || 0; });
+  document.addEventListener('vt-bo-cuc', function () { w0 = h0 = 0; doKhung(); batTat(); });
   (function () { var rr = khung.getBoundingClientRect(); tienCuon = Math.max(0, Math.min(1, -rr.top / Math.max(1, rr.height))); })();
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { hien = es[es.length - 1].isIntersecting; batTat(); }).observe(khung);
