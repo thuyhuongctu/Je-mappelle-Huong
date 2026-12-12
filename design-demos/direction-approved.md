@@ -23,6 +23,14 @@
 - **Người dùng chọn: «Ghép A + B»** (AskUserQuestion, 04/12/2026): hero có cảnh 3D đất sét của A (clayhero.js),
   khối Giảng dạy dùng ma trận học phần × loại học liệu của B, kèm đồ thị 3D nhỏ đặt cùng bảng.
 
+# Vũ trụ 3D cho trang chủ và trang Công bố — hướng đã chọn
+
+- Ba hướng đã trình bày (12/12/2026), lấy ý từ Gravity Lab và bộ nhận diện M-AIDA:
+  A Hệ Mặt Trời của Hương · B Hành trình từ Cần Thơ · C Atlas sao học thuật
+  (demo: vutru-a-he-mat-troi.html / vutru-b-hanh-trinh.html / vutru-c-atlas-sao.html; ảnh: docs/vu-tru-3d/vutru-*.webp)
+- Em đề xuất B cho trang chủ, C cho trang Công bố.
+- **Người dùng chọn: «Ok theo đề xuất»** (12/12/2026). Kế hoạch chia PR: docs/vu-tru-3d/ke-hoach.md.
+
 ---
 
 ## Bảng màu 2027 (04/12/2026)
