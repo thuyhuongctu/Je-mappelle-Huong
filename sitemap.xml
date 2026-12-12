@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jemappellehuong.com/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
   </url>
@@ -26,25 +26,25 @@
   </url>
   <url>
     <loc>https://jemappellehuong.com/garden.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://jemappellehuong.com/music.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://jemappellehuong.com/trangvien.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.5</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://jemappellehuong.com/vanphong.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.5</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -56,7 +56,7 @@
   </url>
   <url>
     <loc>https://jemappellehuong.com/apps.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -68,33 +68,40 @@
   </url>
   <url>
     <loc>https://jemappellehuong.com/tin-tuc.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.7</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://jemappellehuong.com/lien-he.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.6</priority>
     <changefreq>yearly</changefreq>
   </url>
   <url>
     <loc>https://jemappellehuong.com/hop-tac.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://jemappellehuong.com/chinh-sach-rieng-tu.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.3</priority>
     <changefreq>yearly</changefreq>
   </url>
   <url>
     <loc>https://jemappellehuong.com/tiep-can.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.3</priority>
     <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://jemappellehuong.com/blog.html#comdraft-len-google-play-phan-mem-thu-tu-ra-cua-hang-ung-dung-gravity-lab-cho-xet-duyet</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.7</priority>
+    <changefreq>yearly</changefreq>
+    <!-- ComDraft lên Google Play: phần mềm thứ tư ra cửa hàng ứng dụng, Gravity Lab chờ  -->
   </url>
   <url>
     <loc>https://jemappellehuong.com/blog.html#chansonia-len-google-play-phan-mem-thu-ba-ra-cua-hang-ung-dung-mo-cho-177-quoc-gia</loc>
