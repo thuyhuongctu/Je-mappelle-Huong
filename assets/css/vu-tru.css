@@ -72,3 +72,32 @@ html{overflow-x:clip}
   .vu-tru .acts{gap:7px}
 }
 @media(prefers-reduced-motion:reduce){.vt-san canvas,.vt-san::before{transition:none}}
+
+/* ===== PR 2 (12/12/2026): thanh sáu chương, cố định bên phải, chỉ từ 1180 px =====
+   Kiểu chấm dọc giống thanh trạm của app M-AIDA Lab 8.0 (cùng tác giả): chương đang đọc là viên
+   thuốc dài màu ngọc; rê chuột hoặc dùng bàn phím vào thanh thì hiện số và tên chương bên trái chấm.
+   Trên cảnh đêm (.tren-dem) chấm sáng; xuống các khu sáng thì theo màu giao diện đang dùng. */
+.vt-ray{display:none}
+@media(min-width:1180px){
+  .vt-ray:not([hidden]){display:block;position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:60}
+}
+.vt-ray ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;justify-items:end}
+.vt-ray a{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-height:28px;padding:2px 6px;border-radius:999px;
+  font:600 .72rem/1.2 var(--sans);color:var(--ink,#222);text-decoration:none}
+.vt-ray a::after{content:"";width:9px;height:9px;border-radius:999px;flex:none;
+  background:var(--surface,#fff);border:1.5px solid color-mix(in srgb,var(--ink,#222) 45%,transparent);transition:height .25s ease,background .2s}
+.vt-ray a[aria-current]::after{height:26px;background:linear-gradient(180deg,#9fdfe0,#2f8f97);border-color:#2f8f97}
+.vt-ray .vt-nhan-ch{display:flex;gap:6px;align-items:baseline;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;
+  padding:4px 0;border-radius:999px;transition:max-width .25s ease,opacity .2s ease,padding .2s}
+.vt-ray .vt-so{font-variant-numeric:tabular-nums;opacity:.7}
+.vt-ray:hover .vt-nhan-ch,.vt-ray:focus-within .vt-nhan-ch{max-width:200px;opacity:1;padding:4px 10px;
+  background:color-mix(in srgb,var(--surface,#fff) 90%,transparent);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.vt-ray a:focus-visible{outline:3px solid #f2a33a;outline-offset:2px}
+.vt-ray.tren-dem a::after{background:rgba(244,234,215,.15);border-color:rgba(244,234,215,.6)}
+.vt-ray.tren-dem a[aria-current]::after{background:linear-gradient(180deg,#c8f1f1,#6cc3c8);border-color:#9fdfe0}
+.vt-ray.tren-dem:hover .vt-nhan-ch,.vt-ray.tren-dem:focus-within .vt-nhan-ch{background:rgba(10,15,36,.75);color:#f4ead7}
+.vt-dich:focus{outline:none}
+/* hai đích chương không phải section nên chưa có khoảng chừa dưới đầu trang dính (index.html: section[id]{scroll-margin-top:76px}) */
+#vu-tru,#ban-do-50{scroll-margin-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.vt-ray .vt-nhan-ch,.vt-ray a::after{transition:none}}

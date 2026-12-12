@@ -16,7 +16,8 @@
    Tăng cường lũy tiến: trình nạp ở cuối index.html chỉ nạp tệp này khi có WebGL, không bật «Tiết kiệm
    dữ liệu», không ở mạng 2G/3G. Khi chưa có cảnh (hoặc không bao giờ có), khung hiện ảnh tĩnh
    assets/img/vu-tru-poster.webp. Giảm chuyển động: vẽ một khung đứng yên, cung đã đầy đủ.
-   Ra khỏi màn hình hoặc ẩn tab thì dừng vẽ. Có nút «Dừng chuyển động» (WCAG 2.2.2, như nút dừng phim).
+   Cuộn xuống thì máy quay cất cánh: bay lên, lùi xa khỏi Trái Đất (tiến độ do vu-tru-chuong.js báo
+   qua sự kiện «vt-cuon»; PR 2, 12/12/2026). Ra khỏi màn hình hoặc ẩn tab thì dừng vẽ. Có nút «Dừng chuyển động» (WCAG 2.2.2, như nút dừng phim).
    Mất ngữ cảnh WebGL thì trả lại ảnh tĩnh. Cảnh chỉ để trang trí (aria-hidden).
    ============================================================ */
 (function () {
@@ -155,7 +156,7 @@
     cau.material.map = tex; cau.material.needsUpdate = true;
   }
 
-  var w0 = 0, h0 = 0;
+  var w0 = 0, h0 = 0, camGoc = new THREE.Vector3(), nhinGoc = 0, tienCuon = 0;
   function doKhung() {
     var w = san.clientWidth, h = san.clientHeight;
     if (!w || !h || (w === w0 && h === h0)) return;
@@ -180,12 +181,17 @@
       if (T.clone().project(cam).y > muc) lo = mid; else hi = mid;
     }
     cam.lookAt(0, (lo + hi) / 2, -10);
+    camGoc.copy(cam.position); nhinGoc = (lo + hi) / 2;
   }
 
   var t0 = 0, chay = false, hien = true, raf = 0, daVe = false;
   var tmp = new THREE.Vector3(), huongCam = new THREE.Vector3();
   function ve(now) {
     var t = giam ? 99 : (now - t0) / 1000;
+    // Cất cánh theo cuộn: lên cao, lùi xa, ngước dần về phía chân trời (dễ dần ra cuối)
+    var k = giam ? 0 : 1 - Math.pow(1 - tienCuon, 2);
+    cam.position.set(camGoc.x, camGoc.y + k * 26, camGoc.z + k * 18);
+    cam.lookAt(0, nhinGoc + k * 6, -10);
     // Đung đưa rất nhẹ quanh trục qua Cần Thơ, để Cần Thơ đứng yên giữa khung
     dia.quaternion.copy(new THREE.Quaternion().setFromAxisAngle(dich, giam ? 0 : Math.sin(t * 0.06) * 0.09).multiply(qGoc));
     for (var i = 0; i < CUNG.length; i++) {
@@ -255,6 +261,8 @@
   var doi = function () { doKhung(); if (giam && cau.material.map) ve(0); };
   if ('ResizeObserver' in window) new ResizeObserver(doi).observe(san); else window.addEventListener('resize', doi);
   document.addEventListener('visibilitychange', batTat);
+  document.addEventListener('vt-cuon', function (e) { tienCuon = +e.detail || 0; });
+  (function () { var rr = khung.getBoundingClientRect(); tienCuon = Math.max(0, Math.min(1, -rr.top / Math.max(1, rr.height))); })();
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { hien = es[es.length - 1].isIntersecting; batTat(); }).observe(khung);
   }

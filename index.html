@@ -625,6 +625,17 @@ footer.wrap{position:relative;overflow:hidden}
 
 <main class="wrap" id="main">
 
+  <!-- 12/12/2026: thanh sáu chương của chuyến đi (PR 2, docs/vu-tru-3d/ke-hoach.md); assets/js/vu-tru-chuong.js bật lên và đánh dấu chương đang đọc. Chỉ hiện từ 1180 px. -->
+  <nav class="vt-ray" id="vt-ray" aria-label="Chương · Chapters" hidden>
+    <ol>
+      <li><a href="#vu-tru"><span class="vt-nhan-ch"><span class="vt-so" aria-hidden="true">01</span><span class="vt-ten"><span class="lang-vi">Cần Thơ</span><span class="lang-en">Cần Thơ</span><span class="lang-fr">Cần Thơ</span></span></span></a></li>
+      <li><a href="#research"><span class="vt-nhan-ch"><span class="vt-so" aria-hidden="true">02</span><span class="vt-ten"><span class="lang-vi">Nghiên cứu</span><span class="lang-en">Research</span><span class="lang-fr">Recherche</span></span></span></a></li>
+      <li><a href="#ban-do-50"><span class="vt-nhan-ch"><span class="vt-so" aria-hidden="true">03</span><span class="vt-ten"><span class="lang-vi">50 nền kinh tế</span><span class="lang-en">50 economies</span><span class="lang-fr">50 économies</span></span></span></a></li>
+      <li><a href="#teaching"><span class="vt-nhan-ch"><span class="vt-so" aria-hidden="true">04</span><span class="vt-ten"><span class="lang-vi">Tám học phần</span><span class="lang-en">Eight courses</span><span class="lang-fr">Huit cours</span></span></span></a></li>
+      <li><a href="#projects"><span class="vt-nhan-ch"><span class="vt-so" aria-hidden="true">05</span><span class="vt-ten"><span class="lang-vi">Phần mềm</span><span class="lang-en">Software</span><span class="lang-fr">Logiciels</span></span></span></a></li>
+      <li><a href="#lien-he-nhanh"><span class="vt-nhan-ch"><span class="vt-so" aria-hidden="true">06</span><span class="vt-ten"><span class="lang-vi">Câu hỏi tiếp theo</span><span class="lang-en">The next question</span><span class="lang-fr">La question suivante</span></span></span></a></li>
+    </ol>
+  </nav>
   <!-- 12/12/2026: cảnh mở đầu «Hành trình từ Cần Thơ» (hướng B, docs/vu-tru-3d/ke-hoach.md); cảnh 3D ở assets/js/vu-tru-trang-chu.js -->
   <div class="hero vu-tru" id="vu-tru">
     <div>
@@ -738,7 +749,7 @@ footer.wrap{position:relative;overflow:hidden}
       <p class="morewrap"><a class="morelink" href="https://osf.io/m25qs/" target="_blank" rel="noopener"><span class="lang-vi">Tất cả dự án và dữ liệu trên OSF →</span><span class="lang-en">All projects and data on OSF →</span><span class="lang-fr">Tous les projets et données sur OSF →</span></a></p>
     </div>
 
-    <figure class="band atlas">
+    <figure class="band atlas" id="ban-do-50">
       <div class="atlwrap">
 <svg class="atl" viewBox="0 0 1000 507.2" role="img" aria-labelledby="atlttl" preserveAspectRatio="xMidYMid meet">
 <title id="atlttl">World map with the 50 Asia-Pacific economies of the WBES frame shaded</title>
@@ -1536,6 +1547,7 @@ footer.wrap{position:relative;overflow:hidden}
 </script>
 <script data-goatcounter="https://thuyhuongctu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="assets/js/site-chrome.js" defer></script>
+<script src="assets/js/vu-tru-chuong.js" defer></script>
 <!-- Nhac nen cua trang chu: nut «Mo bang nhac» trong menu chung (site-chrome.js) bam ho nut #hm-nut do
      music.js dung. Commit 0c12122 (14/09) bo dai phim co tieng va bo luon music.js, nen tu do nut ay bam khong ra gi.
      Nhac van chi phat khi nguoi xem bam. -->
