@@ -1,6 +1,6 @@
 /* ============================================================
    HUONG MUSIC - hệ thống âm nhạc «Je suis Hương»
-   (1) Nút nhạc nổi: gợi ý bài hát theo tâm trạng (buồn/vui/bình thường)
+   (1) Nút nhạc nổi: gợi ý bài hát theo tâm trạng (buồn/vui/bình thường) và nhạc tần số (432/528 Hz)
    (2) Nhạc nền theo bối cảnh từng khu trong trang viên 3D
    Bài hát: songbook assets/audio/*, M-AIDA assets/audio/maida/*,
             BizOn assets/audio/bizon/*
@@ -54,9 +54,13 @@
     bizon_vudubebaycao:{ t: 'BizOn · Vừa Đủ Để Bay Cao',     f: A + 'bizon/vua-du-de-bay-cao.mp3' },
     bizon_onreturn:    { t: 'BizOn · Hương on Return',     f: A + 'bizon/huong-on-return.mp3' },
 
+    // Gravity Lab - bài chủ đề hai thứ tiếng (12/12/2026), chép nguyên vẹn từ kho Gravity-Lab (public/music/)
+    gravity_vi:     { t: 'Gravity Lab · Từ một quả táo rơi',            f: A + 'gravity/tu-mot-qua-tao-roi.mp3' },
+    gravity_en:     { t: 'Gravity Lab · From an Apple to the Stars',    f: A + 'gravity/from-an-apple-to-the-stars.mp3' },
+
     // Nhạc tần số thư giãn (solfeggio) - khuôn viên trang viên
-    tranquien_528:   { t: 'Trần viên · Sóng 528Hz',        f: A + 'solfeggio_528.mp3' },
-    tranquien_432:   { t: 'Trần viên · Sóng 432Hz',        f: A + 'solfeggio_432.mp3' }
+    tranquien_528:   { t: 'Tần số 528 Hz · Trang viên',    f: A + 'solfeggio_528.mp3' },
+    tranquien_432:   { t: 'Tần số 432 Hz · Trang viên',    f: A + 'solfeggio_432.mp3' }
   };
 
   /* ---------- GỢI Ý THEO TÂM TRẠNG ---------- */
@@ -76,7 +80,7 @@
       vi: { tieude: 'Hôm nay thật vui!', noi: 'Nghe bài thư giãn thêm - để niềm vui chảy dài thêm chút nữa.' },
       en: { tieude: 'Happy today!', noi: 'Relax and let the joy flow a little longer.' },
       fr: { tieude: 'Heureux aujourd\u2019hui !', noi: 'D\u00e9tendez-vous et laissez la joie s\u2019\u00e9couler un peu plus longtemps.' },
-      bai: ['track04', 'mekong_rise', 'mekong_sunfire', 'official', 'track05_v1', 'track03']
+      bai: ['track04', 'mekong_rise', 'mekong_sunfire', 'official', 'track05_v1', 'track03', 'gravity_vi', 'gravity_en']
     },
     binhthuong: {
       icon: '😌',
@@ -84,6 +88,15 @@
       en: { tieude: 'A peaceful day', noi: 'The homepage’s default pick for you - enjoy.' },
       fr: { tieude: 'Une journée paisible', noi: 'Le choix par défaut de la page d’accueil pour vous - bonne écoute.' },
       bai: ['mekong_rise', 'track04_v2', 'official', 'track05_v2', 'track01']
+    },
+    /* 12/12/2026: nhóm nhạc tần số, dùng hai bản nền 432 Hz và 528 Hz đã có của trang viên.
+       Chỉ giới thiệu là âm nền để thư giãn, tập trung; không nêu tác dụng chữa bệnh. */
+    tanso: {
+      icon: '\u{1F3A7}',
+      vi: { tieude: 'Cần tập trung hay thư giãn?', noi: 'Âm nền tần số 432 Hz và 528 Hz, êm và đều, hợp khi đọc, viết hay nghỉ mắt. Nên vặn nhỏ.' },
+      en: { tieude: 'Need to focus or unwind?', noi: 'Soft 432 Hz and 528 Hz frequency backgrounds, steady and calm for reading, writing or a short break. Best kept quiet.' },
+      fr: { tieude: 'Besoin de vous concentrer ou de souffler ?', noi: 'Fonds sonores doux à 432 Hz et 528 Hz, réguliers et calmes pour lire, écrire ou faire une pause. À écouter à faible volume.' },
+      bai: ['tranquien_432', 'tranquien_528']
     }
   };
 

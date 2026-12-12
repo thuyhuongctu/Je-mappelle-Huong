@@ -517,6 +517,25 @@ Phan Anh Tú ở mục 8.
 
 ---
 
+## 4i. Bài chủ đề Gravity Lab
+
+### `assets/audio/gravity/tu-mot-qua-tao-roi.mp3`, `assets/audio/gravity/from-an-apple-to-the-stars.mp3`
+
+| | |
+| --- | --- |
+| Nguồn | kho [`thuyhuongctu/Gravity-Lab`](https://github.com/thuyhuongctu/Gravity-Lab), `public/music/` |
+| Tác phẩm | Gravity Lab — DOI khái niệm 10.5281/zenodo.23307832 |
+| Bản tiếng Việt | «Từ một quả táo rơi», 5:13, MP3 ~179 kb/s, 7 001 949 byte, md5 `d9ec041c67af14f903aed02335f19a80` |
+| Bản tiếng Anh | «Gravity Lab — From an Apple to the Stars», 5:53, MP3 ~182 kb/s, 8 023 869 byte, md5 `dd1f97b8ca8e7cf1f054df6b601554f2` |
+| Cách làm | theo README của Gravity Lab: lời do các tác giả viết; nhạc do các tác giả tạo bằng một công cụ nhạc AI từ lời và mô tả phong cách |
+
+Chép **nguyên vẹn**, md5 trùng bản trong kho Gravity Lab. Hai tệp **không** khai
+trong `CORE` của `sw.js`: khung nhạc chỉ tải khi khách bấm phát, như các bài khác.
+
+**Đồng sở hữu với Phan Anh Tú.** Gravity Lab là tác phẩm chung của hai tác giả
+(xem mục 4g), nên hai bài này cũng thuộc phần đồng sở hữu ở mục 8, cùng loại
+với các bản thu trong `assets/audio/bizon/`.
+
 ## 5. Bộ chữ
 
 Hai bộ chữ, dùng cho trang viên 3D và ba bản demo bố cục. **Từ 22/09/2026 cả
@@ -604,13 +623,13 @@ lập bản kiểm kê này:
 | JavaScript và script khác | 3 104 dòng |
 | CSS | 443 dòng |
 | Ảnh WebP (gồm ảnh nhân vật do tác giả dựng) | **97** tệp (kho có 99; `cong-hoang-hon-poster.webp` ở mục 4e là của bên thứ ba, `gravity-lab-trailer-poster.webp` ở mục 4g là đồng sở hữu). Con số cũ ghi 96 trên 97 là **đếm hụt một tệp**: đo lại tại chính commit đặt ra nó thì kho đã có 98 tệp webp |
-| Ghi âm (tệp âm thanh được git theo dõi, trừ `.claude/`) | 121 tệp, **trong đó 20 tệp trong `assets/audio/bizon/` là đồng sở hữu** |
+| Ghi âm (tệp âm thanh được git theo dõi, trừ `.claude/`) | 121 tệp lúc kiểm kê, **trong đó 20 tệp trong `assets/audio/bizon/` là đồng sở hữu**; hai bài chủ đề Gravity Lab thêm sau (mục 4i) cũng là đồng sở hữu |
 | Video | **13** tệp (kho có 17; ba tệp của bên thứ ba: `trangvien-intro.mp4` ở mục 4, `cong-sen-chao.mp4` và `cong-hoang-hon.mp4` ở mục 4e; `gravity-lab-trailer.mp4` ở mục 4g là đồng sở hữu. `trang-web-intro.mp4` ở mục 4f là của tác giả, nhạc nền cũng vậy) |
 
-**Phần đồng sở hữu với Phan Anh Tú.** Ba thứ trong kho này thuộc về hai tác
+**Phần đồng sở hữu với Phan Anh Tú.** Bốn thứ trong kho này thuộc về hai tác
 giả chứ không phải một: **tạo hình nhân vật của dự án BizOn**, **hai mươi
-bản thu trong `assets/audio/bizon/`**, và **trailer Gravity Lab cùng ảnh bìa
-cắt từ nó** (mục 4g). Điều này khớp với `LICENSE` của kho
+bản thu trong `assets/audio/bizon/`**, **trailer Gravity Lab cùng ảnh bìa
+cắt từ nó** (mục 4g), và **hai bài chủ đề Gravity Lab** (mục 4i). Điều này khớp với `LICENSE` của kho
 `thuyhuongctu/BizOn`; trước đây hai giấy phép nói khác nhau về cùng một bộ bản
 thu, nay thì không. Xem [`LICENSE`](LICENSE) và
 `ho-so-quyen-tac-gia/05-ung-vien-tiep-theo.md`.
