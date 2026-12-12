@@ -536,6 +536,25 @@ trong `CORE` của `sw.js`: khung nhạc chỉ tải khi khách bấm phát, nh�
 (xem mục 4g), nên hai bài này cũng thuộc phần đồng sở hữu ở mục 8, cùng loại
 với các bản thu trong `assets/audio/bizon/`.
 
+## 4j. Hương AI trên sông, trên phố
+
+### `assets/video/huong-cheo-xuong.mp4`, `assets/video/huong-dap-xe.mp4`
+
+| | |
+| --- | --- |
+| Phần **hình** | Do **Google Gemini** sinh ra từ nhân vật Hương AI đất sét của tác giả (tác giả tạo và gửi ngày 13/12/2026) |
+| Phần **tiếng** | Bỏ hẳn; trang phát không tiếng |
+| Cắt, lặp và nén | Từ đoạn gốc 10 giây: thu về 960×540, lấy giây 1–10 rồi chéo 1 giây cuối vào giây đầu để vòng lặp 9 giây không giật, H.264, `faststart` |
+
+Phần hình **không phải tác phẩm của tác giả**: theo điều khoản của Google về
+nội dung sinh ra, không theo [`LICENSE`](LICENSE) của kho này. **Giữ nguyên**
+dấu hiệu bốn cánh của Gemini ở góc dưới phải; dòng chú thích dưới dải phim
+trên trang chủ cũng ghi rõ là phim do Gemini tạo. Ảnh bìa
+`assets/img/huong-cheo-xuong-poster.webp`, `assets/img/huong-dap-xe-poster.webp`
+cắt từ chính hai video nên cùng tình trạng.
+
+---
+
 ## 5. Bộ chữ
 
 Hai bộ chữ, dùng cho trang viên 3D và ba bản demo bố cục. **Từ 22/09/2026 cả
