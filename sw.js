@@ -30,7 +30,7 @@ const CORE = [
   'assets/js/vu-tru-trang-chu.js',
   'assets/js/vu-tru-chuong.js',
   'assets/css/vu-tru.css',
-  'assets/img/vu-tru-poster.webp',
+  'assets/img/vu-tru-poster-v2.webp',
   'assets/js/dongho.js',
   'assets/js/music.js',
   // 07/12/2026: Hương cử động ở trang Âm nhạc (tranh-dong-2d.js) và dải «Hương đi dạo» ở trang Vườn.

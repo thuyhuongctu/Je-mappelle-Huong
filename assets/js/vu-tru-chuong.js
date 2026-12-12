@@ -1,7 +1,7 @@
 /* ============================================================
    VŨ TRỤ 3D · THANH CHƯƠNG TRANG CHỦ (12/12/2026, hướng B, PR 2 trong docs/vu-tru-3d/ke-hoach.md).
 
-   Trang chủ là một chuyến đi sáu chương: Cần Thơ → Nghiên cứu → 50 nền kinh tế → Tám học phần →
+   Trang chủ là một chuyến đi sáu chương: Bến Phù Sa → Nghiên cứu → 50 nền kinh tế → Tám học phần →
    Phần mềm → Câu hỏi tiếp theo. Thanh chương (#vt-ray, chữ ba thứ tiếng nằm sẵn trong index.html)
    đánh dấu chương đang đọc và cho bấm để bay tới. Không cần WebGL: thanh chạy cả khi cảnh 3D
    không tải. Chương «50 nền kinh tế» nằm trong khối «Xem thêm» của Nghiên cứu: bấm vào thì mở khối
@@ -83,9 +83,13 @@
     }
     dangChinh = thoi;
     SU_KIEN.forEach(function (ev) { addEventListener(ev, thoi, { capture: true, passive: true }); });
+    // Ngoài ra nếu vị trí cuộn đã khác chỗ lần chỉnh trước đặt (kéo thanh cuộn, cuộn bằng nút giữa…)
+    // thì cũng thôi.
+    var yCuoi = null;
     (function kiem() {
       hen = setTimeout(function () {
-        if (Math.abs(el.getBoundingClientRect().top - mocTren) > 24 && lan++ < 3) { el.scrollIntoView({ behavior: 'instant', block: 'start' }); kiem(); }
+        if (yCuoi !== null && Math.abs(scrollY - yCuoi) > 4) { thoi(); return; }
+        if (Math.abs(el.getBoundingClientRect().top - mocTren) > 24 && lan++ < 3) { el.scrollIntoView({ behavior: 'instant', block: 'start' }); yCuoi = scrollY; kiem(); }
         else thoi();
       }, giam ? 250 : 1100);
     })();

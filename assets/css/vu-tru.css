@@ -1,24 +1,26 @@
 /* ============================================================
-   Vũ trụ 3D · cảnh mở đầu trang chủ (12/12/2026, hướng B «Hành trình từ Cần Thơ»).
+   Vũ trụ 3D · cảnh mở đầu trang chủ (12/12/2026, hướng B «Hành trình từ bến Phù Sa»).
+   Chị dặn: đất sét 3D vẫn chủ đạo, phối màu hiện đại. Trời hoàng hôn tím pastel – đào (họ màu
+   chế độ «Vũ trụ» của app M-AIDA Lab 8.0), cảnh nặn đất sét theo bảng Aqua 2027.
    Chị chọn: trời đêm CHỈ ở cảnh mở đầu; các khu bên dưới giữ giao diện đang dùng
    (Aqua sáng/tối, Đất sét). Vì vậy mọi màu ở đây cố định, không theo biến giao diện.
-   Cảnh 3D: assets/js/vu-tru-trang-chu.js. Không có cảnh thì hiện ảnh tĩnh vu-tru-poster.webp.
+   Cảnh 3D: assets/js/vu-tru-trang-chu.js. Không có cảnh thì hiện ảnh tĩnh vu-tru-poster-v2.webp.
    ============================================================ */
 html{overflow-x:clip}
 .hero.vu-tru{
-  --vt-chu:#f4ead7; --vt-mo:#d3cde3; --vt-cam:#f2a33a; --vt-ngoc:#9fdfe0; --vt-dem:#0a0f24;
+  --vt-chu:#fbf5ec; --vt-mo:#e4def0; --vt-cam:#ffc89a; --vt-ngoc:#b9ecec; --vt-dem:#241f40;
   position:relative;isolation:isolate;
   margin-inline:calc(50% - 50vw);
   padding:clamp(40px,8vh,96px) max(16px,calc(50vw - 520px)) clamp(230px,34vh,330px);
   min-height:min(calc(100vh - 64px),940px);
   min-height:min(calc(100svh - 64px),940px);
   color:var(--vt-chu);text-align:center;
-  background:linear-gradient(180deg,#05081a 0%,#120f33 34%,#2a1f4d 56%,#6b3a5c 74%,#c0703f 86%,#f2a33a 94%,#ffd08a 100%);
+  background:radial-gradient(120% 60% at 50% 100%,#ffd9bd 0%,rgba(255,217,189,0) 60%),linear-gradient(180deg,#221d3d 0%,#2e2752 30%,#4a3f74 55%,#86699a 74%,#d59aa6 88%,#f6c9a6 100%);
   border-bottom:1px solid #000;
 }
 /* lớp ảnh tĩnh: hiện khi chưa có / không có cảnh 3D */
 .vt-san{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.vt-san::before{content:"";position:absolute;inset:0;background:url(../img/vu-tru-poster.webp) center bottom/cover no-repeat;transition:opacity .8s ease}
+.vt-san::before{content:"";position:absolute;inset:0;background:url(../img/vu-tru-poster-v2.webp) center bottom/cover no-repeat;transition:opacity .8s ease}
 .vt-san canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;opacity:0;transition:opacity .9s ease}
 .vu-tru.vt-san-sang .vt-san canvas{opacity:1}
 .vu-tru.vt-san-sang .vt-san::before{opacity:0}
@@ -32,23 +34,23 @@ html{overflow-x:clip}
 .vu-tru .eyebrow{color:var(--vt-cam)}
 .vu-tru h1{color:var(--vt-chu);font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 6px}
 .vt-cau{font:800 clamp(2rem,5vw,4.1rem)/1.04 var(--sans);letter-spacing:-.02em;margin:0 auto 16px;max-width:17ch;text-wrap:balance;
-  text-shadow:0 2px 24px rgba(5,8,26,.55)}
-.vt-cau em{font-style:normal;background:linear-gradient(90deg,#ffd08a,#f2a33a 55%,#9fdfe0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  text-shadow:0 2px 24px rgba(30,22,60,.45)}
+.vt-cau em{font-style:normal;background:linear-gradient(90deg,#ffd9b0,#ff9f8a 50%,#9fe3e3);-webkit-background-clip:text;background-clip:text;color:transparent}
 .vu-tru .affil,.vu-tru .affil.sup{color:var(--vt-mo)}
 .vu-tru .affil a{color:var(--vt-ngoc)}
-.vu-tru .statement{color:#e9e4f2;margin:0 auto 18px;text-shadow:0 1px 10px rgba(5,8,26,.8)}
+.vu-tru .statement{color:#f1ecf8;margin:0 auto 18px;text-shadow:0 1px 10px rgba(30,22,60,.75)}
 .vu-tru .chips,.vu-tru .acts{justify-content:center}
 .vu-tru .chips li{background:rgba(244,234,215,.1);border-color:rgba(244,234,215,.22);color:var(--vt-chu)}
-.vu-tru .btn{background:rgba(10,15,36,.45);border-color:rgba(244,234,215,.3);color:var(--vt-chu);box-shadow:none;
+.vu-tru .btn{background:rgba(36,31,64,.45);border-color:rgba(244,234,215,.3);color:var(--vt-chu);box-shadow:none;
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .vu-tru .btn:hover{border-color:var(--vt-cam);color:#fff}
-.vu-tru .btn.primary{background:var(--vt-chu);border-color:var(--vt-chu);color:#1a1530}
+.vu-tru .btn.primary{background:var(--vt-chu);border-color:var(--vt-chu);color:#2a2348;box-shadow:0 6px 0 #d9c8b4,0 10px 24px rgba(30,22,60,.35)}
 .vu-tru .btn.primary:hover{filter:brightness(.95);color:#1a1530}
 .vu-tru a:focus-visible,.vu-tru .btn:focus-visible{outline:3px solid var(--vt-cam);outline-offset:3px}
 
 /* nút dừng chuyển động (WCAG 2.2.2), góc dưới phải, tránh nút nhạc nổi */
 .vt-dung{position:absolute;right:max(12px,calc(50vw - 640px));bottom:84px;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:36px;
-  font:600 .75rem var(--sans);color:var(--vt-chu);background:rgba(10,15,36,.55);border:1px solid rgba(244,234,215,.3);border-radius:999px;padding:6px 13px;cursor:pointer;
+  font:600 .75rem var(--sans);color:var(--vt-chu);background:rgba(36,31,64,.55);border:1px solid rgba(244,234,215,.3);border-radius:999px;padding:6px 13px;cursor:pointer;
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .vt-dung:hover{border-color:var(--vt-cam)}
 .vt-dung:focus-visible{outline:3px solid var(--vt-cam);outline-offset:3px}
@@ -95,7 +97,7 @@ html{overflow-x:clip}
 .vt-ray a:focus-visible{outline:3px solid #f2a33a;outline-offset:2px}
 .vt-ray.tren-dem a::after{background:rgba(244,234,215,.15);border-color:rgba(244,234,215,.6)}
 .vt-ray.tren-dem a[aria-current]::after{background:linear-gradient(180deg,#c8f1f1,#6cc3c8);border-color:#9fdfe0}
-.vt-ray.tren-dem:hover .vt-nhan-ch,.vt-ray.tren-dem:focus-within .vt-nhan-ch{background:rgba(10,15,36,.75);color:#f4ead7}
+.vt-ray.tren-dem:hover .vt-nhan-ch,.vt-ray.tren-dem:focus-within .vt-nhan-ch{background:rgba(36,31,64,.8);color:#fbf5ec}
 .vt-dich:focus{outline:none}
 /* hai đích chương không phải section nên chưa có khoảng chừa dưới đầu trang dính (index.html: section[id]{scroll-margin-top:76px}) */
 #vu-tru,#ban-do-50{scroll-margin-top:76px}
