@@ -14,6 +14,8 @@
     var nv = dai.querySelector('.hdd-nv'), to = dai.querySelector('.hdd-to'), duong = dai.getAttribute('data-to');
     var khung = dai.closest('.hdd-khung'), nut = khung && khung.querySelector('.hdd-nut');
     if (!nv || !to || !duong) return;
+    // data-toc: tốc độ riêng của dải (bội số chiều cao dải mỗi giây), ví dụ dải Hương đạp xe đi nhanh hơn đi bộ
+    var toc = parseFloat(dai.getAttribute('data-toc')) || TOC;
     var api = dai.huongDiDao = { sanSang: false, dangDi: false, x: 0, huong: 1, khung: 0 };
     fetch(duong + '.json').then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(function (j) {
       if (!(j.khung > 0 && j.cot > 0 && j.hang > 0 && j.fps > 0)) throw new Error('json');
@@ -32,7 +34,7 @@
         if (x === null) x = max / 2;
         if (cho > 0) { cho -= dt; if (cho <= 0) { cho = 0; huong = -huong; } }
         else {
-          x += huong * TOC * dai.clientHeight * dt; dem += dt * j.fps;
+          x += huong * toc * dai.clientHeight * dt; dem += dt * j.fps;
           if (x >= max && huong > 0) { x = max; cho = NGHI; } else if (x <= 0 && huong < 0) { x = 0; cho = NGHI; }
         }
         x = Math.min(max, Math.max(0, x)); ve(); chay();
@@ -58,5 +60,7 @@
     }).catch(function () { api.hong = true; });
   }
   function quet() { var ds = document.querySelectorAll('.hdd[data-to]'); for (var i = 0; i < ds.length; i++) gan(ds[i]); }
+  // trang gắn data-to muộn (chỉ khi dải sắp vào khung nhìn, để khỏi tải tờ sprite sớm) thì gọi lại hàm quét này
+  window.huongDiDaoQuet = quet;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', quet); else quet();
 })();

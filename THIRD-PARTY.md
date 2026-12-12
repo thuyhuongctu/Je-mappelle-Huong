@@ -553,6 +553,17 @@ trên trang chủ cũng ghi rõ là phim do Gemini tạo. Ảnh bìa
 `assets/img/huong-cheo-xuong-poster.webp`, `assets/img/huong-dap-xe-poster.webp`
 cắt từ chính hai video nên cùng tình trạng.
 
+### `assets/img/tranh-dong/huong-dap-xe.webp` (kèm `.json`)
+
+Tờ tranh động Hương đạp xe (18 khung, 12 khung mỗi giây, cao 256 px) tách nền
+từ một đoạn thứ ba **Google Gemini** tạo trên nền xanh lá (tác giả gửi
+13/12/2026): lấy khung 189–225 của đoạn 10 giây (một vòng đạp), tách nền xanh
+theo cách của `scripts/3d/tach-nen-sprite.py` (kho BizOn) nhưng dùng **một khung
+cắt chung** để xe không rung, rồi lấy cách một khung. Khung cắt chỉ ôm nhân
+vật nên dấu hiệu bốn cánh ở góc khung gốc không nằm trong tờ; nguồn gốc ghi ở
+đây và ở dòng chú thích dưới dải trên trang chủ. Cùng tình trạng bản quyền với
+hai video trên.
+
 ---
 
 ## 5. Bộ chữ
