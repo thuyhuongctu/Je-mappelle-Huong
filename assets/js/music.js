@@ -54,6 +54,10 @@
     bizon_vudubebaycao:{ t: 'BizOn · Vừa Đủ Để Bay Cao',     f: A + 'bizon/vua-du-de-bay-cao.mp3' },
     bizon_onreturn:    { t: 'BizOn · Hương on Return',     f: A + 'bizon/huong-on-return.mp3' },
 
+    // Gravity Lab - bài chủ đề hai thứ tiếng (12/12/2026), chép nguyên vẹn từ kho Gravity-Lab (public/music/)
+    gravity_vi:     { t: 'Gravity Lab · Từ một quả táo rơi',            f: A + 'gravity/tu-mot-qua-tao-roi.mp3' },
+    gravity_en:     { t: 'Gravity Lab · From an Apple to the Stars',    f: A + 'gravity/from-an-apple-to-the-stars.mp3' },
+
     // Nhạc tần số thư giãn (solfeggio) - khuôn viên trang viên
     tranquien_528:   { t: 'Tần số 528 Hz · Trang viên',    f: A + 'solfeggio_528.mp3' },
     tranquien_432:   { t: 'Tần số 432 Hz · Trang viên',    f: A + 'solfeggio_432.mp3' }
@@ -76,7 +80,7 @@
       vi: { tieude: 'Hôm nay thật vui!', noi: 'Nghe bài thư giãn thêm - để niềm vui chảy dài thêm chút nữa.' },
       en: { tieude: 'Happy today!', noi: 'Relax and let the joy flow a little longer.' },
       fr: { tieude: 'Heureux aujourd\u2019hui !', noi: 'D\u00e9tendez-vous et laissez la joie s\u2019\u00e9couler un peu plus longtemps.' },
-      bai: ['track04', 'mekong_rise', 'mekong_sunfire', 'official', 'track05_v1', 'track03']
+      bai: ['track04', 'mekong_rise', 'mekong_sunfire', 'official', 'track05_v1', 'track03', 'gravity_vi', 'gravity_en']
     },
     binhthuong: {
       icon: '😌',
