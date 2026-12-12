@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng C · Atlas sao học thuật</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<!-- Hướng C (M-AIDA v8.0 + ống kính Gravity Lab): một tấm bản đồ sao in trên giấy.
+     Vũ trụ 3D nằm gọn trong ống kính đồng; mỗi ngôi sao là một công trình, nối thành
+     bốn chòm theo bốn mạch nghiên cứu. Sao hổ phách hình thoi = đã công bố (khóa), như logo M-AIDA. -->
+<style>
+:root{--giay:#f6f1e7;--muc:#1a1714;--ho:#c0862a;--ke:#c4b8a1;--mo:#6f665a;--dong:#a87a3c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--giay);color:var(--muc);font:16px/1.6 "Source Serif 4",Georgia,serif}
+body{background-image:radial-gradient(circle at 1px 1px,rgba(26,23,20,.07) 1px,transparent 0);background-size:22px 22px}
+header{display:flex;align-items:baseline;gap:20px;padding:20px 40px;border-bottom:1px solid var(--ke)}
+.logo{font-weight:700;font-size:19px}.logo span{color:var(--ho)}
+nav{margin-left:auto;display:flex;gap:20px;font:500 13px/1 "JetBrains Mono",monospace;color:var(--mo);text-transform:uppercase;letter-spacing:.6px}
+nav b{color:var(--muc)}
+main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding:36px 40px 20px;max-width:1360px;margin:0 auto}
+.kinh{position:relative;aspect-ratio:1;width:100%;max-width:600px;justify-self:center}
+.kinh canvas{position:absolute;inset:7%;width:86%;height:86%;border-radius:50%;background:#171a19}
+.vanh{position:absolute;inset:0;border-radius:50%;
+ background:conic-gradient(from 20deg,#7a5524,#d9b26a,#8a6530,#e6c98b,#7a5524,#c9a35a,#7a5524);
+ -webkit-mask:radial-gradient(circle,transparent 43%,#000 43.2%);mask:radial-gradient(circle,transparent 43%,#000 43.2%);
+ box-shadow:0 30px 60px rgba(26,23,20,.25)}
+.vanh::after{content:"";position:absolute;inset:3.2%;border-radius:50%;border:2px dashed rgba(26,23,20,.35)}
+.do{position:absolute;font:600 11px/1 "JetBrains Mono",monospace;color:var(--mo);letter-spacing:1px}
+.kicker{font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:2px;color:var(--ho);text-transform:uppercase}
+h1{font-size:clamp(40px,4.6vw,66px);line-height:1.02;margin:14px 0 6px;font-weight:700;letter-spacing:-1px}
+.phu{font-style:italic;color:var(--mo);margin:0 0 18px}
+.dan{font-size:19px;max-width:36ch;margin:0 0 22px}
+.chu-giai{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin:0 0 24px;font-size:14px}
+.chu-giai div{display:flex;gap:10px;align-items:center;border-top:1px solid var(--ke);padding-top:8px}
+.chu-giai i{width:10px;height:10px;flex:none;transform:rotate(45deg)}
+.nut{display:flex;gap:10px;flex-wrap:wrap}
+.nut a{font:600 13px/1 "JetBrains Mono",monospace;padding:12px 18px;text-decoration:none;border:1.5px solid var(--muc);color:var(--muc)}
+.nut a.chinh{background:var(--muc);color:var(--giay)}
+.danh-muc{max-width:1360px;margin:8px auto 40px;padding:0 40px}
+.danh-muc h2{font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:2px;color:var(--mo);text-transform:uppercase;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:1px;color:var(--mo);text-align:left;padding:8px;border-bottom:1.5px solid var(--muc)}
+td{padding:9px 8px;border-bottom:1px solid var(--ke)}
+td.m{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--mo)}
+.khoa{color:var(--ho);font-weight:600}
+@media(max-width:860px){main{grid-template-columns:1fr;padding:20px 16px}header{padding:14px 16px}nav{display:none}
+ .danh-muc{padding:0 16px}.an{display:none}.chu-giai{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">Đỗ Thùy Hương <span>◆</span></div>
+<nav><b>Atlas</b><span>Nghiên cứu</span><span>Công bố</span><span>Giảng dạy</span><span>Phần mềm</span><span>CV</span></nav></header>
+<main>
+  <div class="kinh">
+    <canvas id="canh"></canvas><div class="vanh"></div>
+    <span class="do" style="top:1%;left:50%;transform:translateX(-50%)">0°</span>
+    <span class="do" style="right:0;top:50%">90°</span><span class="do" style="bottom:1%;left:50%">180°</span>
+  </div>
+  <section>
+    <div class="kicker">Atlas · Bản 2027 · Cần Thơ 10°02′B</div>
+    <h1>Bản đồ sao của một nghiên cứu sinh</h1>
+    <p class="phu">Đỗ Thùy Hương · NCS, Trường Kinh tế, Đại học Cần Thơ</p>
+    <p class="dan">Mỗi ngôi sao là một công trình; bốn chòm là bốn mạch: quốc tế hóa, phân tích gộp, giảng dạy mô phỏng, sáng tác. Xoay ống kính để xem chúng nối với nhau ra sao.</p>
+    <div class="chu-giai">
+      <div><i style="background:#c0862a"></i>Đã công bố (khóa)</div>
+      <div><i style="border:1.5px solid #1a1714"></i>Đang viết, đang thẩm định</div>
+      <div><i style="background:#6cc3c8;border-radius:50%;transform:none"></i>Phần mềm có DOI</div>
+      <div><i style="background:#b7a3d6;border-radius:50%;transform:none"></i>Bài hát, sáng tác</div>
+    </div>
+    <div class="nut"><a class="chinh" href="#">Mở danh mục sao →</a><a href="#">Tải CV (PDF)</a></div>
+  </section>
+</main>
+<section class="danh-muc">
+  <h2>Danh mục · trích</h2>
+  <table>
+    <thead><tr><th scope="col">Mã</th><th scope="col">Công trình</th><th scope="col" class="an">Chòm</th><th scope="col">Trạng thái</th></tr></thead>
+    <tbody>
+      <tr><td class="m">P6</td><td>Phân tích gộp quan hệ quốc tế hóa – hiệu quả</td><td class="an">Phân tích gộp</td><td>Luận án</td></tr>
+      <tr><td class="m">SW-01</td><td>M-AIDA v8.0 · trích xuất và khóa cỡ hiệu ứng</td><td class="an">Phân tích gộp</td><td class="khoa">◆ DOI 10.5281/zenodo.21850575</td></tr>
+      <tr><td class="m">SW-02</td><td>Gravity Lab · mô hình trọng lực cho FDI vào Việt Nam</td><td class="an">Giảng dạy mô phỏng</td><td class="khoa">◆ DOI 10.5281/zenodo.23307832</td></tr>
+    </tbody>
+  </table>
+</section>
+<script src="https://jemappellehuong.com/assets/vendor/three-r128.min.js"></script>
+<script>
+const cv=document.getElementById('canh');
+const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene();const cam=new THREE.PerspectiveCamera(46,1,.1,200);cam.position.set(0,0,34);
+const goc=new THREE.Group();sc.add(goc);
+// Bụi sao nền
+const bg=new THREE.BufferGeometry(),bp=[];for(let i=0;i<1400;i++)bp.push((Math.random()-.5)*70,(Math.random()-.5)*70,(Math.random()-.5)*40);
+bg.setAttribute('position',new THREE.Float32BufferAttribute(bp,3));goc.add(new THREE.Points(bg,new THREE.PointsMaterial({color:0xe8e4d9,size:.12,transparent:true,opacity:.6})));
+// Bốn chòm sao; mỗi sao hình thoi (khóa = hổ phách đặc, chưa = viền)
+const CHOM=[
+ {mau:0xc0862a,tam:[-8,5,0],n:7},{mau:0xe8e4d9,tam:[7,6,-4],n:6},{mau:0x6cc3c8,tam:[-5,-7,3],n:6},{mau:0xb7a3d6,tam:[8,-6,2],n:5}];
+const thoi=new THREE.OctahedronGeometry(.55,0);
+CHOM.forEach((c,ci)=>{const pts=[];
+ for(let i=0;i<c.n;i++){const p=new THREE.Vector3(c.tam[0]+Math.cos(i*1.9+ci)*(2.5+i*.5),c.tam[1]+Math.sin(i*2.3+ci)*(2+i*.35),c.tam[2]+Math.sin(i*1.3)*3);
+  const khoa=ci===0?i<4:i%2===0;
+  const m=new THREE.Mesh(thoi,khoa?new THREE.MeshBasicMaterial({color:c.mau}):new THREE.MeshBasicMaterial({color:c.mau,wireframe:true}));
+  m.scale.set(.7,1,.7);m.position.copy(p);goc.add(m);pts.push(p)}
+ goc.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xc4b8a1,transparent:true,opacity:.55})))});
+// Sao trung tâm: Cần Thơ
+const tam=new THREE.Mesh(new THREE.OctahedronGeometry(1.1,0),new THREE.MeshBasicMaterial({color:0xffd08a}));goc.add(tam);
+CHOM.forEach(c=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(...c.tam)]),new THREE.LineDashedMaterial({color:0xc0862a,dashSize:.4,gapSize:.4,transparent:true,opacity:.5}));l.computeLineDistances();goc.add(l)});
+// Lưới xích kinh
+for(let k=1;k<=3;k++){const q=new THREE.Mesh(new THREE.TorusGeometry(k*6,.02,4,140),new THREE.MeshBasicMaterial({color:0xc4b8a1,transparent:true,opacity:.18}));goc.add(q)}
+function kichThuoc(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',kichThuoc);kichThuoc();
+const giam=matchMedia('(prefers-reduced-motion: reduce)').matches;const t0=performance.now();
+function ve(now){const t=giam?0:(now-t0)/1000;goc.rotation.y=.35+t*.08;goc.rotation.x=-.25+Math.sin(t*.2)*.06;tam.rotation.y=t;r.render(sc,cam);requestAnimationFrame(ve)}
+requestAnimationFrame(ve);
+</script>
+</body>
+</html>

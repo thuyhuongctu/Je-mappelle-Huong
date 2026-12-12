@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng A · Hệ Mặt Trời của Hương</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<!-- Hướng A (Gravity Lab): mỗi khu của trang là một hành tinh đất sét quay quanh Hương.
+     Bấm hành tinh thì máy quay bay tới và mở khu đó. Nền không gian tối, sao, quỹ đạo mảnh. -->
+<style>
+:root{--nen:#0b1220;--nen2:#16203a;--ngoc:#8bbcc5;--vang:#c9a35a;--nga:#e8d9b8;--chu:#f3ecdf;--mo:#a9b3c7}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--nen);color:var(--chu);font:15px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow:hidden}
+#canh{position:fixed;inset:0}
+header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:22px;padding:18px 32px;z-index:3}
+.logo{font-weight:800;letter-spacing:.3px}
+.logo small{display:block;font-weight:600;font-size:10px;letter-spacing:2px;color:var(--mo)}
+nav{display:flex;gap:18px;margin-left:auto;font-size:14px;color:var(--mo)}
+nav b{color:var(--chu);font-weight:600}
+.cot{position:fixed;left:32px;top:50%;transform:translateY(-50%);width:min(440px,42vw);z-index:2}
+.kicker{font-size:11px;letter-spacing:2.4px;color:var(--vang);font-weight:600;text-transform:uppercase}
+h1{font-size:clamp(40px,5vw,68px);line-height:1.02;margin:10px 0 14px;font-weight:800;letter-spacing:-1.5px}
+.cot p{color:var(--mo);margin:0 0 22px;max-width:40ch}
+.nut{display:flex;gap:10px;flex-wrap:wrap}
+.nut a{padding:11px 20px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none}
+.nut .chinh{background:var(--ngoc);color:#0b1220}
+.nut .phu{border:1px solid #2c3858;color:var(--chu)}
+.huong{position:fixed;left:50%;bottom:0;height:62vh;transform:translateX(-12%);z-index:1;pointer-events:none;
+  filter:drop-shadow(0 0 40px rgba(201,163,90,.35))}
+.nhan{position:fixed;z-index:2;font-size:12px;font-weight:600;letter-spacing:.4px;color:var(--chu);
+  padding:4px 10px;border-radius:999px;background:rgba(11,18,32,.6);border:1px solid rgba(139,188,197,.35);
+  transform:translate(-50%,-150%);white-space:nowrap;pointer-events:none}
+.nhan i{font-style:normal;color:var(--vang);margin-right:6px}
+.the{position:fixed;right:32px;bottom:32px;width:330px;z-index:3;background:rgba(243,236,223,.96);color:#1a1714;
+  border-radius:20px;padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.the .k{font-size:11px;letter-spacing:2px;color:#8a5a12;font-weight:600}
+.the h3{margin:4px 0 6px;font-size:19px}
+.the p{margin:0 0 12px;font-size:13.5px;color:#4a443c}
+.the ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.the li{font-size:12px;padding:3px 10px;border-radius:999px;background:#e9e0cf}
+@media(max-width:720px){
+  nav{display:none}.cot{top:auto;bottom:220px;transform:none;width:auto;right:16px;left:16px}
+  h1{font-size:40px}.huong{height:40vh;left:auto;right:-30px;transform:none;top:70px;bottom:auto}
+  .the{display:none}.cot{bottom:28px}.cot p{display:none}.nhan{font-size:11px}
+}
+</style>
+</head>
+<body>
+<canvas id="canh"></canvas>
+<header>
+  <div class="logo">Je m'appelle Hương<small>LECTURER &amp; RESEARCHER</small></div>
+  <nav><b>Vũ trụ</b><span>Nghiên cứu</span><span>Công bố</span><span>Giảng dạy</span><span>Phần mềm</span><span>Sáng tác</span><span>CV</span></nav>
+</header>
+<section class="cot">
+  <div class="kicker">NCS · Trường Kinh tế · Đại học Cần Thơ</div>
+  <h1>Đỗ Thùy Hương</h1>
+  <p>Tôi nghiên cứu quốc tế hóa ảnh hưởng thế nào tới hiệu quả hoạt động của doanh nghiệp ở châu Á, bằng dữ liệu WBES của 50 nền kinh tế và phân tích gộp.</p>
+  <div class="nut"><a class="chinh" href="#">Bay một vòng cùng Hương</a><a class="phu" href="#">Tự khám phá</a></div>
+</section>
+<img class="huong" src="https://jemappellehuong.com/assets/img/huong-ai-chao-v3.webp" alt="Hương vẫy chào">
+<aside class="the">
+  <div class="k">HÀNH TINH 03 · GIẢNG DẠY</div>
+  <h3>Tám học phần, bốn mạch chương trình</h3>
+  <p>Bấm một hành tinh, máy quay bay tới, mở đúng khu ấy. Kéo để xoay cả hệ.</p>
+  <ul><li>Kinh doanh quốc tế</li><li>Khởi nghiệp</li><li>Mô phỏng BizOn</li><li>Phương pháp</li></ul>
+</aside>
+<div id="nhan"></div>
+<script src="https://jemappellehuong.com/assets/vendor/three-r128.min.js"></script>
+<script>
+const cv=document.getElementById('canh');
+const r=new THREE.WebGLRenderer({canvas:cv,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene();sc.fog=new THREE.FogExp2(0x0b1220,0.012);
+const cam=new THREE.PerspectiveCamera(42,1,0.1,400);
+sc.add(new THREE.AmbientLight(0x6f7fa8,0.55));
+const den=new THREE.PointLight(0xffd9a0,2.2,120);sc.add(den);
+const dl=new THREE.DirectionalLight(0x8bbcc5,0.35);dl.position.set(-20,30,10);sc.add(dl);
+// Sao
+const sg=new THREE.BufferGeometry(),sp=[];for(let i=0;i<2200;i++){const t=Math.random()*Math.PI*2,u=Math.acos(2*Math.random()-1),R=120+Math.random()*120;sp.push(R*Math.sin(u)*Math.cos(t),R*Math.cos(u),R*Math.sin(u)*Math.sin(t));}
+sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+sc.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xe8d9b8,size:0.7,transparent:true,opacity:.8})));
+// Vật liệu đất sét: nhám, có vân
+function van(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const d=x.createImageData(128,128);for(let i=0;i<d.data.length;i+=4){const n=150+Math.random()*80;d.data[i]=d.data[i+1]=d.data[i+2]=n;d.data[i+3]=255}x.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+const nhieu=van();
+const dat=(c,e)=>new THREE.MeshStandardMaterial({color:c,roughness:.95,metalness:0,bumpMap:nhieu,bumpScale:.6,emissive:e||0x000000});
+// Mặt Trời: Hương ở giữa (quả cầu vàng ấm)
+const mt=new THREE.Mesh(new THREE.SphereGeometry(4.2,64,64),dat(0xe2b867,0x8a5a12));sc.add(mt);
+const hao=new THREE.Mesh(new THREE.SphereGeometry(5.4,48,48),new THREE.MeshBasicMaterial({color:0xffc977,transparent:true,opacity:.12}));sc.add(hao);
+// Hành tinh = khu của trang
+const HT=[
+ ['01','Nghiên cứu',0x8bbcc5,8,1.3,.30],['02','Công bố',0xd9b46b,12,1.6,.22],['03','Giảng dạy',0xe58e73,16.5,1.9,.17],
+ ['04','Phần mềm',0x9fb48c,22,2.3,.12],['05','Sáng tác',0xb7a3d6,27,1.5,.09],['06','Tin tức',0xe8d9b8,31,1.1,.07]];
+const ds=[];
+HT.forEach(([so,ten,mau,R,kt,tốc],i)=>{
+  const q=new THREE.Mesh(new THREE.TorusGeometry(R,.035,6,160),new THREE.MeshBasicMaterial({color:0xe8d9b8,transparent:true,opacity:.18}));q.rotation.x=Math.PI/2;sc.add(q);
+  const m=new THREE.Mesh(new THREE.SphereGeometry(kt,48,48),dat(mau));sc.add(m);
+  if(ten==='Phần mềm'){for(let k=0;k<8;k++){const v=new THREE.Mesh(new THREE.SphereGeometry(.32,16,16),dat(0xf3ecdf));v.userData.k=k;m.add(v)}}
+  if(ten==='Sáng tác'){const vong=new THREE.Mesh(new THREE.TorusGeometry(2.4,.18,8,80),dat(0xc9a35a));vong.rotation.x=1.2;m.add(vong)}
+  const el=document.createElement('div');el.className='nhan';el.innerHTML='<i>'+so+'</i>'+ten;document.getElementById('nhan').appendChild(el);
+  ds.push({m,R,toc:tốc,goc:i*1.1+.4,el});
+});
+function kichThuoc(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  const hep=w<720;cam.position.set(hep?6:-14,hep?30:20,hep?62:52);cam.lookAt(hep?0:-6,0,0)}
+addEventListener('resize',kichThuoc);kichThuoc();
+const giam=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t0=performance.now();
+function ve(now){const t=giam?0:(now-t0)/1000;
+  mt.rotation.y=t*.05;
+  ds.forEach(d=>{const g=d.goc+t*d.toc;d.m.position.set(Math.cos(g)*d.R,0,Math.sin(g)*d.R);d.m.rotation.y=t*.3;
+    d.m.children.forEach(c=>{if(c.userData.k!==undefined){const a=c.userData.k/8*Math.PI*2+t*.8;c.position.set(Math.cos(a)*3.1,Math.sin(a*2)*.4,Math.sin(a)*3.1)}});
+    const p=d.m.position.clone().project(cam);d.el.style.left=((p.x+1)/2*innerWidth)+'px';d.el.style.top=((1-p.y)/2*innerHeight)+'px'});
+  r.render(sc,cam);requestAnimationFrame(ve)}
+requestAnimationFrame(ve);
+</script>
+</body>
+</html>

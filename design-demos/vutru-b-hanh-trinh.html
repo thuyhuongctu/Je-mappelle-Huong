@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng B · Hành trình từ Cần Thơ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<!-- Hướng B (SpaceJourney của Gravity Lab): cuộn trang là bay. Mở đầu nhìn từ quỹ đạo xuống
+     đường cong Trái Đất lúc bình minh, Cần Thơ sáng lên, các cung bay tới 50 nền kinh tế.
+     Mỗi chương là một khu của trang; thanh chương bên phải cho biết đang ở đâu. -->
+<style>
+:root{--troi:#0a0f24;--tim:#1d1840;--cam:#f2a33a;--ngoc:#6cc3c8;--nga:#f4ead7;--mo:#b9b4cc}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--troi);color:var(--nga);font:15px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow:hidden}
+#canh{position:fixed;inset:0}
+.top{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:6px;
+  padding:6px;border-radius:999px;background:rgba(10,15,36,.55);border:1px solid rgba(244,234,215,.14);backdrop-filter:blur(8px)}
+.top span{padding:6px 14px;border-radius:999px;font-size:13px;color:var(--mo)}
+.top span.on{background:var(--nga);color:#1a1530;font-weight:600}
+.giua{position:fixed;left:50%;top:14%;transform:translateX(-50%);text-align:center;width:min(1040px,92vw);z-index:2}
+.kicker{font-size:11px;letter-spacing:2.6px;color:var(--cam);font-weight:600;text-transform:uppercase}
+h1{font-size:clamp(34px,4.4vw,66px);text-wrap:balance;line-height:1.02;margin:12px 0 16px;font-weight:800;letter-spacing:-2px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#ffd08a,#f2a33a 50%,#6cc3c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.giua p{color:#d8d3e6;margin:0 auto 22px;max-width:56ch;text-shadow:0 1px 12px #0a0f24,0 0 2px #0a0f24}
+.nut{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.nut a{padding:12px 22px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none}
+.nut .chinh{background:var(--nga);color:#1a1530}
+.nut .phu{border:1px solid rgba(244,234,215,.3);color:var(--nga)}
+.chuong{position:fixed;right:28px;top:50%;transform:translateY(-50%);z-index:3;display:grid;gap:14px}
+.chuong div{display:flex;align-items:center;gap:10px;justify-content:flex-end;font-size:12px;color:var(--mo)}
+.chuong div i{width:8px;height:8px;border-radius:50%;background:rgba(244,234,215,.3)}
+.chuong div.on{color:var(--nga);font-weight:600}.chuong div.on i{background:var(--cam);box-shadow:0 0 0 4px rgba(242,163,58,.25)}
+.the{position:fixed;left:28px;bottom:28px;width:360px;z-index:3;display:flex;gap:12px;align-items:flex-end}
+.the img{height:150px;flex:none;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+.the .k{background:var(--nga);color:#1a1530;border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:13px}
+.the .k b{display:block;font-size:11px;letter-spacing:1.6px;color:#9a5b08;margin-bottom:2px}
+.cuon{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;color:var(--mo);z-index:2}
+@media(max-width:720px){.top{display:none}.chuong{display:none}.giua{top:12%}
+  .the{left:12px;right:12px;width:auto}.the img{height:110px}.cuon{display:none}}
+</style>
+</head>
+<body>
+<canvas id="canh"></canvas>
+<div class="top"><span class="on">Hành trình</span><span>Nghiên cứu</span><span>Giảng dạy</span><span>Phần mềm</span><span>Sáng tác</span><span>CV</span></div>
+<section class="giua">
+  <div class="kicker">Đỗ Thùy Hương · NCS Đại học Cần Thơ</div>
+  <h1>Từ một bến sông Cần Thơ<br>tới <em>năm mươi nền kinh tế</em></h1>
+  <p>Quốc tế hóa ảnh hưởng thế nào tới hiệu quả hoạt động của doanh nghiệp châu Á? Cuộn xuống để bay qua dữ liệu, phương pháp, lớp học và phần mềm của tôi.</p>
+  <div class="nut"><a class="chinh" href="#">▶ Bay cùng Hương (có lời kể)</a><a class="phu" href="#">Tự cuộn</a></div>
+</section>
+<nav class="chuong">
+  <div class="on">Cần Thơ <i></i></div><div>50 nền kinh tế <i></i></div><div>Phân tích gộp <i></i></div>
+  <div>Tám học phần <i></i></div><div>Phần mềm <i></i></div><div>Câu hỏi tiếp theo <i></i></div>
+</nav>
+<div class="the"><img src="https://jemappellehuong.com/assets/img/huong-ai-thuyen-v3.webp" alt="Hương chèo thuyền"><div class="k"><b>CHƯƠNG 1 / 6</b>Mọi chuyến đi của tôi bắt đầu từ một bến sông miền Tây.</div></div>
+<div class="cuon">Cuộn để bay ↓</div>
+<script src="https://jemappellehuong.com/assets/vendor/three-r128.min.js"></script>
+<script>
+const cv=document.getElementById('canh');
+const r=new THREE.WebGLRenderer({canvas:cv,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(38,1,.1,600);
+// Nền trời: dải bình minh vẽ trên một quả cầu lớn
+function bauTroi(){const c=document.createElement('canvas');c.width=8;c.height=512;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,512);g.addColorStop(0,'#05081a');g.addColorStop(.45,'#1d1840');g.addColorStop(.62,'#6b3a5c');g.addColorStop(.7,'#f2a33a');g.addColorStop(.74,'#ffd08a');g.addColorStop(1,'#05081a');x.fillStyle=g;x.fillRect(0,0,8,512);return new THREE.CanvasTexture(c)}
+sc.add(new THREE.Mesh(new THREE.SphereGeometry(300,32,32),new THREE.MeshBasicMaterial({map:bauTroi(),side:THREE.BackSide})));
+const sg=new THREE.BufferGeometry(),sp=[];for(let i=0;i<1600;i++){const t=Math.random()*Math.PI*2,u=Math.random()*1.1,R=250;sp.push(R*Math.sin(u)*Math.cos(t),R*Math.cos(u),R*Math.sin(u)*Math.sin(t))}
+sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));sc.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xf4ead7,size:.9,transparent:true,opacity:.75})));
+sc.add(new THREE.AmbientLight(0x50608f,.6));
+const mt=new THREE.DirectionalLight(0xffc27a,1.6);mt.position.set(0,6,-40);sc.add(mt);
+// Trái Đất: quả cầu lớn, chỉ thấy mép cong ở nửa dưới màn hình
+const R=60;
+const ten=new THREE.Mesh(new THREE.SphereGeometry(R,128,128),new THREE.MeshStandardMaterial({color:0x123a52,roughness:.9}));
+ten.position.set(0,-R-11,0);sc.add(ten);
+const khi=new THREE.Mesh(new THREE.SphereGeometry(R*1.025,96,96),new THREE.MeshBasicMaterial({color:0x6cc3c8,transparent:true,opacity:.14,side:THREE.BackSide}));khi.position.copy(ten.position);sc.add(khi);
+// Đất liền giả lập bằng chấm (bản thật dùng dia-cau-dat-lien.json đã có)
+const dg=new THREE.BufferGeometry(),dp=[];for(let i=0;i<9000;i++){const u=Math.acos(2*Math.random()-1),t=Math.random()*Math.PI*2;
+ const n=Math.sin(t*3.1)+Math.cos(u*4.3)+Math.sin(t*1.7+u*2.2);if(n<.9)continue;dp.push((R+.15)*Math.sin(u)*Math.cos(t),(R+.15)*Math.cos(u),(R+.15)*Math.sin(u)*Math.sin(t))}
+dg.setAttribute('position',new THREE.Float32BufferAttribute(dp,3));
+const dat=new THREE.Points(dg,new THREE.PointsMaterial({color:0x9fdfe0,size:.28,transparent:true,opacity:.8}));ten.add(dat);
+// Cần Thơ ở đỉnh cung nhìn thấy + 50 cung bay đi
+const ct=new THREE.Vector3(0,R,0).applyAxisAngle(new THREE.Vector3(1,0,0),-.08);
+const den=new THREE.Mesh(new THREE.SphereGeometry(.55,24,24),new THREE.MeshBasicMaterial({color:0xffd08a}));den.position.copy(ct);ten.add(den);
+const quang=new THREE.Mesh(new THREE.RingGeometry(.9,1.15,48),new THREE.MeshBasicMaterial({color:0xf2a33a,transparent:true,opacity:.7,side:THREE.DoubleSide}));quang.position.copy(ct);quang.lookAt(ct.clone().multiplyScalar(2));ten.add(quang);
+const cung=[];
+for(let i=0;i<50;i++){const a=(i/50)*Math.PI*2+Math.random()*.1,d=.25+Math.random()*.55;
+ const dich=ct.clone().applyAxisAngle(new THREE.Vector3(Math.cos(a),0,Math.sin(a)),d).normalize().multiplyScalar(R+.15);
+ const giua=ct.clone().add(dich).multiplyScalar(.5).normalize().multiplyScalar(R+4+d*14);
+ const cu=new THREE.QuadraticBezierCurve3(ct,giua,dich);
+ const g=new THREE.BufferGeometry().setFromPoints(cu.getPoints(60));g.setDrawRange(0,0);
+ const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:i%3?0x6cc3c8:0xf2a33a,transparent:true,opacity:.5}));ten.add(l);
+ const c=new THREE.Mesh(new THREE.SphereGeometry(.22,10,10),new THREE.MeshBasicMaterial({color:0xf4ead7}));c.position.copy(dich);ten.add(c);
+ cung.push({g,tre:i*.04})}
+function kichThuoc(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const hep=w<720;cam.position.set(0,hep?14:9,hep?46:34);cam.lookAt(0,hep?-2:-1.5,-10)}
+addEventListener('resize',kichThuoc);kichThuoc();
+const giam=matchMedia('(prefers-reduced-motion: reduce)').matches;const t0=performance.now();
+function ve(now){const t=giam?99:(now-t0)/1000;
+ ten.rotation.y=-.05+Math.sin(t*.05)*.04;
+ cung.forEach(c=>{const k=Math.max(0,Math.min(1,(t-.6-c.tre)/1.6));c.g.setDrawRange(0,Math.floor(k*61))});
+ quang.scale.setScalar(1+.25*Math.sin(t*2.4));
+ r.render(sc,cam);requestAnimationFrame(ve)}
+requestAnimationFrame(ve);
+</script>
+</body>
+</html>
