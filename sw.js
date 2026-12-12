@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v338';
+const CACHE = 'jshuong-v339';
 const CORE = [
   './',
   'index.html',
@@ -35,7 +35,7 @@ const CORE = [
   'assets/js/huong-di-dao.js',
   // 07/12/2026: hai tờ -v2 chỉnh màu tươi khớp ảnh gốc (tờ cũ xám, giữ nguyên tệp).
   // Ảnh tĩnh mới và hai tờ sprite (khoảng 450 KB): thiếu thì ngoại tuyến trang Âm nhạc vỡ ảnh album, dải đi dạo trống.
-  'assets/img/huong-ai-sen-v2.webp',
+  'assets/img/huong-ai-sen-v4.webp',
   'assets/img/tranh-dong/huong-sen-dung-v3.json',
   'assets/img/tranh-dong/huong-sen-dung-v3.webp',
   // 08/12/2026: Hương AI cử động ở trang Vườn và trang 404 (tờ Lumina chép từ BizOn)
@@ -119,7 +119,7 @@ const CORE = [
   'assets/img/logo-huong-512.webp',
   'assets/img/logo-huong-144.webp',
   'assets/img/garden_hub.webp',
-  'assets/img/greet_hero-v2.webp',
+  'assets/img/greet_hero-v3.webp',
   'assets/img/huong-ai-chan-dung-v2.webp',
   'assets/img/npc-linh-v2.webp',
   'assets/img/npc-minh-v2.webp',
@@ -137,18 +137,18 @@ const CORE = [
   'assets/img/huong_xedap_full-v2.webp',
   'assets/img/huong_silver_tablet-480.webp',
   'assets/img/huong_silver_room-480.webp',
-  'assets/img/pose_gioithieu_fix-v2.webp',
+  'assets/img/pose_gioithieu_fix-v3.webp',
   'assets/img/pose_gioithieu2_fix-v2.webp',
-  'assets/img/pose_reo_fix-v2.webp',
+  'assets/img/pose_reo_fix-v3.webp',
   'assets/img/pose_teo2_fix-v2.webp',
   'assets/img/huong-ai-sen-v3.webp',
-  'assets/img/huong-ai-chao-v2.webp',
-  'assets/img/huong-ai-cuon-thu-v2.webp',
-  'assets/img/huong-ai-sen-sang-v2.webp',
-  'assets/img/huong-ai-xe-dap-v2.webp',
-  'assets/img/huong-ai-doc-sach-v2.webp',
-  'assets/img/huong-ai-dan-nguyet-v2.webp',
-  'assets/img/huong-ai-thuyen-v2.webp',
+  'assets/img/huong-ai-chao-v3.webp',
+  'assets/img/huong-ai-cuon-thu-v3.webp',
+  'assets/img/huong-ai-sen-sang-v3.webp',
+  'assets/img/huong-ai-xe-dap-v3.webp',
+  'assets/img/huong-ai-doc-sach-v3.webp',
+  'assets/img/huong-ai-dan-nguyet-v3.webp',
+  'assets/img/huong-ai-thuyen-v3.webp',
   'assets/img/khu-thu-vien-thuyen.webp',
   'assets/img/khu-hoc-thuat-an-thu.webp',
   'assets/img/khu-am-nhac-dan-nguyet.webp',
