@@ -1,6 +1,6 @@
 /* Trang con sinh động (12/12/2026), đi cùng assets/css/song-dong.css:
    0. chọn cảnh nền đầu trang theo trang;
-   1. chèn con thuyền Hương chèo (ảnh có sẵn huong-ai-thuyen-v2.webp) lên dải sóng ở mép dưới đầu trang;
+   1. chèn con thuyền Hương chèo (ảnh có sẵn huong-ai-thuyen-v3.webp) lên dải sóng ở mép dưới đầu trang;
    2. các mục, tin, ứng dụng hiện dần khi cuộn tới.
    Chỉ trang trí: thuyền aria-hidden. Người xem chọn giảm chuyển động thì thuyền đứng yên, không có hiện dần. */
 (function () {
@@ -16,7 +16,7 @@
   if (dau && !dau.querySelector('.thuyen-chay')) {
     var t = document.createElement('img');
     t.className = 'thuyen-chay';
-    t.src = 'assets/img/huong-ai-thuyen-v2.webp';
+    t.src = 'assets/img/huong-ai-thuyen-v3.webp';
     t.alt = '';
     t.width = 851; t.height = 820;
     t.decoding = 'async'; t.loading = 'lazy';
