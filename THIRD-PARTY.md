@@ -538,7 +538,7 @@ với các bản thu trong `assets/audio/bizon/`.
 
 ## 4j. Hương AI trên sông, trên phố
 
-### `assets/video/huong-cheo-xuong.mp4`, `assets/video/huong-dap-xe.mp4`
+### `assets/video/huong-cheo-xuong-v2.mp4`, `assets/video/huong-dap-xe-v2.mp4`
 
 | | |
 | --- | --- |
@@ -547,11 +547,16 @@ với các bản thu trong `assets/audio/bizon/`.
 | Cắt, lặp và nén | Từ đoạn gốc 10 giây: thu về 960×540, lấy giây 1–10 rồi chéo 1 giây cuối vào giây đầu để vòng lặp 9 giây không giật, H.264, `faststart` |
 
 Phần hình **không phải tác phẩm của tác giả**: theo điều khoản của Google về
-nội dung sinh ra, không theo [`LICENSE`](LICENSE) của kho này. **Giữ nguyên**
-dấu hiệu bốn cánh của Gemini ở góc dưới phải; dòng chú thích dưới dải phim
-trên trang chủ cũng ghi rõ là phim do Gemini tạo. Ảnh bìa
-`assets/img/huong-cheo-xuong-poster.webp`, `assets/img/huong-dap-xe-poster.webp`
+nội dung sinh ra, không theo [`LICENSE`](LICENSE) của kho này. Ảnh bìa
+`assets/img/huong-cheo-xuong-v2-poster.webp`, `assets/img/huong-dap-xe-v2-poster.webp`
 cắt từ chính hai video nên cùng tình trạng.
+
+**Đã gỡ dấu hiệu bốn cánh của Gemini** (theo ý tác giả, 13/12/2026) ở góc dưới
+phải, cùng cách với mục 4: một lớp trắng mờ 48×48 điểm ảnh, độ phủ tối đa 0,31,
+đo chính xác trên đoạn nền xanh (màu nền đã biết) rồi giải ngược phép trộn trên
+cả 240 khung, làm mịn riêng viền 3 điểm ảnh còn sót do nén. Trang không ghi
+nguồn gốc dưới dải phim; nguồn gốc ghi ở mục này, và dấu chìm SynthID của
+Google vẫn còn trong tệp. Bản đầu (còn dấu) chưa từng lên trang nên không giữ.
 
 ### `assets/img/tranh-dong/huong-dap-xe.webp` (kèm `.json`)
 
@@ -561,8 +566,8 @@ từ một đoạn thứ ba **Google Gemini** tạo trên nền xanh lá (tác g
 theo cách của `scripts/3d/tach-nen-sprite.py` (kho BizOn) nhưng dùng **một khung
 cắt chung** để xe không rung, rồi lấy cách một khung. Khung cắt chỉ ôm nhân
 vật nên dấu hiệu bốn cánh ở góc khung gốc không nằm trong tờ; nguồn gốc ghi ở
-đây và ở dòng chú thích dưới dải trên trang chủ. Cùng tình trạng bản quyền với
-hai video trên.
+đây. Cùng tình trạng bản quyền với hai video trên. Ảnh đứng dự phòng
+`huong-dap-xe-dung.webp` là khung đầu của tờ.
 
 ---
 

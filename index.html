@@ -317,7 +317,7 @@ section[id],span[id]{scroll-margin-top:76px}
 .qa p{margin:0;font-size:.9rem;line-height:1.55}
 
 /* ===== Hương AI trên sông, trên phố (13/12/2026) ======================
-   Hai đoạn 9 giây do Google Gemini tạo từ nhân vật Hương AI đất sét, chị gửi.
+   Hai đoạn 9 giây chị gửi (nguồn ghi ở THIRD-PARTY.md mục 4j).
    Tắt tiếng, lặp (đuôi chéo 1 giây vào đầu nên không giật), chỉ tải khi vào
    khung nhìn; giảm chuyển động hoặc tiết kiệm dữ liệu thì chỉ hiện ảnh tĩnh. */
 .songpho{margin:34px 0 0;text-align:center}
@@ -329,12 +329,11 @@ section[id],span[id]{scroll-margin-top:76px}
 .spkhung video{opacity:0;transition:opacity .8s ease}
 .spclip.dangchay video{opacity:1}
 .spclip figcaption{margin:8px 0 0;font:600 .86rem/1.4 var(--sans);color:var(--ink)}
-.spnguon{margin:10px auto 0;max-width:60ch;font:400 .78rem/1.5 var(--sans);color:var(--muted)}
 .sptam{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:8px;padding:0 16px;border:1px solid var(--line);
   border-radius:999px;background:var(--surface);color:var(--ink);font:600 .82rem var(--sans);cursor:pointer}
 .sptam:hover{border-color:var(--clay)}
 .sptam[hidden]{display:none}
-/* Hương đạp xe qua lại dưới hai đoạn phim (tờ tranh động tách nền từ đoạn Gemini nền xanh, bộ phát assets/js/huong-di-dao.js).
+/* Hương đạp xe qua lại dưới hai đoạn phim (tờ tranh động tách nền từ đoạn phim nền xanh, bộ phát assets/js/huong-di-dao.js).
    Không JS hoặc giảm chuyển động: đứng giữa dải ở khung đầu. */
 .hdd-khung{max-width:740px;margin:18px auto 0}
 .hdd{position:relative;height:clamp(110px,22vw,160px);overflow:hidden;border-bottom:2px dashed var(--line)}
@@ -1321,15 +1320,15 @@ footer.wrap{position:relative;overflow:hidden}
     <div class="spl">
     <figure class="spclip">
       <div class="spkhung">
-        <img src="assets/img/huong-cheo-xuong-poster.webp" width="960" height="540" loading="lazy" decoding="async" alt="Clay-style animated Huong in a white ao dai rowing a small wooden boat with a basket of lotus flowers along a green Mekong Delta canal">
-        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/huong-cheo-xuong.mp4"></video>
+        <img src="assets/img/huong-cheo-xuong-v2-poster.webp" width="960" height="540" loading="lazy" decoding="async" alt="Clay-style animated Huong in a white ao dai rowing a small wooden boat with a basket of lotus flowers along a green Mekong Delta canal">
+        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/huong-cheo-xuong-v2.mp4"></video>
       </div>
       <figcaption><span class="lang-vi">Chèo xuồng trên kênh miệt vườn</span><span class="lang-en">Rowing along a Mekong Delta canal</span><span class="lang-fr">À la rame sur un canal du delta du Mékong</span></figcaption>
     </figure>
     <figure class="spclip">
       <div class="spkhung">
-        <img src="assets/img/huong-dap-xe-poster.webp" width="960" height="540" loading="lazy" decoding="async" alt="Clay-style animated Huong in a white ao dai riding a bicycle with a flower basket down a tree-lined street of old yellow houses">
-        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/huong-dap-xe.mp4"></video>
+        <img src="assets/img/huong-dap-xe-v2-poster.webp" width="960" height="540" loading="lazy" decoding="async" alt="Clay-style animated Huong in a white ao dai riding a bicycle with a flower basket down a tree-lined street of old yellow houses">
+        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/huong-dap-xe-v2.mp4"></video>
       </div>
       <figcaption><span class="lang-vi">Đạp xe qua phố</span><span class="lang-en">Cycling through town</span><span class="lang-fr">À vélo en ville</span></figcaption>
     </figure>
@@ -1340,7 +1339,6 @@ footer.wrap{position:relative;overflow:hidden}
       </div>
       <figcaption><span><span class="lang-vi">Hương đạp xe qua lại</span><span class="lang-en">Huong cycling back and forth</span><span class="lang-fr">Huong à vélo, aller-retour</span></span><button type="button" class="hdd-nut" hidden data-dung="0"><span class="nd-dung"><span class="lang-vi">Tạm dừng</span><span class="lang-en">Pause</span><span class="lang-fr">Pause</span></span><span class="nd-di"><span class="lang-vi">Đạp tiếp</span><span class="lang-en">Ride on</span><span class="lang-fr">Repartir</span></span></button></figcaption>
     </figure>
-    <p class="spnguon"><span class="lang-vi">Hai đoạn phim và hình Hương đạp xe do Google Gemini tạo từ nhân vật Hương AI đất sét của tác giả.</span><span class="lang-en">Both clips and the cycling animation were generated with Google Gemini from the author’s clay Huong AI character.</span><span class="lang-fr">Les deux séquences et l’animation à vélo ont été générées avec Google Gemini à partir du personnage Huong AI en argile de l’autrice.</span></p>
     <button type="button" class="sptam" id="sptam" hidden><span class="spico" aria-hidden="true">⏸</span> <span class="splb"><span class="lang-vi">Tạm dừng phim</span><span class="lang-en">Pause videos</span><span class="lang-fr">Mettre en pause</span></span></button>
   </section>
 
