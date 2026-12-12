@@ -538,7 +538,7 @@ với các bản thu trong `assets/audio/bizon/`.
 
 ## 4j. Hương AI trên sông, trên phố
 
-### `assets/video/huong-cheo-xuong-v2.mp4`, `assets/video/huong-dap-xe-v2.mp4`
+### `assets/video/huong-cheo-xuong-v3.mp4`, `assets/video/huong-dap-xe-v3.mp4`
 
 | | |
 | --- | --- |
@@ -548,7 +548,7 @@ với các bản thu trong `assets/audio/bizon/`.
 
 Phần hình **không phải tác phẩm của tác giả**: theo điều khoản của Google về
 nội dung sinh ra, không theo [`LICENSE`](LICENSE) của kho này. Ảnh bìa
-`assets/img/huong-cheo-xuong-v2-poster.webp`, `assets/img/huong-dap-xe-v2-poster.webp`
+`assets/img/huong-cheo-xuong-v3-poster.webp`, `assets/img/huong-dap-xe-v3-poster.webp`
 cắt từ chính hai video nên cùng tình trạng.
 
 **Đã gỡ dấu hiệu bốn cánh của Gemini** (theo ý tác giả, 13/12/2026) ở góc dưới
@@ -556,7 +556,13 @@ phải, cùng cách với mục 4: một lớp trắng mờ 48×48 điểm ảnh
 đo chính xác trên đoạn nền xanh (màu nền đã biết) rồi giải ngược phép trộn trên
 cả 240 khung, làm mịn riêng viền 3 điểm ảnh còn sót do nén. Trang không ghi
 nguồn gốc dưới dải phim; nguồn gốc ghi ở mục này, và dấu chìm SynthID của
-Google vẫn còn trong tệp. Bản đầu (còn dấu) chưa từng lên trang nên không giữ.
+Google vẫn còn trong tệp. Các bản trước (còn dấu, chưa có dòng bản quyền) chưa
+từng lên trang nên không giữ.
+
+Góc phải dưới mỗi video in dòng «© 2026 Đỗ Thùy Hương · jemappellehuong.com»
+(Inter SemiBold, OFL) và siêu dữ liệu tệp ghi `artist`, `copyright`. Dòng này
+khẳng định quyền của tác giả với nhân vật Hương AI, việc cắt dựng và trang;
+phần hình do máy sinh vẫn theo điều khoản nêu trên.
 
 ### `assets/img/tranh-dong/huong-dap-xe.webp` (kèm `.json`)
 
