@@ -44,3 +44,11 @@ tự soát bằng `/code-review` (mức `high` vì đụng JavaScript 3D), mở 
 2. **Màu trời đêm chỉ ở cảnh mở đầu**, phần dưới giữ giao diện Aqua sáng như hiện nay (đề xuất), hay cả trang chuyển tối?
 3. **Chòm sao ở trang Công bố** chia theo loại công bố (tạp chí, chương sách, hội thảo, bản thảo, phần mềm; tự động,
    đề xuất), hay theo mạch nghiên cứu (chị gắn nhãn từng mục)?
+
+## Làm rõ (12/12/2026)
+
+Chị chọn cả ba phương án đề xuất:
+
+1. Phim Hương áo dài cầm cờ bên sông chuyển xuống **chương 1 «Cần Thơ»**, ngay sau cảnh mở đầu.
+2. Trời đêm **chỉ ở cảnh mở đầu**; các khu bên dưới giữ giao diện Aqua sáng (và bản tối, bản Đất sét như hiện nay).
+3. Chòm sao trang Công bố **theo loại công bố**, dựng tự động từ danh sách.
