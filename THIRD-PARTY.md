@@ -536,6 +536,47 @@ trong `CORE` của `sw.js`: khung nhạc chỉ tải khi khách bấm phát, nh�
 (xem mục 4g), nên hai bài này cũng thuộc phần đồng sở hữu ở mục 8, cùng loại
 với các bản thu trong `assets/audio/bizon/`.
 
+## 4j. Hương AI trên sông, trên phố
+
+### `assets/video/huong-cheo-xuong-v3.mp4`, `assets/video/huong-dap-xe-v3.mp4`
+
+| | |
+| --- | --- |
+| Phần **hình** | Do **Google Gemini** sinh ra từ nhân vật Hương AI đất sét của tác giả (tác giả tạo và gửi ngày 13/12/2026) |
+| Phần **tiếng** | Bỏ hẳn; trang phát không tiếng |
+| Cắt, lặp và nén | Từ đoạn gốc 10 giây: thu về 960×540, lấy giây 1–10 rồi chéo 1 giây cuối vào giây đầu để vòng lặp 9 giây không giật, H.264, `faststart` |
+
+Phần hình **không phải tác phẩm của tác giả**: theo điều khoản của Google về
+nội dung sinh ra, không theo [`LICENSE`](LICENSE) của kho này. Ảnh bìa
+`assets/img/huong-cheo-xuong-v3-poster.webp`, `assets/img/huong-dap-xe-v3-poster.webp`
+cắt từ chính hai video nên cùng tình trạng.
+
+**Đã gỡ dấu hiệu bốn cánh của Gemini** (theo ý tác giả, 13/12/2026) ở góc dưới
+phải, cùng cách với mục 4: một lớp trắng mờ 48×48 điểm ảnh, độ phủ tối đa 0,31,
+đo chính xác trên đoạn nền xanh (màu nền đã biết) rồi giải ngược phép trộn trên
+cả 240 khung, làm mịn riêng viền 3 điểm ảnh còn sót do nén. Trang không ghi
+nguồn gốc dưới dải phim; nguồn gốc ghi ở mục này, và dấu chìm SynthID của
+Google vẫn còn trong tệp. Các bản trước (còn dấu, chưa có dòng bản quyền) chưa
+từng lên trang nên không giữ.
+
+Góc phải dưới mỗi video in dòng «© 2026 Đỗ Thùy Hương · jemappellehuong.com»
+(Inter SemiBold, OFL) và siêu dữ liệu tệp ghi `artist`, `copyright`. Dòng này
+khẳng định quyền của tác giả với nhân vật Hương AI, việc cắt dựng và trang;
+phần hình do máy sinh vẫn theo điều khoản nêu trên.
+
+### `assets/img/tranh-dong/huong-dap-xe.webp` (kèm `.json`)
+
+Tờ tranh động Hương đạp xe (18 khung, 12 khung mỗi giây, cao 256 px) tách nền
+từ một đoạn thứ ba **Google Gemini** tạo trên nền xanh lá (tác giả gửi
+13/12/2026): lấy khung 189–225 của đoạn 10 giây (một vòng đạp), tách nền xanh
+theo cách của `scripts/3d/tach-nen-sprite.py` (kho BizOn) nhưng dùng **một khung
+cắt chung** để xe không rung, rồi lấy cách một khung. Khung cắt chỉ ôm nhân
+vật nên dấu hiệu bốn cánh ở góc khung gốc không nằm trong tờ; nguồn gốc ghi ở
+đây. Cùng tình trạng bản quyền với hai video trên. Ảnh đứng dự phòng
+`huong-dap-xe-dung.webp` là khung đầu của tờ.
+
+---
+
 ## 5. Bộ chữ
 
 Hai bộ chữ, dùng cho trang viên 3D và ba bản demo bố cục. **Từ 22/09/2026 cả
