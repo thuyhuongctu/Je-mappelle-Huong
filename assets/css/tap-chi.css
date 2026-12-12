@@ -14,13 +14,18 @@
 .tap-chi header.page h1{font:600 clamp(2.9rem,7.4vw,6.4rem)/.95 var(--tc-serif);letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance}
 .tap-chi header.page .sub{font:italic 400 clamp(1.08rem,1.7vw,1.32rem)/1.55 var(--tc-serif);color:var(--muted);max-width:40ch;margin:22px 0 0}
 .tap-chi header.page.co-anh .dau-anh{position:relative;justify-self:center}
-.tap-chi header.page.co-anh .dau-anh::before{content:"";position:absolute;left:38%;bottom:8%;width:min(400px,36vw);aspect-ratio:1;
+.tap-chi header.page.co-anh .dau-anh::before{content:"";position:absolute;left:24%;bottom:2%;width:min(460px,41vw);aspect-ratio:1;
   transform:translateX(-50%);border-radius:50%;
   background:radial-gradient(circle at 38% 32%,color-mix(in oklab,var(--accent) 35%,transparent),var(--accent) 75%);
-  -webkit-mask:url(../img/dia-cau-nen.svg) center/contain no-repeat;mask:url(../img/dia-cau-nen.svg) center/contain no-repeat;opacity:.55}
+  -webkit-mask:url(../img/dia-cau-nen-v2.svg) center/contain no-repeat;mask:url(../img/dia-cau-nen-v2.svg) center/contain no-repeat;opacity:.55}
 /* Quả địa cầu sau Hương AI: vẽ sẵn bằng scripts (d3-geo, dữ liệu Natural Earth 110m), tâm ở Việt Nam, chấm 50 nền
    kinh tế trong khung dữ liệu luận án và các cung nối về Cần Thơ, cùng ý với địa cầu 3D ở trang chủ. Dùng làm mặt nạ
    nên tự theo màu của giao diện. */
+/* Địa cầu đất sét vẽ bằng canvas (assets/js/dia-cau-trang-con.js, theo Gravity Lab): cùng chỗ với hình tĩnh ở trên,
+   nạp xong thì thay hình tĩnh. */
+.tap-chi header.page.co-anh .dau-anh .dia-cau-ve{position:absolute;left:24%;bottom:2%;width:min(460px,41vw);aspect-ratio:1;
+  transform:translateX(-50%);pointer-events:none}
+.tap-chi header.page.co-anh .dau-anh.co-dia-cau-ve::before{display:none}
 /* Bản đồ Việt Nam chìm (site-chrome.js) dời sang trái để không bị Hương AI che ở các trang kiểu Tạp chí */
 @media (min-width:1151px){body:has(.wrap.tap-chi) #vnmark{right:auto;left:1.5%}}
 .tap-chi header.page.co-anh .dau-anh img{position:relative;height:clamp(300px,34vw,470px);max-width:none}
@@ -84,7 +89,8 @@
   .tap-chi header.page.co-anh{grid-template-columns:1fr;text-align:left;justify-items:stretch}
   .tap-chi header.page.co-anh .dau-anh{order:-1;justify-self:center}
   .tap-chi header.page.co-anh .dau-anh img{height:clamp(240px,62vw,320px);max-width:80vw}
-  .tap-chi header.page.co-anh .dau-anh::before{width:min(290px,72vw)}
+  .tap-chi header.page.co-anh .dau-anh::before{width:min(330px,82vw)}
+  .tap-chi header.page.co-anh .dau-anh .dia-cau-ve{width:min(330px,82vw)}
   .tap-chi header.page .sub{margin-left:0}
   .tap-chi .khoi,.tap-chi .khoi.co-anh-phu{grid-template-columns:minmax(0,1fr) auto;row-gap:14px;padding:28px 0}
   .tap-chi .khoi>*{grid-column:1/-1}

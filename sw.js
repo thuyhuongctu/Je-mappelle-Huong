@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v336';
+const CACHE = 'jshuong-v337';
 const CORE = [
   './',
   'index.html',
@@ -77,7 +77,9 @@ const CORE = [
   'assets/css/bang-mau.css',
   'assets/css/dau-trang.css',
   'assets/css/tap-chi.css',
-  'assets/img/dia-cau-nen.svg',
+  'assets/img/dia-cau-nen-v2.svg',
+  'assets/js/dia-cau-trang-con.js',
+  'assets/data/dia-cau-dat-lien.json',
   'assets/fonts/lora-400-vietnamese.woff2',
   'assets/fonts/lora-400-latin.woff2',
   'assets/fonts/lora-400-latin-ext.woff2',
