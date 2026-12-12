@@ -1,24 +1,27 @@
 /* ============================================================
-   Vũ trụ 3D · cảnh mở đầu trang chủ (12/12/2026, hướng B «Hành trình từ Cần Thơ»).
+   Vũ trụ 3D · cảnh mở đầu trang chủ (12/12/2026, hướng B «Hành trình từ bến Phù Sa»).
+   Chị dặn: đất sét 3D vẫn chủ đạo, phối màu hiện đại. Trời, hạt mịn và cảnh đất sét theo bảng màu
+   «pastel» của chế độ Vũ trụ trong app M-AIDA Lab 8.0 (12/12/2026, chị thấy bảng cũ chưa ổn).
    Chị chọn: trời đêm CHỈ ở cảnh mở đầu; các khu bên dưới giữ giao diện đang dùng
    (Aqua sáng/tối, Đất sét). Vì vậy mọi màu ở đây cố định, không theo biến giao diện.
-   Cảnh 3D: assets/js/vu-tru-trang-chu.js. Không có cảnh thì hiện ảnh tĩnh vu-tru-poster.webp.
+   Cảnh 3D: assets/js/vu-tru-trang-chu.js. Không có cảnh thì hiện ảnh tĩnh vu-tru-poster-v2.webp.
    ============================================================ */
 html{overflow-x:clip}
 .hero.vu-tru{
-  --vt-chu:#f4ead7; --vt-mo:#d3cde3; --vt-cam:#f2a33a; --vt-ngoc:#9fdfe0; --vt-dem:#0a0f24;
+  --vt-chu:#fbf5ec; --vt-mo:#e4def0; --vt-cam:#ffd27a; --vt-ngoc:#b9ecec; --vt-dem:#241f40;
   position:relative;isolation:isolate;
   margin-inline:calc(50% - 50vw);
   padding:clamp(40px,8vh,96px) max(16px,calc(50vw - 520px)) clamp(230px,34vh,330px);
   min-height:min(calc(100vh - 64px),940px);
   min-height:min(calc(100svh - 64px),940px);
   color:var(--vt-chu);text-align:center;
-  background:linear-gradient(180deg,#05081a 0%,#120f33 34%,#2a1f4d 56%,#6b3a5c 74%,#c0703f 86%,#f2a33a 94%,#ffd08a 100%);
+  /* trời pastel của chế độ Vũ trụ trong app M-AIDA Lab 8.0 */
+  background:linear-gradient(180deg,#2b2748 0%,#372f5b 32%,#4b3e6c 58%,#7a5d86 80%,#b98aa6 100%);
   border-bottom:1px solid #000;
 }
 /* lớp ảnh tĩnh: hiện khi chưa có / không có cảnh 3D */
 .vt-san{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.vt-san::before{content:"";position:absolute;inset:0;background:url(../img/vu-tru-poster.webp) center bottom/cover no-repeat;transition:opacity .8s ease}
+.vt-san::before{content:"";position:absolute;inset:0;background:url(../img/vu-tru-poster-v2.webp) center bottom/cover no-repeat;transition:opacity .8s ease}
 .vt-san canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;opacity:0;transition:opacity .9s ease}
 .vu-tru.vt-san-sang .vt-san canvas{opacity:1}
 .vu-tru.vt-san-sang .vt-san::before{opacity:0}
@@ -26,29 +29,29 @@ html{overflow-x:clip}
   background:rgba(244,234,215,.92);border-radius:999px;padding:4px 9px;opacity:0;transition:opacity .2s}
 .vt-nhan.hien{opacity:1}
 
-.hero.vu-tru > div:first-child{max-width:none;margin:0 auto}
+.hero.vu-tru > div:first-of-type{max-width:none;margin:0 auto}
 .vu-tru .byline{justify-content:center}
 .vu-tru .avatar{box-shadow:0 0 0 3px rgba(244,234,215,.25)}
 .vu-tru .eyebrow{color:var(--vt-cam)}
 .vu-tru h1{color:var(--vt-chu);font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 6px}
 .vt-cau{font:800 clamp(2rem,5vw,4.1rem)/1.04 var(--sans);letter-spacing:-.02em;margin:0 auto 16px;max-width:17ch;text-wrap:balance;
-  text-shadow:0 2px 24px rgba(5,8,26,.55)}
-.vt-cau em{font-style:normal;background:linear-gradient(90deg,#ffd08a,#f2a33a 55%,#9fdfe0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.vu-tru .affil,.vu-tru .affil.sup{color:var(--vt-mo)}
+  text-shadow:0 2px 24px rgba(30,22,60,.45)}
+.vt-cau em{font-style:normal;background:linear-gradient(90deg,#ffe6c7,#f6b8c8 50%,#b6d8f2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vu-tru .affil,.vu-tru .affil.sup{color:#f4effa;text-shadow:0 1px 8px rgba(30,22,60,.8)}
 .vu-tru .affil a{color:var(--vt-ngoc)}
-.vu-tru .statement{color:#e9e4f2;margin:0 auto 18px;text-shadow:0 1px 10px rgba(5,8,26,.8)}
+.vu-tru .statement{color:#f1ecf8;margin:0 auto 18px;text-shadow:0 1px 10px rgba(30,22,60,.75)}
 .vu-tru .chips,.vu-tru .acts{justify-content:center}
 .vu-tru .chips li{background:rgba(244,234,215,.1);border-color:rgba(244,234,215,.22);color:var(--vt-chu)}
-.vu-tru .btn{background:rgba(10,15,36,.45);border-color:rgba(244,234,215,.3);color:var(--vt-chu);box-shadow:none;
+.vu-tru .btn{background:rgba(36,31,64,.45);border-color:rgba(244,234,215,.3);color:var(--vt-chu);box-shadow:none;
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .vu-tru .btn:hover{border-color:var(--vt-cam);color:#fff}
-.vu-tru .btn.primary{background:var(--vt-chu);border-color:var(--vt-chu);color:#1a1530}
+.vu-tru .btn.primary{background:var(--vt-chu);border-color:var(--vt-chu);color:#2a2348;box-shadow:0 6px 0 #d9c8b4,0 10px 24px rgba(30,22,60,.35)}
 .vu-tru .btn.primary:hover{filter:brightness(.95);color:#1a1530}
 .vu-tru a:focus-visible,.vu-tru .btn:focus-visible{outline:3px solid var(--vt-cam);outline-offset:3px}
 
 /* nút dừng chuyển động (WCAG 2.2.2), góc dưới phải, tránh nút nhạc nổi */
 .vt-dung{position:absolute;right:max(12px,calc(50vw - 640px));bottom:84px;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:36px;
-  font:600 .75rem var(--sans);color:var(--vt-chu);background:rgba(10,15,36,.55);border:1px solid rgba(244,234,215,.3);border-radius:999px;padding:6px 13px;cursor:pointer;
+  font:600 .75rem var(--sans);color:var(--vt-chu);background:rgba(36,31,64,.55);border:1px solid rgba(244,234,215,.3);border-radius:999px;padding:6px 13px;cursor:pointer;
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .vt-dung:hover{border-color:var(--vt-cam)}
 .vt-dung:focus-visible{outline:3px solid var(--vt-cam);outline-offset:3px}
@@ -72,3 +75,58 @@ html{overflow-x:clip}
   .vu-tru .acts{gap:7px}
 }
 @media(prefers-reduced-motion:reduce){.vt-san canvas,.vt-san::before{transition:none}}
+
+/* ===== PR 2 (12/12/2026): thanh sáu chương, cố định bên phải, chỉ từ 1180 px =====
+   Kiểu chấm dọc giống thanh trạm của app M-AIDA Lab 8.0 (cùng tác giả): chương đang đọc là viên
+   thuốc dài màu ngọc; rê chuột hoặc dùng bàn phím vào thanh thì hiện số và tên chương bên trái chấm.
+   Trên cảnh đêm (.tren-dem) chấm sáng; xuống các khu sáng thì theo màu giao diện đang dùng. */
+.vt-ray{display:none}
+@media(min-width:1180px){
+  .vt-ray:not([hidden]){display:block;position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:60}
+}
+.vt-ray ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;justify-items:end}
+.vt-ray a{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-height:28px;padding:2px 6px;border-radius:999px;
+  font:600 .72rem/1.2 var(--sans);color:var(--ink,#222);text-decoration:none}
+.vt-ray a::after{content:"";width:9px;height:9px;border-radius:999px;flex:none;
+  background:var(--surface,#fff);border:1.5px solid color-mix(in srgb,var(--ink,#222) 45%,transparent);transition:height .25s ease,background .2s}
+.vt-ray a[aria-current]::after{height:26px;background:linear-gradient(180deg,#9fdfe0,#2f8f97);border-color:#2f8f97}
+.vt-ray .vt-nhan-ch{display:flex;gap:6px;align-items:baseline;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;
+  padding:4px 0;border-radius:999px;transition:max-width .25s ease,opacity .2s ease,padding .2s}
+.vt-ray .vt-so{font-variant-numeric:tabular-nums;opacity:.7}
+.vt-ray:hover .vt-nhan-ch,.vt-ray:focus-within .vt-nhan-ch{max-width:200px;opacity:1;padding:4px 10px;
+  background:color-mix(in srgb,var(--surface,#fff) 90%,transparent);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.vt-ray a:focus-visible{outline:3px solid #f2a33a;outline-offset:2px}
+.vt-ray.tren-dem a::after{background:rgba(244,234,215,.15);border-color:rgba(244,234,215,.6)}
+.vt-ray.tren-dem a[aria-current]::after{background:linear-gradient(180deg,#c8f1f1,#6cc3c8);border-color:#9fdfe0}
+.vt-ray.tren-dem:hover .vt-nhan-ch,.vt-ray.tren-dem:focus-within .vt-nhan-ch{background:rgba(36,31,64,.8);color:#fbf5ec}
+.vt-dich:focus{outline:none}
+/* hai đích chương không phải section nên chưa có khoảng chừa dưới đầu trang dính (index.html: section[id]{scroll-margin-top:76px}) */
+#vu-tru,#ban-do-50{scroll-margin-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.vt-ray .vt-nhan-ch,.vt-ray a::after{transition:none}}
+
+/* ===== 12/12/2026: chọn giao diện Vũ trụ ⇄ Cổ điển; Việt Nam, đồng bằng sông Cửu Long đứng đầu ===== */
+.eyebrow .co-vn{display:inline-block;vertical-align:-1px;margin-right:4px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.vt-vai{font:600 clamp(.86rem,1.6vw,1rem)/1.4 var(--sans);letter-spacing:.06em;margin:0 0 10px;color:var(--clay-ink,#0c5c63)}
+.hero.vu-tru .vt-vai{color:#f6d3dd}
+.vt-bo-cuc{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;cursor:pointer;
+  font:600 .76rem var(--sans);border:1px solid var(--line,#ccc);background:var(--surface,#fff);color:var(--ink,#222);margin:14px 0 0}
+.vt-bo-cuc:hover{border-color:var(--clay,#2f8f97)}
+.vt-bo-cuc:focus-visible{outline:3px solid #f2a33a;outline-offset:3px}
+.vt-bo-cuc .vt-bc-vutru{display:none}
+.hero.vu-tru .vt-bo-cuc .vt-bc-vutru{display:inline}
+.hero.vu-tru .vt-bo-cuc .vt-bc-codien{display:none}
+.hero.vu-tru .vt-bo-cuc{position:absolute;top:14px;right:max(12px,calc(50vw - 640px));margin:0;z-index:2;
+  background:rgba(43,39,72,.5);border-color:rgba(251,245,236,.32);color:#fbf5ec;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* giao diện cổ điển: tắt mọi phần của cảnh vũ trụ */
+.hero:not(.vu-tru) .vt-san,.hero:not(.vu-tru) .vt-thuyen,.hero:not(.vu-tru) .vt-cau,.hero:not(.vu-tru) .vt-dung{display:none!important}
+html[data-bo-cuc="co-dien"] .vt-ray{display:none!important}
+html[data-bo-cuc="co-dien"]{overflow-x:visible}
+/* thuyền Hương nhấp nhô trên sóng trong lúc chờ tờ tranh động chèo thuyền thật. Chỉ khi cảnh 3D đang chạy
+   (.vt-san-sang), để luôn có nút «Dừng chuyển động» đi kèm (WCAG 2.2.2) */
+@media(prefers-reduced-motion:no-preference){
+  .hero.vu-tru.vt-san-sang .vt-thuyen img{animation:vt-nhap-nho 3.6s ease-in-out infinite;transform-origin:50% 85%}
+}
+/* nút «Dừng chuyển động» dừng cả thuyền */
+.hero.vu-tru.vt-tam-dung .vt-thuyen img{animation-play-state:paused}
+@keyframes vt-nhap-nho{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-5px) rotate(1.4deg)}}
