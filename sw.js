@@ -150,6 +150,9 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // Nhạc và phim: trình duyệt xin từng đoạn (Range) và tua; bộ đệm không lưu được câu trả lời 206, còn trả cả tệp cho
+  // một yêu cầu Range thì có trình duyệt không tua được. Để trình duyệt tự lo, không đi qua bộ đệm.
+  if (e.request.headers.has('range') || /\.(mp3|m4a|mp4|webm|ogg|wav)$/i.test(url.pathname)) return;
   if (e.request.mode === 'navigate') {
     const url = new URL(e.request.url);
     const key = url.pathname === '/' || url.pathname.endsWith('/index.html') ? 'index.html' : url.pathname;
