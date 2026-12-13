@@ -749,7 +749,7 @@ footer.wrap{position:relative;overflow:hidden}
     <div class="vt-san" id="vt-san" aria-hidden="true"></div>
     <figure class="vt-thuyen">
       <img src="assets/img/huong-ai-thuyen-v3-320.webp" width="320" height="308" alt="" loading="lazy" decoding="async">
-      <span class="vt-thuyen-dong" aria-hidden="true" data-to="assets/img/tranh-dong/huong-cheo-thuyen-v2"></span>
+      <span class="vt-thuyen-dong" aria-hidden="true" data-to="assets/img/tranh-dong/huong-cheo-thuyen-v3"></span>
       <figcaption><b><span class="lang-vi">Bến Phù Sa · Mekong Delta</span><span class="lang-en">Bến Phù Sa · Mekong Delta</span><span class="lang-fr">Bến Phù Sa · Delta du Mékong</span></b><span class="lang-vi">Mọi chuyến đi của tôi bắt đầu từ bến Phù Sa.</span><span class="lang-en">Every journey of mine starts from the Phù Sa wharf.</span><span class="lang-fr">Chacun de mes voyages part du quai de Phù Sa.</span></figcaption>
     </figure>
     <button type="button" class="vt-bo-cuc" id="vt-bo-cuc"><span class="vt-bc-vutru"><span aria-hidden="true">◱</span> <span class="lang-vi">Giao diện cổ điển</span><span class="lang-en">Classic layout</span><span class="lang-fr">Mise en page classique</span></span><span class="vt-bc-codien"><span aria-hidden="true">✦</span> <span class="lang-vi">Giao diện vũ trụ</span><span class="lang-en">Cosmos layout</span><span class="lang-fr">Mise en page cosmos</span></span></button>
@@ -1852,7 +1852,9 @@ footer.wrap{position:relative;overflow:hidden}
   function ve(now){
     raf=0; if(!chay()){ t0=0; return; }
     if(!t0) t0=now;
-    var k=Math.floor((now-t0)/1000*j.fps)%j.khung, c=k%j.cot, h=Math.floor(k/j.cot);
+    /* quaLai: phát xuôi rồi ngược (mái chèo đưa tới rồi về), nên chỗ nối vòng không giật */
+    var n=j.quaLai&&j.khung>2?2*j.khung-2:j.khung, k=Math.floor((now-t0)/1000*j.fps)%n; if(k>=j.khung) k=n-k;
+    var c=k%j.cot, h=Math.floor(k/j.cot);
     sp.style.backgroundPosition=(j.cot>1?c/(j.cot-1)*100:0)+'% '+(j.hang>1?h/(j.hang-1)*100:0)+'%';
     raf=requestAnimationFrame(ve);
   }
