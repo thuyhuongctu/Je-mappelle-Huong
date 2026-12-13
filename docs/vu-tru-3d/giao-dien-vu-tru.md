@@ -15,3 +15,20 @@ và chọn **Vũ trụ làm mặc định**.
   giảm chuyển động thì đứng yên; tiết kiệm dữ liệu thì không vẽ.
 - **WebGL** vẫn chỉ ở trang chủ (cảnh mở đầu) và Atlas sao (trang Công bố).
 - Không đổi: `songbook.html`, `quan-ly-songbook.html`, `trangvien.html`, `vanphong.html` (trang riêng, không dùng bảng màu chung).
+
+## Cuộn để bay (13/12/2026)
+
+Chị: «Cuộn để bay làm chưa chuẩn. Xem gravity lab và maida v8.0». Bản trước chỉ cho máy quay nhích lên trong khung
+mở đầu, khung trôi đi là hết cảnh. Bản này làm theo `src/lib/journey3d.ts` của Gravity Lab
+(kho M-AIDA-v8.0 chỉ có phần máy chủ, không có cảnh cuộn để đối chiếu):
+
+- Giao diện Vũ trụ: `vu-tru-trang-chu.js` chuyển canvas vào lớp ghim `.vt-ghim` (cả màn hình, sau nội dung).
+- Sáu trạm máy quay theo sáu chương của thanh `#vt-ray`: bến Phù Sa → lên cao thấy châu Á → lùi xa thấy đủ 50 cung
+  → vòng sang trái → ra sau địa cầu → lùi xa dưới thiên hà.
+- Vị trí cuộn (đường mốc 15 % từ mép trên) thành số thực «trạm k + phần đã đi»; chương đang thu gọn («50 nền kinh tế»)
+  lấy mốc giữa hai chương kề bên. Máy quay đuổi theo êm, nảy lên giữa hai trạm, vệt sao dài theo tốc độ cuộn.
+- Chặng đầu: ảnh trôi lên cùng khung mở đầu nên con thuyền vẫn ngồi trên chân trời. Máy tính: từ chương 2 địa cầu lệch
+  sang phải cho cột chữ thoáng. Trời bình minh nhạt dần thành vũ trụ sâu; màn tối mờ tăng dần cho chữ dễ đọc.
+- Qua hết chương cuối thì lớp ghim mờ đi, ngừng vẽ, nền sao của trang hiện lại.
+- Aqua, Đất sét, «Giao diện cổ điển», giảm chuyển động: giữ cảnh trong khung mở đầu như cũ.
+- Lớp ghim tên `.vt-ghim` (không dùng `.vt-bay`: tên này đã là nút «Bay cùng Hương»).

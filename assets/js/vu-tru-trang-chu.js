@@ -263,7 +263,7 @@
 
   var w0 = 0, h0 = 0, camGoc = new THREE.Vector3(), nhinGoc = 0, tienCuon = 0;
   function doKhung() {
-    var w = san.clientWidth, h = san.clientHeight;
+    var noi = hanhTrinh ? lop : san, w = noi.clientWidth, h = noi.clientHeight;
     if (!w || !h || (w === w0 && h === h0)) return;
     w0 = w; h0 = h;
     r.setSize(w, h, false);
@@ -276,7 +276,10 @@
     // Đặt đường chân trời ngay trên khoảng đệm dưới của khung (phần chữ ở trên không bị cung che):
     // tìm điểm tiếp tuyến xa nhất của mặt cầu trong mặt phẳng x = 0, rồi dò góc nhìn cho điểm ấy rơi đúng chỗ.
     var dem = parseFloat(getComputedStyle(khung).paddingBottom) || h * 0.3;
-    var muc = 1 - 2 * Math.min(0.92, Math.max(0.5, (h - dem + 36) / h));
+    // hành trình: canvas ghim cả màn hình, nên tính chỗ chân trời theo vị trí khung mở đầu khi trang ở đầu
+    var yPix = hanhTrinh ? khung.getBoundingClientRect().top + (window.scrollY || 0) + khung.offsetHeight - dem + 36 : h - dem + 36;
+    var muc = 1 - 2 * Math.min(0.92, Math.max(0.5, yPix / h));
+    cam.clearViewOffset();
     var C = tdat.position, d = cam.position.clone().sub(C), D = d.length(), dh = d.clone().normalize();
     var e = new THREE.Vector3(0, -dh.z, dh.y); if (e.z > 0) e.negate();
     var ca = R / D, T = C.clone().add(dh.multiplyScalar(R * ca)).add(e.multiplyScalar(R * Math.sqrt(1 - ca * ca)));
@@ -288,6 +291,7 @@
     }
     cam.lookAt(0, (lo + hi) / 2, -10);
     camGoc.copy(cam.position); nhinGoc = (lo + hi) / 2;
+    datTram(hep);
   }
 
   var t0 = 0, chay = false, hien = true, raf = 0, daVe = false;
@@ -295,9 +299,12 @@
   function ve(now) {
     var t = giam ? 99 : (now - t0) / 1000;
     // Cất cánh theo cuộn: lên cao, lùi xa, ngước dần về phía chân trời (dễ dần ra cuối)
-    var k = giam ? 0 : 1 - Math.pow(1 - tienCuon, 2);
-    cam.position.set(camGoc.x, camGoc.y + k * 26, camGoc.z + k * 18);
-    cam.lookAt(0, nhinGoc + k * 6, -10);
+    if (hanhTrinh) bayTheoCuon(now);
+    else {
+      var k = giam ? 0 : 1 - Math.pow(1 - tienCuon, 2);
+      cam.position.set(camGoc.x, camGoc.y + k * 26, camGoc.z + k * 18);
+      cam.lookAt(0, nhinGoc + k * 6, -10);
+    }
     // Đung đưa rất nhẹ quanh trục qua Cần Thơ, để Cần Thơ đứng yên giữa khung
     dia.quaternion.copy(new THREE.Quaternion().setFromAxisAngle(dich, giam ? 0 : Math.sin(t * 0.06) * 0.09).multiply(qGoc));
     for (var i = 0; i < CUNG.length; i++) {
@@ -323,7 +330,7 @@
       var thay = phap.dot(toiCam) > 0.08;
       tmp.project(cam);
       n.el.style.transform = 'translate(' + ((tmp.x + 1) / 2 * w0).toFixed(1) + 'px,' + ((1 - tmp.y) / 2 * h0).toFixed(1) + 'px) translate(-50%,-160%)';
-      n.el.classList.toggle('hien', thay && Math.abs(tmp.x) < 1 && Math.abs(tmp.y) < 1);
+      n.el.classList.toggle('hien', thay && Math.abs(tmp.x) < 1 && Math.abs(tmp.y) < 1 && (!hanhTrinh || cur < 0.5));
     });
     if (!daVe) { daVe = true; khung.classList.add('vt-san-sang'); }
   }
@@ -337,7 +344,7 @@
   }
   function batTat() {
     if (giam) return;
-    var nen = hien && khung.classList.contains('vu-tru') && !document.hidden && !tamDung && cau.material.map;
+    var nen = (hanhTrinh ? hienBay : hien) && khung.classList.contains('vu-tru') && !document.hidden && !tamDung && cau.material.map;
     if (nen && !chay) { chay = true; t0 = 0; if (!raf) raf = requestAnimationFrame(khungHinh); }
     else if (!nen && chay) { chay = false; }
   }
@@ -361,18 +368,132 @@
     if (nutDung) nutDung.hidden = true;
   });
 
+  /* ---- Cuộn để bay (13/12/2026; chị: «Cuộn để bay làm chưa chuẩn. Xem gravity lab») ----
+     Theo cách của Gravity Lab (src/lib/journey3d.ts, cùng tác giả): cảnh ghim cố định sau sáu chương; mỗi chương
+     là một trạm máy quay; vị trí cuộn (đường mốc 15 % từ mép trên) đổi thành số thực «trạm k + phần đã đi»;
+     máy quay đuổi theo êm, nảy lên giữa hai trạm, vệt sao kéo dài theo tốc độ cuộn. Chỉ bật ở giao diện
+     Vũ trụ (nền tối) và khi không giảm chuyển động; giao diện khác giữ cảnh trong khung mở đầu như cũ. */
+  var root = document.documentElement, hanhTrinh = false, hienBay = true, lop = null;
+  var P = [], L = [], dich0 = 0, cur = 0, cuonY = 0, daBay = false, tTruoc = 0;
+  var nhinBay = new THREE.Vector3(), tmpL = new THREE.Vector3();
+  var IDS = [].slice.call(document.querySelectorAll('#vt-ray a[href^="#"]')).map(function (a) { return a.getAttribute('href').slice(1); });
+  if (IDS.length < 2) IDS = ['vu-tru', 'research', 'ban-do-50', 'teaching', 'projects', 'lien-he-nhanh'];
+  var CHUONG = IDS.map(function (id) { return document.getElementById(id); });
+  function V(x, y, z) { return new THREE.Vector3(x, y, z); }
+  // trạm: 1 bến Phù Sa · 2 lên cao thấy châu Á · 3 lùi xa thấy đủ 50 cung · 4 vòng sang trái · 5 ra sau địa cầu · 6 lùi xa dưới thiên hà
+  function datTram(hep) {
+    var C = tdat.position, m = hep ? 1.5 : 1, ngang = hep ? 0.45 : 1;
+    P = [camGoc.clone(), C.clone().add(V(0, 110 * m, 200 * m)), C.clone().add(V(0, 170 * m, 320 * m)),
+      C.clone().add(V(-250 * ngang * m, 80 * m, 190 * m)), C.clone().add(V(230 * ngang * m, 130 * m, -90 * m)), C.clone().add(V(40 * ngang, 90 * m, 460 * m))];
+    L = [V(0, nhinGoc, -10), C.clone().add(V(0, 35, 0)), C.clone().add(V(0, 12, 0)), C.clone().add(V(25 * ngang, 10, 0)), C.clone().add(V(-10 * ngang, 10, 0)), C.clone().add(V(0, 150, 0))];
+    while (P.length < CHUONG.length) { P.push(P[P.length - 1].clone()); L.push(L[L.length - 1].clone()); }
+    P.length = L.length = CHUONG.length;
+  }
+  // vệt sao giữa hai trạm, theo tốc độ cuộn (như warp của Gravity Lab)
+  var WN = HEP ? 160 : 420, wPos = new Float32Array(WN * 6), wHat = [];
+  for (var wi = 0; wi < WN; wi++) { var wg0 = Math.random() * 6.283, wr = 25 + Math.random() * 110; wHat.push([Math.cos(wg0) * wr, Math.sin(wg0) * wr, -Math.random() * 500]); }
+  var wGeo = new THREE.BufferGeometry(); wGeo.setAttribute('position', new THREE.BufferAttribute(wPos, 3));
+  var wMat = new THREE.LineBasicMaterial({ color: 0xf3e8ff, transparent: true, opacity: 0, blending: CONG, depthWrite: false });
+  var vet = new THREE.LineSegments(wGeo, wMat); vet.frustumCulled = false; vet.visible = false; cam.add(vet);
+
+  function dinhTram() {
+    var y = cuonY + innerHeight * 0.15, n = CHUONG.length, top = [];
+    for (var i = 0; i < n; i++) { var el = CHUONG[i]; top.push(el && el.getClientRects().length ? el.getBoundingClientRect().top + cuonY : null); }
+    // chương đang thu gọn (ví dụ «50 nền kinh tế» trong «Xem thêm»): đặt mốc giữa hai chương kề bên
+    for (var j = 0; j < n; j++) if (top[j] === null) {
+      var a = j ? top[j - 1] : 0, b = null;
+      for (var t = j + 1; t < n && b === null; t++) b = top[t];
+      top[j] = b === null ? a : (a + b) / 2;
+    }
+    var k = 0;
+    while (k < n - 1 && y >= top[k + 1]) k++;
+    var A = top[k], B = k < n - 1 ? top[k + 1] : A + 1;
+    dich0 = Math.min(n - 1, k + Math.max(0, Math.min(1, (y - A) / Math.max(1, B - A))));
+    // qua hết chương cuối thì tắt lớp ghim, nền sao của trang làm tiếp
+    var cuoi = CHUONG[n - 1], day = cuoi ? cuoi.getBoundingClientRect().bottom + cuonY : Infinity;
+    var qua = y > day + innerHeight * 0.2;
+    root.classList.toggle('vt-qua', qua);
+    hienBay = !qua;
+  }
+  var choCuon = false;
+  function khiCuon() {
+    choCuon = false;
+    cuonY = window.scrollY || 0;
+    if (!hanhTrinh) return;
+    dinhTram();
+    batTat();
+    if (!chay && cau.material.map) ve(performance.now()); // đang «Dừng chuyển động»: vẽ một khung theo vị trí mới
+  }
+  addEventListener('scroll', function () { if (!choCuon) { choCuon = true; requestAnimationFrame(khiCuon); } }, { passive: true });
+
+  function bayTheoCuon(now) {
+    var dt = tTruoc ? Math.min(0.05, Math.max(0.001, (now - tTruoc) / 1000)) : 0.016; tTruoc = now;
+    var truoc = cur, tinh = tamDung || !chay;
+    cur = tinh ? dich0 : cur + (dich0 - cur) * (1 - Math.pow(0.94, dt * 60));
+    if (Math.abs(dich0 - cur) < 1e-4) cur = dich0;
+    var toc = tinh ? 0 : Math.abs(cur - truoc) / (dt * 60);
+    var n = P.length, i = Math.min(n - 2, Math.floor(cur)), f = Math.min(1, cur - i), e = f * f * (3 - 2 * f);
+    cam.position.lerpVectors(P[i], P[i + 1], e);
+    cam.position.y += Math.sin(e * Math.PI) * (i === 0 ? 10 : 22);
+    tmpL.lerpVectors(L[i], L[i + 1], e);
+    if (!daBay || tinh) { nhinBay.copy(tmpL); daBay = true; } else nhinBay.lerp(tmpL, 1 - Math.pow(0.88, dt * 60));
+    cam.lookAt(nhinBay);
+    // chặng đầu: ảnh trôi lên cùng khung mở đầu (con thuyền vẫn ngồi trên chân trời), rồi máy quay bay hẳn lên
+    var lech = i === 0 ? Math.max(0, Math.min(cuonY, khung.offsetHeight)) * (1 - e) : 0;
+    // máy tính: sau chặng đầu, đẩy địa cầu sang phải để cột chữ giữa trang thoáng (như các cảnh lệch bên của Gravity Lab)
+    var ngangX = w0 > 900 ? -w0 * 0.2 * Math.min(1, cur) * (cur > n - 1.5 ? Math.max(0, n - 1 - cur) * 2 : 1) : 0;
+    if (lech > 0.5 || Math.abs(ngangX) > 0.5) cam.setViewOffset(w0, h0, ngangX, lech, w0, h0); else cam.clearViewOffset();
+    // trời bình minh nhạt dần thành vũ trụ sâu; màn tối mờ giúp đọc chữ trên cảnh
+    lop.style.setProperty('--vt-binh-minh', Math.max(0, 1 - cur * 0.85).toFixed(3));
+    lop.style.setProperty('--vt-man', Math.max(0, Math.min(HEP ? 0.66 : 0.55, (cur - 0.5) * 0.7)).toFixed(3));
+    var w = Math.min(1, toc * 30);
+    wMat.opacity = w * 0.7; vet.visible = w > 0.02;
+    if (vet.visible) {
+      var dai = 4 + w * 60, tien = toc * 1600;
+      for (var q2 = 0; q2 < WN; q2++) {
+        var h = wHat[q2]; h[2] += tien; if (h[2] > 0) h[2] -= 500;
+        wPos.set([h[0], h[1], h[2], h[0], h[1], h[2] - dai], q2 * 6);
+      }
+      wGeo.attributes.position.needsUpdate = true;
+    }
+  }
+
+  function apCheDo() {
+    var muon = !giam && khung.classList.contains('vu-tru') && root.getAttribute('data-bang-mau') === 'vu-tru' && root.getAttribute('data-theme') !== 'light';
+    if (muon === hanhTrinh) return;
+    hanhTrinh = muon;
+    if (muon) {
+      if (!lop) { lop = document.createElement('div'); lop.className = 'vt-ghim'; lop.setAttribute('aria-hidden', 'true'); document.body.insertBefore(lop, document.body.firstChild); }
+      lop.appendChild(r.domElement); NHAN.forEach(function (x) { lop.appendChild(x.el); });
+      r.setPixelRatio(Math.min(window.devicePixelRatio || 1, HEP ? 1.25 : 1.5));
+      root.classList.add('vt-hanh-trinh');
+      cuonY = window.scrollY || 0; w0 = h0 = 0; doKhung(); dinhTram(); cur = dich0; daBay = false; tTruoc = 0;
+    } else {
+      san.appendChild(r.domElement); NHAN.forEach(function (x) { san.appendChild(x.el); });
+      r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+      root.classList.remove('vt-hanh-trinh', 'vt-qua'); cam.clearViewOffset(); vet.visible = false;
+      w0 = h0 = 0; doKhung();
+    }
+    batTat();
+    if (!chay && cau.material.map) ve(performance.now());
+  }
+  window.__vtBay = { thongSo: function () { return { hanhTrinh: hanhTrinh, cur: cur, dich: dich0, chay: chay, hien: hienBay, tram: P.length }; } };
+  new MutationObserver(apCheDo).observe(root, { attributes: true, attributeFilter: ['data-bang-mau', 'data-theme'] });
+
   doKhung();
   fetch('assets/data/dia-cau-dat-lien.json').then(function (x) { if (!x.ok) throw new Error(x.status); return x.json(); }).then(function (d) {
     veDat(d);
+    apCheDo();
     doKhung();
     if (giam) ve(0); else { if (nutDung) nutDung.hidden = false; batTat(); }
   }).catch(function () { r.domElement.remove(); NHAN.forEach(function (n) { n.el.remove(); }); });
 
   var doi = function () { doKhung(); if (giam && cau.material.map) ve(0); };
   if ('ResizeObserver' in window) new ResizeObserver(doi).observe(san); else window.addEventListener('resize', doi);
+  window.addEventListener('resize', function () { if (hanhTrinh) { w0 = h0 = 0; doKhung(); dinhTram(); } });
   document.addEventListener('visibilitychange', batTat);
   document.addEventListener('vt-cuon', function (e) { tienCuon = +e.detail || 0; });
-  document.addEventListener('vt-bo-cuc', function () { w0 = h0 = 0; doKhung(); batTat(); });
+  document.addEventListener('vt-bo-cuc', function () { w0 = h0 = 0; doKhung(); apCheDo(); batTat(); });
   (function () { var rr = khung.getBoundingClientRect(); tienCuon = Math.max(0, Math.min(1, -rr.top / Math.max(1, rr.height))); })();
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { hien = es[es.length - 1].isIntersecting; batTat(); }).observe(khung);
