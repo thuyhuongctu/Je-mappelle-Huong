@@ -16,9 +16,15 @@
   var dau = document.getElementById('vu-tru');
   if (!ray || !dau) return;
   var giam = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // Hành trình vũ trụ (13/12/2026): khi vu-tru-trang-chu.js bật hành trình (html.vt-hanh-trinh), mỗi chương có thêm
+  // một «thẻ chặng» (.vt-canh[data-chuong]) nằm trước các khu nội dung. Thanh chương khi ấy bay tới thẻ chặng;
+  // các khu nội dung vẫn được theo dõi khi người xem đã cuộn qua hết hành trình.
+  var root = document.documentElement;
   var MUC = [].slice.call(ray.querySelectorAll('a[href^="#"]')).map(function (a) {
-    return { a: a, el: document.getElementById(a.getAttribute('href').slice(1)) };
+    var id = a.getAttribute('href').slice(1);
+    return { a: a, el: document.getElementById(id), canh: document.querySelector('.vt-canh[data-chuong="' + id + '"]') };
   }).filter(function (m) { return m.el; });
+  function coHanhTrinh() { return root.classList.contains('vt-hanh-trinh'); }
   if (!MUC.length) return;
   ray.hidden = false;
 
@@ -28,8 +34,11 @@
   function capNhat() {
     cho = false;
     var moc = innerHeight * 0.4, chon = MUC[0];
+    if (coHanhTrinh()) MUC.forEach(function (m) {
+      if (m.canh && dangHien(m.canh) && m.canh.getBoundingClientRect().top <= moc) chon = m;
+    });
     MUC.forEach(function (m) {
-      if (!dangHien(m.el)) return;
+      if (!dangHien(m.el) || m === MUC[0]) return;
       if (m.el.getBoundingClientRect().top <= moc) chon = m;
     });
     if (chon !== hienTai) {
@@ -57,6 +66,20 @@
     var el = document.getElementById(a.getAttribute('href').slice(1));
     if (!el) return;
     e.preventDefault();
+    // hành trình đang bật: bay tới thẻ chặng (đường mốc 15 % như máy quay dùng), không tới khu nội dung
+    var muc = MUC.filter(function (m) { return m.a === a; })[0];
+    if (coHanhTrinh() && muc && (muc.canh ? dangHien(muc.canh) : muc === MUC[0])) {
+      if (dangChinh) dangChinh();
+      var dich = muc.canh ? muc.canh.getBoundingClientRect().top + scrollY - innerHeight * 0.15 + 2 : 0;
+      window.scrollTo({ top: Math.max(0, dich), behavior: giam ? 'instant' : 'smooth' });
+      if (history.replaceState) history.replaceState(null, '', '#' + el.id);
+      return;
+    }
+    denNoiDung(el);
+  });
+
+  // Tới một khu nội dung (dùng cho thanh chương khi không có hành trình và cho nút trên thẻ chặng)
+  function denNoiDung(el) {
     // chương nằm trong khối đang thu gọn: mở khối trực tiếp (không bấm nút, vì nút còn dời tiêu điểm và cuộn trang)
     if (!dangHien(el)) {
       var sec = document.getElementById('research'), nut = sec && sec.querySelector('.xem-them-nc');
@@ -93,5 +116,15 @@
         else thoi();
       }, giam ? 250 : 1100);
     })();
+  }
+
+  // nút trên thẻ chặng (a[data-toi]): xuống đúng khu nội dung, mở khối đang thu gọn nếu cần
+  document.addEventListener('click', function (e) {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[data-toi]');
+    var el = a && document.getElementById(a.getAttribute('data-toi'));
+    if (!el) return;
+    e.preventDefault();
+    denNoiDung(el);
   });
 })();
