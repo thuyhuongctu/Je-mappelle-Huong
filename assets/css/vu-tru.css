@@ -157,3 +157,20 @@ html[data-bo-cuc="co-dien"]{overflow-x:visible}
 @media(max-width:600px){.bch-bang{bottom:max(78px,env(safe-area-inset-bottom))}.bch-loi{font-size:.92rem}.bch-nut .bch-thoat{margin-left:0}}
 /* trong lúc bay: chừa chỗ để bảng không che chân trang */
 html.bch-dang-bay body{padding-bottom:180px}
+
+/* ---------- Cuộn để bay (13/12/2026; chị: «Cuộn để bay làm chưa chuẩn. Xem gravity lab») ----------
+   Giao diện Vũ trụ: vu-tru-trang-chu.js chuyển canvas vào lớp ghim .vt-ghim (cả màn hình, nằm sau nội dung)
+   và cho máy quay bay qua sáu trạm theo vị trí cuộn. Trời bình minh của khung mở đầu nằm trên lớp ghim, nhạt
+   dần (--vt-binh-minh) thành vũ trụ sâu của nền trang; màn tối mờ (--vt-man) giữ chữ dễ đọc trên cảnh.
+   Qua hết chương cuối (.vt-qua) thì lớp ghim mờ đi, nền sao của trang (nen-sao.js) hiện lại. */
+.vt-ghim{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .7s ease}
+.vt-ghim::before{content:"";position:absolute;inset:0;opacity:var(--vt-binh-minh,1);
+  background:linear-gradient(180deg,#2b2748 0%,#372f5b 32%,#4b3e6c 58%,#7a5d86 80%,#b98aa6 100%)}
+.vt-ghim canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.vt-ghim::after{content:"";position:absolute;inset:0;background:rgba(14,12,34,var(--vt-man,0))}
+.vt-ghim .vt-nhan{z-index:1}
+html.vt-hanh-trinh .vt-ghim{opacity:1}
+html.vt-hanh-trinh.vt-qua .vt-ghim{opacity:0}
+html.vt-hanh-trinh:not(.vt-qua) #nen-sao{display:none}
+html.vt-hanh-trinh .hero.vu-tru{background:transparent}
+@media print{.vt-ghim{display:none}}

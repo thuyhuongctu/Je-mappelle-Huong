@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v354';
+const CACHE = 'jshuong-v355';
 const CORE = [
   './',
   'index.html',
@@ -70,6 +70,7 @@ const CORE = [
   'assets/js/hat-theo.js',
   'assets/js/atlas.js',
   'assets/js/site-chrome.js',
+  'assets/js/nen-sao.js',
   'assets/js/so-luu-niem.js',
   'assets/data/so-luu-niem.json',
   'assets/css/site-chrome.css',

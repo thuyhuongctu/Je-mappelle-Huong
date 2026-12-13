@@ -634,7 +634,7 @@ footer.wrap{position:relative;overflow:hidden}
 <script>/* Lua chon sang/toi dung chung ca site (khoa huong_theme). Dat trong <head>
    de trang khong nhay mau khi tai. */
 (function(){try{var s=localStorage.getItem('huong_theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
-<script>try{if(localStorage.getItem('huong_bang_mau')==='dat-set')document.documentElement.setAttribute('data-bang-mau','dat-set')}catch(e){}</script>
+<script>(function(h){var b=null,t=null;try{b=localStorage.getItem('huong_bang_mau');t=localStorage.getItem('huong_theme')}catch(e){}if(b!=='aqua'&&b!=='dat-set')b='vu-tru';if(b!=='aqua')h.setAttribute('data-bang-mau',b);if(b==='vu-tru'&&t!=='light')h.setAttribute('data-theme','dark')})(document.documentElement)</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/bang-mau.css">
 <link rel="stylesheet" href="assets/css/vu-tru.css">
