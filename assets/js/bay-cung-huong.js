@@ -1,0 +1,166 @@
+/* «Bay cùng Hương» — chuyến bay có lời kể qua sáu chương trang chủ (13/12/2026, kế hoạch Vũ trụ 3D, PR 4).
+ * Chỉ chạy khi khách bấm nút «Bay cùng Hương». Mỗi chương: bay tới chương (dùng chính thanh chương #vt-ray của
+ * assets/js/vu-tru-chuong.js, nên khối «Xem thêm» của Nghiên cứu tự mở), hiện phụ đề, đọc lời kể, rồi tự sang chương sau.
+ * Giọng đọc, theo thứ tự ưu tiên:
+ *   1. giọng chị thu sẵn: assets/audio/bay-cung-huong/<vi|en|fr>/01.mp3 … 06.mp3, khai trong danh-sach.json cùng thư mục
+ *      (chưa có thì bỏ qua);
+ *   2. giọng đọc có sẵn trên máy khách (Web Speech), đọc từng câu cho khỏi bị cắt giữa chừng;
+ *   3. không có giọng nào hoặc khách tắt tiếng: chỉ phụ đề, tự sang chương theo độ dài lời.
+ * Phụ đề luôn hiện (aria-live). Có nút tạm dừng, chương sau, tắt tiếng, dừng; phím Esc dừng. Khách tự cuộn (bánh xe, vuốt,
+ * phím cuộn) thì dừng chuyến bay, như «Tự khám phá» của Gravity Lab. Nhạc nền của trang tắt trong lúc kể.
+ * © 2026 Đỗ Thùy Hương. */
+(function () {
+  'use strict';
+  var nutMo = document.getElementById('vt-bay'), bang = document.getElementById('bch-bang'), ray = document.getElementById('vt-ray');
+  if (!nutMo || !bang || !ray) return;
+
+  var LOI = [
+    { id: 'vu-tru',
+      vi: 'Xin chào, tôi là Đỗ Thùy Hương, giảng viên, nhà nghiên cứu và nhà phát triển phần mềm đến từ đồng bằng sông Cửu Long. Mọi chuyến đi của tôi bắt đầu từ bến Phù Sa. Mời bạn cùng bay qua sáu chặng.',
+      en: 'Hello, I am Do Thuy Huong, a lecturer, researcher and software developer from the Mekong Delta in Viet Nam. Every journey of mine starts from the Phù Sa wharf. Come and fly with me through six stops.',
+      fr: 'Bonjour, je suis Do Thuy Huong, enseignante, chercheuse et développeuse, originaire du delta du Mékong au Viêt Nam. Chacun de mes voyages part du quai de Phù Sa. Envolons-nous ensemble pour six étapes.' },
+    { id: 'research',
+      vi: 'Chặng hai: nghiên cứu. Tôi tìm hiểu quan hệ giữa quốc tế hóa và hiệu quả hoạt động của doanh nghiệp ở các nền kinh tế mới nổi châu Á, theo quan điểm dựa trên thể chế, bằng dữ liệu doanh nghiệp WBES và phân tích tổng hợp.',
+      en: 'Stop two: research. I study how internationalization relates to firm performance in emerging Asian economies, through the institution-based view, with World Bank Enterprise Survey data and meta-analysis.',
+      fr: 'Deuxième étape : la recherche. J’étudie le lien entre internationalisation et performance des entreprises dans les économies émergentes d’Asie, selon l’approche institutionnelle, avec les données d’entreprises WBES et la méta-analyse.' },
+    { id: 'ban-do-50',
+      vi: 'Chặng ba: năm mươi nền kinh tế trong dữ liệu luận án. Mỗi nền kinh tế là một môi trường thể chế riêng, và tấm bản đồ này cho thấy chúng trải rộng đến đâu.',
+      en: 'Stop three: the fifty economies in my dissertation data. Each one is its own institutional setting, and this map shows how far they reach.',
+      fr: 'Troisième étape : les cinquante économies des données de ma thèse. Chacune est un cadre institutionnel propre, et cette carte montre jusqu’où elles s’étendent.' },
+    { id: 'teaching',
+      vi: 'Chặng bốn: giảng dạy. Tám học phần, bốn mạch chương trình. Bảy trên tám học phần đi kèm học liệu mở do tôi xây dựng: phòng lab trên web, trò chơi mô phỏng, cảnh ba chiều và ứng dụng di động.',
+      en: 'Stop four: teaching. Eight courses in four strands. Seven of the eight come with open materials I built: web labs, simulation games, 3D scenes and mobile apps.',
+      fr: 'Quatrième étape : l’enseignement. Huit cours, quatre axes. Sept cours sur huit s’accompagnent de ressources ouvertes que j’ai créées : laboratoires web, jeux de simulation, scènes 3D et applications mobiles.' },
+    { id: 'projects',
+      vi: 'Chặng năm: phần mềm cho nghiên cứu và giảng dạy. Bốn ứng dụng của tôi đã có trên Google Play: BizOn, EnQuiz, Chansonia và ComDraft; Gravity Lab đang chờ xét duyệt.',
+      en: 'Stop five: software for research and teaching. Four of my apps are on Google Play: BizOn, EnQuiz, Chansonia and ComDraft, and Gravity Lab is under review.',
+      fr: 'Cinquième étape : des logiciels pour la recherche et l’enseignement. Quatre de mes applications sont sur Google Play : BizOn, EnQuiz, Chansonia et ComDraft, et Gravity Lab est en cours d’examen.' },
+    { id: 'lien-he-nhanh',
+      vi: 'Chặng cuối: câu hỏi tiếp theo. Nếu bạn muốn cùng nghiên cứu, mời thỉnh giảng hay dùng BizOn cho lớp học, hãy viết cho tôi. Cảm ơn bạn đã bay cùng Hương.',
+      en: 'Final stop: the next question. If you would like to research together, invite me to teach, or use BizOn in your class, please write to me. Thank you for flying with Huong.',
+      fr: 'Dernière étape : la question suivante. Si vous souhaitez chercher ensemble, m’inviter à enseigner ou utiliser BizOn en classe, écrivez-moi. Merci d’avoir volé avec Huong.' }
+  ];
+  var NHAN = { vi: { dung: 'Tạm dừng', tiep: 'Tiếp tục', sau: 'Chương sau', tat: 'Tắt tiếng', bat: 'Bật tiếng', thoat: 'Dừng chuyến bay', het: 'Hết chuyến bay. Cảm ơn bạn!', chuong: 'Chặng' },
+    en: { dung: 'Pause', tiep: 'Resume', sau: 'Next stop', tat: 'Mute', bat: 'Unmute', thoat: 'End the flight', het: 'The flight is over. Thank you!', chuong: 'Stop' },
+    fr: { dung: 'Pause', tiep: 'Reprendre', sau: 'Étape suivante', tat: 'Couper le son', bat: 'Activer le son', thoat: 'Arrêter le vol', het: 'Fin du vol. Merci !', chuong: 'Étape' } };
+  var MA = { vi: 'vi-VN', en: 'en-US', fr: 'fr-FR' };
+  var giam = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var coGiong = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  function ngonNgu() { var l = document.documentElement.getAttribute('lang') || 'vi'; return LOI[0][l] ? l : 'vi'; }
+
+  var eSo = bang.querySelector('.bch-so'), eLoi = bang.querySelector('.bch-loi'),
+    nDung = bang.querySelector('.bch-dung'), nSau = bang.querySelector('.bch-sau'), nTieng = bang.querySelector('.bch-tieng'), nThoat = bang.querySelector('.bch-thoat');
+  var dangBay = false, tamDung = false, imLang = false, chuong = 0, cau = [], soCau = 0, hen = 0, luot = 0, amThanh = null, giongChi = {}, dungGiongChi = false;
+
+  // giọng chị thu sẵn (nếu có): danh-sach.json là mảng tên tệp theo thứ tự chương
+  function taiGiongChi(l) {
+    if (giongChi[l] !== undefined) return Promise.resolve(giongChi[l]);
+    if (!window.fetch) return Promise.resolve(giongChi[l] = null);
+    return fetch('assets/audio/bay-cung-huong/' + l + '/danh-sach.json').then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (ds) { return (giongChi[l] = Array.isArray(ds) && ds.length >= LOI.length ? ds : null); }, function () { return (giongChi[l] = null); });
+  }
+  function chonGiong(l) {
+    if (!coGiong) return null;
+    var ds = speechSynthesis.getVoices() || [], dung = ds.filter(function (v) { return v.lang && v.lang.replace('_', '-').toLowerCase().indexOf(l) === 0; });
+    return dung.filter(function (v) { return v.lang.replace('_', '-') === MA[l]; })[0] || dung[0] || null;
+  }
+  function tachCau(t) { return (t.match(/[^.!?;:]+[.!?;:]*/g) || [t]).map(function (s) { return s.trim(); }).filter(Boolean); }
+
+  function veNut() {
+    var n = NHAN[ngonNgu()];
+    nDung.textContent = tamDung ? '▶ ' + n.tiep : '❚❚ ' + n.dung;
+    nSau.textContent = '⏭ ' + n.sau; nTieng.textContent = imLang ? '🔈 ' + n.bat : '🔇 ' + n.tat; nThoat.textContent = '✕ ' + n.thoat;
+    nSau.hidden = chuong >= LOI.length - 1;
+  }
+  function im() {
+    clearTimeout(hen); hen = 0;
+    if (coGiong) try { speechSynthesis.cancel(); } catch (e) {}
+    if (amThanh) { amThanh.onended = null; try { amThanh.pause(); } catch (e) {} amThanh = null; }
+  }
+  // đọc tiếp từ câu soCau của chương hiện tại; xong cả chương thì sang chương sau
+  function docTiep(l) {
+    var ma = ++luot;
+    if (!dangBay || tamDung) return;
+    if (soCau >= cau.length) { hen = setTimeout(function () { if (ma === luot) sangChuong(chuong + 1); }, 900); return; }
+    var c = cau[soCau], giong = imLang ? null : chonGiong(l);
+    function xong() { if (ma !== luot || !dangBay || tamDung) return; soCau++; docTiep(l); }
+    if (!giong) { hen = setTimeout(xong, Math.max(1800, c.length * 70)); return; } // chỉ phụ đề: khoảng 14 ký tự mỗi giây
+    var u = new SpeechSynthesisUtterance(c); u.voice = giong; u.lang = giong.lang; u.rate = l === 'vi' ? 1 : 0.98;
+    var gac = setTimeout(xong, Math.max(4000, c.length * 140)); // phòng khi trình duyệt không báo «end»
+    u.onend = u.onerror = function () { clearTimeout(gac); xong(); };
+    speechSynthesis.speak(u);
+  }
+  function docChuong() {
+    var l = ngonNgu(), t = LOI[chuong][l]; cau = []; soCau = 0; dungGiongChi = false;
+    eSo.textContent = NHAN[l].chuong + ' ' + (chuong + 1) + '/' + LOI.length; eLoi.textContent = t; veNut();
+    taiGiongChi(l).then(function (ds) {
+      if (!dangBay || tamDung) return;
+      if (ds && !imLang) { // giọng chị: một tệp cho cả chương
+        dungGiongChi = true; var ma = ++luot; amThanh = new Audio('assets/audio/bay-cung-huong/' + l + '/' + ds[chuong]);
+        amThanh.onended = function () { if (ma === luot) hen = setTimeout(function () { if (ma === luot) sangChuong(chuong + 1); }, 900); };
+        amThanh.play().catch(function () { amThanh = null; dungGiongChi = false; cau = tachCau(t); soCau = 0; docTiep(l); });
+        return;
+      }
+      cau = tachCau(t); soCau = 0; docTiep(l);
+    });
+  }
+  function sangChuong(i) {
+    im(); ++luot;
+    if (i >= LOI.length) { ketThuc(true); return; }
+    chuong = i; tamDung = false;
+    var a = ray.querySelector('a[href="#' + LOI[i].id + '"]');
+    dangTuBay = true; if (a) a.click(); setTimeout(function () { dangTuBay = false; }, 200);
+    var ma = luot; hen = setTimeout(function () { if (ma === luot && dangBay) docChuong(); }, giam ? 250 : 1300);
+    eSo.textContent = NHAN[ngonNgu()].chuong + ' ' + (i + 1) + '/' + LOI.length; eLoi.textContent = '…'; veNut();
+  }
+  var dangTuBay = false;
+  function batDau() {
+    if (dangBay) return;
+    try { var M = window.HUONG_MUSIC; if (M && M.dungNhacNen) M.dungNhacNen(); if (M && M.stopAll) M.stopAll(); } catch (e) {}
+    dangBay = true; tamDung = false; bang.hidden = false; document.documentElement.classList.add('bch-dang-bay');
+    SU_KIEN.forEach(function (ev) { addEventListener(ev, tuCuon, { capture: true, passive: true }); });
+    if (coGiong) try { speechSynthesis.getVoices(); } catch (e) {}
+    sangChuong(0);
+    nDung.focus({ preventScroll: true });
+  }
+  function ketThuc(xongHet) {
+    im(); ++luot; dangBay = false; tamDung = false;
+    document.documentElement.classList.remove('bch-dang-bay');
+    SU_KIEN.forEach(function (ev) { removeEventListener(ev, tuCuon, true); });
+    if (xongHet) { eSo.textContent = ''; eLoi.textContent = NHAN[ngonNgu()].het; nDung.hidden = nSau.hidden = nTieng.hidden = true; hen = setTimeout(dong, 3500); }
+    else dong();
+  }
+  function dong() { bang.hidden = true; nDung.hidden = nTieng.hidden = false; try { nutMo.focus({ preventScroll: true }); } catch (e) {} }
+  // khách tự cuộn: dừng chuyến bay (phím trong bảng điều khiển thì không tính)
+  var SU_KIEN = ['wheel', 'touchmove', 'keydown'], PHIM = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '];
+  function tuCuon(e) {
+    if (!dangBay || dangTuBay) return;
+    if (e.type === 'keydown') { if (e.key === 'Escape') { ketThuc(false); return; } if (bang.contains(e.target) || PHIM.indexOf(e.key) < 0) return; }
+    if (e.type === 'touchmove' && bang.contains(e.target)) return;
+    ketThuc(false);
+  }
+  // chạy tiếp chương đang dở: đang bay giữa hai chương thì bay lại; giọng thu sẵn thì đọc lại cả chương; giọng máy thì từ câu đang dở
+  function tiepTuc() {
+    var l = ngonNgu();
+    if (eLoi.textContent === '…') { sangChuong(chuong); return; }
+    if (dungGiongChi || (giongChi[l] && !imLang) || !cau.length) { docChuong(); return; }
+    docTiep(l);
+  }
+  nutMo.hidden = false;
+  nutMo.addEventListener('click', batDau);
+  nDung.addEventListener('click', function () {
+    if (!dangBay) return;
+    tamDung = !tamDung;
+    if (tamDung) { im(); ++luot; } else tiepTuc();
+    veNut();
+  });
+  nSau.addEventListener('click', function () { if (dangBay) sangChuong(chuong + 1); });
+  nTieng.addEventListener('click', function () {
+    imLang = !imLang; veNut();
+    if (dangBay && !tamDung) { im(); ++luot; tiepTuc(); }
+  });
+  nThoat.addEventListener('click', function () { ketThuc(false); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && dangBay && !tamDung) { tamDung = true; im(); ++luot; veNut(); } });
+  // nhạc nền bật lên giữa chuyến bay: tắt tiếng lời kể cho khỏi hai tiếng cùng lúc
+  document.addEventListener('huong-nhac', function (e) { if (dangBay && e.detail && e.detail.trangthai === 'play' && !imLang) nTieng.click(); });
+})();

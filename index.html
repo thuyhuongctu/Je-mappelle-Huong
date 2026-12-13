@@ -721,6 +721,7 @@ footer.wrap{position:relative;overflow:hidden}
         <a class="btn" href="https://orcid.org/0000-0002-7711-2487" target="_blank" rel="noopener">ORCID</a>
         <a class="btn" href="https://www.scopus.com/authid/detail.uri?authorId=59893762500" target="_blank" rel="noopener">Scopus</a>
         <a class="btn" href="mailto:thuyhuongctu@gmail.com">✉ <span class="lang-vi">Email</span><span class="lang-en">Email</span><span class="lang-fr">Courriel</span></a>
+        <button type="button" class="btn vt-bay" id="vt-bay" hidden>✈ <span class="lang-vi">Bay cùng Hương</span><span class="lang-en">Fly with Huong</span><span class="lang-fr">Voler avec Huong</span></button>
       </div>
     </div>
     <div class="vt-san" id="vt-san" aria-hidden="true"></div>
@@ -1750,6 +1751,13 @@ footer.wrap{position:relative;overflow:hidden}
   if(document.readyState==='complete') tai(); else window.addEventListener('load',tai);
 })();
 </script>
+<!-- 13/12/2026: «Bay cùng Hương» (kế hoạch Vũ trụ 3D, PR 4): bảng phụ đề và nút điều khiển của chuyến bay có lời kể -->
+<section class="bch-bang" id="bch-bang" aria-label="Bay cùng Hương · Fly with Huong" hidden>
+  <p class="bch-so"></p>
+  <p class="bch-loi" aria-live="polite"></p>
+  <div class="bch-nut"><button type="button" class="bch-dung"></button><button type="button" class="bch-sau"></button><button type="button" class="bch-tieng"></button><button type="button" class="bch-thoat"></button></div>
+</section>
+<script src="assets/js/bay-cung-huong.js" defer></script>
 <script src="assets/js/huong-di-dao.js" defer></script>
 <script src="assets/js/music.js" defer></script>
 <script src="assets/js/atlas.js" defer></script>
