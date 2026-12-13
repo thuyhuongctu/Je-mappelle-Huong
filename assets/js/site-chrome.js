@@ -269,7 +269,7 @@
       return '<div class="sc-sec">' +
         '<span class="sc-k" id="sc-gd-k">' + t('Giao diện', 'Theme', 'Thème') + '</span>' +
         '<div class="sc-row sc-bang" role="group" aria-labelledby="sc-gd-k">' +
-        '<button type="button" class="sc-mau" data-bang="vu-tru"><i style="background:#0D1119"></i><i style="background:#FFBB4A"></i>' + t('Vũ trụ', 'Cosmos', 'Cosmos') + '</button>' +
+        '<button type="button" class="sc-mau" data-bang="vu-tru"><i style="background:#0D1119"></i><i style="background:linear-gradient(135deg,#FFBB4A,#FF8FB3)"></i>' + t('Vũ trụ', 'Cosmos', 'Cosmos') + '</button>' +
         '<button type="button" class="sc-mau" data-bang="sen-dem"><i style="background:#16101F"></i><i style="background:#FF6F91"></i>' + t('Sen đêm', 'Lotus night', 'Lotus de nuit') + '</button>' +
         '<button type="button" class="sc-mau" data-bang="mekong"><i style="background:#062A30"></i><i style="background:#FFB347"></i>' + t('Mekong hoàng hôn', 'Mekong sunset', 'Crépuscule du Mékong') + '</button>' +
         '<button type="button" class="sc-mau" data-bang="aqua"><i style="background:#85CED1"></i><i style="background:#0E6A6F"></i>' + t('Aqua 2027', 'Aqua 2027', 'Aqua 2027') + '</button>' +

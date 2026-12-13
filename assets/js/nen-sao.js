@@ -45,6 +45,7 @@
     for (var k = 0; k < m; k++) {
       var u = (Math.random() + Math.random() + Math.random() - 1.5) / 1.5, v = (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
       bui.push({ x: cx + u * rx + v * ry * 0.5, y: cy + v * ry - u * rx * 0.18, r: 0.45 + Math.random() * 0.7,
+        mau: Math.random() < 0.3 ? '255,157,187' : '240,196,120',   // ba phần mười hạt màu hồng sen: nét riêng của trang này
         pha: Math.random() * 6.283, nhip: 0.3 + Math.random() * 0.9, sang: 0.35 + 0.5 * (1 - Math.min(1, Math.sqrt(u * u + v * v))) });
     }
   }
@@ -73,7 +74,7 @@
       var b = bui[k], by = b.y - cuon * 0.02;
       if (by < -4 || by > H + 4) continue;
       var ab = b.sang * (dong ? 0.7 + 0.3 * Math.sin(t / 1000 * b.nhip + b.pha) : 0.85);
-      g.fillStyle = 'rgba(240,196,120,' + ab.toFixed(3) + ')';
+      g.fillStyle = 'rgba(' + b.mau + ',' + ab.toFixed(3) + ')';
       g.fillRect(b.x, by, b.r * 1.5, b.r * 1.5);
     }
     if (dong) veSaoBang(t);

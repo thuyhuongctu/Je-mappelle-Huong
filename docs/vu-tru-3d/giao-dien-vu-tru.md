@@ -110,3 +110,20 @@ chỉnh thiết kế vũ trụ». Đo trên khung hình rồi áp vào giao di�
   khi trang còn đang bay; giờ chờ trang đứng yên rồi mới đo, người xem tự cuộn thì thôi chỉnh).
 - Bài tham khảo chị gửi kèm (Ngôi Sao Số, GraphicMama) chỉ dùng làm ý tưởng chung; không chép mã hay hình.
 
+### Điểm nhấn riêng: dải «bình minh phù sa» (13/12/2026)
+
+Chị dặn khi duyệt: «không nên mô phỏng y chang M-AIDA 8.0, cần có điểm nhấn». Giữ nền đen xanh, thẻ kính và nhãn vàng,
+nhưng các chỗ M-AIDA dùng xanh ngọc cho hành động thì trang này dùng một dải màu riêng, đi từ vàng sao qua cam phù sa
+tới hồng sen (`#FFBB4A` → `#FF9E7A` → `#FF8FB3`, chữ trên dải `#2A1206`), gợi câu mở đầu «Từ bến Phù Sa…» và hoa sen.
+
+| Chỗ dùng | Tệp |
+|---|---|
+| Nút hành động chính mọi trang, nút «Liên hệ» ở đầu trang | `bang-mau.css` (`--nhan`, `--tren-nhan`) |
+| Nút chính và cụm chữ nhấn ở cảnh mở đầu («fifty economies») | `vu-tru.css` (`--vt-nut`, `--vt-cam2`) |
+| Nét mảnh ở mép trên mỗi thẻ chặng, viên đang chọn trên thanh chặng | `vu-tru.css` (`.vt-the::before`, `.vt-ray.tren-dem`) |
+| Hành tinh thủy tinh thứ tư màu hồng sen (M-AIDA: lục), hai màu cung hồng và cam, thiên hà và quầng mặt trời ngả hồng vàng | `vu-tru-trang-chu.js` (`KINH`, `MAU`) |
+| Ba phần mười hạt của đám bụi sao màu hồng sen | `nen-sao.js` |
+| Chặng Hợp tác: Hương AI cầm đóa sen («Tặng bạn một đóa sen») | `index.html` (`huong-ai-sen-v4.webp`) |
+
+Xanh ngọc vẫn giữ cho liên kết, ngôn ngữ đang chọn và mục menu đang mở. Sen đêm và Mekong không có nét trên thẻ, màu như cũ.
+

@@ -14,10 +14,12 @@ html{overflow-x:clip}
 html{--vt-troi:
     radial-gradient(90% 46% at 50% 104%,rgba(64,104,150,.34),transparent 72%),
     radial-gradient(46% 34% at 82% 20%,rgba(255,187,74,.10),transparent 70%),
+    radial-gradient(30% 24% at 70% 30%,rgba(255,143,179,.07),transparent 70%),
     linear-gradient(180deg,#04060b 0%,#060911 46%,#0a0f19 100%)}
 .hero.vu-tru{
-  --vt-chu:#f6f7f9; --vt-mo:#c9ced6; --vt-cam:#ffbb4a; --vt-cam2:#ffe2a8; --vt-ngoc:#7fd1db; --vt-dem:#070a12;
-  --vt-nut:var(--vt-ngoc); --vt-nut-chu:#06202a; --vt-bong:0,0,0;
+  --vt-chu:#f6f7f9; --vt-mo:#c9ced6; --vt-cam:#ffbb4a; --vt-cam2:#ff8fb3; --vt-ngoc:#7fd1db; --vt-dem:#070a12;
+  /* điểm nhấn riêng của trang (khác M-AIDA): dải bình minh phù sa, vàng sao → cam phù sa → hồng sen */
+  --vt-nut:linear-gradient(92deg,#ffbb4a,#ff9e7a 55%,#ff8fb3); --vt-nut-chu:#2a1206; --vt-bong:0,0,0;
   position:relative;isolation:isolate;
   margin-inline:calc(50% - 50vw);
   padding:clamp(40px,8vh,96px) max(16px,calc(50vw - 520px)) clamp(230px,34vh,330px);
@@ -55,8 +57,8 @@ html{--vt-troi:
 .vu-tru .btn:hover{border-color:var(--vt-cam);color:#fff}
 /* 13/12/2026 (chị: «phối màu trang chủ không nổi bật, không điểm nhấn»): theo luật 60–30–10, màu nhấn (--vt-cam) dồn vào
    đúng ba chỗ ở cảnh mở đầu: dòng nhãn trên cùng, cụm chữ nhấn trong câu chính, và nút hành động chính. */
-/* 13/12/2026: như M-AIDA, vàng dành cho nhãn và cụm chữ nhấn, xanh ngọc dành cho nút hành động chính; nút «Bay cùng Hương» viền vàng */
-.vu-tru .btn.primary{background:var(--vt-nut);border-color:var(--vt-nut);color:var(--vt-nut-chu);box-shadow:0 10px 26px rgba(var(--vt-bong),.45)}
+/* 13/12/2026: vàng dành cho nhãn; nút hành động chính và cụm chữ nhấn mang dải bình minh phù sa; nút «Bay cùng Hương» viền vàng */
+.vu-tru .btn.primary{background:var(--vt-nut);border-color:transparent;color:var(--vt-nut-chu);box-shadow:0 10px 26px rgba(var(--vt-bong),.45)}
 .vu-tru .btn.primary:hover{filter:brightness(1.06);color:var(--vt-nut-chu)}
 .vu-tru .btn.vt-bay{border-color:var(--vt-cam);color:var(--vt-cam)}
 .vu-tru a:focus-visible,.vu-tru .btn:focus-visible{outline:3px solid var(--vt-cam);outline-offset:3px}
@@ -108,7 +110,7 @@ html{--vt-troi:
   background:color-mix(in srgb,var(--surface,#fff) 90%,transparent);box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .vt-ray a:focus-visible{outline:3px solid #f2a33a;outline-offset:2px}
 .vt-ray.tren-dem a::after{background:rgba(244,234,215,.15);border-color:rgba(244,234,215,.6)}
-.vt-ray.tren-dem a[aria-current]::after{background:linear-gradient(180deg,#c8f1f1,#6cc3c8);border-color:#9fdfe0}
+.vt-ray.tren-dem a[aria-current]::after{background:linear-gradient(180deg,#ffbb4a,#ff8fb3);border-color:#ffb08a}
 .vt-ray.tren-dem:hover .vt-nhan-ch,.vt-ray.tren-dem:focus-within .vt-nhan-ch{background:rgba(8,11,18,.82);color:#f6f7f9}
 .vt-dich:focus{outline:none}
 /* hai đích chương không phải section nên chưa có khoảng chừa dưới đầu trang dính (index.html: section[id]{scroll-margin-top:76px}) */
@@ -192,6 +194,7 @@ html[data-bang-mau="sen-dem"] .hero.vu-tru{--vt-cam:#ff8fab;--vt-cam2:#f7a8c2}
 html[data-bang-mau="mekong"] .hero.vu-tru{--vt-cam:#ffb347;--vt-cam2:#ffd9a0}
 /* Sen đêm và Mekong giữ trời tím lúc rạng đông và nút chính theo màu nhấn của chúng như trước */
 html:is([data-bang-mau="sen-dem"],[data-bang-mau="mekong"]){--vt-troi:linear-gradient(180deg,#2b2748 0%,#372f5b 32%,#4b3e6c 58%,#7a5d86 80%,#b98aa6 100%)}
+html:is([data-bang-mau="sen-dem"],[data-bang-mau="mekong"]) .vt-the::before{display:none}
 html:is([data-bang-mau="sen-dem"],[data-bang-mau="mekong"]) .hero.vu-tru{--vt-nut:var(--vt-cam);--vt-nut-chu:#241c3d;--vt-bong:30,22,60;--vt-chu:#fbf5ec;--vt-mo:#f1ecf8}
 
 /* ---------- Hành trình vũ trụ (13/12/2026; chị: «Trang vẫn không phải dạng vũ trụ, xem kỹ Gravity Lab») ----------
@@ -209,9 +212,12 @@ html.vt-hanh-trinh .hero.vu-tru{border-bottom-color:transparent}
 .vt-canh.vt-phai .vt-cum{flex-direction:row-reverse}
 .vt-nguoi{flex:none;height:min(46vh,400px);width:auto;margin-bottom:-6px;pointer-events:none;-webkit-user-select:none;user-select:none;
   filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))}
-.vt-the{box-sizing:border-box;width:min(440px,100%);padding:22px 26px 22px;border-radius:28px;color:#f6f7f9;text-align:left;
+.vt-the{position:relative;box-sizing:border-box;width:min(440px,100%);padding:22px 26px 22px;border-radius:28px;color:#f6f7f9;text-align:left;
   background:rgba(8,10,16,.78);border:1px solid rgba(255,255,255,.15);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 22px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+/* nét bình minh mảnh ở mép trên thẻ: dấu riêng của trang này */
+.vt-the::before{content:"";position:absolute;left:30px;right:30px;top:-1px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,#ffbb4a 18%,#ff9e7a 50%,#ff8fb3 82%,transparent)}
 .vt-the .vt-the-ai{display:flex;align-items:center;gap:12px;margin:0 0 16px}
 .vt-the-ai img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#101722;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
 .vt-the-ai b{display:block;font:700 .95rem/1.25 var(--sans);color:#f6f7f9}

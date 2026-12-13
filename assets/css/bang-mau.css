@@ -77,7 +77,10 @@ html:not([data-bang-mau="dat-set"]):not([data-theme=x]){
    và chọn Vũ trụ làm mặc định. Bảng màu lần đầu lấy từ cảnh mở đầu trang chủ: đêm tím, chữ trắng ấm, nhấn vàng sao.
    Chỉnh lại 13/12/2026 theo bản quay màn hình chế độ Cosmos của app M-AIDA Lab 8.0 chị gửi («xem giao diện vũ trụ 3D
    của M-AIDA để điều chỉnh thiết kế vũ trụ»): nền đen xanh sâu (#030409–#0D1019 đo trên khung hình), bụi sao vàng,
-   hai màu nhấn có vai riêng: VÀNG (#FFBB4A) cho nhãn và con số, XANH NGỌC (#7FD1DB) cho nút hành động và liên kết.
+   hai màu có vai riêng: VÀNG (#FFBB4A) cho nhãn và con số, XANH NGỌC (#7FD1DB) cho liên kết và trạng thái đang chọn.
+   Chị dặn tiếp cùng ngày: «không nên mô phỏng y chang M-AIDA 8.0, cần có điểm nhấn». Điểm nhấn riêng của trang này là
+   dải «bình minh phù sa» (--nhan): vàng sao → cam phù sa → hồng sen, gợi câu mở đầu «Từ bến Phù Sa…», áo dài và hoa sen.
+   Dải này chỉ dùng cho hành động chính (nút chính, nút Liên hệ) và cụm chữ nhấn; M-AIDA dùng xanh ngọc ở các chỗ ấy.
    Vũ trụ luôn tối: đoạn script đầu trang gắn data-bang-mau="vu-tru" và data-theme="dark"
    (trừ khi người xem đã tự chọn Sáng; khi ấy trang hiện Aqua sáng). Nền sao động: assets/js/nen-sao.js.
    Độ ưu tiên (0,3,1) thắng luật Aqua tối (0,2,1) mà không cần !important. */
@@ -89,18 +92,24 @@ html[data-bang-mau="vu-tru"][data-theme=dark]:not([data-x]){
   --accent:#FFBB4A;--accent-soft:#141B26;--accent2:#7FD1DB;--gold:#FFBB4A;--text:#F4F6F8;
   --mach-1:#FFBB4A;--mach-2:#7FD1DB;--mach-3:#9DB2EA;--mach-4:#74C690;--gd-hp:#7FD1DB;
   --sky:#0A0E16;
+  --nhan-1:#FFBB4A;--nhan-2:#FF9E7A;--nhan-3:#FF8FB3;--tren-nhan:#2A1206;
+  --nhan:linear-gradient(92deg,var(--nhan-1),var(--nhan-2) 55%,var(--nhan-3));
   --lift:0 1px 1px rgba(0,0,0,.5),0 14px 32px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05);
   --press:inset 0 2px 0 rgba(255,255,255,.05),inset 0 -2px 0 rgba(0,0,0,.3);
   color-scheme:dark;
   /* quầng bụi vàng và quầng xanh ngọc rất nhẹ, cố định sau nội dung; sao vẽ trên canvas #nen-sao (z-index âm, nằm trên nền này) */
   background:
     radial-gradient(52vmax 36vmax at 84% 22%,rgba(255,187,74,.085),transparent 70%),
+    radial-gradient(30vmax 22vmax at 70% 34%,rgba(255,143,179,.05),transparent 70%),
     radial-gradient(56vmax 40vmax at 8% 62%,rgba(111,196,204,.07),transparent 70%),
     radial-gradient(80vmax 50vmax at 50% 118%,rgba(60,90,150,.16),transparent 70%),
     #05070D;
   background-attachment:fixed;
 }
 html[data-bang-mau="vu-tru"][data-theme=dark] :is(.lang button.on,.langtog button.active){background:var(--clay-ink);color:var(--on-clay)}
+/* điểm nhấn: nút hành động chính trên mọi trang và nút Liên hệ ở đầu trang mang dải bình minh phù sa */
+html[data-bang-mau="vu-tru"][data-theme=dark] :is(.btn.primary,.sch-lh){background:var(--nhan);border-color:transparent;color:var(--tren-nhan)}
+html[data-bang-mau="vu-tru"][data-theme=dark] :is(.btn.primary,.sch-lh):hover{filter:brightness(1.07);color:var(--tren-nhan)}
 #nen-sao{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
 html:not([data-bang-mau="vu-tru"]) #nen-sao,html[data-theme=light] #nen-sao{display:none}
 @media print{#nen-sao{display:none}}
