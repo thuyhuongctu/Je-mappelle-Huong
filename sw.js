@@ -1,8 +1,12 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v363';
+const CACHE = 'jshuong-v364';
+/* 13/12/2026 – danh sách tải trước chỉ giữ thứ trang cần để mở được khi mất mạng: các trang HTML, CSS, JS,
+   phông của trang chủ, dữ liệu nhỏ và ảnh từ 30 KB trở xuống (thêm ảnh tĩnh của cảnh mở đầu). Trước đây danh sách
+   gồm cả tờ tranh động, bìa nhạc, biểu tượng 512 px, three.js và phông của trang con: khoảng 6,7 MB tải ngầm ở lần ghé
+   đầu và sau MỖI lần nâng số phiên bản. Những tệp ấy vẫn được lưu đệm khi trang dùng tới (nhánh cache-first bên dưới).
+   Thêm tệp lớn vào đây thì cân nhắc lại con số trên. */
 const CORE = [
-  './',
-  'index.html',
+  'index.html',   // trang chủ; nhánh navigate bên dưới quy đường dẫn gốc về khóa này
   'garden.html',
   'publications.html',
   'cv.html',
@@ -19,7 +23,6 @@ const CORE = [
   'chinh-sach-rieng-tu.html',
   'tiep-can.html',
   'apps.html',
-  'assets/vendor/three-r128.min.js',
   // Văn phòng tách thành hai mô-đun từ 20/10. Thiếu một trong hai thì trang
   // mở ra cảnh trống, mà khi có mạng lại chạy y hệt — đúng kiểu hỏng âm thầm.
   'assets/js/office-builder.js',
@@ -43,29 +46,20 @@ const CORE = [
   // Ảnh tĩnh mới và hai tờ sprite (khoảng 450 KB): thiếu thì ngoại tuyến trang Âm nhạc vỡ ảnh album, dải đi dạo trống.
   'assets/img/huong-ai-sen-v4.webp',
   'assets/img/tranh-dong/huong-sen-dung-v3.json',
-  'assets/img/tranh-dong/huong-sen-dung-v3.webp',
   // 08/12/2026: Hương AI cử động ở trang Vườn và trang 404 (tờ Lumina chép từ BizOn)
   'assets/img/lumina-aodai-gioi-thieu-v2-tinh.webp',
   'assets/img/tranh-dong/lumina-aodai-gioi-thieu-v2.json',
-  'assets/img/tranh-dong/lumina-aodai-gioi-thieu-v2.webp',
   'assets/img/lumina-aodai-ngon-cai-v2-tinh.webp',
   'assets/img/tranh-dong/lumina-aodai-ngon-cai-v2.json',
-  'assets/img/tranh-dong/lumina-aodai-ngon-cai-v2.webp',
   'assets/img/lumina-aodai-reo-mung-v3-tinh.webp',
   'assets/img/tranh-dong/lumina-aodai-reo-mung-v3.json',
-  'assets/img/tranh-dong/lumina-aodai-reo-mung-v3.webp',
   // 11/12/2026: đầu trang các trang con có Hương AI cử động (tờ làm mượt viền, gấp đôi độ phân giải).
   'assets/img/lumina-somi-gioi-thieu-v2-tinh.webp',
   'assets/img/tranh-dong/lumina-somi-gioi-thieu-v2.json',
-  'assets/img/tranh-dong/lumina-somi-gioi-thieu-v2.webp',
   'assets/img/lumina-aodai-nhac-v2-tinh.webp',
   'assets/img/tranh-dong/lumina-aodai-nhac-v2.json',
-  'assets/img/tranh-dong/lumina-aodai-nhac-v2.webp',
   'assets/img/lumina-ao-len-v3-tinh.webp',
   'assets/img/tranh-dong/lumina-ao-len-v3.json',
-  'assets/img/tranh-dong/lumina-ao-len-v3.webp',
-  'assets/img/tranh-dong/huong-di-ngang-v2.json',
-  'assets/img/tranh-dong/huong-di-ngang-v2.webp',
   'assets/js/loi-dong-bo.js',
   'assets/js/hat-theo.js',
   'assets/js/atlas.js',
@@ -78,7 +72,6 @@ const CORE = [
   // duoc luu san: thieu font thi ngoai tuyen trang viên roi ve phong he thong.
   // Ca sau tep cong lai 203 KB, tuc CORE tang 4,2%.
   'assets/css/fonts.css',
-  'assets/fonts/baloo2-vn.woff2',
   // 04/12/2026: bảng màu chung (Aqua 2027 / Đất sét) và phông Lora cho tiêu đề giao diện Đất sét
   // (9 tệp, khoảng 190 KB) để ngoại tuyến chữ có dấu vẫn đều.
   'assets/css/bang-mau.css',
@@ -89,47 +82,24 @@ const CORE = [
   'assets/css/song-dong.css',
   'assets/js/song-dong.js',
   'assets/data/dia-cau-dat-lien.json',
-  'assets/fonts/lora-400-vietnamese.woff2',
-  'assets/fonts/lora-400-latin.woff2',
-  'assets/fonts/lora-400-latin-ext.woff2',
-  'assets/fonts/lora-400i-vietnamese.woff2',
-  'assets/fonts/lora-400i-latin.woff2',
-  'assets/fonts/lora-400i-latin-ext.woff2',
-  'assets/fonts/lora-600-vietnamese.woff2',
-  'assets/fonts/lora-600-latin.woff2',
-  'assets/fonts/lora-600-latin-ext.woff2',
   'assets/fonts/bevietnampro-400-vn.woff2',
   'assets/fonts/bevietnampro-500-vn.woff2',
   'assets/fonts/bevietnampro-600-vn.woff2',
   'assets/fonts/bevietnampro-700-vn.woff2',
   'manifest.webmanifest',
-  'assets/img/huong_clay_portrait.webp',
-  'assets/img/vn-map-3d.webp',
-  'assets/img/hero-co-poster.webp',
   'assets/img/maida-film-poster.webp',
   'assets/img/bizon-intro-en-poster.webp',
   'assets/img/trang-web-intro-poster.webp',
-  'assets/img/enquiz-intro-poster.webp',
   'assets/img/chansonia-app-poster.webp',
-  'assets/img/wct-trailer-poster.webp',
   'assets/img/comdraft-character.webp',
-  'assets/img/comdraft-app.webp',
-  'assets/img/cham-tan-loc-poster.webp',
-  'assets/img/mekong-sunfire-cover.webp',
-  'assets/img/music-cover-ba-cong-con.webp',
-  'assets/img/ba-goi-con-ve-poster.webp',
   'assets/img/huong-nghe-nhac-dung.webp',
   'assets/img/huong-nghe-nhac-ngoi-v2.webp',
   'assets/img/huong-ao-dai-sen.webp',
   'assets/img/vn-outline.svg',
-  'assets/img/huong_clay_full.webp',
   'assets/img/huong-ai-chan-dung-v2.webp',
   'assets/img/logo-huong-chu.webp',
-  'assets/img/logo-huong-512.webp',
   'assets/img/logo-huong-144.webp',
-  'assets/img/garden_hub.webp',
   'assets/img/greet_hero-v3.webp',
-  'assets/img/huong-ai-chan-dung-v2.webp',
   'assets/img/npc-linh-v2.webp',
   'assets/img/npc-minh-v2.webp',
   'assets/img/npc-mai-v2.webp',
@@ -140,12 +110,6 @@ const CORE = [
   'assets/img/npc-mai-dung-v2.webp',
   'assets/img/npc-tung-dung-v2.webp',
   'assets/img/npc-an-dung-v2.webp',
-  'assets/img/nhom-nhan-vat.webp',
-  'assets/img/cheo-xuong-dong-sen.webp',
-  'assets/img/huong_chi-v2.webp',
-  'assets/img/huong_xedap_full-v2.webp',
-  'assets/img/huong_silver_tablet-480.webp',
-  'assets/img/huong_silver_room-480.webp',
   'assets/img/pose_gioithieu_fix-v3.webp',
   'assets/img/pose_gioithieu2_fix-v2.webp',
   'assets/img/pose_reo_fix-v3.webp',
@@ -154,33 +118,24 @@ const CORE = [
   'assets/img/huong-ai-chao-v3.webp',
   'assets/img/huong-ai-cuon-thu-v3.webp',
   'assets/img/huong-ai-sen-sang-v3.webp',
-  'assets/img/huong-ai-xe-dap-v3.webp',
   'assets/img/huong-ai-doc-sach-v3.webp',
   'assets/img/huong-ai-dan-nguyet-v3.webp',
-  'assets/img/huong-ai-thuyen-v3.webp',
-  'assets/img/khu-thu-vien-thuyen.webp',
-  'assets/img/khu-hoc-thuat-an-thu.webp',
-  'assets/img/khu-am-nhac-dan-nguyet.webp',
-  'assets/img/khu-loi-ke-den-long.webp',
-  'assets/img/khu-gioi-thieu-chong-tra.webp',
-  'assets/img/khu-tuong-lai-xe-dap.webp',
   'favicon-v2.ico',
-  'icons/icon-192-v3.png',
-  'icons/icon-512-v3.png',
-  'icons/icon-maskable-192-v3.png',
-  'icons/icon-maskable-512-v3.png',
-  'icons/apple-touch-icon-v3.png',
   'icons/shortcut-trangvien.png',
   'icons/shortcut-vanphong.png',
   'icons/shortcut-garden.png',
   'icons/shortcut-music.png',
   'zenodo-stats.js',
   'sitemap.xml',
-  'robots.txt'
+  'robots.txt',
+  'assets/img/huong_clay_portrait-216.webp',
+  'assets/img/huong-ai-thuyen-v3-320.webp'
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+  // cache.addAll() từ chối cả danh sách nếu có hai mục trùng nhau (InvalidStateError) và service worker không cài được:
+  // lỗi này đã nằm trên trang từ bản v120 (21/09/2026) tới v362. Lọc trùng ở đây; scripts/check-site.py cũng kiểm.
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(Array.from(new Set(CORE)))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -195,6 +150,9 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // Nhạc và phim: trình duyệt xin từng đoạn (Range) và tua; bộ đệm không lưu được câu trả lời 206, còn trả cả tệp cho
+  // một yêu cầu Range thì có trình duyệt không tua được. Để trình duyệt tự lo, không đi qua bộ đệm.
+  if (e.request.headers.has('range') || /\.(mp3|m4a|mp4|webm|ogg|wav)$/i.test(url.pathname)) return;
   if (e.request.mode === 'navigate') {
     const url = new URL(e.request.url);
     const key = url.pathname === '/' || url.pathname.endsWith('/index.html') ? 'index.html' : url.pathname;
