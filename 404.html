@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="Je m&#39;appelle Hương">
-<title>Không tìm thấy trang · Je m'appelle Hương</title>
+<title>Page not found · Không tìm thấy trang - Je m'appelle Hương</title>
 <meta name="description" content="Page not found on Do Thuy Huong's academic website. Links back to the home page, blog, music and the 3D garden.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192-v3.png">
@@ -66,7 +66,11 @@ background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:
 /* 08/12/2026: Hương AI chỉ đường về trang chủ (tranh động, /assets/js/tranh-dong-2d.js). Tờ cử động ~227 KB, chấp nhận vì
    đã nằm trong bộ nhớ đệm của sw.js (CORE) nên khách cũ không tải lại; máy giảm chuyển động chỉ tải ảnh tĩnh 10 KB. */
 .chi-duong{display:block;height:170px;width:auto;margin:0 auto 6px}
+/* 13/12/2026: trang 404 theo ngôn ngữ khách đã chọn (khóa huong_lang); chưa chọn thì tiếng Anh như cả site. */
+html[lang="en"] .lang-vi{display:none}
+html:not([lang="en"]) .lang-en{display:none}
 </style>
+<script>(function(){var l='en';try{l=localStorage.getItem('huong_lang')||'en'}catch(e){}document.documentElement.setAttribute('lang',l==='vi'?'vi':'en')})();</script>
 <script>/* Lua chon sang/toi dung chung ca site (khoa huong_theme). Dat trong <head>
    de trang khong nhay mau khi tai. */
 (function(){try{var s=localStorage.getItem('huong_theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
@@ -78,14 +82,14 @@ background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:
 <main class="card">
   <img class="chi-duong" src="/assets/img/lumina-aodai-gioi-thieu-v2-tinh.webp" width="356" height="768" alt="" decoding="async" data-tranh-dong="/assets/img/tranh-dong/lumina-aodai-gioi-thieu-v2">
   <p class="code">404</p>
-  <h1>Không tìm thấy trang này</h1>
-  <p>Đường dẫn bạn mở không tồn tại hoặc đã được đổi tên. Mời bạn quay về trang học thuật cá nhân của Đỗ Thùy Hương.</p>
-  <p lang="en">This page does not exist or has moved. Please return to Do Thuy Huong's personal academic site.</p>
+  <h1><span class="lang-en">Page not found</span><span class="lang-vi" lang="vi">Không tìm thấy trang này</span></h1>
+  <p class="lang-en">This page does not exist or has moved. Please return to Do Thuy Huong's personal academic site.</p>
+  <p class="lang-vi" lang="vi">Đường dẫn bạn mở không tồn tại hoặc đã được đổi tên. Mời bạn quay về trang học thuật cá nhân của Đỗ Thùy Hương.</p>
   <nav class="links">
-    <a class="home" href="/">🏠 Trang chủ · Home</a>
+    <a class="home" href="/">🏠 <span class="lang-en">Home</span><span class="lang-vi" lang="vi">Trang chủ</span></a>
     <a href="/blog.html">📰 Blog</a>
-    <a href="/music.html">🎵 Âm nhạc · Music</a>
-    <a href="/trangvien.html">🌷 Trang viên 3D · 3D Garden</a>
+    <a href="/music.html">🎵 <span class="lang-en">Music</span><span class="lang-vi" lang="vi">Âm nhạc</span></a>
+    <a href="/trangvien.html">🌷 <span class="lang-en">3D Garden</span><span class="lang-vi" lang="vi">Trang viên 3D</span></a>
   </nav>
 </main>
 <script src="/assets/js/music.js" defer></script>
