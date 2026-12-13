@@ -32,3 +32,11 @@ mở đầu, khung trôi đi là hết cảnh. Bản này làm theo `src/lib/jou
 - Qua hết chương cuối thì lớp ghim mờ đi, ngừng vẽ, nền sao của trang hiện lại.
 - Aqua, Đất sét, «Giao diện cổ điển», giảm chuyển động: giữ cảnh trong khung mở đầu như cũ.
 - Lớp ghim tên `.vt-ghim` (không dùng `.vt-bay`: tên này đã là nút «Bay cùng Hương»).
+
+## Giao diện Sen đêm (13/12/2026)
+
+Chị chọn «Sen đêm» từ bảng bảy bộ phối màu theo luật 60–30–10 (nền đậm, màu phụ, một màu nhấn):
+nền tím than `#16101F` (thẻ `#241A33`), chữ phụ tím nhạt `#E9DDF7`, nhấn hồng sen `#FF6F91`.
+Luôn tối như Vũ trụ; không có nền sao (chỉ quầng sen mờ bằng gradient CSS); trang chủ giữ cảnh trong khung
+mở đầu (cuộn để bay chỉ ở Vũ trụ). Khóa `huong_bang_mau = 'sen-dem'`. Bộ chọn giờ có bốn nút:
+Vũ trụ · Sen đêm · Aqua 2027 · Đất sét.
