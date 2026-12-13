@@ -726,6 +726,7 @@ footer.wrap{position:relative;overflow:hidden}
     <div class="vt-san" id="vt-san" aria-hidden="true"></div>
     <figure class="vt-thuyen">
       <img src="assets/img/huong-ai-thuyen-v3.webp" width="851" height="820" alt="" loading="lazy" decoding="async">
+      <span class="vt-thuyen-dong" aria-hidden="true" data-to="assets/img/tranh-dong/huong-cheo-thuyen"></span>
       <figcaption><b>Bến Phù Sa · Cần Thơ</b><span class="lang-vi">Mọi chuyến đi của tôi bắt đầu từ bến Phù Sa.</span><span class="lang-en">Every journey of mine starts from the Phù Sa wharf.</span><span class="lang-fr">Chacun de mes voyages part du quai de Phù Sa.</span></figcaption>
     </figure>
     <button type="button" class="vt-bo-cuc" id="vt-bo-cuc"><span class="vt-bc-vutru"><span aria-hidden="true">◱</span> <span class="lang-vi">Giao diện cổ điển</span><span class="lang-en">Classic layout</span><span class="lang-fr">Mise en page classique</span></span><span class="vt-bc-codien"><span aria-hidden="true">✦</span> <span class="lang-vi">Giao diện vũ trụ</span><span class="lang-en">Cosmos layout</span><span class="lang-fr">Mise en page cosmos</span></span></button>
@@ -1712,6 +1713,41 @@ footer.wrap{position:relative;overflow:hidden}
     if(dang){ dungTay=true; dung(); } else { dungTay=false; chay(); }
     ve();
   });
+})();
+</script>
+<script>/* 13/12/2026: Hương chèo xuồng ở cảnh mở đầu. Tờ tranh động chỉ tải sau khi trang tải xong và cảnh vũ trụ đã
+   vẽ (.vt-san-sang); chạy theo đúng trạng thái của cảnh: dừng khi bấm «Dừng chuyển động» (.vt-tam-dung), khi đổi sang
+   giao diện cổ điển, khi cảnh ra khỏi màn hình hoặc ẩn thẻ. Giảm chuyển động: không tải, giữ ảnh tĩnh. */
+(function(){
+  var hero=document.getElementById('vu-tru'), sp=hero&&hero.querySelector('.vt-thuyen-dong'), fig=sp&&sp.parentNode;
+  if(!sp||!window.fetch||!window.requestAnimationFrame) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)) return;
+  var j=null, raf=0, t0=0, thay=true, daTai=false;
+  function chay(){ return j&&thay&&!document.hidden&&hero.classList.contains('vu-tru')&&hero.classList.contains('vt-san-sang')&&!hero.classList.contains('vt-tam-dung'); }
+  function ve(now){
+    raf=0; if(!chay()){ t0=0; return; }
+    if(!t0) t0=now;
+    var k=Math.floor((now-t0)/1000*j.fps)%j.khung, c=k%j.cot, h=Math.floor(k/j.cot);
+    sp.style.backgroundPosition=(j.cot>1?c/(j.cot-1)*100:0)+'% '+(j.hang>1?h/(j.hang-1)*100:0)+'%';
+    raf=requestAnimationFrame(ve);
+  }
+  function batTat(){ if(chay()&&!raf) raf=requestAnimationFrame(ve); }
+  function tai(){
+    if(daTai||!hero.classList.contains('vt-san-sang')) return; daTai=true;
+    var duong=sp.getAttribute('data-to');
+    fetch(duong+'.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+      if(!(d.khung>0&&d.cot>0&&d.hang>0&&d.fps>0&&d.rong>0)) throw 0;
+      var im=new Image(); im.onload=function(){
+        j=d; sp.style.aspectRatio=d.rong+'/'+d.cao;
+        sp.style.backgroundImage='url("'+duong+'.webp")'; sp.style.backgroundSize=(d.cot*100)+'% '+(d.hang*100)+'%';
+        fig.classList.add('vt-dong'); batTat();
+      }; im.src=duong+'.webp';
+    }).catch(function(){});
+  }
+  new MutationObserver(function(){ tai(); batTat(); }).observe(hero,{attributes:true,attributeFilter:['class']});
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ thay=es[es.length-1].isIntersecting; batTat(); }).observe(hero);
+  document.addEventListener('visibilitychange',batTat);
+  if(document.readyState==='complete') tai(); else window.addEventListener('load',tai);
 })();
 </script>
 <script src="assets/js/huong-di-dao.js" defer></script>

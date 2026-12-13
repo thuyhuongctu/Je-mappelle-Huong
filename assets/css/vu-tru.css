@@ -130,3 +130,9 @@ html[data-bo-cuc="co-dien"]{overflow-x:visible}
 /* nút «Dừng chuyển động» dừng cả thuyền */
 .hero.vu-tru.vt-tam-dung .vt-thuyen img{animation-play-state:paused}
 @keyframes vt-nhap-nho{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-5px) rotate(1.4deg)}}
+/* Hương chèo xuồng thật (13/12/2026): tờ tranh động tách nền từ đoạn phim chèo xuồng (bộ phát ở cuối index.html).
+   Ảnh tĩnh ở trên vẫn là dự phòng: chỉ ẩn khi tờ đã tải xong (.vt-dong). Giảm chuyển động: giữ ảnh tĩnh. */
+.vt-thuyen-dong{display:none;width:clamp(150px,17vw,230px);background:no-repeat 0 0;filter:drop-shadow(0 6px 16px rgba(0,0,0,.45))}
+.vt-thuyen.vt-dong img{display:none}
+.vt-thuyen.vt-dong .vt-thuyen-dong{display:block}
+@media(max-width:720px){.vt-thuyen-dong{width:130px}}

@@ -575,6 +575,15 @@ vật nên dấu hiệu bốn cánh ở góc khung gốc không nằm trong tờ
 đây. Cùng tình trạng bản quyền với hai video trên. Ảnh đứng dự phòng
 `huong-dap-xe-dung.webp` là khung đầu của tờ.
 
+### `assets/img/tranh-dong/huong-cheo-thuyen.webp` (kèm `.json`, ảnh đứng `huong-cheo-thuyen-dung.webp`)
+
+Tờ tranh động Hương chèo xuồng ở cảnh mở đầu trang chủ (13/12/2026), cắt từ
+chính đoạn `huong-cheo-xuong` ở trên (bản đã gỡ dấu, chưa in dòng bản quyền):
+tách nền từng khung bằng `rembg` 2.0.57 (MIT) với mô hình `isnet-general-use`
+(Apache-2.0) chạy trên máy, tìm một vòng chèo có khung đầu gần khung cuối, cắt
+một khung chung để xuồng không rung, lấy cách một khung (12 khung mỗi giây).
+Cùng tình trạng bản quyền với video gốc.
+
 ---
 
 ## 5. Bộ chữ
