@@ -48,3 +48,42 @@ ngọc `#7FC8C2` (nối tiếp Aqua), nhấn cam hoàng hôn `#FFB347`. Luôn t�
 mờ bằng gradient CSS, không nền sao. Khóa `huong_bang_mau = 'mekong'`. Bộ chọn giờ có năm nút:
 Vũ trụ · Sen đêm · Mekong hoàng hôn · Aqua 2027 · Đất sét. Ba giao diện đêm (Vũ trụ, Sen đêm, Mekong) luôn gắn
 `data-theme="dark"` trừ khi người xem đã tự chọn Sáng.
+
+## Nhạc cho hai phim và điểm nhấn màu trang chủ (13/12/2026)
+
+Chị: «Thêm nhạc vào 2 video này lấy từ các bài hát của trang. Cách phối màu tại trang chủ có vẻ không nổi bật,
+không điểm nhấn?»
+
+- **Nhạc:** mỗi phim ở dải «Trên sông, trên phố» có nút «♪ Nghe nhạc · tên bài» ở góc dưới trái. Phim chèo xuồng phát
+  «Mekong Sunfire · Rise With The River» (`mekong_rise`), phim đạp xe phát «Je m'appelle Hương» (`official`), bằng bộ
+  phát chung `window.HUONG_MUSIC` (music.js), không ghép tiếng vào tệp mp4 (phim chỉ dài 9 giây, lặp). Chỉ phát khi
+  người xem bấm; bấm lại thì dừng; bấm phim kia thì đổi bài. Hai bài này vốn đã có trong bộ phát nổi của trang.
+  «Bến Phù Sa» chưa dùng vì bản thu ấy đang nằm sau khóa email ở trang Âm nhạc.
+- **Điểm nhấn (luật 60–30–10):** ở cảnh mở đầu, màu nhấn `--vt-cam` dồn vào ba chỗ: dòng nhãn trên cùng, cụm chữ nhấn
+  trong câu chính (dải màu vàng → cam đào → hồng thay dải pastel nhạt), và nút hành động chính «Công bố» (nền màu nhấn
+  thay nền kem). Màu nhấn này theo giao diện đêm đang chọn: Vũ trụ vàng sao, Sen đêm hồng sen, Mekong cam hoàng hôn.
+  Dải phim có vạch màu nhấn dưới tiêu đề; nút nhạc đang phát tô màu nhấn.
+
+## Hành trình vũ trụ ở trang chủ (13/12/2026)
+
+Chị: «Trang vẫn không phải dạng vũ trụ, bạn xem kỹ app maida v8.0 hoặc gravity lab». Em mở Gravity Lab thật
+(gravity.bizonland.com, `src/components/SpaceJourney.tsx`, `src/lib/journey3d.ts`) và thấy khác biệt chính: ở đó cảnh
+3D là nhân vật chính, mỗi chặng cao 1,3 màn hình chỉ có **một thẻ gọn** bên cạnh **một vật thể đất sét riêng**, máy
+quay bay từ vật thể này sang vật thể khác; nội dung chi tiết nằm sau hành trình. Bản trước của trang này để nguyên các
+khu nội dung dày (bảng, đồ thị, phim) phủ lên một quả địa cầu nên không ra dạng ấy. Mã giao diện «Cosmos» của M-AIDA 8.0
+không có trong các kho truy cập được (kho M-AIDA-v8.0 chỉ có máy chủ; bài test e2e mô tả «mỗi màn hình là một trạm
+của chuyến bay»), nên đối chiếu theo Gravity Lab.
+
+- `index.html`: khối `#vt-hanhtrinh` sau cảnh mở đầu, năm thẻ chặng `.vt-canh[data-chuong]` (Nghiên cứu, Dữ liệu 50 nền
+  kinh tế, Giảng dạy, Phần mềm, Hợp tác). Lời trên thẻ lấy nguyên từ các khu bên dưới; nút trên thẻ (`a[data-toi]`) xuống
+  đúng khu chi tiết. Khối mang `hidden`, chỉ hiện khi hành trình bật.
+- `vu-tru-trang-chu.js`: sáu trạm = cảnh mở đầu + năm thẻ. Vật thể mới: hệ tám hành tinh trên bốn quỹ đạo (tám học phần,
+  bốn mạch), hành tinh có vành đai với bảy vệ tinh (bảy phần mềm trên thẻ), hai thiên thể quay quanh nhau (cùng nghiên
+  cứu, cùng giảng dạy). Chặng 2 nhìn từ trên xuống châu Á, chặng 3 lùi xa thấy đủ 50 cung. Máy tính: thẻ trái / phải xen
+  kẽ, vật thể né sang phía đối diện; điện thoại: vật thể ở nửa trên, thẻ ở nửa dưới. Khi khối thẻ hiện / ẩn, trang giữ
+  nguyên chỗ đang đọc (kể cả mở bằng liên kết `#teaching`).
+- `vu-tru-chuong.js`: khi hành trình bật, thanh chương và «Bay cùng Hương» bay tới thẻ chặng; qua hết hành trình thì thanh
+  chương theo dõi các khu nội dung như cũ.
+- `vu-tru.css`: kiểu thẻ, lời nhắc «Cuộn để bay ↓»; nền sao 2D nằm dưới cảnh 3D nên không gian sâu có sao lấp lánh.
+- Chỉ bật ở giao diện Vũ trụ khi cảnh 3D chạy được. Giao diện khác, «Giao diện cổ điển», giảm chuyển động, không WebGL:
+  khối thẻ ẩn, trang như cũ.
