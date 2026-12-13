@@ -6,8 +6,11 @@
    Công bố); các trang khác dùng lớp sao này: canvas 2D, ba tầng xa gần trôi
    chậm theo cuộn (thị sai), sao lấp lánh, thỉnh thoảng một sao băng.
 
+   13/12/2026: chỉnh theo chế độ Cosmos của app M-AIDA Lab 8.0 (bản quay màn hình chị gửi): sao nhỏ và dày hơn,
+   một phần ba là bụi vàng, thêm một đám bụi vàng tụ lại ở góc trên phải (trùng với quầng vàng của nền CSS).
+
    Nhẹ cho điện thoại: tối đa 30 khung/giây, mật độ sao theo diện tích màn hình
-   (tối đa 220), độ phân giải điểm ảnh tối đa 1,5; tab ẩn thì ngừng vẽ.
+   (tối đa 360 sao và 200 hạt bụi), độ phân giải điểm ảnh tối đa 1,5; tab ẩn thì ngừng vẽ.
    Giảm chuyển động: vẽ một khung đứng yên. Tiết kiệm dữ liệu: không vẽ, chỉ còn
    nền tinh vân bằng CSS (assets/css/bang-mau.css).
    Tự bật, tắt theo <html data-bang-mau="vu-tru" data-theme="dark">.
@@ -18,23 +21,32 @@
   var root = document.documentElement;
   var tietKiem = !!(navigator.connection && navigator.connection.saveData);
   var mqGiam = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  var cv = null, g = null, sao = [], bang = null, raf = 0, truoc = 0, W = 0, H = 0, dpr = 1, dangChay = false;
+  var cv = null, g = null, sao = [], bui = [], bang = null, raf = 0, truoc = 0, W = 0, H = 0, dpr = 1, dangChay = false;
 
   function canVe() {
     return !tietKiem && root.getAttribute('data-bang-mau') === 'vu-tru' && root.getAttribute('data-theme') !== 'light';
   }
 
   function taoSao() {
-    var n = Math.max(70, Math.min(220, Math.round(W * H / 6000)));
+    var n = Math.max(110, Math.min(360, Math.round(W * H / 3800)));
     sao = [];
     for (var i = 0; i < n; i++) {
       var tang = i % 3;                       // 0 xa, 1 giữa, 2 gần
       sao.push({
         x: Math.random() * W, y: Math.random() * H,
-        r: (tang === 2 ? 1.25 : tang === 1 ? 0.9 : 0.6) * (0.7 + Math.random() * 0.6),
+        r: (tang === 2 ? 1.1 : tang === 1 ? 0.75 : 0.5) * (0.7 + Math.random() * 0.6),
         tang: tang, pha: Math.random() * 6.283, nhip: 0.6 + Math.random() * 1.6,
-        mau: Math.random() < 0.12 ? '255,210,122' : Math.random() < 0.18 ? '185,236,236' : '244,239,230'
+        mau: Math.random() < 0.34 ? '240,196,120' : Math.random() < 0.16 ? '127,209,219' : '244,246,248'
       });
+    }
+    // đám bụi vàng: hạt rất nhỏ tụ quanh một tâm ở góc trên phải, thưa dần ra ngoài (phân bố chuông), nằm chéo
+    var m = Math.round(Math.min(200, n * 0.55)), cx = W * 0.82, cy = H * 0.24, rx = Math.max(120, W * 0.2), ry = Math.max(70, H * 0.11);
+    bui = [];
+    for (var k = 0; k < m; k++) {
+      var u = (Math.random() + Math.random() + Math.random() - 1.5) / 1.5, v = (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+      bui.push({ x: cx + u * rx + v * ry * 0.5, y: cy + v * ry - u * rx * 0.18, r: 0.45 + Math.random() * 0.7,
+        mau: Math.random() < 0.3 ? '255,157,187' : '240,196,120',   // ba phần mười hạt màu hồng sen: nét riêng của trang này
+        pha: Math.random() * 6.283, nhip: 0.3 + Math.random() * 0.9, sang: 0.35 + 0.5 * (1 - Math.min(1, Math.sqrt(u * u + v * v))) });
     }
   }
 
@@ -57,6 +69,13 @@
       g.fillStyle = 'rgba(' + s.mau + ',' + (a * (0.45 + s.tang * 0.25)).toFixed(3) + ')';
       if (s.r > 1.1) { g.beginPath(); g.arc(s.x, y, s.r, 0, 6.283); g.fill(); }
       else g.fillRect(s.x, y, s.r * 1.6, s.r * 1.6);
+    }
+    for (var k = 0; k < bui.length; k++) {
+      var b = bui[k], by = b.y - cuon * 0.02;
+      if (by < -4 || by > H + 4) continue;
+      var ab = b.sang * (dong ? 0.7 + 0.3 * Math.sin(t / 1000 * b.nhip + b.pha) : 0.85);
+      g.fillStyle = 'rgba(' + b.mau + ',' + ab.toFixed(3) + ')';
+      g.fillRect(b.x, by, b.r * 1.5, b.r * 1.5);
     }
     if (dong) veSaoBang(t);
   }
@@ -113,6 +132,6 @@
   if (mqGiam.addEventListener) mqGiam.addEventListener('change', capNhat);
   new MutationObserver(capNhat).observe(root, { attributes: true, attributeFilter: ['data-bang-mau', 'data-theme'] });
 
-  window.nenSao = { bat: bat, tat: tat, capNhat: capNhat, thongSo: function () { return { soSao: sao.length, dangChay: dangChay, hien: !!(cv && !cv.hidden) }; } };
+  window.nenSao = { bat: bat, tat: tat, capNhat: capNhat, thongSo: function () { return { soSao: sao.length, soBui: bui.length, dangChay: dangChay, hien: !!(cv && !cv.hidden) }; } };
   if (document.body) capNhat(); else document.addEventListener('DOMContentLoaded', capNhat);
 })();

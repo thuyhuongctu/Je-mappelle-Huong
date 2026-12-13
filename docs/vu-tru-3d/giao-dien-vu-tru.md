@@ -87,3 +87,43 @@ của chuyến bay»), nên đối chiếu theo Gravity Lab.
 - `vu-tru.css`: kiểu thẻ, lời nhắc «Cuộn để bay ↓»; nền sao 2D nằm dưới cảnh 3D nên không gian sâu có sao lấp lánh.
 - Chỉ bật ở giao diện Vũ trụ khi cảnh 3D chạy được. Giao diện khác, «Giao diện cổ điển», giảm chuyển động, không WebGL:
   khối thẻ ẩn, trang như cũ.
+
+## Chỉnh theo chế độ Cosmos của M-AIDA Lab 8.0 (13/12/2026)
+
+Chị gửi bản quay màn hình app M-AIDA Lab 8.0 (52 giây, điện thoại) và dặn «xem giao diện vũ trụ 3D của M-AIDA để điều
+chỉnh thiết kế vũ trụ». Đo trên khung hình rồi áp vào giao diện Vũ trụ; Sen đêm, Mekong, Aqua, Đất sét không đổi màu.
+
+| Thành phần | M-AIDA (đo trên khung hình) | Trang này sau khi chỉnh |
+|---|---|---|
+| Nền | đen xanh `#030409`–`#0D1019` | `--paper:#05070D`, `--surface:#0D1119` |
+| Bụi sao, tinh vân | vàng `#CBAE77`, hạt rất nhỏ, tụ thành đám | `nen-sao.js`: tối đa 360 sao (một phần ba vàng) + đám bụi vàng tối đa 200 hạt; thiên hà và tinh vân 3D ngả vàng |
+| Nhãn (eyebrow) | vàng `#FFBB4A`, chữ hoa giãn | `--clay:#FFBB4A` |
+| Nút chính, liên kết | xanh ngọc, chữ tối | `--clay-ink:#7FD1DB`, `--on-clay:#06202A` |
+| Thẻ | kính tối, viền sáng mảnh, bo 28 px, đầu thẻ có chân dung «Hương AI» và một dòng việc đang làm | `.vt-the`, `.vt-the-ai` |
+| Hành tinh | cầu thủy tinh, viền xanh ngọc / xanh lam / vàng / lục | `bong()` trong `vu-tru-trang-chu.js`: lõi trong mờ + vỏ mặt sau làm viền |
+| Nhân vật | Hương AI đứng giữa mỗi cảnh, mỗi cảnh một dáng | `.vt-nguoi`: năm ảnh tĩnh sẵn có (cuộn thư, chỉ tay, đọc sách, giới thiệu, chào) |
+
+- Trái Đất đất sét giữ nguyên hình, đổi màu: biển xanh đậm, đất màu cát, Việt Nam vàng, khí quyển xanh ngọc.
+- Ảnh tĩnh dự phòng mới `assets/img/vu-tru-poster-v3.webp` (ảnh v2 màu tím vẫn giữ trong kho).
+- Sửa kèm: nhãn chặng trước đây bị luật `.vt-the p` đè nên xám và mảnh; vạch ngang mảnh ở đầu mỗi chặng (viền trên của
+  `section`); nút trên thẻ có lúc dừng lệch khu nội dung trên máy tính (`denNoiDung` trong `vu-tru-chuong.js` đo vị trí
+  khi trang còn đang bay; giờ chờ trang đứng yên rồi mới đo, người xem tự cuộn thì thôi chỉnh).
+- Bài tham khảo chị gửi kèm (Ngôi Sao Số, GraphicMama) chỉ dùng làm ý tưởng chung; không chép mã hay hình.
+
+### Điểm nhấn riêng: dải «bình minh phù sa» (13/12/2026)
+
+Chị dặn khi duyệt: «không nên mô phỏng y chang M-AIDA 8.0, cần có điểm nhấn». Giữ nền đen xanh, thẻ kính và nhãn vàng,
+nhưng các chỗ M-AIDA dùng xanh ngọc cho hành động thì trang này dùng một dải màu riêng, đi từ vàng sao qua cam phù sa
+tới hồng sen (`#FFBB4A` → `#FF9E7A` → `#FF8FB3`, chữ trên dải `#2A1206`), gợi câu mở đầu «Từ bến Phù Sa…» và hoa sen.
+
+| Chỗ dùng | Tệp |
+|---|---|
+| Nút hành động chính mọi trang, nút «Liên hệ» ở đầu trang | `bang-mau.css` (`--nhan`, `--tren-nhan`) |
+| Nút chính và cụm chữ nhấn ở cảnh mở đầu («fifty economies») | `vu-tru.css` (`--vt-nut`, `--vt-cam2`) |
+| Nét mảnh ở mép trên mỗi thẻ chặng, viên đang chọn trên thanh chặng | `vu-tru.css` (`.vt-the::before`, `.vt-ray.tren-dem`) |
+| Hành tinh thủy tinh thứ tư màu hồng sen (M-AIDA: lục), hai màu cung hồng và cam, thiên hà và quầng mặt trời ngả hồng vàng | `vu-tru-trang-chu.js` (`KINH`, `MAU`) |
+| Ba phần mười hạt của đám bụi sao màu hồng sen | `nen-sao.js` |
+| Chặng Hợp tác: Hương AI cầm đóa sen («Tặng bạn một đóa sen») | `index.html` (`huong-ai-sen-v4.webp`) |
+
+Xanh ngọc vẫn giữ cho liên kết, ngôn ngữ đang chọn và mục menu đang mở. Sen đêm và Mekong không có nét trên thẻ, màu như cũ.
+

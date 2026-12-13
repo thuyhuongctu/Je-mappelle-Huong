@@ -95,8 +95,13 @@
     el.focus({ preventScroll: true });
 
     // Trên đường bay, khối phía trên có thể cao thêm (ảnh, đồ thị 3D Giảng dạy nạp lười) làm chương
-    // trôi xuống. Bay xong thì kiểm lại và chỉnh cho khớp, tối đa ba lần. Người xem tự cuộn
+    // trôi xuống. Bay xong thì kiểm lại và chỉnh cho khớp, tối đa bốn lần. Người xem tự cuộn
     // (bánh xe, chạm, phím, kéo thanh cuộn) thì thôi chỉnh, không kéo họ ngược lại.
+    // 13/12/2026: trước đây kiểm sau đúng 1,1 giây; đường bay dài (từ thẻ chặng xuống khu nội dung, vài nghìn điểm ảnh)
+    // chưa xong lúc ấy nên lần chỉnh đầu đặt sai chỗ, rồi vòng kiểm tự dừng vì thấy vị trí cuộn đổi. Giờ chia hai pha:
+    //   pha bay: chờ trang ĐỨNG YÊN hai nhịp liền mới đo; trang cuộn NGƯỢC hướng bay thì hiểu là người xem tự cuộn;
+    //   pha canh (sau lần chỉnh đầu, theo dõi thêm 1,5 giây mỗi lượt): vị trí cuộn tự đổi là người xem, thôi chỉnh;
+    //   vị trí cuộn đứng yên mà chương vẫn lệch (khối phía trên vừa cao thêm) thì chỉnh lại.
     if (dangChinh) dangChinh();
     var lan = 0, mocTren = parseFloat(getComputedStyle(el).scrollMarginTop) || 0, hen = 0;
     var SU_KIEN = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
@@ -106,15 +111,28 @@
     }
     dangChinh = thoi;
     SU_KIEN.forEach(function (ev) { addEventListener(ev, thoi, { capture: true, passive: true }); });
-    // Ngoài ra nếu vị trí cuộn đã khác chỗ lần chỉnh trước đặt (kéo thanh cuộn, cuộn bằng nút giữa…)
-    // thì cũng thôi.
-    var yCuoi = null;
+    function lech() { return el.getBoundingClientRect().top - mocTren; }
+    var NHIP = giam ? 120 : 170;
+    var huong = lech() >= 0 ? 1 : -1, yTruoc = scrollY, yen = 0, het = Date.now() + 8000, yDat = null, canh = 0;
+    function chinh() { el.scrollIntoView({ behavior: 'instant', block: 'start' }); yDat = yTruoc = scrollY; yen = 0; canh = 0; }
     (function kiem() {
       hen = setTimeout(function () {
-        if (yCuoi !== null && Math.abs(scrollY - yCuoi) > 4) { thoi(); return; }
-        if (Math.abs(el.getBoundingClientRect().top - mocTren) > 24 && lan++ < 3) { el.scrollIntoView({ behavior: 'instant', block: 'start' }); yCuoi = scrollY; kiem(); }
-        else thoi();
-      }, giam ? 250 : 1100);
+        var y = scrollY, d = Math.abs(lech());
+        if (yDat === null) {                                   // pha bay
+          if (Math.abs(y - yTruoc) > 1) {
+            if ((y - yTruoc) * huong < -40) { thoi(); return; }  // cuộn ngược hướng bay: người xem tự cuộn
+            yTruoc = y; yen = 0;
+            if (Date.now() < het) kiem(); else thoi();
+            return;
+          }
+          if (++yen < 2) { kiem(); return; }
+          if (d > 24) { lan++; chinh(); kiem(); } else thoi();
+          return;
+        }
+        if (Math.abs(y - yDat) > 4) { thoi(); return; }        // pha canh: vị trí cuộn tự đổi là người xem
+        if (d > 24 && lan < 4) { lan++; chinh(); kiem(); return; }
+        if (++canh * NHIP < 1500) kiem(); else thoi();
+      }, NHIP);
     })();
   }
 
