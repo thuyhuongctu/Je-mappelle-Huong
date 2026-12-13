@@ -120,6 +120,16 @@
     } catch (e) { /* trình duyệt cũ: bỏ lá chắn, phần còn lại của khung trang vẫn chạy */ }
   })();
 
+  /* 13/12/2026: đặt lại MỘT LẦN cho khách cũ về giao diện Vũ trụ (bỏ lựa chọn giao diện, Sáng/Tối và bố cục trang chủ
+     đã lưu từ trước). Đoạn script đầu mỗi trang làm việc này trước khi vẽ; lặp lại ở đây cho trang chỉ có site-chrome.js
+     (trangvien.html). Khóa 'huong_dat_lai' đánh dấu đã làm, nên lựa chọn mới của khách sau đó được giữ như thường. */
+  try {
+    if (localStorage.getItem('huong_dat_lai') !== '1') {
+      localStorage.removeItem('huong_bang_mau'); localStorage.removeItem('huong_theme'); localStorage.removeItem('jshuong_bo_cuc');
+      localStorage.setItem('huong_dat_lai', '1');
+    }
+  } catch (e) {}
+
   /* Giao diện đổi ở thẻ khác (cùng trang web) thì thẻ này đổi theo, kể cả trang không có ngăn kéo. */
   window.addEventListener('storage', function (e) {
     if (e.key !== 'huong_bang_mau') return;
