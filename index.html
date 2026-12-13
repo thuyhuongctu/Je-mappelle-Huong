@@ -671,7 +671,7 @@ footer.wrap{position:relative;overflow:hidden}
       <a class="garden" href="garden.html">🪷 <span class="lang-vi">Vườn</span><span class="lang-en">Garden</span><span class="lang-fr">Jardin</span></a>
     </nav>
     <div class="ctl">
-      <span class="lang" id="lang"><button type="button" data-lang="vi" class="on">VI</button><button type="button" data-lang="en">EN</button></span>
+      <span class="lang" id="lang"><button type="button" data-lang="vi">🇻🇳 VI</button><button type="button" data-lang="en" class="on">🇬🇧 EN</button><button type="button" data-lang="fr">🇫🇷 FR</button></span>
       <button class="morebtn" id="morebtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">···</button>
     </div>
   </div>
@@ -687,7 +687,6 @@ footer.wrap{position:relative;overflow:hidden}
     <a href="blog.html">📰 Blog</a>
     <a href="apps.html">📱 <span class="lang-vi">Ứng dụng</span><span class="lang-en">Apps</span><span class="lang-fr">Applications</span></a>
     <h4><span class="lang-vi">Tùy chọn</span><span class="lang-en">Preferences</span><span class="lang-fr">Préférences</span></h4>
-    <button type="button" id="frbtn" aria-pressed="false">🇫🇷 Français</button>
     <button type="button" id="themebtn">◐ <span class="lang-vi">Sáng / Tối</span><span class="lang-en">Light / Dark</span><span class="lang-fr">Clair / Sombre</span></button>
     <a href="#" id="installBtn" hidden>📲 <span class="lang-vi">Cài ứng dụng</span><span class="lang-en">Install app</span><span class="lang-fr">Installer</span></a>
   </div>
@@ -1468,21 +1467,17 @@ footer.wrap{position:relative;overflow:hidden}
 </main>
 
 <script>
-/* language: VI | EN in the bar, FR in the menu - shared key with the rest of the site */
+/* language: VI | EN | FR in the bar (13/12/2026: FR ra khoi menu ··· de giong cac trang con) - shared key with the rest of the site */
 (function(){
   var root=document.documentElement, box=document.getElementById('lang');
   var btns=box.querySelectorAll('button[data-lang]');
-  var fr=document.getElementById('frbtn');
   function set(l){
+    if(l!=='vi'&&l!=='fr')l='en';
     root.setAttribute('lang',l);
-    btns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===l);});
-    // tieng Phap nam trong menu ···, nen trang thai chon cua no hien o day
-    fr.classList.toggle('on',l==='fr');
-    fr.setAttribute('aria-pressed',String(l==='fr'));
+    btns.forEach(function(b){var chon=b.getAttribute('data-lang')===l;b.classList.toggle('on',chon);b.setAttribute('aria-pressed',String(chon));});
     try{localStorage.setItem('huong_lang',l);}catch(e){}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-lang'));});});
-  fr.addEventListener('click',function(){set('fr');});
   /* Mac dinh tieng Anh cho MOI khach. Gia tri khoi tao cung phai la 'en':
      localStorage nem loi o che do rieng tu thi nhanh catch khong chay set(),
      va bien nay la thu con lai. */
