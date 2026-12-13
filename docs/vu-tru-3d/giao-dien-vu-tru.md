@@ -40,3 +40,11 @@ nền tím than `#16101F` (thẻ `#241A33`), chữ phụ tím nhạt `#E9DDF7`, 
 Luôn tối như Vũ trụ; không có nền sao (chỉ quầng sen mờ bằng gradient CSS); trang chủ giữ cảnh trong khung
 mở đầu (cuộn để bay chỉ ở Vũ trụ). Khóa `huong_bang_mau = 'sen-dem'`. Bộ chọn giờ có bốn nút:
 Vũ trụ · Sen đêm · Aqua 2027 · Đất sét.
+
+## Giao diện Mekong hoàng hôn (13/12/2026)
+
+Chị chọn thêm «Mekong hoàng hôn» từ cùng bảng phối màu: nền xanh sông đêm `#062A30` (thẻ `#0D3B42`), chữ phụ
+ngọc `#7FC8C2` (nối tiếp Aqua), nhấn cam hoàng hôn `#FFB347`. Luôn tối như Vũ trụ và Sen đêm; quầng hoàng hôn
+mờ bằng gradient CSS, không nền sao. Khóa `huong_bang_mau = 'mekong'`. Bộ chọn giờ có năm nút:
+Vũ trụ · Sen đêm · Mekong hoàng hôn · Aqua 2027 · Đất sét. Ba giao diện đêm (Vũ trụ, Sen đêm, Mekong) luôn gắn
+`data-theme="dark"` trừ khi người xem đã tự chọn Sáng.

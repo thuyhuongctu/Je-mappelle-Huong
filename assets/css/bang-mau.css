@@ -1,5 +1,5 @@
 /* =======================================================================
-   BẢNG MÀU CHUNG — Vũ trụ (mặc định từ 13/12/2026), Sen đêm, Aqua Splash 2027 và Đất sét (tùy chọn), 04/12/2026.
+   BẢNG MÀU CHUNG — Vũ trụ (mặc định từ 13/12/2026), Sen đêm, Mekong hoàng hôn, Aqua Splash 2027 và Đất sét (tùy chọn), 04/12/2026.
 
    Chị chọn hướng A: màu của năm 2027 PANTONE 14-4812 Aqua Splash, theo lối «chỉ hai màu»
    (xanh nước + mực xanh đậm trên nền rất nhạt). Mã hex chính thức chỉ có trong Pantone Connect
@@ -125,6 +125,29 @@ html[data-bang-mau="sen-dem"][data-theme=dark]:not([data-x]){
   background-attachment:fixed;
 }
 html[data-bang-mau="sen-dem"][data-theme=dark] :is(.lang button.on,.langtog button.active){background:var(--clay-ink);color:var(--on-clay)}
+
+/* ---------- Mekong hoàng hôn (tùy chọn, 13/12/2026) ----------
+   Chị chọn thêm từ bảng phối màu 60–30–10: nền xanh sông đêm, chữ phụ ngọc (nối tiếp Aqua), nhấn cam hoàng hôn
+   trên sông Mekong. Luôn tối như Vũ trụ và Sen đêm; không nền sao, chỉ quầng hoàng hôn mờ trên mặt sông. */
+html[data-bang-mau="mekong"][data-theme=dark]:not([data-x]){
+  --paper:#062A30;--surface:#0D3B42;--sunk:#041F24;
+  --ink:#EEF7F5;--muted:#A6C6C2;--line:#1A4E55;
+  --clay:#FFB347;--clay-ink:#FFB347;--on-clay:#062A30;--clay-soft:#123F46;
+  --river:#7FC8C2;--amber:#FFB347;
+  --accent:#FFB347;--accent-soft:#123F46;--accent2:#7FC8C2;--gold:#FFB347;--text:#EEF7F5;
+  --mach-1:#FFB347;--mach-2:#7FC8C2;--mach-3:#B5E2DC;--mach-4:#FF8A5B;--gd-hp:#7FC8C2;
+  --sky:#0D3B42;
+  --lift:0 1px 1px rgba(0,0,0,.45),0 12px 28px rgba(2,14,16,.55),0 0 0 1px rgba(127,200,194,.06);
+  --press:inset 0 2px 0 rgba(255,255,255,.05),inset 0 -2px 0 rgba(0,0,0,.3);
+  color-scheme:dark;
+  background:
+    radial-gradient(70vmax 38vmax at 50% -6%,rgba(255,179,71,.16),transparent 70%),
+    radial-gradient(55vmax 40vmax at 88% 30%,rgba(255,138,91,.09),transparent 70%),
+    radial-gradient(70vmax 50vmax at 30% 110%,rgba(127,200,194,.12),transparent 70%),
+    #062A30;
+  background-attachment:fixed;
+}
+html[data-bang-mau="mekong"][data-theme=dark] :is(.lang button.on,.langtog button.active){background:var(--clay-ink);color:var(--on-clay)}
 
 /* ---------- Đất sét (tùy chọn): giữ màu cũ, chỉ đổi phông cho đủ dấu ---------- */
 html[data-bang-mau="dat-set"]:not([data-theme=x]){
