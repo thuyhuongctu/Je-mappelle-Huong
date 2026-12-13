@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v360';
+const CACHE = 'jshuong-v362';
 const CORE = [
   './',
   'index.html',
@@ -33,7 +33,7 @@ const CORE = [
   'assets/js/bay-cung-huong.js',
   'assets/js/dia-cau-3d.js',
   'assets/css/vu-tru.css',
-  'assets/img/vu-tru-poster-v2.webp',
+  'assets/img/vu-tru-poster-v3.webp',
   'assets/js/dongho.js',
   'assets/js/music.js',
   // 07/12/2026: Hương cử động ở trang Âm nhạc (tranh-dong-2d.js) và dải «Hương đi dạo» ở trang Vườn.

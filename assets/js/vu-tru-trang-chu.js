@@ -23,7 +23,7 @@
 
    Tăng cường lũy tiến: trình nạp ở cuối index.html chỉ nạp tệp này khi có WebGL, không bật «Tiết kiệm
    dữ liệu», không ở mạng 2G/3G. Khi chưa có cảnh (hoặc không bao giờ có), khung hiện ảnh tĩnh
-   assets/img/vu-tru-poster-v2.webp. Giảm chuyển động: vẽ một khung đứng yên, cung đã đầy đủ.
+   assets/img/vu-tru-poster-v3.webp. Giảm chuyển động: vẽ một khung đứng yên, cung đã đầy đủ.
    Cuộn xuống thì máy quay cất cánh: bay lên, lùi xa khỏi Trái Đất (tiến độ do vu-tru-chuong.js báo
    qua sự kiện «vt-cuon»; PR 2, 12/12/2026). Ra khỏi màn hình hoặc ẩn tab thì dừng vẽ. Có nút «Dừng chuyển động» (WCAG 2.2.2, như nút dừng phim).
    Mất ngữ cảnh WebGL thì trả lại ảnh tĩnh. Cảnh chỉ để trang trí (aria-hidden).
@@ -44,10 +44,15 @@
   ];
   // Bảng màu «pastel» của chế độ Vũ trụ trong app M-AIDA Lab 8.0 (cùng tác giả): biển xanh phấn, đất hồng
   // kem, Việt Nam vàng; sợi bay theo màu các hành tinh pastel; thiên hà kem – hồng – xanh phấn
-  var MAU = { bien: '#8fbedd', bienSang: '#a9d0ea', dat: '#f3dfe6', vienDat: '#cfa9bb', vn: '#ffd27a', vienVN: '#d9a63c', dao: '#ffc46b',
-    vang: 0xffd27a, hong: 0xf6b8c8, kem: 0xfff4e4,
-    soi: [0xf6b8c8, 0xf8d1a8, 0xf3e4a0, 0xb8e6c9, 0xb6d8f2, 0xcdbaf0],
-    gIn: '#ffe6c7', gGiua: '#f6b8c8', gNgoai: '#b6d8f2', tinhVan: ['#f6b8c8', '#cdbaf0', '#b6d8f2', '#f8d1a8', '#b8e6c9'] };
+  // 13/12/2026: chỉnh theo bản quay màn hình chế độ Cosmos (nền tối) của M-AIDA Lab 8.0 chị gửi: không gian đen xanh,
+  // bụi sao và tinh vân vàng, hành tinh thủy tinh viền xanh ngọc / xanh lam / vàng / lục. Trái Đất đất sét: biển xanh đậm,
+  // đất màu cát, Việt Nam vàng; sợi bay theo bốn màu viền hành tinh.
+  var MAU = { bien: '#143648', bienSang: '#1f566b', dat: '#eadfc6', vienDat: '#b89c6c', vn: '#ffbb4a', vienVN: '#d28f1e', dao: '#ffc46b',
+    vang: 0xffbb4a, hong: 0x7fd1db, kem: 0xfff4e4,
+    soi: [0xffbb4a, 0x7fd1db, 0x9db2ea, 0x74c690, 0xf2d08a, 0xa9e3ea],
+    gIn: '#fff3d6', gGiua: '#f0b860', gNgoai: '#7a6238', tinhVan: ['#f0b860', '#3c6fa0', '#3f9aa6', '#c98a3a', '#2f5f8a'] };
+  // viền và lõi của bốn kiểu hành tinh thủy tinh: xanh ngọc, xanh lam, vàng, lục
+  var KINH = [[0x7fd1db, 0x1d4c5a], [0x9db2ea, 0x3a4f86], [0xf2c14e, 0xb07f2a], [0x74c690, 0x2f6b4a]];
   var HEP = window.innerWidth < 720, HE = HEP ? 0.45 : 1; // điện thoại: ít hạt hơn, như M-AIDA
   var VN = [[107.97,21.51],[107.81,21.5],[107.64,21.37],[107.41,21.29],[107.37,21.13],[107.17,20.95],[107.08,21.0],[106.98,20.97],[106.89,20.95],[106.76,20.99],[106.68,21],[106.74,20.81],[106.55,20.53],[106.52,20.29],[106.17,19.99],[105.98,19.94],[105.81,19.47],[105.79,19.29],[105.64,19.06],[105.73,18.78],[105.81,18.65],[105.89,18.5],[106.14,18.26],[106.41,18.05],[106.46,17.87],[106.36,17.77],[106.52,17.66],[106.93,17.22],[107.18,16.9],[107.55,16.64],[107.59,16.57],[107.8,16.4],[107.88,16.31],[107.99,16.34],[108.09,16.24],[108.21,16.09],[108.27,16.09],[108.29,15.99],[108.45,15.76],[108.67,15.48],[108.82,15.38],[108.94,15.0],[109.08,14.72],[109.14,14.38],[109.21,14.15],[109.25,14.05],[109.29,13.77],[109.25,13.59],[109.27,13.28],[109.38,13.03],[109.42,12.72],[109.38,12.67],[109.27,12.71],[109.31,12.39],[109.22,12.07],[109.26,11.96],[109.22,11.96],[109.2,12.0],[109.17,11.91],[109.19,11.77],[109.17,11.66],[109.04,11.59],[108.99,11.34],[108.7,11.2],[108.42,11.04],[108.18,10.92],[108.0,10.72],[107.56,10.55],[107.38,10.46],[107.23,10.42],[107.09,10.5],[107.02,10.63],[106.98,10.62],[106.95,10.4],[106.81,10.43],[106.61,10.46],[106.7,10.46],[106.78,10.38],[106.76,10.3],[106.49,10.3],[106.6,10.23],[106.78,10.15],[106.71,10.06],[106.66,9.95],[106.6,9.86],[106.45,9.94],[106.18,10.14],[106.56,9.72],[106.54,9.6],[106.38,9.56],[105.93,9.96],[106.11,9.67],[106.21,9.5],[106.17,9.4],[105.4,8.96],[105.19,8.71],[104.89,8.58],[104.9,8.75],[104.81,9.19],[104.9,9.82],[105.09,9.9],[105.08,10.0],[104.97,10.1],[104.8,10.2],[104.66,10.17],[104.59,10.27],[104.43,10.41],[104.51,10.46],[104.69,10.52],[104.85,10.53],[104.98,10.66],[105.06,10.73],[105.02,10.89],[105.16,10.9],[105.31,10.85],[105.41,10.95],[105.58,10.97],[105.75,10.99],[105.85,10.86],[105.94,10.88],[106.1,10.8],[106.13,10.92],[106.16,11.04],[105.89,11.24],[105.86,11.37],[105.83,11.56],[105.85,11.63],[105.93,11.65],[106.01,11.76],[106.24,11.71],[106.4,11.69],[106.41,11.74],[106.41,11.95],[106.63,11.97],[106.77,12.05],[107.05,12.18],[107.21,12.3],[107.33,12.32],[107.45,12.3],[107.54,12.43],[107.54,12.71],[107.48,12.93],[107.55,13.22],[107.59,13.52],[107.46,13.82],[107.36,14.02],[107.33,14.13],[107.36,14.37],[107.49,14.55],[107.52,14.71],[107.53,14.87],[107.48,14.98],[107.56,15.06],[107.63,15.19],[107.62,15.31],[107.46,15.47],[107.28,15.62],[107.19,15.75],[107.19,15.84],[107.39,15.95],[107.4,16.04],[107.3,16.08],[107.07,16.28],[106.93,16.35],[106.85,16.52],[106.79,16.49],[106.7,16.46],[106.64,16.54],[106.55,16.65],[106.53,16.88],[106.47,16.98],[106.33,17.14],[106.01,17.41],[105.9,17.53],[105.69,17.74],[105.6,17.92],[105.52,18.08],[105.4,18.18],[105.27,18.23],[105.11,18.41],[105.09,18.5],[105.14,18.62],[105.11,18.68],[104.72,18.8],[104.52,18.93],[104.11,19.2],[103.92,19.27],[103.9,19.34],[104.03,19.42],[104.05,19.56],[104.03,19.68],[104.13,19.68],[104.55,19.61],[104.74,19.75],[104.81,19.9],[104.93,20.02],[104.89,20.17],[104.81,20.22],[104.68,20.23],[104.66,20.33],[104.5,20.41],[104.37,20.44],[104.48,20.53],[104.58,20.6],[104.53,20.69],[104.35,20.82],[104.1,20.95],[103.88,20.86],[103.71,20.72],[103.56,20.74],[103.21,20.84],[102.88,21.2],[102.87,21.34],[102.91,21.51],[102.96,21.63],[102.92,21.71],[102.84,21.73],[102.8,21.8],[102.74,21.68],[102.66,21.68],[102.63,21.77],[102.58,21.9],[102.44,22.03],[102.18,22.28],[102.18,22.41],[102.3,22.55],[102.41,22.71],[102.47,22.75],[102.6,22.7],[102.83,22.59],[102.94,22.47],[103.0,22.45],[103.14,22.54],[103.19,22.64],[103.3,22.76],[103.36,22.75],[103.49,22.59],[103.57,22.73],[103.64,22.77],[103.94,22.54],[103.99,22.59],[104.05,22.75],[104.21,22.81],[104.3,22.71],[104.53,22.8],[104.63,22.82],[104.74,22.86],[104.81,23.01],[104.86,23.14],[105.0,23.19],[105.24,23.32],[105.35,23.31],[105.5,23.18],[105.55,23.07],[105.78,22.97],[105.9,22.93],[106.0,22.98],[106.15,22.97],[106.25,22.87],[106.34,22.86],[106.54,22.91],[106.78,22.78],[106.7,22.64],[106.58,22.57],[106.54,22.39],[106.59,22.32],[106.65,22.24],[106.66,22.02],[106.7,21.99],[106.79,21.98],[106.92,21.92],[107.01,21.89],[107.06,21.79],[107.27,21.71],[107.43,21.64],[107.64,21.61],[107.8,21.64],[107.97,21.51]];
 
@@ -87,7 +92,7 @@
       p.set([(Math.random() - 0.5) * nuaCao * 5, (Math.random() * 1.15 - 0.35) * nuaCao, -D], i * 3);
     }
     var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
-    nenTroi.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 3.4, map: CHAM, color: 0xf6f1ff, transparent: true, opacity: 0.9, depthWrite: false })));
+    nenTroi.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 3.0, map: CHAM, color: 0xfff1d8, transparent: true, opacity: 0.9, depthWrite: false })));
   })();
   // sao nửa trời phía dưới: ở cảnh mở đầu nằm khuất sau Trái Đất, lộ ra khi máy quay bay vào không gian (13/12/2026)
   (function () {
@@ -97,7 +102,7 @@
       p.set([(Math.random() - 0.5) * nuaCao * 5, -(0.3 + Math.random() * 0.75) * nuaCao, -D], i * 3);
     }
     var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
-    nenTroi.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 3.2, map: CHAM, color: 0xf6f1ff, transparent: true, opacity: 0.8, depthWrite: false })));
+    nenTroi.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 2.9, map: CHAM, color: 0xfff1d8, transparent: true, opacity: 0.8, depthWrite: false })));
   })();
   // thiên hà xoắn bốn nhánh lơ lửng sau chân trời, quay rất chậm
   var thienHa = new THREE.Group(); thienHa.position.set(330, 170, -1000); thienHa.rotation.set(1.15, 0.2, -0.45); thienHa.scale.setScalar(1.9); nenTroi.add(thienHa);
@@ -128,7 +133,7 @@
     }
     var so = HEP ? 4 : 7;
     for (var i = 0; i < so; i++) {
-      var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: may(MAU.tinhVan[i % MAU.tinhVan.length], i), transparent: true, opacity: 0.34, depthWrite: false, blending: CONG }));
+      var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: may(MAU.tinhVan[i % MAU.tinhVan.length], i), transparent: true, opacity: 0.2, depthWrite: false, blending: CONG }));
       var to = 420 + (i % 3) * 160; sp.scale.set(to, to, 1);
       sp.position.set((i - so / 2) * 170 + (i % 2 ? 60 : -60), 120 + (i % 4) * 70, -1100 - (i % 3) * 60);
       nenTroi.add(sp);
@@ -137,9 +142,9 @@
 
   // Ánh sáng như studio nặn đất sét: trời tím nhạt phủ trên, đất phản đào phía dưới, đèn chính ấm từ
   // trước bên trái để gờ đất nổi bóng, đèn viền hoàng hôn phía sau
-  sc.add(new THREE.HemisphereLight(0xf1ecff, 0xf6c8d8, 0.62));
-  var mt = new THREE.DirectionalLight(0xfff4e8, 0.72); mt.position.set(-40, 50, 35); sc.add(mt);
-  var vien = new THREE.DirectionalLight(0xf6b8c8, 0.5); vien.position.set(10, 8, -70); sc.add(vien);
+  sc.add(new THREE.HemisphereLight(0xe3ecff, 0x1c2a3a, 0.72));
+  var mt = new THREE.DirectionalLight(0xfff4e8, 0.8); mt.position.set(-40, 50, 35); sc.add(mt);
+  var vien = new THREE.DirectionalLight(0x7fd1db, 0.55); vien.position.set(10, 8, -70); sc.add(vien);
 
   // Trái Đất: nhóm "tdat" đặt tâm dưới khung hình; nhóm con "dia" theo toạ độ địa lý
   var tdat = new THREE.Group(); tdat.position.set(0, -R - 11, 0); sc.add(tdat);
@@ -163,7 +168,7 @@
   }
   var cau = new THREE.Mesh(new THREE.SphereGeometry(R, 128, 96), datSet(0xffffff, { roughness: 1 }));
   dia.add(cau);
-  var khi = new THREE.Mesh(new THREE.SphereGeometry(R * 1.03, 96, 64), new THREE.MeshBasicMaterial({ color: 0xf6d6e6, transparent: true, opacity: 0.24, side: THREE.BackSide, depthWrite: false }));
+  var khi = new THREE.Mesh(new THREE.SphereGeometry(R * 1.03, 96, 64), new THREE.MeshBasicMaterial({ color: 0x7fd1db, transparent: true, opacity: 0.26, side: THREE.BackSide, depthWrite: false }));
   tdat.add(khi);
 
   // Bến Phù Sa (Cần Thơ): viên đất sét vàng nhô lên, vòng đất sét san hô thở nhịp quanh chân
@@ -390,41 +395,48 @@
     var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: chamMem(mau, mau.replace(/[\d.]+\)$/, '.28)')), blending: CONG, depthWrite: false, transparent: true }));
     sp.scale.set(to, to, 1); return sp;
   }
+  // hành tinh thủy tinh như trong M-AIDA: lõi trong mờ, vỏ ngoài chỉ vẽ mặt sau nên hiện thành một viền màu quanh hình cầu
+  function bong(bk, kieu, mat) {
+    var k = KINH[kieu % KINH.length], n = mat || 36, nh = new THREE.Group();
+    nh.add(new THREE.Mesh(new THREE.SphereGeometry(bk * 1.13, n, Math.round(n * 0.7)), new THREE.MeshBasicMaterial({ color: k[0], side: THREE.BackSide, transparent: true, opacity: 0.95 })));
+    nh.add(new THREE.Mesh(new THREE.SphereGeometry(bk, n, Math.round(n * 0.7)), new THREE.MeshStandardMaterial({ color: k[1], roughness: 0.36, metalness: 0.08,
+      emissive: new THREE.Color(k[1]), emissiveIntensity: 0.45, transparent: true, opacity: 0.84 })));
+    return nh;
+  }
   function dungVatThe() {
     if (VT.he) return;
-    var MACH = [0xffd27a, 0xb9ecec, 0xcdbaf0, 0xf6a9c4];
-    // hệ tám học phần
+    // hệ tám học phần: mặt trời vàng, bốn quỹ đạo, tám hành tinh thủy tinh (mỗi mạch chương trình một màu viền)
     var he = new THREE.Group(); he.position.copy(TAM_HE); he.rotation.set(0.42, 0, 0.12); sc.add(he); VT.he = he;
-    var mtroi = new THREE.Mesh(new THREE.SphereGeometry(17, 48, 32), datSet(0xffd9a0, { emissive: new THREE.Color(0xd9822b), emissiveIntensity: 0.55 }));
-    he.add(mtroi); he.add(quang3('rgba(255,214,150,1)', 110));
+    var mtroi = new THREE.Mesh(new THREE.SphereGeometry(17, 48, 32), datSet(0xf0b860, { emissive: new THREE.Color(0xd9822b), emissiveIntensity: 0.6 }));
+    he.add(mtroi); he.add(quang3('rgba(255,206,120,1)', 120));
     [36, 54, 72, 90].forEach(function (rq, i) {
-      var vong = new THREE.Mesh(new THREE.TorusGeometry(rq, 0.28, 8, 120), new THREE.MeshBasicMaterial({ color: MACH[i], transparent: true, opacity: 0.5 }));
+      var vong = new THREE.Mesh(new THREE.TorusGeometry(rq, 0.22, 8, 120), new THREE.MeshBasicMaterial({ color: KINH[i][0], transparent: true, opacity: 0.38 }));
       vong.rotation.x = Math.PI / 2; he.add(vong);
       var quay = new THREE.Group(); he.add(quay);
       for (var k = 0; k < 2; k++) {
-        var ht = new THREE.Mesh(new THREE.SphereGeometry(4.2 + ((i + k) % 3) * 1.1, 28, 20), datSet(MACH[i]));
+        var ht = bong(4.2 + ((i + k) % 3) * 1.1, i, 28);
         var goc = k * Math.PI + i * 0.9; ht.position.set(Math.cos(goc) * rq, 0, Math.sin(goc) * rq); quay.add(ht);
       }
       VT.dong.push(function (t) { quay.rotation.y = t * (0.16 - i * 0.028); });
     });
-    // hành tinh phần mềm: vành đai và bảy vệ tinh
+    // hành tinh phần mềm: quả cầu thủy tinh xanh ngọc, vành đai vàng mảnh và bảy vệ tinh
     var ve = new THREE.Group(); ve.position.copy(TAM_VE); ve.rotation.set(0.5, 0, -0.28); sc.add(ve); VT.ve = ve;
-    ve.add(new THREE.Mesh(new THREE.SphereGeometry(27, 64, 40), datSet(0x7fc8c2)));
-    var vanh = new THREE.Mesh(new THREE.TorusGeometry(46, 5.5, 12, 120), datSet(0xffd27a)); vanh.rotation.x = Math.PI / 2; vanh.scale.z = 0.12; ve.add(vanh);
-    var vanh2 = new THREE.Mesh(new THREE.TorusGeometry(57, 2.2, 10, 120), datSet(0xf6b8c8)); vanh2.rotation.x = Math.PI / 2; vanh2.scale.z = 0.12; ve.add(vanh2);
+    ve.add(bong(27, 0, 64));
+    var vanh = new THREE.Mesh(new THREE.TorusGeometry(46, 2.4, 12, 120), datSet(0xf2c14e, { emissive: new THREE.Color(0x8a5a12), emissiveIntensity: 0.35 })); vanh.rotation.x = Math.PI / 2; vanh.scale.z = 0.1; ve.add(vanh);
+    var vanh2 = new THREE.Mesh(new THREE.TorusGeometry(57, 1.6, 10, 120), datSet(0x9db2ea)); vanh2.rotation.x = Math.PI / 2; vanh2.scale.z = 0.1; ve.add(vanh2);
     var vtQuay = new THREE.Group(); ve.add(vtQuay);
     for (var m = 0; m < 7; m++) {
-      var vt = new THREE.Mesh(new THREE.SphereGeometry(3 + (m % 3) * 0.9, 24, 16), datSet([0xfff4e4, 0xcdbaf0, 0xf6a9c4, 0xb9ecec, 0xffd27a, 0xb8e6c9, 0xf8d1a8][m]));
+      var vt = bong(3 + (m % 3) * 0.9, m + 1, 24);
       var g2 = m / 7 * Math.PI * 2; vt.position.set(Math.cos(g2) * 76, Math.sin(m * 1.7) * 7, Math.sin(g2) * 76); vtQuay.add(vt);
     }
-    VT.dong.push(function (t) { vtQuay.rotation.y = t * 0.12; ve.children[0].rotation.y = t * 0.05; });
-    // hai thiên thể quay quanh nhau
+    VT.dong.push(function (t) { vtQuay.rotation.y = t * 0.12; });
+    // hai thiên thể quay quanh nhau: vàng và xanh lam
     var doi = new THREE.Group(); doi.position.copy(TAM_DOI); doi.rotation.set(0.38, 0, 0.1); sc.add(doi); VT.doi = doi;
     var cap = new THREE.Group(); doi.add(cap);
-    var a1 = new THREE.Mesh(new THREE.SphereGeometry(21, 56, 36), datSet(0xffd27a, { emissive: new THREE.Color(0x7a4a10), emissiveIntensity: 0.3 })); a1.position.x = -24; cap.add(a1);
-    var a2 = new THREE.Mesh(new THREE.SphereGeometry(15, 48, 32), datSet(0xf6a9c4)); a2.position.x = 34; cap.add(a2);
-    var qd = new THREE.Mesh(new THREE.TorusGeometry(52, 0.3, 8, 120), new THREE.MeshBasicMaterial({ color: 0xfbf5ec, transparent: true, opacity: 0.45 })); qd.rotation.x = Math.PI / 2; doi.add(qd);
-    doi.add(quang3('rgba(246,184,200,1)', 190));
+    var a1 = bong(21, 2, 56); a1.position.x = -24; cap.add(a1);
+    var a2 = bong(15, 1, 48); a2.position.x = 34; cap.add(a2);
+    var qd = new THREE.Mesh(new THREE.TorusGeometry(52, 0.26, 8, 120), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.32 })); qd.rotation.x = Math.PI / 2; doi.add(qd);
+    doi.add(quang3('rgba(127,209,219,1)', 190));
     VT.dong.push(function (t) { cap.rotation.y = t * 0.2; });
   }
 
@@ -462,7 +474,7 @@
   var WN = HEP ? 160 : 420, wPos = new Float32Array(WN * 6), wHat = [];
   for (var wi = 0; wi < WN; wi++) { var wg0 = Math.random() * 6.283, wr = 25 + Math.random() * 110; wHat.push([Math.cos(wg0) * wr, Math.sin(wg0) * wr, -Math.random() * 500]); }
   var wGeo = new THREE.BufferGeometry(); wGeo.setAttribute('position', new THREE.BufferAttribute(wPos, 3));
-  var wMat = new THREE.LineBasicMaterial({ color: 0xf3e8ff, transparent: true, opacity: 0, blending: CONG, depthWrite: false });
+  var wMat = new THREE.LineBasicMaterial({ color: 0xfff1d6, transparent: true, opacity: 0, blending: CONG, depthWrite: false });
   var vet = new THREE.LineSegments(wGeo, wMat); vet.frustumCulled = false; vet.visible = false; cam.add(vet);
 
   function dinhTram() {

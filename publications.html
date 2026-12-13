@@ -103,6 +103,10 @@ html:not(.js) .atlas-sao{display:none}
   background:radial-gradient(120% 90% at 30% 20%,#4b3e6c 0%,#372f5b 45%,#2b2748 100%);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -10px 30px rgba(185,138,166,.25),0 14px 30px rgba(43,39,72,.22);
   border:6px solid #e8cfc2}
+/* 13/12/2026: giao diện Vũ trụ chỉnh theo chế độ Cosmos của M-AIDA: khung atlas đen xanh, viền kính mảnh (Sen đêm, Mekong, Aqua, Đất sét giữ khung tím cũ) */
+html[data-bang-mau="vu-tru"][data-theme=dark] .as-san{background:radial-gradient(120% 90% at 30% 20%,#111a29 0%,#0a0f19 45%,#05070d 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 30px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.16)}
+html[data-bang-mau="vu-tru"][data-theme=dark] .as-nhan{background:rgba(8,11,18,.66)}
 .as-san canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .as-nhan{position:absolute;left:0;top:0;z-index:2;pointer-events:none;white-space:nowrap;
   font:700 .74rem/1 var(--sans);letter-spacing:.02em;color:#fff7ef;padding:5px 10px;border-radius:999px;
