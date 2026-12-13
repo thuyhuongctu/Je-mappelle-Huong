@@ -186,11 +186,92 @@
   var MUC_NEN = 0.12;          // du nghe nhac, khong at loi
   function duck(batDau) {
     soGiongDangNoi = Math.max(0, soGiongDangNoi + (batDau ? 1 : -1));
+    avtCapNe();
     if (audio.paused) return;
     if (soGiongDangNoi > 0) fadeTo(Math.min(vol, MUC_NEN), 220);
     else fadeTo(vol, 600);
   }
   function dangNeGiongNoi() { return soGiongDangNoi > 0; }
+
+  /* ---------- ÂM THANH VŨ TRỤ (13/12/2026) ----------
+     Âm nền tổng hợp bằng Web Audio, chuyển từ Gravity Lab (src/lib/sound.ts, cùng nhóm tác giả): năm «tần số hành tinh»
+     theo cách tính quãng tám của Cousto (năm Trái Đất 136,1 Hz, ngày Trái Đất, Mặt Trăng, Sao Kim, Sao Thủy), mỗi nốt
+     phát đôi lệch nhau một chút cho tiếng «thở» chậm, thêm nốt trầm 68,05 Hz, lọc thông thấp quét rất chậm và tiếng
+     vang 5 giây. Không dùng tệp âm thanh nào.
+     Khách tự bật trong bảng nhạc ở giao diện Vũ trụ. KHÔNG tự phát khi tải trang và không nhớ sang trang khác.
+     Khi có bài hát hoặc lời dẫn, âm nền tự nhỏ xuống 22 % trong 2,5 giây rồi lên lại (như Gravity Lab). */
+  var AVT = { bat: false, bus: null, chinh: null, dung: null, ne: false };
+  var AVT_MUC = 0.32, AVT_NE = 0.22;
+  var AVT_TAN = [[136.1, 0.22, 0], [194.18, 0.12, -0.5], [210.42, 0.08, 0.5], [221.23, 0.07, -0.3], [141.27, 0.09, 0.35]];
+  function avtCtx() {
+    try {
+      if (typeof actx === 'undefined' || !actx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; actx = new C(); }
+      if (actx.state === 'suspended') actx.resume();
+      return actx;
+    } catch (e) { return null; }
+  }
+  function avtCanNe() { return soGiongDangNoi > 0 || !!(dangPhat && !audio.paused); }
+  function avtMuc() { return (AVT.ne ? AVT_NE : 1) * AVT_MUC; }
+  function avtChay(c) {
+    var nut = [], t = c.currentTime;
+    AVT.ne = avtCanNe();
+    var chinh = AVT.chinh = c.createGain(); chinh.gain.value = 0.72 * vol; chinh.connect(c.destination);
+    var bus = AVT.bus = c.createGain(); bus.gain.value = 0;
+    bus.gain.linearRampToValueAtTime(avtMuc(), t + 6);                 // sáu giây dâng lên, không bật đột ngột
+    var nen = c.createDynamicsCompressor(); nen.threshold.value = -24; nen.ratio.value = 3;
+    bus.connect(nen); nen.connect(chinh);
+    var tron = c.createGain(), kho = c.createGain(), uot = c.createGain(); kho.gain.value = 0.5; uot.gain.value = 0.55;
+    var dai = Math.floor(c.sampleRate * 5), ir = c.createBuffer(2, dai, c.sampleRate);
+    for (var k = 0; k < 2; k++) { var d = ir.getChannelData(k); for (var i = 0; i < dai; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / dai, 2.6); }
+    var vang = c.createConvolver(); vang.buffer = ir;
+    tron.connect(kho); tron.connect(vang); vang.connect(uot); kho.connect(bus); uot.connect(bus);
+    var loc = c.createBiquadFilter(); loc.type = 'lowpass'; loc.frequency.value = 900; loc.Q.value = 0.4; loc.connect(tron);
+    var quet = c.createOscillator(); quet.frequency.value = 0.03; var sau = c.createGain(); sau.gain.value = 420;
+    quet.connect(sau); sau.connect(loc.frequency); quet.start(); nut.push(quet);
+    AVT_TAN.forEach(function (tan, i) {
+      [0, 1].forEach(function (ben) {
+        var o = c.createOscillator(); o.type = i === 0 ? 'sine' : 'triangle';
+        o.frequency.value = tan[0] + (ben ? 0.35 + i * 0.12 : -0.35 - i * 0.12);
+        var v = c.createGain(); v.gain.value = tan[1] * 0.5;
+        var lfo = c.createOscillator(); lfo.frequency.value = 0.04 + i * 0.017;
+        var do_ = c.createGain(); do_.gain.value = tan[1] * 0.35; lfo.connect(do_); do_.connect(v.gain); lfo.start(t + i * 1.3);
+        o.connect(v);
+        if (c.createStereoPanner) { var pan = c.createStereoPanner(); pan.pan.value = Math.max(-1, Math.min(1, tan[2] + (ben ? 0.35 : -0.35))); v.connect(pan); pan.connect(loc); }
+        else v.connect(loc);
+        o.start(); nut.push(o, lfo);
+      });
+    });
+    var tram = c.createOscillator(); tram.frequency.value = 68.05; var gt = c.createGain(); gt.gain.value = 0.1;
+    tram.connect(gt); gt.connect(tron); tram.start(); nut.push(tram);
+    AVT.dung = function () {
+      var t1 = c.currentTime; bus.gain.cancelScheduledValues(t1); bus.gain.setTargetAtTime(0, t1, 0.5);
+      nut.forEach(function (n) { try { n.stop(t1 + 3); } catch (e) { } });
+      setTimeout(function () { try { chinh.disconnect(); } catch (e) { } }, 3200);
+    };
+  }
+  function avtDoc(den, giay) {
+    if (!AVT.bat || !AVT.bus || !actx) return;
+    var t = actx.currentTime, g = AVT.bus.gain;
+    g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(den, t + giay);
+  }
+  function avtCapNe() { var can = avtCanNe(); if (can === AVT.ne) return; AVT.ne = can; if (!document.hidden) avtDoc(avtMuc(), 2.5); }
+  function avtDat(on) {
+    on = !!on; if (on === AVT.bat) return;
+    if (on) { var c = avtCtx(); if (!c) return; AVT.bat = true; try { avtChay(c); } catch (e) { AVT.bat = false; AVT.bus = null; } }
+    else { AVT.bat = false; if (AVT.dung) AVT.dung(); AVT.dung = null; AVT.bus = null; AVT.chinh = null; }
+    avtVe();
+  }
+  function avtVe() {
+    var hang = document.getElementById('hm-vu-tru'), n = document.getElementById('hm-avt'), tt = document.getElementById('hm-avt-tt');
+    if (!hang || !n) return;
+    hang.hidden = !laVuTru() || !(window.AudioContext || window.webkitAudioContext);
+    n.setAttribute('aria-pressed', AVT.bat ? 'true' : 'false');
+    var TT = { vi: ['tắt', 'bật'], en: ['off', 'on'], fr: ['coupée', 'active'] };
+    if (tt) tt.textContent = (TT[NG] || TT.en)[AVT.bat ? 1 : 0];
+  }
+  // ẩn thẻ: âm nền lặng đi (không treo AudioContext vì bài hát cũng đi qua đó); đổi sang giao diện khác: tắt hẳn
+  document.addEventListener('visibilitychange', function () { if (document.hidden) avtDoc(0, 0.4); else avtDoc(avtMuc(), 1.5); });
+  if (window.MutationObserver) new MutationObserver(function () { if (AVT.bat && !laVuTru()) avtDat(false); avtVe(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bang-mau'] });
 
   /* ---------- BÀI MẶC ĐỊNH + PHÁT TIẾP KHI CHUYỂN TRANG (13/12/2026) ----------
      Chị dặn: «Harbor Light» là bài mặc định mở trong giao diện Vũ trụ, khách vẫn chọn được bài khác; khách đã bật
@@ -321,6 +402,10 @@
           '<div class="hm-tren"><b id="hm-title"><span class="lang-vi">Nh\u1ea1c c\u1ee7a H\u01b0\u01a1ng</span><span class="lang-en">Huong\u2019s music</span><span class="lang-fr">La musique de Huong</span></b><button type="button" id="hm-dong" aria-label="\u0110\u00f3ng \u00b7 Close">\u2715</button></div>' +
           /* 13/12/2026: dòng «đang phát» và nút tắt nằm ngay đầu bảng, khách không phải cuộn mới tắt được nhạc */
           '<div id="hm-hien-tai"></div>' +
+          /* 13/12/2026: công tắc «Âm thanh vũ trụ» (chỉ hiện ở giao diện Vũ trụ), xem khối ÂM THANH VŨ TRỤ ở trên */
+          '<div id="hm-vu-tru" hidden><button type="button" id="hm-avt" aria-pressed="false"><span aria-hidden="true">\uD83C\uDF0C</span> ' +
+            '<span class="lang-vi">\u00c2m thanh v\u0169 tr\u1ee5</span><span class="lang-en">Cosmic ambience</span><span class="lang-fr">Ambiance cosmique</span>' +
+            '<b id="hm-avt-tt"></b></button></div>' +
           '<div id="hm-mood-chon">' +
             '<span class="lang-vi">H\u00f4m nay b\u1ea1n th\u1ebf n\u00e0o?</span>' +
             '<span class="lang-en">How are you today?</span>' +
@@ -360,6 +445,8 @@
       if (choCham && dangPhat) { khiCham(); return; }
       if (laVuTru() && !nhacNenActive && !(dangPhat && !audio.paused)) { dangMood = ''; playSong(baiMacDinh(), { loop: false }); }
     });
+    document.getElementById('hm-avt').addEventListener('click', function () { avtDat(!AVT.bat); });
+    avtVe();
     document.getElementById('hm-dong').addEventListener('click', function () {
       panel.classList.add('hm-an');
     });
@@ -406,6 +493,7 @@
     document.getElementById('hm-vol').addEventListener('input', function (e) {
       vol = parseFloat(e.target.value);
       if (!audio.paused && soGiongDangNoi === 0) audio.volume = vol;
+      if (AVT.chinh) AVT.chinh.gain.value = 0.72 * vol;
       tryLuuVol();
       document.getElementById('hm-vol-num').textContent = Math.round(vol * 100);
     });
@@ -420,6 +508,7 @@
   }
 
   function capNhatUI() {
+    avtVe();
     var hien = document.getElementById('hm-hien-tai');
     if (hien) {
       var TAT = { vi: 'T\u1eaft nh\u1ea1c', en: 'Stop music', fr: 'Arr\u00eater' }, CHO = { vi: 'Ch\u1ea1m \u0111\u1ec3 nghe ti\u1ebfp', en: 'Tap to keep listening', fr: 'Touchez pour continuer' };
@@ -549,6 +638,7 @@
 
   ['play', 'pause', 'ended'].forEach(function (ev) {
     audio.addEventListener(ev, function () {
+      avtCapNe();
       try {
         document.dispatchEvent(new CustomEvent('huong-nhac', {
           detail: { trangthai: ev, bai: dangPhat }
@@ -567,6 +657,9 @@
     getFFT: getFFT,
     duck: duck,
     dangNeGiongNoi: dangNeGiongNoi,
+    amVuTru: function (on) { if (on !== undefined) avtDat(on); return AVT.bat; },
+    amVuTruMuc: function () { return AVT.bus ? AVT.bus.gain.value : 0; },
+    amLuong: function () { return audio.volume; },
     nhacDangPhat: function () { return !!(dangPhat && !audio.paused && audio.volume > 0.005); },
     baiMacDinh: baiMacDinh,
     baiDangPhat: function () { return dangPhat; },
