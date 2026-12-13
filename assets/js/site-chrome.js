@@ -311,6 +311,10 @@
        mỗi trang đọc khóa này trước khi vẽ (xem assets/css/bang-mau.css). */
     function bangMau() { try { var v = localStorage.getItem('huong_bang_mau'); return v === 'dat-set' || v === 'aqua' || v === 'sen-dem' || v === 'mekong' ? v : 'vu-tru'; } catch (e) { return 'vu-tru'; } }
     function datBang(b) {
+      /* Người xem bấm chọn một giao diện đêm (Vũ trụ, Sen đêm, Mekong) nghĩa là muốn thấy đúng giao diện ấy:
+         bỏ lựa chọn «Sáng» đã lưu từ trước, nếu có. Không làm vậy thì trang vẫn sáng như Aqua và trông như
+         nút chọn giao diện bị hỏng (13/12/2026). Nút «Sáng / Tối» vẫn dùng được sau đó. */
+      if (b !== 'aqua' && b !== 'dat-set') { try { if (localStorage.getItem('huong_theme') === 'light') localStorage.removeItem('huong_theme'); } catch (e) {} }
       b = apBang(b);
       try { if (b === 'vu-tru') localStorage.removeItem('huong_bang_mau'); else localStorage.setItem('huong_bang_mau', b); } catch (e) {}
       danhDauBang();
