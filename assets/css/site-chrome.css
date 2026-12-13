@@ -304,14 +304,26 @@ html.sc-co-menu .dmnav ~ .wrap{padding-top:clamp(20px,4vw,40px)}
 }
 /* nút của từng trang trong thanh: gọn lại thành biểu tượng */
 .sc-head .topctl{gap:6px}
-.sc-head .langtog button,.sc-head .lang button{padding:6px 9px;font-size:12.5px}
+.sc-head .langtog{position:static !important;box-shadow:none}   /* audio.html: bộ nút vốn ghim góc phải, vào thanh thì đè lên nút menu */
+.sc-head .langtog button{border-radius:0}
+.sc-head .langtog button,.sc-head .lang button{padding:6px 9px;font-size:12.5px;min-height:36px;white-space:nowrap}
 .sc-head .toggle{font-size:0 !important;width:38px;height:38px;padding:0 !important;display:inline-flex;align-items:center;justify-content:center}
 .sc-head .toggle::before{content:"\25D0";font-size:19px;line-height:1}
 .sc-head .toprefresh{width:38px;height:38px;padding:0 !important;display:inline-flex;align-items:center;justify-content:center}
 .sc-head .toprefresh #nut-ref-t{display:none}
 @media (max-width:620px){
   .sch-mark span{display:none}
-  .sc-head .langtog button,.sc-head .lang button{padding:5px 7px;font-size:12px}
+  /* 13/12/2026 – vùng chạm trên điện thoại tối thiểu 44 px: nút ngôn ngữ, Sáng/Tối, ngăn kéo ⋯, menu */
+  .sc-head .langtog button,.sc-head .lang button{padding:5px 4px;font-size:12px;min-width:44px;min-height:44px}
+  .sc-head .toggle,.sc-head .sc-more,.sc-head .morebtn,.sch-burger{width:44px;min-width:44px;height:44px;padding:0}
+  .sc-head .topctl,.sc-head .ctl{gap:6px}
+}
+/* màn rất hẹp (320 px): thu khoảng hở và bề ngang nút ngôn ngữ để thanh không tràn; chiều cao vẫn 44 px */
+@media (max-width:350px){
+  .sch-in{gap:4px;padding:6px 8px}
+  .sch-act,.sc-head .topctl,.sc-head .ctl{gap:4px}
+  .sc-head .langtog button,.sc-head .lang button{min-width:39px;padding:5px 2px;font-size:11.5px}
+  .sc-head .toggle,.sc-head .sc-more,.sc-head .morebtn,.sch-burger{width:40px;min-width:40px}
 }
 @media (max-width:420px){.sc-head .toprefresh{display:none}}
 @media print{.sc-head{display:none}}

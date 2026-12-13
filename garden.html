@@ -316,7 +316,7 @@ footer.wrap{position:relative;overflow:hidden}
       <a class="home" href="index.html">← <span class="lang-vi">Trang học thuật</span><span class="lang-en">Academic home</span><span class="lang-fr">Page académique</span></a>
     </nav>
     <div class="ctl">
-      <span class="lang" id="lang"><button type="button" data-lang="vi" class="on">VI</button><button type="button" data-lang="en">EN</button></span>
+      <span class="lang" id="lang"><button type="button" data-lang="vi">🇻🇳 VI</button><button type="button" data-lang="en" class="on">🇬🇧 EN</button><button type="button" data-lang="fr">🇫🇷 FR</button></span>
       <button class="morebtn" id="morebtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">···</button>
     </div>
   </div>
@@ -334,7 +334,6 @@ footer.wrap{position:relative;overflow:hidden}
     <a href="so-luu-niem.html">✒️ <span class="lang-vi">Sổ lưu niệm</span><span class="lang-en">Guest book</span><span class="lang-fr">Livre d'or</span></a>
     <a href="audio.html">🎙️ <span class="lang-vi">Phòng thu lời dẫn</span><span class="lang-en">Narration studio</span><span class="lang-fr">Studio de narration</span></a>
     <h4><span class="lang-vi">Tùy chọn</span><span class="lang-en">Preferences</span><span class="lang-fr">Préférences</span></h4>
-    <button type="button" id="frbtn" aria-pressed="false">🇫🇷 Français</button>
     <button type="button" id="themebtn">◐ <span class="lang-vi">Sáng / Tối</span><span class="lang-en">Light / Dark</span><span class="lang-fr">Clair / Sombre</span></button>
   </div>
 </header>
@@ -523,17 +522,13 @@ footer.wrap{position:relative;overflow:hidden}
 (function(){
   var root=document.documentElement, box=document.getElementById('lang');
   var btns=box.querySelectorAll('button[data-lang]');
-  var fr=document.getElementById('frbtn');
   function set(l){
+    if(l!=='vi'&&l!=='fr')l='en';
     root.setAttribute('lang',l);
-    btns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===l);});
-    // tieng Phap nam trong menu ···, nen trang thai chon cua no hien o day
-    fr.classList.toggle('on',l==='fr');
-    fr.setAttribute('aria-pressed',String(l==='fr'));
+    btns.forEach(function(b){var chon=b.getAttribute('data-lang')===l;b.classList.toggle('on',chon);b.setAttribute('aria-pressed',String(chon));});
     try{localStorage.setItem('huong_lang',l);}catch(e){}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-lang'));});});
-  fr.addEventListener('click',function(){set('fr');});
   /* Mac dinh tieng Anh cho MOI khach, ke ca khi localStorage nem loi. */
   var start='en';
   try{start=localStorage.getItem('huong_lang')||'en';}catch(e){}
