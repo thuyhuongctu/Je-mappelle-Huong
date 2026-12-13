@@ -17,3 +17,8 @@ Ngày 13/12/2026, kế hoạch Vũ trụ 3D, PR 4. Mã: `assets/js/bay-cung-huon
 3. Máy không có giọng phù hợp hoặc khách tắt tiếng: chỉ phụ đề, tự sang chương theo độ dài lời (khoảng 14 ký tự mỗi giây).
 
 Dịch vụ đọc của Edge không chạy được trên máy đám mây (proxy chặn), nên bản đầu chưa có tệp giọng đọc sẵn.
+
+## Giọng chị (13/12/2026)
+Chị gửi ba gói thu sẵn (tiếng Việt, Anh, Pháp; mỗi gói 6 đoạn, mp3 44,1 kHz mono, 8–14 giây mỗi đoạn). Em đổi tên theo thứ tự
+chương (`01.mp3` … `06.mp3`), cân độ to về −16 LUFS (`loudnorm`), mã hóa lại 80 kbps cho giọng nói, ghi `danh-sach.json` cho
+mỗi thứ tiếng trong `assets/audio/bay-cung-huong/<vi|en|fr>/`. Trang tự dùng giọng chị thay giọng đọc của máy.
