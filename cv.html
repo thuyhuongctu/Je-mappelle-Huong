@@ -86,6 +86,10 @@ a{color:var(--clay-ink)}
   li{break-inside:avoid}
 }
 </style>
+<script>/* 13/12/2026: dat lai MOT LAN cho khach cu ve giao dien Vu tru. Bo lua chon giao dien, Sang/Toi va bo cuc
+   trang chu da luu tu truoc; danh dau bang khoa huong_dat_lai de khong lap lai. Sau lan nay lua chon moi cua khach
+   duoc giu nhu thuong. Phai dung TRUOC hai doan script ben duoi vi chung doc cac khoa nay. */
+(function(){try{var l=localStorage;if(l.getItem('huong_dat_lai')!=='1'){l.removeItem('huong_bang_mau');l.removeItem('huong_theme');l.removeItem('jshuong_bo_cuc');l.setItem('huong_dat_lai','1');}}catch(e){}})();</script>
 <script>/* Lua chon sang/toi dung chung ca site (khoa huong_theme). Dat trong <head>
    de trang khong nhay mau khi tai. */
 (function(){try{var s=localStorage.getItem('huong_theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
