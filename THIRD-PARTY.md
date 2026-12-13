@@ -586,6 +586,12 @@ tách nền từng khung bằng `rembg` 2.0.57 (MIT) với mô hình `isnet-gene
 một khung chung để xuồng không rung, lấy cách một khung (12 khung mỗi giây).
 Cùng tình trạng bản quyền với video gốc.
 
+Bản `huong-cheo-thuyen-v3.webp` (13/12/2026, đang dùng) dựng lại từ cùng các
+khung ấy: lấp lỗ bán trong suốt trong thân xuồng, bỏ mảnh rời và vệt bóng nước
+dưới mái chèo, cắt mờ ở mép nước, chừa lề trong suốt quanh mỗi khung. Bản này
+phát xuôi rồi ngược (`"quaLai": true` trong tệp `.json`) nên không có khung hòa
+hình ở chỗ nối vòng. Các bản trước giữ nguyên, không ghi đè.
+
 ---
 
 ## 5. Bộ chữ

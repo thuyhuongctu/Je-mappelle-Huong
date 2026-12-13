@@ -896,7 +896,7 @@ body.cham #nut-msg{bottom:calc(1rem + 84px + 54px + 68px) !important;z-index:920
 
   var l = 'vi';
   try { l = localStorage.getItem('huong_lang') || 'en'; } catch (e) {}
-  dat(l === 'en' ? 'en' : 'vi', false);
+  dat(l === 'vi' ? 'vi' : 'en', false);   // tiếng khác (vd. 'fr'): trang này chỉ có VI/EN nên hiện tiếng Anh, không ghi đè lựa chọn
 
   /* Nut "Bat dau tham quan" ve ra ngay tu HTML, nhung nguoi bam no thi khong
      co gi xay ra: ca khoi 3D - three.js 590 KB cong doan kich ban trong trang
@@ -3589,7 +3589,11 @@ document.querySelectorAll('#bieu-cam button').forEach(b=>{
 });
 
 // ngôn ngữ
-function datNgonNgu(l){
+/* Trang viên chỉ có tiếng Việt và tiếng Anh. Máy đang lưu thứ tiếng khác (trang web còn có tiếng Pháp) thì dùng
+   tiếng Anh; trước 13/12/2026 giá trị 'fr' đi thẳng vào NG làm bienBaoTexture báo lỗi (khu.ten.fr không có).
+   khongGhi = true khi trang tự đặt lúc mở: không ghi đè lựa chọn ngôn ngữ của cả trang web. */
+function datNgonNgu(l, khongGhi){
+  if(l !== 'vi' && l !== 'en') l = 'en';
   NG = l;
   document.documentElement.lang = l;
   document.querySelectorAll('[data-vi]').forEach(el=>{
@@ -3603,7 +3607,7 @@ function datNgonNgu(l){
   const a = document.getElementById('ng-vi'), b = document.getElementById('ng-en');
   if(a){a.style.background = l==='vi' ? '#E77E9A' : '#fff'; a.style.color = l==='vi' ? '#fff' : '#3F5B4A';}
   if(b){b.style.background = l==='en' ? '#E77E9A' : '#fff'; b.style.color = l==='en' ? '#fff' : '#3F5B4A';}
-  try{localStorage.setItem('huong_lang', l);}catch(e){}
+  if(!khongGhi){ try{localStorage.setItem('huong_lang', l);}catch(e){} }
   capNhatNutXe();
   bienBao.forEach(b=>{
     b.mesh.material.map.dispose();
@@ -3611,7 +3615,6 @@ function datNgonNgu(l){
     b.mesh.material.needsUpdate = true;
   });
   if(dangMo && khuGan) moBang(khuGan);
-  try{ localStorage.setItem('huong_lang', l); }catch(e){}
   // nhãn trợ năng song ngữ cho các nút HUD
   const am = document.getElementById('nut-am-thanh'); if(am) am.setAttribute('aria-label', l==='vi'?'Âm thanh':'Sound');
   const nx = document.getElementById('nut-xe'); if(nx) nx.setAttribute('aria-label', l==='vi'?'Đổi phương tiện':'Switch transport');
@@ -3619,7 +3622,7 @@ function datNgonNgu(l){
   const bieu = document.getElementById('bieu-cam'); if(bieu) bieu.setAttribute('aria-label', l==='vi'?'Biểu cảm nhân vật':'Character expressions');
 }
 document.getElementById('nut-ngu').addEventListener('click', ()=> datNgonNgu(NG === 'vi' ? 'en' : 'vi'));
-(function(){var l='en';try{l=localStorage.getItem('huong_lang')||'en';}catch(e){}if(l!=='en') datNgonNgu(l); else datNgonNgu('en');
+(function(){var l='en';try{l=localStorage.getItem('huong_lang')||'en';}catch(e){}datNgonNgu(l, true);
   var a=document.getElementById('ng-vi'),b=document.getElementById('ng-en');
   if(a) a.addEventListener('click',()=>datNgonNgu('vi'));
   if(b) b.addEventListener('click',()=>datNgonNgu('en'));
