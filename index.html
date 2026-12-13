@@ -321,7 +321,23 @@ section[id],span[id]{scroll-margin-top:76px}
    Tắt tiếng, lặp (đuôi chéo 1 giây vào đầu nên không giật), chỉ tải khi vào
    khung nhìn; giảm chuyển động hoặc tiết kiệm dữ liệu thì chỉ hiện ảnh tĩnh. */
 .songpho{margin:34px 0 0;text-align:center}
-.songpho h2{font-size:1.12rem;margin:0 0 12px}
+.songpho h2{font-size:1.12rem;margin:0 0 14px}
+/* 13/12/2026 (chị: «cách phối màu tại trang chủ có vẻ không nổi bật, không điểm nhấn»): vạch màu nhấn dưới tiêu đề dải phim */
+.songpho h2::after{content:"";display:block;width:46px;height:3px;border-radius:2px;background:var(--clay);margin:9px auto 0}
+/* Nút nhạc trên mỗi phim (13/12/2026, chị: «Thêm nhạc vào 2 video này lấy từ các bài hát của trang»): phát bài hát
+   của trang bằng bộ phát chung (music.js); chỉ phát khi người xem bấm; đang phát thì nút đổi sang màu nhấn. */
+.spnhac{position:absolute;left:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:44px;max-width:calc(100% - 20px);
+  padding:0 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(20,16,36,.62);color:#fff;
+  font:600 .8rem/1.2 var(--sans);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spnhac[hidden]{display:none}
+.spnhac b{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.spnhac:hover{border-color:#fff}
+.spnhac:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.spnhac[aria-pressed="true"]{background:var(--clay);border-color:var(--clay);color:var(--on-clay,#1a1430)}
+.spnhac[aria-pressed="true"] .spn-ic{animation:spnhip 1s ease-in-out infinite alternate}
+@keyframes spnhip{to{transform:translateY(-2px) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.spnhac[aria-pressed="true"] .spn-ic{animation:none}}
+@media (max-width:420px){.spnhac .spn-chu{display:none}}
 .spl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;max-width:960px;margin:0 auto}
 .spclip{margin:0;min-width:0}
 .spkhung{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#e9e2d6;box-shadow:var(--lift)}
@@ -1327,6 +1343,7 @@ footer.wrap{position:relative;overflow:hidden}
       <div class="spkhung">
         <img src="assets/img/huong-cheo-xuong-v3-poster.webp" width="960" height="540" loading="lazy" decoding="async" alt="Clay-style animated Huong in a white ao dai rowing a small wooden boat with a basket of lotus flowers along a green Mekong Delta canal">
         <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/huong-cheo-xuong-v3.mp4"></video>
+        <button type="button" class="spnhac" data-bai="mekong_rise" aria-pressed="false" hidden><span class="spn-ic" aria-hidden="true">♪</span> <span class="spn-chu"><span class="lang-vi">Nghe nhạc</span><span class="lang-en">Play music</span><span class="lang-fr">Écouter</span> ·</span> <b>Mekong Sunfire</b></button>
       </div>
       <figcaption><span class="lang-vi">Chèo xuồng trên kênh miệt vườn</span><span class="lang-en">Rowing along a Mekong Delta canal</span><span class="lang-fr">À la rame sur un canal du delta du Mékong</span></figcaption>
     </figure>
@@ -1334,6 +1351,7 @@ footer.wrap{position:relative;overflow:hidden}
       <div class="spkhung">
         <img src="assets/img/huong-dap-xe-v3-poster.webp" width="960" height="540" loading="lazy" decoding="async" alt="Clay-style animated Huong in a white ao dai riding a bicycle with a flower basket down a tree-lined street of old yellow houses">
         <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/huong-dap-xe-v3.mp4"></video>
+        <button type="button" class="spnhac" data-bai="official" aria-pressed="false" hidden><span class="spn-ic" aria-hidden="true">♪</span> <span class="spn-chu"><span class="lang-vi">Nghe nhạc</span><span class="lang-en">Play music</span><span class="lang-fr">Écouter</span> ·</span> <b>Je m’appelle Hương</b></button>
       </div>
       <figcaption><span class="lang-vi">Đạp xe qua phố</span><span class="lang-en">Cycling through town</span><span class="lang-fr">À vélo en ville</span></figcaption>
     </figure>
@@ -1722,6 +1740,36 @@ footer.wrap{position:relative;overflow:hidden}
     if(dang){ dungTay=true; dung(); } else { dungTay=false; chay(); }
     ve();
   });
+})();
+</script>
+<script>/* 13/12/2026: nút nhạc trên hai phim «Trên sông, trên phố». Dùng bộ phát chung window.HUONG_MUSIC (music.js):
+   bấm thì phát bài của trang, bấm lại thì dừng; bấm phim kia thì đổi bài. Trạng thái nút theo sự kiện «huong-nhac»
+   nên vẫn đúng khi người xem dừng nhạc từ bảng nhạc. Không có bộ phát thì nút không hiện. */
+(function(){
+  var ds=[].slice.call(document.querySelectorAll('#song-pho .spnhac')); if(!ds.length) return;
+  var dang='';
+  function ve(){ ds.forEach(function(n){
+    var on=n.getAttribute('data-bai')===dang; n.setAttribute('aria-pressed',String(on));
+    n.querySelector('.spn-ic').textContent=on?'⏸':'♪';
+  }); }
+  function san(){
+    var M=window.HUONG_MUSIC; if(!M||!M.playSong) return;
+    ds.forEach(function(n){
+      if(!M.SONGS[n.getAttribute('data-bai')]) return;
+      n.hidden=false;
+      n.addEventListener('click',function(){
+        var k=n.getAttribute('data-bai');
+        if(dang===k){ M.stopAll(); dang=''; } else { M.playSong(k); dang=k; }
+        ve();
+      });
+    });
+  }
+  document.addEventListener('huong-nhac',function(e){
+    var d=e.detail||{};
+    dang=d.trangthai==='play'&&d.bai?d.bai:(d.trangthai==='play'?dang:'');
+    ve();
+  });
+  if(document.readyState==='complete') san(); else window.addEventListener('load',san);
 })();
 </script>
 <script>/* 13/12/2026: Hương chèo xuồng ở cảnh mở đầu. Tờ tranh động chỉ tải sau khi trang tải xong và cảnh vũ trụ đã

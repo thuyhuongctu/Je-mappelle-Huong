@@ -36,7 +36,7 @@ html{overflow-x:clip}
 .vu-tru h1{color:var(--vt-chu);font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 6px}
 .vt-cau{font:800 clamp(2rem,5vw,4.1rem)/1.04 var(--sans);letter-spacing:-.02em;margin:0 auto 16px;max-width:17ch;text-wrap:balance;
   text-shadow:0 2px 24px rgba(30,22,60,.45)}
-.vt-cau em{font-style:normal;background:linear-gradient(90deg,#ffe6c7,#f6b8c8 50%,#b6d8f2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vt-cau em{font-style:normal;background:linear-gradient(90deg,var(--vt-cam),#ffb38a 55%,#f7a8c2);-webkit-background-clip:text;background-clip:text;color:transparent}
 .vu-tru .affil,.vu-tru .affil.sup{color:#f4effa;text-shadow:0 1px 8px rgba(30,22,60,.8)}
 .vu-tru .affil a{color:var(--vt-ngoc)}
 .vu-tru .statement{color:#f1ecf8;margin:0 auto 18px;text-shadow:0 1px 10px rgba(30,22,60,.75)}
@@ -45,7 +45,9 @@ html{overflow-x:clip}
 .vu-tru .btn{background:rgba(36,31,64,.45);border-color:rgba(244,234,215,.3);color:var(--vt-chu);box-shadow:none;
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .vu-tru .btn:hover{border-color:var(--vt-cam);color:#fff}
-.vu-tru .btn.primary{background:var(--vt-chu);border-color:var(--vt-chu);color:#2a2348;box-shadow:0 6px 0 #d9c8b4,0 10px 24px rgba(30,22,60,.35)}
+/* 13/12/2026 (chị: «phối màu trang chủ không nổi bật, không điểm nhấn»): theo luật 60–30–10, màu nhấn (--vt-cam) dồn vào
+   đúng ba chỗ ở cảnh mở đầu: dòng nhãn trên cùng, cụm chữ nhấn trong câu chính, và nút hành động chính. */
+.vu-tru .btn.primary{background:var(--vt-cam);border-color:var(--vt-cam);color:#241c3d;box-shadow:0 6px 0 rgba(20,14,40,.38),0 10px 24px rgba(30,22,60,.35)}
 .vu-tru .btn.primary:hover{filter:brightness(.95);color:#1a1530}
 .vu-tru a:focus-visible,.vu-tru .btn:focus-visible{outline:3px solid var(--vt-cam);outline-offset:3px}
 
@@ -174,3 +176,7 @@ html.vt-hanh-trinh.vt-qua .vt-ghim{opacity:0}
 html.vt-hanh-trinh:not(.vt-qua) #nen-sao{display:none}
 html.vt-hanh-trinh .hero.vu-tru{background:transparent}
 @media print{.vt-ghim{display:none}}
+
+/* màu nhấn của cảnh mở đầu đi theo giao diện đêm đang chọn (Vũ trụ: vàng sao; Sen đêm: hồng sen; Mekong: cam hoàng hôn) */
+html[data-bang-mau="sen-dem"] .hero.vu-tru{--vt-cam:#ff8fab}
+html[data-bang-mau="mekong"] .hero.vu-tru{--vt-cam:#ffb347}

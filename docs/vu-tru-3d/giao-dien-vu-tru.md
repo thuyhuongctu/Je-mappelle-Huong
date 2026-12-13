@@ -48,3 +48,18 @@ ngọc `#7FC8C2` (nối tiếp Aqua), nhấn cam hoàng hôn `#FFB347`. Luôn t�
 mờ bằng gradient CSS, không nền sao. Khóa `huong_bang_mau = 'mekong'`. Bộ chọn giờ có năm nút:
 Vũ trụ · Sen đêm · Mekong hoàng hôn · Aqua 2027 · Đất sét. Ba giao diện đêm (Vũ trụ, Sen đêm, Mekong) luôn gắn
 `data-theme="dark"` trừ khi người xem đã tự chọn Sáng.
+
+## Nhạc cho hai phim và điểm nhấn màu trang chủ (13/12/2026)
+
+Chị: «Thêm nhạc vào 2 video này lấy từ các bài hát của trang. Cách phối màu tại trang chủ có vẻ không nổi bật,
+không điểm nhấn?»
+
+- **Nhạc:** mỗi phim ở dải «Trên sông, trên phố» có nút «♪ Nghe nhạc · tên bài» ở góc dưới trái. Phim chèo xuồng phát
+  «Mekong Sunfire · Rise With The River» (`mekong_rise`), phim đạp xe phát «Je m'appelle Hương» (`official`), bằng bộ
+  phát chung `window.HUONG_MUSIC` (music.js), không ghép tiếng vào tệp mp4 (phim chỉ dài 9 giây, lặp). Chỉ phát khi
+  người xem bấm; bấm lại thì dừng; bấm phim kia thì đổi bài. Hai bài này vốn đã có trong bộ phát nổi của trang.
+  «Bến Phù Sa» chưa dùng vì bản thu ấy đang nằm sau khóa email ở trang Âm nhạc.
+- **Điểm nhấn (luật 60–30–10):** ở cảnh mở đầu, màu nhấn `--vt-cam` dồn vào ba chỗ: dòng nhãn trên cùng, cụm chữ nhấn
+  trong câu chính (dải màu vàng → cam đào → hồng thay dải pastel nhạt), và nút hành động chính «Công bố» (nền màu nhấn
+  thay nền kem). Màu nhấn này theo giao diện đêm đang chọn: Vũ trụ vàng sao, Sen đêm hồng sen, Mekong cam hoàng hôn.
+  Dải phim có vạch màu nhấn dưới tiêu đề; nút nhạc đang phát tô màu nhấn.
