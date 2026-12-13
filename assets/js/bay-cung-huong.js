@@ -20,7 +20,7 @@
       en: 'Hello, I am Do Thuy Huong, a lecturer, researcher and software developer from the Mekong Delta in Viet Nam. Every journey of mine starts from the Phù Sa wharf. Come and fly with me through six stops.',
       fr: 'Bonjour, je suis Do Thuy Huong, enseignante, chercheuse et développeuse, originaire du delta du Mékong au Viêt Nam. Chacun de mes voyages part du quai de Phù Sa. Envolons-nous ensemble pour six étapes.' },
     { id: 'research',
-      vi: 'Chặng hai: nghiên cứu. Tôi tìm hiểu quan hệ giữa quốc tế hóa và hiệu quả hoạt động của doanh nghiệp ở các nền kinh tế mới nổi châu Á, theo quan điểm dựa trên thể chế, bằng dữ liệu doanh nghiệp WBES và phân tích tổng hợp.',
+      vi: 'Chặng hai: nghiên cứu. Tôi tìm hiểu quan hệ giữa quốc tế hóa và hiệu quả hoạt động kinh doanh của doanh nghiệp ở các nền kinh tế mới nổi châu Á, theo quan điểm dựa trên thể chế, bằng dữ liệu doanh nghiệp WBES và phân tích tổng hợp.',
       en: 'Stop two: research. I study how internationalization relates to firm performance in emerging Asian economies, through the institution-based view, with World Bank Enterprise Survey data and meta-analysis.',
       fr: 'Deuxième étape : la recherche. J’étudie le lien entre internationalisation et performance des entreprises dans les économies émergentes d’Asie, selon l’approche institutionnelle, avec les données d’entreprises WBES et la méta-analyse.' },
     { id: 'ban-do-50',

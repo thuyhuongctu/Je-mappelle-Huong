@@ -22,3 +22,10 @@ Dịch vụ đọc của Edge không chạy được trên máy đám mây (prox
 Chị gửi ba gói thu sẵn (tiếng Việt, Anh, Pháp; mỗi gói 6 đoạn, mp3 44,1 kHz mono, 8–14 giây mỗi đoạn). Em đổi tên theo thứ tự
 chương (`01.mp3` … `06.mp3`), cân độ to về −16 LUFS (`loudnorm`), mã hóa lại 80 kbps cho giọng nói, ghi `danh-sach.json` cho
 mỗi thứ tiếng trong `assets/audio/bay-cung-huong/<vi|en|fr>/`. Trang tự dùng giọng chị thay giọng đọc của máy.
+
+## Thu lại chặng 1 và 2 tiếng Việt (13/12/2026)
+
+Chị gửi hai bản thu lại (`xin_chao_t.mp3`, `chang_hai.mp3`). Lưu thành `vi/01-v2.mp3`, `vi/02-v2.mp3` (cùng cách xử lý:
+−16 LUFS, 80 kbps một kênh), `vi/danh-sach.json` trỏ sang hai tệp mới; tệp cũ `01.mp3`, `02.mp3` giữ nguyên trong kho.
+Khác bản cũ: chặng 1 đọc «Mời bạn cùng bay qua sáu chặng» (khớp phụ đề; bản cũ đọc «cùng bay cùng tôi»); chặng 2 đọc
+«hiệu quả hoạt động kinh doanh của doanh nghiệp», nên phụ đề tiếng Việt của chặng 2 thêm chữ «kinh doanh» cho khớp giọng đọc.
