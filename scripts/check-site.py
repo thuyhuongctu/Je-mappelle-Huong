@@ -64,6 +64,10 @@ def ids_of(page: str) -> set[str]:
     return _ids[page]
 
 
+# Trần dung lượng (chưa nén) của danh sách tải trước trong sw.js; trước 13/12/2026 danh sách nặng 8,6 MB.
+CORE_TOI_DA = 3_500_000
+
+
 def check_service_worker() -> list[str]:
     """Mọi mục trong danh sách CORE của sw.js phải tồn tại trên đĩa.
 
@@ -74,13 +78,27 @@ def check_service_worker() -> list[str]:
     block = sw[sw.index('const CORE'):sw.index('];', sw.index('const CORE'))]
     errors = []
     count = 0
+    nang = 0
+    da_thay = set()
     for entry in re.findall(r"'([^']+)'", block):
+        # Hai mục trùng nhau cũng làm cache.addAll() từ chối cả danh sách (InvalidStateError):
+        # lỗi này đã nằm trên trang từ bản v120 tới v362 mà không ai thấy, vì trang vẫn chạy khi có mạng.
+        if entry in da_thay:
+            errors.append(f'sw.js: CORE co muc trung nhau — {entry}')
+            continue
+        da_thay.add(entry)
         if entry == './':
             continue
         count += 1
         if not os.path.exists(os.path.join(REPO, entry)):
             errors.append(f'sw.js: CORE tro toi tep khong ton tai — {entry}')
-    print(f'  sw.js: {count} muc CORE' + ('' if errors else ' — tat ca deu ton tai'))
+        else:
+            nang += os.path.getsize(os.path.join(REPO, entry))
+    # Danh sách này được tải ngầm ở lần ghé đầu và sau mỗi lần nâng số phiên bản, nên giữ nó nhỏ.
+    if nang > CORE_TOI_DA:
+        errors.append(f'sw.js: CORE nang {nang / 1e6:.2f} MB, vuot muc {CORE_TOI_DA / 1e6:.1f} MB — '
+                      'bo tep lon khoi danh sach (tep van duoc luu dem khi trang dung toi)')
+    print(f'  sw.js: {count} muc CORE, {nang / 1e6:.2f} MB chua nen' + ('' if errors else ' — tat ca deu ton tai, khong trung'))
     return errors
 
 
