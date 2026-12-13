@@ -335,11 +335,14 @@ section[id],span[id]{scroll-margin-top:76px}
 .sptam[hidden]{display:none}
 /* Hương đạp xe qua lại dưới hai đoạn phim (tờ tranh động tách nền từ đoạn phim nền xanh, bộ phát assets/js/huong-di-dao.js).
    Không JS hoặc giảm chuyển động: đứng giữa dải ở khung đầu. */
-.hdd-khung{max-width:740px;margin:18px auto 0}
+.hdd-khung{max-width:960px;margin:18px auto 0}
+.hdd-hai{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 24px}
 .hdd{position:relative;height:clamp(110px,22vw,160px);overflow:hidden;border-bottom:2px dashed var(--line)}
 .hdd-nv{position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:250/256;transform:translateX(-50%)}
+.hdd-bo .hdd-nv{aspect-ratio:150/256}
 .hdd-nv::before{content:"";position:absolute;left:12%;right:12%;bottom:1%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,50,52,.22),transparent)}
 .hdd-to{position:absolute;inset:0;background:url(assets/img/tranh-dong/huong-dap-xe-dung.webp) 0 0/100% 100% no-repeat}
+.hdd-bo .hdd-to{background-image:url(assets/img/tranh-dong/huong-di-ngang-v2-dung.webp)}
 .hdd-khung figcaption{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:.86rem}
 .hdd-nut{font:inherit;font-size:.82rem;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
 .hdd-nut[hidden]{display:none}
@@ -1335,10 +1338,15 @@ footer.wrap{position:relative;overflow:hidden}
     </figure>
     </div>
     <figure class="hdd-khung">
+      <div class="hdd-hai">
+      <div class="hdd hdd-bo" data-to-muon="assets/img/tranh-dong/huong-di-ngang-v2">
+        <div class="hdd-nv"><div class="hdd-to" role="img" aria-label="Huong AI in a white ao dai walking"></div></div>
+      </div>
       <div class="hdd" data-to-muon="assets/img/tranh-dong/huong-dap-xe" data-toc="1.25">
         <div class="hdd-nv"><div class="hdd-to" role="img" aria-label="Huong AI in a white ao dai riding a bicycle with a flower basket"></div></div>
       </div>
-      <figcaption><span><span class="lang-vi">Hương đạp xe qua lại</span><span class="lang-en">Huong cycling back and forth</span><span class="lang-fr">Huong à vélo, aller-retour</span></span><button type="button" class="hdd-nut" hidden data-dung="0"><span class="nd-dung"><span class="lang-vi">Tạm dừng</span><span class="lang-en">Pause</span><span class="lang-fr">Pause</span></span><span class="nd-di"><span class="lang-vi">Đạp tiếp</span><span class="lang-en">Ride on</span><span class="lang-fr">Repartir</span></span></button></figcaption>
+      </div>
+      <figcaption><span><span class="lang-vi">Hương đi dạo, đạp xe qua lại</span><span class="lang-en">Huong walking and cycling back and forth</span><span class="lang-fr">Huong se promène et pédale, aller-retour</span></span><button type="button" class="hdd-nut" hidden data-dung="0"><span class="nd-dung"><span class="lang-vi">Tạm dừng</span><span class="lang-en">Pause</span><span class="lang-fr">Pause</span></span><span class="nd-di"><span class="lang-vi">Đi tiếp</span><span class="lang-en">Keep going</span><span class="lang-fr">Repartir</span></span></button></figcaption>
     </figure>
     <button type="button" class="sptam" id="sptam" hidden><span class="spico" aria-hidden="true">⏸</span> <span class="splb"><span class="lang-vi">Tạm dừng phim</span><span class="lang-en">Pause videos</span><span class="lang-fr">Mettre en pause</span></span></button>
   </section>
@@ -1672,13 +1680,13 @@ footer.wrap{position:relative;overflow:hidden}
   var clips=[].slice.call(box.querySelectorAll('.spclip')), nut=document.getElementById('sptam');
   var giam=matchMedia('(prefers-reduced-motion: reduce)').matches, tietKiem=navigator.connection&&navigator.connection.saveData;
   if(giam||tietKiem||!('IntersectionObserver' in window)) return;
-  /* Hương đạp xe: chỉ gắn tờ sprite (data-to) khi dải sắp vào khung nhìn, rồi nhờ huong-di-dao.js quét lại */
-  var xe=box.querySelector('.hdd[data-to-muon]');
-  if(xe){ var ioXe=new IntersectionObserver(function(es){
-    if(!es[0].isIntersecting) return; ioXe.disconnect();
-    xe.setAttribute('data-to',xe.getAttribute('data-to-muon'));
+  /* Hương đi dạo, đạp xe: chỉ gắn tờ sprite (data-to) khi dải sắp vào khung nhìn, rồi nhờ huong-di-dao.js quét lại */
+  var lan=[].slice.call(box.querySelectorAll('.hdd[data-to-muon]'));
+  if(lan.length){ var ioXe=new IntersectionObserver(function(es){
+    if(!es.some(function(e){ return e.isIntersecting; })) return; ioXe.disconnect();
+    lan.forEach(function(d){ d.setAttribute('data-to',d.getAttribute('data-to-muon')); });
     if(window.huongDiDaoQuet) window.huongDiDaoQuet();
-  },{rootMargin:'300px 0px'}); ioXe.observe(xe); }
+  },{rootMargin:'300px 0px'}); lan.forEach(function(d){ ioXe.observe(d); }); }
   var dungTay=false, trongKhung=false;
   function ve(){
     var dang=clips.some(function(c){ return !c.querySelector('video').paused; });
