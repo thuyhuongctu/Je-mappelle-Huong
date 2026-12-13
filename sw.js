@@ -30,6 +30,7 @@ const CORE = [
   'assets/js/vu-tru-trang-chu.js',
   'assets/js/vu-tru-chuong.js',
   'assets/js/atlas-sao.js',
+  'assets/js/bay-cung-huong.js',
   'assets/js/dia-cau-3d.js',
   'assets/css/vu-tru.css',
   'assets/img/vu-tru-poster-v2.webp',

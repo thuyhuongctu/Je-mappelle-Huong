@@ -136,3 +136,24 @@ html[data-bo-cuc="co-dien"]{overflow-x:visible}
 .vt-thuyen.vt-dong img{display:none}
 .vt-thuyen.vt-dong .vt-thuyen-dong{display:block}
 @media(max-width:720px){.vt-thuyen-dong{width:130px}}
+
+/* ===== «Bay cùng Hương» (13/12/2026, PR 4): bảng phụ đề nổi ở đáy màn hình, nền trời pastel như cảnh mở đầu ===== */
+.vt-bay[hidden]{display:none}
+.bch-bang{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;
+  width:min(600px,calc(100vw - 32px));padding:14px 16px 12px;border-radius:20px;color:#fbf5ec;
+  background:linear-gradient(160deg,rgba(43,39,72,.96),rgba(75,62,108,.96));border:1px solid rgba(246,184,200,.45);
+  box-shadow:0 18px 40px rgba(20,16,40,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bch-bang[hidden]{display:none}
+.bch-so{margin:0 0 4px;font:700 .68rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#f8d1a8}
+.bch-so:empty{display:none}
+.bch-loi{margin:0;font:500 .98rem/1.55 var(--sans)}
+.bch-nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bch-nut button{min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid rgba(251,245,236,.35);background:rgba(251,245,236,.08);
+  color:#fbf5ec;font:600 .8rem var(--sans);cursor:pointer}
+.bch-nut button:hover{background:rgba(251,245,236,.18)}
+.bch-nut button:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
+.bch-nut button[hidden]{display:none}
+.bch-nut .bch-thoat{margin-left:auto}
+@media(max-width:600px){.bch-bang{bottom:max(78px,env(safe-area-inset-bottom))}.bch-loi{font-size:.92rem}.bch-nut .bch-thoat{margin-left:0}}
+/* trong lúc bay: chừa chỗ để bảng không che chân trang */
+html.bch-dang-bay body{padding-bottom:180px}
