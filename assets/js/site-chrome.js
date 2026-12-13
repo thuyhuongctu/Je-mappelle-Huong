@@ -123,8 +123,30 @@
   /* Giao diện đổi ở thẻ khác (cùng trang web) thì thẻ này đổi theo, kể cả trang không có ngăn kéo. */
   window.addEventListener('storage', function (e) {
     if (e.key !== 'huong_bang_mau') return;
-    if (e.newValue === 'dat-set') root.setAttribute('data-bang-mau', 'dat-set'); else root.removeAttribute('data-bang-mau');
+    apBang(e.newValue);
   });
+
+  /* Ba giao diện (13/12/2026): Vũ trụ (mặc định, luôn tối), Aqua 2027, Đất sét. Lưu ở 'huong_bang_mau':
+     không có khóa = Vũ trụ; 'aqua'; 'dat-set'. Đoạn script đầu mỗi trang làm đúng việc này trước khi vẽ. */
+  function apBang(b) {
+    b = (b === 'aqua' || b === 'dat-set') ? b : 'vu-tru';
+    var chonSang = null;
+    try { chonSang = localStorage.getItem('huong_theme'); } catch (e) {}
+    if (b === 'aqua') root.removeAttribute('data-bang-mau'); else root.setAttribute('data-bang-mau', b);
+    if (b === 'vu-tru') { if (chonSang !== 'light') root.setAttribute('data-theme', 'dark'); }
+    else if (!chonSang) root.removeAttribute('data-theme');   // về theo máy khi người xem chưa tự chọn Sáng/Tối
+    return b;
+  }
+
+  /* nền sao của giao diện Vũ trụ: nạp một lần, tự bật, tắt theo giao diện */
+  (function () {
+    if (window.nenSao || document.querySelector('script[src*="nen-sao.js"]')) return;
+    var me = document.currentScript && document.currentScript.src;
+    var sc = document.createElement('script');
+    sc.src = me ? me.replace(/site-chrome\.js(\?.*)?$/, 'nen-sao.js') : 'assets/js/nen-sao.js';
+    sc.defer = true;
+    document.head.appendChild(sc);
+  })();
 
   /* danh sach ham ve lai khi doi ngon ngu */
   var veLai = [];
@@ -247,10 +269,11 @@
       return '<div class="sc-sec">' +
         '<span class="sc-k" id="sc-gd-k">' + t('Giao diện', 'Theme', 'Thème') + '</span>' +
         '<div class="sc-row sc-bang" role="group" aria-labelledby="sc-gd-k">' +
+        '<button type="button" class="sc-mau" data-bang="vu-tru"><i style="background:#1A1736"></i><i style="background:#FFD27A"></i>' + t('Vũ trụ', 'Cosmos', 'Cosmos') + '</button>' +
         '<button type="button" class="sc-mau" data-bang="aqua"><i style="background:#85CED1"></i><i style="background:#0E6A6F"></i>' + t('Aqua 2027', 'Aqua 2027', 'Aqua 2027') + '</button>' +
         '<button type="button" class="sc-mau" data-bang="dat-set"><i style="background:#c45c3a"></i><i style="background:#f3e4da"></i>' + t('Đất sét', 'Clay', 'Argile') + '</button>' +
         '</div>' +
-        '<p class="sc-note">' + t('Aqua Splash là màu của năm 2027; Đất sét là giao diện cũ.', 'Aqua Splash is the 2027 colour of the year; Clay is the original look.', 'Aqua Splash est la couleur 2027 ; Argile est l’apparence d’origine.') + '</p>' +
+        '<p class="sc-note">' + t('Vũ trụ là giao diện mặc định, luôn nền tối; Aqua Splash là màu của năm 2027; Đất sét là giao diện cũ.', 'Cosmos is the default look, always dark; Aqua Splash is the 2027 colour of the year; Clay is the original look.', 'Cosmos est l’apparence par défaut, toujours sombre ; Aqua Splash est la couleur 2027 ; Argile est l’apparence d’origine.') + '</p>' +
         '</div>' +
         '<div class="sc-sec">' +
         '<span class="sc-k">' + t('Âm thanh &amp; tour', 'Audio &amp; guided tour', 'Audio &amp; visite guidée') + '</span>' +
@@ -282,21 +305,21 @@
       }).join('');
     }
 
-    /* Giao diện: Aqua 2027 (mặc định) hoặc Đất sét. Lưu 'huong_bang_mau'; đoạn script đầu
+    /* Giao diện: Vũ trụ (mặc định), Aqua 2027 hoặc Đất sét. Lưu 'huong_bang_mau'; đoạn script đầu
        mỗi trang đọc khóa này trước khi vẽ (xem assets/css/bang-mau.css). */
-    function bangMau() { try { return localStorage.getItem('huong_bang_mau') === 'dat-set' ? 'dat-set' : 'aqua'; } catch (e) { return 'aqua'; } }
+    function bangMau() { try { var v = localStorage.getItem('huong_bang_mau'); return v === 'dat-set' || v === 'aqua' ? v : 'vu-tru'; } catch (e) { return 'vu-tru'; } }
     function datBang(b) {
-      if (b === 'dat-set') root.setAttribute('data-bang-mau', 'dat-set'); else root.removeAttribute('data-bang-mau');
-      try { if (b === 'dat-set') localStorage.setItem('huong_bang_mau', 'dat-set'); else localStorage.removeItem('huong_bang_mau'); } catch (e) {}
+      b = apBang(b);
+      try { if (b === 'vu-tru') localStorage.removeItem('huong_bang_mau'); else localStorage.setItem('huong_bang_mau', b); } catch (e) {}
       danhDauBang();
     }
     function danhDauBang() {
-      var b = root.getAttribute('data-bang-mau') === 'dat-set' ? 'dat-set' : 'aqua';
+      var a = root.getAttribute('data-bang-mau'), b = a === 'dat-set' || a === 'vu-tru' ? a : 'aqua';
       [].forEach.call(hop.querySelectorAll('.sc-mau'), function (n) {
         n.setAttribute('aria-pressed', String(n.getAttribute('data-bang') === b));
       });
     }
-    if (bangMau() === 'dat-set') root.setAttribute('data-bang-mau', 'dat-set');
+    apBang(bangMau());
     window.addEventListener('storage', function (e) { if (e.key === 'huong_bang_mau') danhDauBang(); });
 
     function noiDay() {

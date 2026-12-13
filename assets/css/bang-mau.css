@@ -1,5 +1,5 @@
 /* =======================================================================
-   BẢNG MÀU CHUNG — Aqua Splash 2027 (mặc định) và Đất sét (tùy chọn), 04/12/2026.
+   BẢNG MÀU CHUNG — Vũ trụ (mặc định từ 13/12/2026), Aqua Splash 2027 và Đất sét (tùy chọn), 04/12/2026.
 
    Chị chọn hướng A: màu của năm 2027 PANTONE 14-4812 Aqua Splash, theo lối «chỉ hai màu»
    (xanh nước + mực xanh đậm trên nền rất nhạt). Mã hex chính thức chỉ có trong Pantone Connect
@@ -71,6 +71,36 @@ html:not([data-bang-mau="dat-set"]):not([data-theme=x]){
   --sans:'Be Vietnam Pro',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --serif:'Be Vietnam Pro',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
+
+/* ---------- Vũ trụ (mặc định từ 13/12/2026) ----------
+   Chị hỏi «Cần làm hiệu ứng 3d vũ trụ toàn web? Hiệu ứng aqua và đất sét trước đó vẫn giữ như các lựa chọn hiển thị»
+   và chọn Vũ trụ làm mặc định. Bảng màu lấy từ cảnh mở đầu trang chủ (assets/css/vu-tru.css): đêm tím, chữ trắng ấm,
+   nhấn vàng sao và xanh ngọc. Vũ trụ luôn tối: đoạn script đầu trang gắn data-bang-mau="vu-tru" và data-theme="dark"
+   (trừ khi người xem đã tự chọn Sáng; khi ấy trang hiện Aqua sáng). Nền sao động: assets/js/nen-sao.js.
+   Độ ưu tiên (0,3,1) thắng luật Aqua tối (0,2,1) mà không cần !important. */
+html[data-bang-mau="vu-tru"][data-theme=dark]:not([data-x]){
+  --paper:#0E0C22;--surface:#1A1736;--sunk:#0A0918;
+  --ink:#F4EFE6;--muted:#B6AFCB;--line:#2F2A55;
+  --clay:#FFD27A;--clay-ink:#FFD27A;--on-clay:#1A1430;--clay-soft:#2A2448;
+  --river:#B9ECEC;--amber:#FFD27A;
+  --accent:#FFD27A;--accent-soft:#2A2448;--accent2:#B9ECEC;--gold:#FFD27A;--text:#F4EFE6;
+  --mach-1:#FFD27A;--mach-2:#B9ECEC;--mach-3:#CDBBFF;--mach-4:#F4A9C4;--gd-hp:#B9ECEC;
+  --sky:#17133A;
+  --lift:0 1px 1px rgba(0,0,0,.45),0 12px 28px rgba(5,3,20,.55),0 0 0 1px rgba(205,187,255,.06);
+  --press:inset 0 2px 0 rgba(255,255,255,.05),inset 0 -2px 0 rgba(0,0,0,.3);
+  color-scheme:dark;
+  /* tinh vân mờ cố định sau nội dung; sao vẽ trên canvas #nen-sao (z-index âm, nằm trên nền này) */
+  background:
+    radial-gradient(60vmax 40vmax at 12% 8%,rgba(120,90,210,.20),transparent 70%),
+    radial-gradient(50vmax 36vmax at 92% 30%,rgba(70,170,180,.12),transparent 70%),
+    radial-gradient(70vmax 50vmax at 60% 110%,rgba(200,110,170,.12),transparent 70%),
+    #0E0C22;
+  background-attachment:fixed;
+}
+html[data-bang-mau="vu-tru"][data-theme=dark] :is(.lang button.on,.langtog button.active){background:var(--clay-ink);color:var(--on-clay)}
+#nen-sao{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+html:not([data-bang-mau="vu-tru"]) #nen-sao,html[data-theme=light] #nen-sao{display:none}
+@media print{#nen-sao{display:none}}
 
 /* ---------- Đất sét (tùy chọn): giữ màu cũ, chỉ đổi phông cho đủ dấu ---------- */
 html[data-bang-mau="dat-set"]:not([data-theme=x]){
