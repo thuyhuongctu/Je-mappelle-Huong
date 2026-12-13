@@ -150,7 +150,7 @@ footer a:hover{color:var(--clay-ink)}
 <script>/* Lua chon sang/toi dung chung ca site (khoa huong_theme). Dat trong <head>
    de trang khong nhay mau khi tai. */
 (function(){try{var s=localStorage.getItem('huong_theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
-<script>(function(h){var b=null,t=null;try{b=localStorage.getItem('huong_bang_mau');t=localStorage.getItem('huong_theme')}catch(e){}if(b!=='aqua'&&b!=='dat-set'&&b!=='sen-dem')b='vu-tru';if(b!=='aqua')h.setAttribute('data-bang-mau',b);if((b==='vu-tru'||b==='sen-dem')&&t!=='light')h.setAttribute('data-theme','dark')})(document.documentElement)</script>
+<script>(function(h){var b=null,t=null;try{b=localStorage.getItem('huong_bang_mau');t=localStorage.getItem('huong_theme')}catch(e){}if(b!=='aqua'&&b!=='dat-set'&&b!=='sen-dem'&&b!=='mekong')b='vu-tru';if(b!=='aqua')h.setAttribute('data-bang-mau',b);if(b!=='aqua'&&b!=='dat-set'&&t!=='light')h.setAttribute('data-theme','dark')})(document.documentElement)</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/bang-mau.css">
 </head><body>
