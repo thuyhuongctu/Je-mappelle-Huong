@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className+=" js";</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://thuyhuongctu.goatcounter.com https://*.jemappellehuong.com; font-src 'self' data:; media-src 'self' blob: https://*.jemappellehuong.com; connect-src 'self' https://ceytblfelodpnudomccn.supabase.co https://zenodo.org https://api.worldbank.org https://docs.google.com https://thuyhuongctu.goatcounter.com; frame-src 'self' https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
@@ -95,6 +96,36 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:6px}
 .skip-link{position:absolute;top:-48px;left:0;background:var(--accent,#a8394e);color:#fff;font-weight:700;padding:10px 18px;z-index:100;border-radius:0 0 10px 0;text-decoration:none}
 .skip-link:focus{top:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+/* ===== Atlas sao (13/12/2026, kế hoạch Vũ trụ 3D, PR 3): assets/js/atlas-sao.js ===== */
+.atlas-sao{margin:22px 0 6px}
+html:not(.js) .atlas-sao{display:none}
+.as-san{position:relative;aspect-ratio:16/10;border-radius:26px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(120% 90% at 30% 20%,#4b3e6c 0%,#372f5b 45%,#2b2748 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -10px 30px rgba(185,138,166,.25),0 14px 30px rgba(43,39,72,.22);
+  border:6px solid #e8cfc2}
+.as-san canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.as-nhan{position:absolute;left:0;top:0;z-index:2;pointer-events:none;white-space:nowrap;
+  font:700 .74rem/1 var(--sans);letter-spacing:.02em;color:#fff7ef;padding:5px 10px;border-radius:999px;
+  background:rgba(43,39,72,.55);border:1px solid var(--mau,#f6b8c8);opacity:0;transition:opacity .4s}
+.as-nhan b{color:var(--mau,#f6b8c8);margin-left:2px}
+.as-san-sang .as-nhan{opacity:1}
+.as-san-sang .as-nhan.mo{opacity:.3}
+.as-meo{position:absolute;left:0;top:0;z-index:3;max-width:min(320px,80%);pointer-events:none;opacity:0;transition:opacity .15s;
+  background:#fff7ef;color:#2b2748;border-radius:14px;padding:8px 12px;font:500 .76rem/1.35 var(--sans);box-shadow:0 8px 20px rgba(20,16,40,.35)}
+.as-meo b{display:block;font-weight:700;margin-bottom:2px}
+.as-meo.hien{opacity:1}
+.atlas-sao figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin-top:10px;font:500 .8rem/1.45 var(--sans);color:var(--muted);text-align:center}
+.as-thoi,.as-vien{display:inline-block;width:10px;height:10px;transform:rotate(45deg);margin:0 5px 1px 0;vertical-align:middle}
+.as-thoi{background:#f6b8c8;box-shadow:0 0 0 1px rgba(43,39,72,.25)}
+.as-vien{border:2px solid #cdbaf0;border-radius:50%;transform:none}
+.as-nut{font:600 .78rem var(--sans);min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.as-nut[hidden]{display:none}
+.as-nut .nd-tiep,.as-nut[data-dung="1"] .nd-dung{display:none}
+.as-nut[data-dung="1"] .nd-tiep{display:inline}
+@media(max-width:600px){.as-san{aspect-ratio:1/1;border-width:4px;border-radius:20px}.as-nhan{font-size:.66rem;padding:4px 8px}}
+article.pub{scroll-margin-top:90px}
+article.pub.pub-sang{outline:3px solid #cdbaf0;outline-offset:3px;box-shadow:0 0 0 8px rgba(205,186,240,.25),0 8px 24px rgba(30,20,20,.06)}
+article.pub:focus{outline:3px solid #cdbaf0;outline-offset:3px}
 </style>
 <style>
 /* ===== DeepMind-style header ===== */
@@ -452,7 +483,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:6px}
 
 <a class="skip" href="#main"><span class="lang-vi">Nhảy đến danh mục công bố</span><span class="lang-en">Skip to publications</span><span class="lang-fr">Aller aux publications</span></a>
 <a class="brandmini" href="./" aria-label="Je m'appelle Hương · Lecturer &amp; Researcher" title="Je m'appelle Hương · Lecturer &amp; Researcher"><img loading="lazy" src="assets/img/logo-huong-chu.webp" alt="Je m'appelle Hương · Lecturer &amp; Researcher" fetchpriority="high"></a>
-<div class="topctl"><span class="langtog"><button type="button" data-lang="vi" class="active">🇻🇳 VI</button><button type="button" data-lang="en">🇬🇧 EN</button><button type="button" data-lang="fr">🇫🇷 FR</button></span><button class="toggle" id="tg"><span class="lang-vi">◐ Sáng / Tối</span><span class="lang-en">◐ Light / Dark</span><span class="lang-fr">◐ Clair / Sombre</span></button></div>
+<div class="topctl"><span class="langtog"><button type="button" data-lang="vi" class="active">🇻🇳 VI</button><button type="button" data-lang="en">🇬🇧 EN</button><button type="button" data-lang="fr">🇫🇷 FR</button></span><button type="button" class="toggle" id="tg"><span class="lang-vi">◐ Sáng / Tối</span><span class="lang-en">◐ Light / Dark</span><span class="lang-fr">◐ Clair / Sombre</span></button></div>
 <div class="wrap">
 
 <header class="page">
@@ -467,6 +498,13 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:6px}
   <span class="as-item"><a href="cv.html"><span class="lang-vi">📄 CV</span><span class="lang-en">📄 CV</span><span class="lang-fr">📄 CV</span></a></span>
   <span class="as-item"><a href="https://www.researchgate.net/profile/Do-Thuy-Huong" target="_blank" rel="noopener"><span class="lang-vi">ResearchGate (bản PDF) ↗</span><span class="lang-en">ResearchGate (full texts) ↗</span><span class="lang-fr">ResearchGate (textes complets) ↗</span></a></span>
 </div>
+<figure class="atlas-sao" id="atlas-sao" aria-labelledby="as-chu">
+  <div class="as-san"><div class="as-meo" aria-hidden="true"></div></div>
+  <figcaption><span id="as-chu"><span class="lang-vi">Atlas sao: mỗi ngôi sao là một công bố trong danh sách bên dưới, năm chòm theo loại.</span><span class="lang-en">Star atlas: each star is one work in the list below, grouped into five constellations by type.</span><span class="lang-fr">Atlas stellaire : chaque étoile est une publication de la liste ci-dessous, en cinq constellations par type.</span></span>
+    <span><i class="as-thoi" aria-hidden="true"></i><span class="lang-vi">đã xuất bản, có DOI</span><span class="lang-en">published or with a DOI</span><span class="lang-fr">publié ou avec DOI</span> · <i class="as-vien" aria-hidden="true"></i><span class="lang-vi">bản thảo</span><span class="lang-en">preprint</span><span class="lang-fr">prépublication</span> · <span class="lang-vi">bấm một sao để tới công bố ấy</span><span class="lang-en">click a star to jump to it</span><span class="lang-fr">cliquez une étoile pour y aller</span></span>
+    <button type="button" class="as-nut" hidden data-dung="0"><span class="nd-dung"><span class="lang-vi">Dừng chuyển động</span><span class="lang-en">Pause motion</span><span class="lang-fr">Arrêter le mouvement</span></span><span class="nd-tiep"><span class="lang-vi">Chạy tiếp</span><span class="lang-en">Resume</span><span class="lang-fr">Reprendre</span></span></button>
+  </figcaption>
+</figure>
 <div class="pub-filters" role="group" aria-label="Lọc công bố">
   <button type="button" class="active" data-f="all"><span class="lang-vi">Tất cả</span><span class="lang-en">All</span><span class="lang-fr">Tout</span></button>
   <button type="button" data-f="Journal Article"><span class="lang-vi">Bài tạp chí</span><span class="lang-en">Journal articles</span><span class="lang-fr">Articles</span></button>
@@ -696,6 +734,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:6px}
   }catch(e){}
 })();
 </script>
+<script src="assets/js/atlas-sao.js" defer></script>
 <script src="assets/js/music.js" defer></script>
 <script src="assets/js/site-chrome.js" defer></script>
 </body></html>
