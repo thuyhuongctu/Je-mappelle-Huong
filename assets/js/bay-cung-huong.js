@@ -7,7 +7,7 @@
  *   2. giọng đọc có sẵn trên máy khách (Web Speech), đọc từng câu cho khỏi bị cắt giữa chừng;
  *   3. không có giọng nào hoặc khách tắt tiếng: chỉ phụ đề, tự sang chương theo độ dài lời.
  * Phụ đề luôn hiện (aria-live). Có nút tạm dừng, chương sau, tắt tiếng, dừng; phím Esc dừng. Khách tự cuộn (bánh xe, vuốt,
- * phím cuộn) thì dừng chuyến bay, như «Tự khám phá» của Gravity Lab. Nhạc nền của trang tắt trong lúc kể.
+ * phím cuộn) thì dừng chuyến bay, như «Tự khám phá» của Gravity Lab. Nhạc của trang không tắt: nó tự nhỏ xuống dưới lời kể rồi lên lại (từ 13/12/2026).
  * © 2026 Đỗ Thùy Hương. */
 (function () {
   'use strict';
@@ -72,6 +72,11 @@
     nSau.textContent = '⏭ ' + n.sau; nTieng.textContent = imLang ? '🔈 ' + n.bat : '🔇 ' + n.tat; nThoat.textContent = '✕ ' + n.thoat;
     nSau.hidden = chuong >= LOI.length - 1;
   }
+  /* 13/12/2026: nhạc không còn bị tắt khi cất cánh. Lúc lời dẫn đang nói, nhạc tự nhỏ xuống (HUONG_MUSIC.duck) để
+     không lấn tiếng, rồi lên lại khi tạm dừng, tắt tiếng lời dẫn hoặc hạ cánh. Giữa hai chặng vẫn giữ mức nhỏ để
+     nhạc không phập phồng. Chỉ có phụ đề (không có giọng) thì không hạ nhạc. */
+  var dangNe = false;
+  function ne(on) { on = !!on; if (on === dangNe) return; dangNe = on; try { var M = window.HUONG_MUSIC; if (M && M.duck) M.duck(on); } catch (e) {} }
   function im() {
     clearTimeout(hen); hen = 0;
     if (coGiong) try { speechSynthesis.cancel(); } catch (e) {}
@@ -84,7 +89,8 @@
     if (soCau >= cau.length) { hen = setTimeout(function () { if (ma === luot) sangChuong(chuong + 1); }, 900); return; }
     var c = cau[soCau], giong = imLang ? null : chonGiong(l);
     function xong() { if (ma !== luot || !dangBay || tamDung) return; soCau++; docTiep(l); }
-    if (!giong) { hen = setTimeout(xong, Math.max(1800, c.length * 70)); return; } // chỉ phụ đề: khoảng 14 ký tự mỗi giây
+    if (!giong) { ne(false); hen = setTimeout(xong, Math.max(1800, c.length * 70)); return; } // chỉ phụ đề: khoảng 14 ký tự mỗi giây
+    ne(true);
     var u = new SpeechSynthesisUtterance(c); u.voice = giong; u.lang = giong.lang; u.rate = l === 'vi' ? 1 : 0.98;
     var gac = setTimeout(xong, Math.max(4000, c.length * 140)); // phòng khi trình duyệt không báo «end»
     u.onend = u.onerror = function () { clearTimeout(gac); xong(); };
@@ -97,6 +103,7 @@
       if (!dangBay || tamDung) return;
       if (ds && !imLang) { // giọng chị: một tệp cho cả chương
         dungGiongChi = true; var ma = ++luot; amThanh = new Audio('assets/audio/bay-cung-huong/' + l + '/' + ds[chuong]);
+        ne(true);
         amThanh.onended = function () { if (ma === luot) hen = setTimeout(function () { if (ma === luot) sangChuong(chuong + 1); }, 900); };
         amThanh.play().catch(function () { amThanh = null; dungGiongChi = false; cau = tachCau(t); soCau = 0; docTiep(l); });
         return;
@@ -116,7 +123,6 @@
   var dangTuBay = false;
   function batDau() {
     if (dangBay) return;
-    try { var M = window.HUONG_MUSIC; if (M && M.dungNhacNen) M.dungNhacNen(); if (M && M.stopAll) M.stopAll(); } catch (e) {}
     dangBay = true; tamDung = false; bang.hidden = false; document.documentElement.classList.add('bch-dang-bay');
     SU_KIEN.forEach(function (ev) { addEventListener(ev, tuCuon, { capture: true, passive: true }); });
     if (coGiong) try { speechSynthesis.getVoices(); } catch (e) {}
@@ -124,7 +130,7 @@
     nDung.focus({ preventScroll: true });
   }
   function ketThuc(xongHet) {
-    im(); ++luot; dangBay = false; tamDung = false;
+    im(); ++luot; dangBay = false; tamDung = false; ne(false);
     document.documentElement.classList.remove('bch-dang-bay');
     SU_KIEN.forEach(function (ev) { removeEventListener(ev, tuCuon, true); });
     if (xongHet) { eSo.textContent = ''; eLoi.textContent = NHAN[ngonNgu()].het; nDung.hidden = nSau.hidden = nTieng.hidden = true; hen = setTimeout(dong, 3500); }
@@ -151,16 +157,14 @@
   nDung.addEventListener('click', function () {
     if (!dangBay) return;
     tamDung = !tamDung;
-    if (tamDung) { im(); ++luot; } else tiepTuc();
+    if (tamDung) { im(); ++luot; ne(false); } else tiepTuc();
     veNut();
   });
   nSau.addEventListener('click', function () { if (dangBay) sangChuong(chuong + 1); });
   nTieng.addEventListener('click', function () {
-    imLang = !imLang; veNut();
+    imLang = !imLang; veNut(); if (imLang) ne(false);
     if (dangBay && !tamDung) { im(); ++luot; tiepTuc(); }
   });
   nThoat.addEventListener('click', function () { ketThuc(false); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden && dangBay && !tamDung) { tamDung = true; im(); ++luot; veNut(); } });
-  // nhạc nền bật lên giữa chuyến bay: tắt tiếng lời kể cho khỏi hai tiếng cùng lúc
-  document.addEventListener('huong-nhac', function (e) { if (dangBay && e.detail && e.detail.trangthai === 'play' && !imLang) nTieng.click(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && dangBay && !tamDung) { tamDung = true; im(); ++luot; ne(false); veNut(); } });
 })();
