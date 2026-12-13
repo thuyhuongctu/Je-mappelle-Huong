@@ -28,6 +28,8 @@
     le_ciel:       { t: 'Le ciel que tu gardes',        f: A + 'le-ciel-que-tu-gardes.mp3' },
     mekong_sunfire:{ t: 'Mekong Sunfire',                 f: A + 'mekong-sunfire.mp3' },
     mekong_rise:   { t: 'Mekong Sunfire · Rise With The River', f: A + 'mekong-sunfire-rise-with-the-river.mp3', main: true },
+    // 13/12/2026: «Harbor Light» (ballad R&B lời Việt, 4:29) - bài mặc định khi khách mở nhạc ở giao diện Vũ trụ
+    harbor_light:  { t: 'Harbor Light',                   f: A + 'harbor-light.mp3' },
 
     // M-AIDA
     maida_official:        { t: 'M-AIDA · Official',           f: A + 'maida/maida_song_official.mp3' },
@@ -73,7 +75,7 @@
       vi: { tieude: 'Hôm nay có chút buồn?', noi: 'Để Hương hát một bài sưởi lòng nhé - nghe nhẹ, rồi ngày mai lại sáng.' },
       en: { tieude: 'A little sad today?', noi: 'Let Huong sing something warm - gentle listening, brighter tomorrow.' },
       fr: { tieude: 'Un peu triste aujourd\u2019hui ?', noi: 'Laissez Huong vous chanter une chanson chaleureuse \u2014 une \u00e9coute douce, demain sera plus lumineux.' },
-      bai: ['track01', 'track02', 'track05_v2', 'official']
+      bai: ['track01', 'harbor_light', 'track02', 'track05_v2', 'official']
     },
     vui: {
       icon: '\u{1F60A}',
@@ -87,7 +89,7 @@
       vi: { tieude: 'Một ngày bình yên', noi: 'Bài mặc định trang chủ chọn cho bạn - nghe thoải mái nhé.' },
       en: { tieude: 'A peaceful day', noi: 'The homepage’s default pick for you - enjoy.' },
       fr: { tieude: 'Une journée paisible', noi: 'Le choix par défaut de la page d’accueil pour vous - bonne écoute.' },
-      bai: ['mekong_rise', 'track04_v2', 'official', 'track05_v2', 'track01']
+      bai: ['harbor_light', 'mekong_rise', 'track04_v2', 'official', 'track05_v2', 'track01']
     },
     /* 12/12/2026: nhóm nhạc tần số, dùng hai bản nền 432 Hz và 528 Hz đã có của trang viên.
        Chỉ giới thiệu là âm nền để thư giãn, tập trung; không nêu tác dụng chữa bệnh. */
@@ -190,8 +192,65 @@
   }
   function dangNeGiongNoi() { return soGiongDangNoi > 0; }
 
+  /* ---------- BÀI MẶC ĐỊNH + PHÁT TIẾP KHI CHUYỂN TRANG (13/12/2026) ----------
+     Chị dặn: «Harbor Light» là bài mặc định mở trong giao diện Vũ trụ, khách vẫn chọn được bài khác; khách đã bật
+     nhạc thì chuyển trang trong web nhạc vẫn tiếp tục, và khách tự tắt được.
+     Mỗi trang là một tài liệu riêng nên thẻ Audio không sống qua lần chuyển trang. Cách làm: ghi bài và vị trí đang
+     phát vào sessionStorage (theo từng thẻ trình duyệt), trang kế tiếp đọc lại và phát tiếp từ đúng chỗ ấy. Trình duyệt
+     chặn tự phát (thường gặp trên iPhone) thì nhạc tiếp tục ở lần chạm đầu tiên vào trang. Khách bấm tắt thì xóa ghi
+     nhớ, trang sau im lặng. Nhạc nền theo khu của trang viên 3D không được ghi nhớ. */
+  var KHOA_TIEP = 'huong_nhac_tiep', HAN_TIEP = 3 * 3600 * 1000;
+  var choCham = false, luuLuc = 0, dangTat = false, tuaToi = null;   // tuaToi: vị trí sẽ tua tới khi tệp vừa nạp xong
+  // Giao diện Vũ trụ (mặc định của trang) ghi data-bang-mau="vu-tru" lên <html>; Aqua không ghi thuộc tính này.
+  function laVuTru() { return document.documentElement.getAttribute('data-bang-mau') === 'vu-tru'; }
+  function baiMacDinh() { return laVuTru() ? 'harbor_light' : 'mekong_rise'; }
+  function luuTiep() {
+    if (nhacNenActive || !dangPhat || audio.paused || choCham || dangTat || tuaToi !== null) return;   // dangTat: nhạc đang nhỏ dần để tắt
+    try { sessionStorage.setItem(KHOA_TIEP, JSON.stringify({ k: dangPhat, t: audio.currentTime || 0, m: dangMood, ts: Date.now() })); } catch (e) { }
+  }
+  function xoaTiep() { try { sessionStorage.removeItem(KHOA_TIEP); } catch (e) { } }
+  function docTiep() {
+    var s = null;
+    try { s = JSON.parse(sessionStorage.getItem(KHOA_TIEP) || 'null'); } catch (e) { s = null; }
+    if (!s || !SONGS[s.k] || !(Date.now() - s.ts < HAN_TIEP)) return null;
+    return s;
+  }
+  var EV_CHAM = ['pointerup', 'keydown', 'touchend'];
+  function phatTiep() {
+    resumeCtx();
+    if (audio.volume <= 0.005) audio.volume = Math.max(0.001, vol * 0.4);
+    return audio.play().then(function () {
+      choCham = false; goCham();
+      fadeTo(soGiongDangNoi > 0 ? Math.min(vol, MUC_NEN) : vol, 400);
+      capNhatUI();
+    });
+  }
+  // Lần chạm nào chưa được trình duyệt tính là «chạm thật» (ví dụ vuốt để cuộn) thì vẫn chờ lần sau.
+  function khiCham() { if (!choCham || !dangPhat) { goCham(); return; } phatTiep().catch(function () { }); }
+  function goCham() { EV_CHAM.forEach(function (ev) { window.removeEventListener(ev, khiCham, true); }); }
+  function tiepTuc() {
+    var s = docTiep();
+    if (!s || nhacNenActive || (dangPhat && !audio.paused)) return;
+    var vt = Math.max(0, +s.t || 0);
+    dangMood = s.m && MOODS[s.m] ? s.m : '';
+    dangPhat = s.k;
+    audio.loop = false;
+    audio.src = SONGS[s.k].f;
+    tuaToi = vt;   // chưa tua xong thì không ghi đè vị trí đã nhớ bằng số 0
+    audio.addEventListener('loadedmetadata', function () {
+      try { if (vt > 0 && (!isFinite(audio.duration) || vt < audio.duration - 2)) audio.currentTime = vt; } catch (e) { }
+      tuaToi = null;
+    }, { once: true });
+    phatTiep().catch(function () {
+      // Trình duyệt chặn tự phát: chờ lần chạm đầu tiên vào trang.
+      choCham = true; capNhatUI();
+      EV_CHAM.forEach(function (ev) { window.addEventListener(ev, khiCham, true); });
+    });
+  }
+
   function playSong(key, opts) {
     opts = opts || {};
+    choCham = false; goCham(); tuaToi = null; dangTat = false;
     var song = SONGS[key];
     if (!song) return;
     resumeCtx();
@@ -221,7 +280,7 @@
       ds = MOODS[dangMood].bai;
     } else {
       // nếu không trong mood, lấy danh sách bài official/songbook làm mặc định
-      ds = ['mekong_rise', 'track04_v2', 'official', 'track05_v2', 'track01', 'track02', 'track03'];
+      ds = ['harbor_light', 'mekong_rise', 'track04_v2', 'official', 'track05_v2', 'track01', 'track02', 'track03'];
     }
 
     var idx = ds.indexOf(dangPhat);
@@ -236,6 +295,9 @@
   });
 
   function stopAll() {
+    xoaTiep(); choCham = false; dangTat = true;
+    goCham();
+    if (dangPhat && audio.paused) { try { audio.pause(); } catch (e) { } dangPhat = ''; capNhatUI(); return; }   // bài đang chờ lần chạm đầu (hoặc vừa gọi phát): bỏ luôn
     if (dangPhat) {
       fadeTo(0, 500);
       setTimeout(function () { if (!nhacNenActive) { audio.pause(); dangPhat = ''; capNhatUI(); } }, 550);
@@ -256,14 +318,15 @@
         '</button>' +
         '<span class="hm-badge" aria-hidden="true"></span>' +
         '<div id="hm-panel" class="hm-an">' +
-          '<div class="hm-tren"><b id="hm-title">Nh\u1ea1c c\u1ee7a H\u01b0\u01a1ng</b><button id="hm-dong" aria-label="\u0110\u00f3ng">\u2715</button></div>' +
+          '<div class="hm-tren"><b id="hm-title"><span class="lang-vi">Nh\u1ea1c c\u1ee7a H\u01b0\u01a1ng</span><span class="lang-en">Huong\u2019s music</span><span class="lang-fr">La musique de Huong</span></b><button type="button" id="hm-dong" aria-label="\u0110\u00f3ng \u00b7 Close">\u2715</button></div>' +
+          /* 13/12/2026: dòng «đang phát» và nút tắt nằm ngay đầu bảng, khách không phải cuộn mới tắt được nhạc */
+          '<div id="hm-hien-tai"></div>' +
           '<div id="hm-mood-chon">' +
             '<span class="lang-vi">H\u00f4m nay b\u1ea1n th\u1ebf n\u00e0o?</span>' +
             '<span class="lang-en">How are you today?</span>' +
             '<span class="lang-fr">Comment allez-vous aujourd\u2019hui ?</span>' +
           '</div>' +
           '<div class="hm-moods" id="hm-moods"></div>' +
-          '<div id="hm-hien-tai"></div>' +
           '<div class="hm-volume"><span>\uD83D\uDD08</span>' +
             '<input type="range" id="hm-vol" min="0" max="1" step="0.05" value="' + vol.toFixed(2) + '">' +
             '<span id="hm-vol-num">' + Math.round(vol * 100) + '</span></div>' +
@@ -289,7 +352,13 @@
     setTimeout(capNgonNgu, 50);
 
     nut.addEventListener('click', function () {
+      var dangDong = panel.classList.contains('hm-an');
       panel.classList.toggle('hm-an');
+      /* 13/12/2026: ở giao diện Vũ trụ, khách bấm nút nhạc khi chưa có bài nào chạy thì phát luôn bài mặc định
+         («Harbor Light»); bảng vẫn mở để khách đổi bài hoặc tắt. Bài đang chờ lần chạm đầu thì phát tiếp bài ấy. */
+      if (!dangDong) return;
+      if (choCham && dangPhat) { khiCham(); return; }
+      if (laVuTru() && !nhacNenActive && !(dangPhat && !audio.paused)) { dangMood = ''; playSong(baiMacDinh(), { loop: false }); }
     });
     document.getElementById('hm-dong').addEventListener('click', function () {
       panel.classList.add('hm-an');
@@ -353,11 +422,13 @@
   function capNhatUI() {
     var hien = document.getElementById('hm-hien-tai');
     if (hien) {
-      if (dangPhat && SONGS[dangPhat] && !audio.paused) {
-        hien.innerHTML = '<div class="hm-dangphat">\uD83C\uDFB6 ' +
+      var TAT = { vi: 'T\u1eaft nh\u1ea1c', en: 'Stop music', fr: 'Arr\u00eater' }, CHO = { vi: 'Ch\u1ea1m \u0111\u1ec3 nghe ti\u1ebfp', en: 'Tap to keep listening', fr: 'Touchez pour continuer' };
+      var ng = TAT[NG] ? NG : 'en';
+      if (dangPhat && SONGS[dangPhat] && (!audio.paused || choCham)) {
+        hien.innerHTML = '<div class="hm-dangphat"><span>' + (choCham ? '\u25B6 ' + CHO[ng] + ' \u00b7 ' : '\uD83C\uDFB6 ') +
           SONGS[dangPhat].t +
           (nhacNenActive ? ' <small>(' + (khuDangChoi === '__khuon-vien__' ? 'nh\u1ea1c khu\u00f4n vi\u00ean' : 'nh\u1ea1c khu') + ')</small>' : '') +
-          '<button id="hm-pause" title="D\u1eebng">\u23F8</button></div>';
+          '</span><button type="button" id="hm-pause" title="' + TAT[ng] + '" aria-label="' + TAT[ng] + '">\u23F8 <span>' + TAT[ng] + '</span></button></div>';
         var pb = document.getElementById('hm-pause');
         if (pb) pb.addEventListener('click', stopAll);
       } else if (!audio.paused && dangPhat) {
@@ -369,8 +440,8 @@
     /* đĩa quay + badge khi đang phát; dừng lại khi pause */
     var nut = document.getElementById('hm-nut');
     var badge = document.querySelector('#hm-widget .hm-badge');
-    if (nut) nut.classList.toggle('hm-phat', !audio.paused && dangPhat);
-    if (badge) badge.classList.toggle('hm-co', !audio.paused && dangPhat);
+    if (nut) { nut.classList.toggle('hm-phat', !audio.paused && dangPhat); nut.classList.toggle('hm-cho', !!(choCham && dangPhat)); }
+    if (badge) badge.classList.toggle('hm-co', (!audio.paused || choCham) && dangPhat);
   }
 
   /* nhịp thanh bar nhẹ trong nút nhạc (6 khung/giây - không tốn tài nguyên) */
@@ -468,6 +539,14 @@
      noi len document - trang khong the biet nhac vua bat. Phat lai mot su kien
      'huong-nhac' tren document de trang lam viec cua minh (vi du: trang chu tat
      tieng dai phim dau trang khi nhac nen bat len). */
+  /* ghi nhớ bài và vị trí để trang kế tiếp phát tiếp (xem «PHÁT TIẾP KHI CHUYỂN TRANG» ở trên) */
+  audio.addEventListener('timeupdate', function () {
+    var n = Date.now(); if (n - luuLuc < 1000) return; luuLuc = n; luuTiep();
+  });
+  window.addEventListener('pagehide', luuTiep);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) tiepTuc(); });   // quay lại bằng nút Back
+  tiepTuc();
+
   ['play', 'pause', 'ended'].forEach(function (ev) {
     audio.addEventListener(ev, function () {
       try {
@@ -488,6 +567,10 @@
     getFFT: getFFT,
     duck: duck,
     dangNeGiongNoi: dangNeGiongNoi,
-    nhacDangPhat: function () { return !!(dangPhat && !audio.paused && audio.volume > 0.005); }
+    nhacDangPhat: function () { return !!(dangPhat && !audio.paused && audio.volume > 0.005); },
+    baiMacDinh: baiMacDinh,
+    baiDangPhat: function () { return dangPhat; },
+    viTri: function () { return audio.currentTime || 0; },
+    choCham: function () { return choCham; }
   };
 })();
