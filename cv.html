@@ -96,6 +96,15 @@ a{color:var(--clay-ink)}
 <script>(function(h){var b=null,t=null;try{b=localStorage.getItem('huong_bang_mau');t=localStorage.getItem('huong_theme')}catch(e){}if(b!=='aqua'&&b!=='dat-set'&&b!=='sen-dem'&&b!=='mekong')b='vu-tru';if(b!=='aqua')h.setAttribute('data-bang-mau',b);if(b!=='aqua'&&b!=='dat-set'&&t!=='light')h.setAttribute('data-theme','dark')})(document.documentElement)</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/bang-mau.css">
+<link rel="stylesheet" href="assets/css/site-chrome.css">
+<style>/* giữ chỗ riêng của CV: thanh đầu trang ở đây cao 69 / 71 / 75 px và có thêm 16 px lề dưới (quy tắc header{margin-bottom} của trang),
+   còn site-chrome.js đưa .tools vào dòng chảy ngay dưới nó (.sc-host) */
+html.sc-san .tools{position:relative}
+html.sc-san:not(.sc-co-menu) body::before{height:85px}
+@media(min-width:641px){html.sc-san:not(.sc-co-menu) body::before{height:87px}}
+@media(min-width:1321px){html.sc-san:not(.sc-co-menu) body::before{height:91px}}
+</style>
+<script>/* giữ chỗ cho thanh đầu trang trước khi site-chrome.js chèn nó vào, để nội dung không bị đẩy xuống */(function(r){r.classList.add("sc-san");setTimeout(function(){if(!r.classList.contains("sc-co-menu"))r.classList.remove("sc-san");},4000);})(document.documentElement);</script>
 </head>
 <body>
 <div class="tools">

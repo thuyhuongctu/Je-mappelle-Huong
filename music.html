@@ -636,12 +636,14 @@ footer a:hover{color:var(--clay-ink)}
    trang chu da luu tu truoc; danh dau bang khoa huong_dat_lai de khong lap lai. Sau lan nay lua chon moi cua khach
    duoc giu nhu thuong. Phai dung TRUOC hai doan script ben duoi vi chung doc cac khoa nay. */
 (function(){try{var l=localStorage;if(l.getItem('huong_dat_lai')!=='1'){l.removeItem('huong_bang_mau');l.removeItem('huong_theme');l.removeItem('jshuong_bo_cuc');l.setItem('huong_dat_lai','1');}}catch(e){}})();</script>
-</style><script>/* Lua chon sang/toi dung chung ca site (khoa huong_theme). Dat trong <head>
+<script>/* Lua chon sang/toi dung chung ca site (khoa huong_theme). Dat trong <head>
    de trang khong nhay mau khi tai. */
 (function(){try{var s=localStorage.getItem('huong_theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
 <script>(function(h){var b=null,t=null;try{b=localStorage.getItem('huong_bang_mau');t=localStorage.getItem('huong_theme')}catch(e){}if(b!=='aqua'&&b!=='dat-set'&&b!=='sen-dem'&&b!=='mekong')b='vu-tru';if(b!=='aqua')h.setAttribute('data-bang-mau',b);if(b!=='aqua'&&b!=='dat-set'&&t!=='light')h.setAttribute('data-theme','dark')})(document.documentElement)</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/bang-mau.css">
+<link rel="stylesheet" href="assets/css/site-chrome.css">
+<script>/* giữ chỗ cho thanh đầu trang trước khi site-chrome.js chèn nó vào, để nội dung không bị đẩy xuống */(function(r){r.classList.add("sc-san");setTimeout(function(){if(!r.classList.contains("sc-co-menu"))r.classList.remove("sc-san");},4000);})(document.documentElement);</script>
 </head><body>
   <div class="dmnav" id="dmnav">
     <a class="dmlogo" href="index.html"><img src="assets/img/logo-huong-144.webp" alt="Je m'appelle Hương" onerror="this.style.display='none'"><span class="dmlabel">Je m'appelle Hương<small>Lecturer &amp; Researcher</small></span></a>
