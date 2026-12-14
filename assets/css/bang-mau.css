@@ -68,8 +68,8 @@ html:not([data-bang-mau="dat-set"])[data-theme=dark]{
 }
 /* phông Aqua: khai riêng, độ ưu tiên (0,2,1) như các luật màu nên thắng :root[data-theme=…] của trang ở cả sáng lẫn tối */
 html:not([data-bang-mau="dat-set"]):not([data-theme=x]){
-  --sans:'Be Vietnam Pro',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --serif:'Be Vietnam Pro',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --sans:'Be Vietnam Pro','BVP dp Arial','BVP dp Roboto',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --serif:'Be Vietnam Pro','BVP dp Arial','BVP dp Roboto',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 
 /* ---------- Vũ trụ (mặc định từ 13/12/2026) ----------
@@ -163,7 +163,7 @@ html[data-bang-mau="mekong"][data-theme=dark] :is(.lang button.on,.langtog butto
 
 /* ---------- Đất sét (tùy chọn): giữ màu cũ, chỉ đổi phông cho đủ dấu ---------- */
 html[data-bang-mau="dat-set"]:not([data-theme=x]){
-  --sans:'Be Vietnam Pro',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --sans:'Be Vietnam Pro','BVP dp Arial','BVP dp Roboto',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --serif:'Lora',"Iowan Old Style",Georgia,serif;
 }
 

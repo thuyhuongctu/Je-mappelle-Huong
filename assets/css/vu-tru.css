@@ -44,7 +44,10 @@ html{--vt-troi:
 .vu-tru .avatar{box-shadow:0 0 0 3px rgba(255,255,255,.16)}
 .vu-tru .eyebrow{color:var(--vt-cam)}
 .vu-tru h1{color:var(--vt-chu);font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 6px}
-.vt-cau{font:800 clamp(2rem,5vw,4.1rem)/1.04 var(--sans);letter-spacing:-.02em;margin:0 auto 16px;max-width:17ch;text-wrap:balance;
+/* 14/12/2026: bề rộng tối đa trước đây là 17ch. Đơn vị ch lấy theo bề rộng chữ số «0» của phông đang hiện, mà «0» của
+   Be Vietnam Pro đậm rộng 0,70 em còn của phông hệ thống chỉ khoảng 0,56 em: lúc phông web chưa về khung hẹp hơn một phần
+   năm, câu này xuống thêm một dòng rồi co lại, đẩy cả khối mở đầu. 11.9em = 17 × 0,70 em, tức đúng bề rộng cũ khi phông đã về. */
+.vt-cau{font:800 clamp(2rem,5vw,4.1rem)/1.04 var(--sans);letter-spacing:-.02em;margin:0 auto 16px;max-width:11.9em;text-wrap:balance;
   text-shadow:0 2px 24px rgba(var(--vt-bong),.5)}
 .vt-cau em{font-style:normal;background:linear-gradient(90deg,var(--vt-cam),var(--vt-cam2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .vu-tru .affil,.vu-tru .affil.sup{color:var(--vt-chu);text-shadow:0 1px 8px rgba(var(--vt-bong),.8)}
