@@ -392,7 +392,7 @@
   /* ---------- WIDGET HONG NOI ---------- */
   function dungTaoWidget() {
     var html =
-      '<div id="hm-widget">' +
+      '<div id="hm-widget" style="position:fixed;visibility:hidden">' +
         '<button id="hm-nut" title="Nh\u1ea1c \u00b7 Music \u00b7 Musique" aria-label="M\u1edf panel nh\u1ea1c">' +
           '<span class="hm-ico">\uD83C\uDFB5</span>' +
           '<span class="hm-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>' +
@@ -421,6 +421,7 @@
     div.innerHTML = html;
     document.body.appendChild(div.firstElementChild);
     var widget = document.getElementById('hm-widget');
+    khiCss(function () { widget.style.visibility = ''; widget.style.position = ''; });   // music.css đã về: bỏ kiểu tạm
     var nut = document.getElementById('hm-nut');
     var panel = document.getElementById('hm-panel');
 
@@ -610,6 +611,13 @@
   var cssLink = document.createElement('link');
   cssLink.rel = 'stylesheet';
   cssLink.href = 'assets/css/music.css';
+  /* 14/12/2026: nút nhạc được dựng trước khi music.css về thì hiện thô (một khối cao vài trăm px cuối trang) rồi nhảy
+     về góc màn hình: trình duyệt tính là xô lệch bố cục, lộ rõ ở trang ngắn (Sổ lưu niệm, CV). Dựng nó ẩn và nằm ngoài
+     dòng chảy; music.css về (hoặc hỏng, hoặc quá 4 giây) thì gỡ kiểu tạm để CSS thật quyết định. */
+  var cssXong = false, choCss = [];
+  function khiCss(f) { if (cssXong) f(); else choCss.push(f); }
+  function cssDaVe() { if (cssXong) return; cssXong = true; choCss.splice(0).forEach(function (f) { try { f(); } catch (e) { } }); }
+  cssLink.onload = cssDaVe; cssLink.onerror = cssDaVe; setTimeout(cssDaVe, 4000);
   document.head.appendChild(cssLink);
 
   /* tự động khôi phục AudioContext khi người dùng chạm trang (đặc biệt trên iOS/Android) */
