@@ -236,6 +236,16 @@ html.sc-co-menu .sc-head > .menu .navdup{display:flex}
 html.sc-co-menu .sc-head > .menu h4.navdup{display:block}
 /* thanh cũ cố định (.dmnav) cần .wrap chừa 96px phía trên; thanh mới nằm trong dòng chảy nên trả lại khoảng ấy */
 html.sc-co-menu .dmnav ~ .wrap{padding-top:clamp(20px,4vw,40px)}
+/* Giữ chỗ (14/12/2026): trang nào nạp tệp này trong <head> và tự gắn lớp .sc-san thì ngay lần vẽ đầu đã ẩn thanh cũ
+   và chừa đúng chiều cao thanh mới; khi site-chrome.js chèn thanh vào (lớp .sc-co-menu) thì chỗ giữ biến mất cùng
+   lúc, nên nội dung không bị đẩy xuống. Chiều cao khớp .sc-head: 59 px tới 1320 px, 57 px từ 1321 px. */
+html.sc-san .dmnav,
+html.sc-san .brandmini,
+html.sc-san body > header.top{display:none !important}
+html.sc-san .dmnav ~ .wrap{padding-top:clamp(20px,4vw,40px)}
+html.sc-san:not(.sc-co-menu) body::before{content:"";display:block;height:59px}
+@media (min-width:1321px){html.sc-san:not(.sc-co-menu) body::before{height:57px}}
+@media print{html.sc-san:not(.sc-co-menu) body::before{display:none}}
 .sc-head{position:sticky;top:0;z-index:70;background:color-mix(in srgb,var(--paper,#f6f1e7) 92%,transparent);
   -webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px);
   border-bottom:1px solid var(--line,#e2d8c7);font-family:var(--sans,system-ui,sans-serif)}

@@ -655,7 +655,7 @@
     function noiDung() {
       var stOn = SANG_TAO.some(function (m) { return laTrang(m[0]); });
       return '<div class="sch-in">' +
-        '<a class="sch-mark" href="index.html"><img src="assets/img/logo-huong-144.webp" alt="" width="34" height="34" onerror="this.style.display=\'none\'">' +
+        '<a class="sch-mark" href="index.html" aria-label="' + t('Je m\'appelle Hương: về trang chủ', 'Je m\'appelle Hương: home', 'Je m\'appelle Hương : accueil') + '"><img src="assets/img/logo-huong-144.webp" alt="" width="34" height="34" onerror="this.style.display=\'none\'">' +
         '<span><b>Je m\'appelle Hương</b><small>' + t('Giảng viên &amp; Nhà nghiên cứu', 'Lecturer &amp; Researcher', 'Enseignante &amp; Chercheuse') + '</small></span></a>' +
         '<nav class="sch-nav" id="sch-nav" aria-label="' + t('Mục chính', 'Main', 'Principal') + '"><ul>' +
         MUC.map(function (m) { return '<li>' + lk(m) + '</li>'; }).join('') +

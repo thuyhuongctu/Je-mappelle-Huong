@@ -343,6 +343,8 @@ footer a:hover{color:var(--clay-ink)}
 <script>(function(h){var b=null,t=null;try{b=localStorage.getItem('huong_bang_mau');t=localStorage.getItem('huong_theme')}catch(e){}if(b!=='aqua'&&b!=='dat-set'&&b!=='sen-dem'&&b!=='mekong')b='vu-tru';if(b!=='aqua')h.setAttribute('data-bang-mau',b);if(b!=='aqua'&&b!=='dat-set'&&t!=='light')h.setAttribute('data-theme','dark')})(document.documentElement)</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/bang-mau.css">
+<link rel="stylesheet" href="assets/css/site-chrome.css">
+<script>/* giữ chỗ cho thanh đầu trang trước khi site-chrome.js chèn nó vào, để nội dung không bị đẩy xuống */(function(r){r.classList.add("sc-san");setTimeout(function(){if(!r.classList.contains("sc-co-menu"))r.classList.remove("sc-san");},4000);})(document.documentElement);</script>
 </head><body>
   <div class="dmnav" id="dmnav">
     <a class="dmlogo" href="index.html"><img src="assets/img/logo-huong-144.webp" alt="Je m'appelle Hương" onerror="this.style.display='none'"><span class="dmlabel">Je m'appelle Hương<small>Lecturer &amp; Researcher</small></span></a>
@@ -364,7 +366,7 @@ footer a:hover{color:var(--clay-ink)}
 <div class="topctl"><span class="langtog"><button type="button" data-lang="vi" class="active">🇻🇳 VI</button><button type="button" data-lang="en">🇬🇧 EN</button></span><button class="toggle" id="tg"><span class="lang-vi">◐ Sáng / Tối</span><span class="lang-en">◐ Light / Dark</span></button><button class="toprefresh" id="nut-ref" type="button"><span>⟳</span> <span id="nut-ref-t">Làm mới</span></button></div>
 
 <div class="wrap">
-  <img class="gh-banner" src="assets/img/innovation_banner.jpg" alt="Trang viên đổi mới sáng tạo - Hương AI đạp xe qua đồng sen với các biển chỉ đường Nghiên cứu, Âm nhạc, Tin tức" loading="lazy">
+  <img class="gh-banner" src="assets/img/innovation_banner.jpg" alt="Trang viên đổi mới sáng tạo - Hương AI đạp xe qua đồng sen với các biển chỉ đường Nghiên cứu, Âm nhạc, Tin tức" width="1376" height="768" decoding="async">
   <header class="page">
     <div class="page-kicker"><span class="lang-vi">Bảng tin học thuật</span><span class="lang-en">Academic newsboard</span></div>
     <h1><span class="lang-vi">Blog · Tin tức học thuật</span><span class="lang-en">Blog · Academic news</span></h1>
@@ -585,7 +587,7 @@ footer a:hover{color:var(--clay-ink)}
 </div>
 
 <script>(function(){var r=document.documentElement;/* nho lua chon bang khoa huong_theme nhu trang chu, de ca trang cung mot che do */try{var s=localStorage.getItem('huong_theme');if(s)r.setAttribute('data-theme',s);}catch(e){}document.getElementById('tg').addEventListener('click',function(){var c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('huong_theme',n);}catch(e2){}});})();</script>
-<script>(function(){var r=document.documentElement;var b=document.querySelectorAll(".langtog button[data-lang]");function set(l){r.setAttribute("lang",l);b.forEach(function(x){x.classList.toggle("active",x.getAttribute("data-lang")===l);});try{localStorage.setItem("huong_lang",l);}catch(e){}}b.forEach(function(x){x.addEventListener("click",function(){set(x.getAttribute("data-lang"));});});var s="en";try{s=localStorage.getItem("huong_lang")||"en";}catch(e){}set(s);})();</script>
+<script>(function(){var r=document.documentElement;var b=document.querySelectorAll(".langtog button[data-lang]");function set(l){r.setAttribute("lang",l);b.forEach(function(x){x.classList.toggle("active",x.getAttribute("data-lang")===l);});try{localStorage.setItem("huong_lang",l);}catch(e){}}b.forEach(function(x){x.addEventListener("click",function(){set(x.getAttribute("data-lang"));});});var s="en";try{s=localStorage.getItem("huong_lang")||"en";}catch(e){}var co=[].map.call(b,function(x){return x.getAttribute("data-lang");});if(co.indexOf(s)<0){/* trang này chưa có ngôn ngữ ấy (vd. tiếng Pháp): hiện tiếng Anh, không ghi đè lựa chọn đã lưu */r.setAttribute("lang","en");b.forEach(function(x){x.classList.toggle("active",x.getAttribute("data-lang")==="en");});}else set(s);})();</script>
 <script>if ('serviceWorker' in navigator) { addEventListener('load', function(){ navigator.serviceWorker.register('sw.js'); }); }</script>
 <script data-goatcounter="https://thuyhuongctu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="zenodo-stats.js"></script>
