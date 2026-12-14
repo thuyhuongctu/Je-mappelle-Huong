@@ -60,3 +60,34 @@
   font-style: normal;
   font-display: swap;
 }
+
+/* -----------------------------------------------------------------------
+   14/12/2026 – phông dự phòng «khớp cỡ» cho Be Vietnam Pro.
+   Be Vietnam Pro rộng hơn phông hệ thống 8-12 % (đo trên chữ của trang CV:
+   rộng trung bình 0,495 em so với Arial 0,456 và Roboto 0,449). Với
+   `font-display: swap`, khách lần đầu thấy chữ bằng phông hệ thống rồi mới
+   đổi: chữ rộng ra, xuống dòng nhiều hơn và đẩy cả trang (trang CV trên
+   điện thoại bị chấm xô lệch 0,1-0,2). Hai họ dưới đây lấy chính phông có
+   sẵn trong máy (Arial trên iOS, macOS, Windows; Liberation Sans trên
+   Linux; Roboto trên Android) rồi phóng cỡ và đặt lại chiều cao dòng cho
+   bằng Be Vietnam Pro, nên lúc đổi phông chữ gần như đứng yên. Không tải
+   thêm tệp nào. Máy không có các phông này thì bỏ qua, dùng phông hệ thống
+   như trước.
+   size-adjust = (rộng TB của Be Vietnam Pro / rộng TB của phông máy) rồi
+   hạ 1,5 %: tỉ lệ đo được là 108,45 / 104,05 / 105,33 % (Arial) và
+   110,07 / 110,87 / 112,24 % (Roboto) cho độ đậm 400 / 600 / 700. Hạ một
+   chút để chữ dự phòng hẹp hơn chữ thật một sợi tóc: hàng nút vừa khít ở
+   phông thật (như hàng nút đầu trang Âm nhạc, chỉ dư 1 px) không bị rớt
+   dòng ở phông dự phòng rồi nhảy lại.
+   ascent/descent-override = 1,000 và 0,265 (số đo của Be Vietnam Pro)
+   chia cho size-adjust.
+   unicode-range = các dải ký tự Be Vietnam Pro có (Latin, Latin mở
+   rộng, tiếng Việt, dấu câu). Ký hiệu nó không có (♪ ▶ ↗ ↩ ◐ → ✓ …) vẫn do
+   phông hệ thống vẽ như trước, không bị hai họ này vẽ thay với cỡ đã phóng.
+   ----------------------------------------------------------------------- */
+@font-face{font-family:'BVP dp Arial';src:local('Arial'),local('ArialMT'),local('Liberation Sans');font-weight:100 500;size-adjust:106.8%;ascent-override:93.63%;descent-override:24.81%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-017E,U+01A0-01B0,U+02C6-02DC,U+0300-0323,U+1E20-1EF9,U+2013-2026,U+2030,U+2039-203A,U+2044,U+2074,U+20AB-20AC,U+2122,U+2212-2215}
+@font-face{font-family:'BVP dp Arial';src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');font-weight:600;size-adjust:102.5%;ascent-override:97.56%;descent-override:25.85%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-017E,U+01A0-01B0,U+02C6-02DC,U+0300-0323,U+1E20-1EF9,U+2013-2026,U+2030,U+2039-203A,U+2044,U+2074,U+20AB-20AC,U+2122,U+2212-2215}
+@font-face{font-family:'BVP dp Arial';src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');font-weight:700 900;size-adjust:103.75%;ascent-override:96.39%;descent-override:25.54%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-017E,U+01A0-01B0,U+02C6-02DC,U+0300-0323,U+1E20-1EF9,U+2013-2026,U+2030,U+2039-203A,U+2044,U+2074,U+20AB-20AC,U+2122,U+2212-2215}
+@font-face{font-family:'BVP dp Roboto';src:local('Roboto'),local('Roboto-Regular');font-weight:100 500;size-adjust:108.4%;ascent-override:92.25%;descent-override:24.45%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-017E,U+01A0-01B0,U+02C6-02DC,U+0300-0323,U+1E20-1EF9,U+2013-2026,U+2030,U+2039-203A,U+2044,U+2074,U+20AB-20AC,U+2122,U+2212-2215}
+@font-face{font-family:'BVP dp Roboto';src:local('Roboto Bold'),local('Roboto-Bold'),local('Roboto');font-weight:600;size-adjust:109.2%;ascent-override:91.58%;descent-override:24.27%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-017E,U+01A0-01B0,U+02C6-02DC,U+0300-0323,U+1E20-1EF9,U+2013-2026,U+2030,U+2039-203A,U+2044,U+2074,U+20AB-20AC,U+2122,U+2212-2215}
+@font-face{font-family:'BVP dp Roboto';src:local('Roboto Bold'),local('Roboto-Bold'),local('Roboto');font-weight:700 900;size-adjust:110.55%;ascent-override:90.46%;descent-override:23.97%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-017E,U+01A0-01B0,U+02C6-02DC,U+0300-0323,U+1E20-1EF9,U+2013-2026,U+2030,U+2039-203A,U+2044,U+2074,U+20AB-20AC,U+2122,U+2212-2215}

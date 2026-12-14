@@ -152,7 +152,7 @@ header.page .sub{color:var(--muted);max-width:640px;margin:12px auto 0}
 <link rel="stylesheet" href="assets/css/tap-chi.css">
 <link rel="stylesheet" href="assets/css/song-dong.css">
 <link rel="stylesheet" href="assets/css/site-chrome.css">
-<script>/* giữ chỗ cho thanh đầu trang trước khi site-chrome.js chèn nó vào, để nội dung không bị đẩy xuống */(function(r){r.classList.add("sc-san");setTimeout(function(){if(!r.classList.contains("sc-co-menu"))r.classList.remove("sc-san");},4000);})(document.documentElement);</script>
+<script>/* giữ chỗ cho thanh đầu trang trước khi site-chrome.js chèn nó vào, để nội dung không bị đẩy xuống */(function(r){r.classList.add("sc-san");function bo(){if(!r.classList.contains("sc-co-menu"))r.classList.remove("sc-san");}addEventListener("load",function(){setTimeout(bo,300);});setTimeout(bo,20000);})(document.documentElement);</script>
 </head><body>
 <a class="skip" href="#main"><span class="lang-vi">Tới danh sách tin</span><span class="lang-en">Skip to the news list</span><span class="lang-fr">Aller aux actualités</span></a>
 <div class="topctl"><span class="langtog"><button type="button" data-lang="vi">🇻🇳 VI</button><button type="button" data-lang="en">🇬🇧 EN</button><button type="button" data-lang="fr">🇫🇷 FR</button></span><button type="button" class="toggle" id="tg"><span class="lang-vi">◐ Sáng / Tối</span><span class="lang-en">◐ Light / Dark</span><span class="lang-fr">◐ Clair / Sombre</span></button></div>

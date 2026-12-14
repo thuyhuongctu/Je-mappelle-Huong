@@ -71,6 +71,11 @@ a{color:var(--clay-ink)}
 .tools button:hover{border-color:var(--accent);color:var(--clay-ink)}
 .tools button.active{background:var(--clay-ink);color:var(--on-clay);border-color:var(--clay-ink)}
 @media(max-width:640px){.tools{top:6px;right:6px;gap:6px}.tools button{padding:5px 9px;font-size:8pt}}
+/* 14/12/2026 – điện thoại: hàng nút luôn xếp hai dòng cố định (ba nút chữ ở trên; ngôn ngữ và nút ⋯ của thanh đầu trang
+   ở dưới), mỗi dòng cao 30 px. Trước đây số dòng đổi theo phông chữ và theo lúc site-chrome.js thêm nút ⋯ (một dòng thành
+   hai), đẩy cả trang CV xuống 33 px; ở 390 px nút đầu còn bị cắt mất mép trái. Thứ tự trong mã (và khi đọc màn hình) không đổi. */
+@media(max-width:640px){.tools{align-items:center}.tools button{min-height:30px}}
+@media(max-width:480px){.tools{row-gap:0}.tools::after{content:"";flex-basis:100%;height:6px;order:1}.tools .langtog,.tools .sc-more{order:2}}
 @media(max-width:640px){.cv{padding:12mm 8mm 14mm}body{font-size:10pt}
   /* vung cham toi thieu 24px theo WCAG 2.2 khi doc tren dien thoai */
   .contact a,.cv li a,p a,.venue a,footer a{display:inline-block;padding:5px 3px;margin:-5px -3px}}
@@ -104,7 +109,7 @@ html.sc-san:not(.sc-co-menu) body::before{height:85px}
 @media(min-width:641px){html.sc-san:not(.sc-co-menu) body::before{height:87px}}
 @media(min-width:1321px){html.sc-san:not(.sc-co-menu) body::before{height:91px}}
 </style>
-<script>/* giữ chỗ cho thanh đầu trang trước khi site-chrome.js chèn nó vào, để nội dung không bị đẩy xuống */(function(r){r.classList.add("sc-san");setTimeout(function(){if(!r.classList.contains("sc-co-menu"))r.classList.remove("sc-san");},4000);})(document.documentElement);</script>
+<script>/* giữ chỗ cho thanh đầu trang trước khi site-chrome.js chèn nó vào, để nội dung không bị đẩy xuống */(function(r){r.classList.add("sc-san");function bo(){if(!r.classList.contains("sc-co-menu"))r.classList.remove("sc-san");}addEventListener("load",function(){setTimeout(bo,300);});setTimeout(bo,20000);})(document.documentElement);</script>
 </head>
 <body>
 <div class="tools">
