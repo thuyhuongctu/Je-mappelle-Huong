@@ -438,6 +438,9 @@ riêng, **không** nằm trong phần đồng sở hữu.
 
 Ảnh bìa `assets/img/trang-web-intro-poster.webp` cắt từ chính phim này.
 
+Từ 14/12/2026 trang chủ không còn chiếu phim này (tác giả: khối «Một phút đi qua trang này» bị dư). Tệp phim và
+ảnh bìa vẫn giữ trong kho; ảnh bìa còn dùng ở `README.md`.
+
 ---
 
 ## 4g. Trailer Gravity Lab
