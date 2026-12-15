@@ -388,6 +388,22 @@ khung hình không có dấu chìm nhìn thấy được. Khuôn tệp 1280×720
 Gemini — nhưng trùng khuôn tệp chỉ là **dấu hiệu, không phải bằng chứng**, nên
 ở đây viết «một công cụ sinh video» cho đến khi tác giả xác nhận tên.
 
+### `assets/video/cong-sen-chao-360p.mp4`
+
+Bản thu nhỏ của chính `cong-sen-chao.mp4` ở trên, thêm ngày 14/12/2026 để điện
+thoại không phải tải 1,48 MB cho một dải hình rộng bằng màn hình: cùng 310
+khung, 24 hình/giây, 12,9 giây, không tiếng; khung 640×360, 657 KB. Lệnh tạo:
+
+```
+ffmpeg -i cong-sen-chao.mp4 -an -vf scale=640:360:flags=lanczos -c:v libx264 \
+  -profile:v high -preset veryslow -crf 30 -pix_fmt yuv420p -movflags +faststart \
+  cong-sen-chao-360p.mp4
+```
+
+**Tình trạng y như tệp gốc:** phần hình do một công cụ sinh video tạo ra, không
+phải tác phẩm của tác giả; việc của tác giả ở tệp này chỉ là thu nhỏ và nén lại.
+Tệp gốc giữ nguyên, máy tính vẫn dùng tệp gốc.
+
 ### `assets/video/cong-hoang-hon.mp4` và ảnh bìa của nó — **không còn dùng**
 
 Đây là clip cổng **đời trước**, dùng từ 10/09 tới 17/09/2026. Lời commit đưa

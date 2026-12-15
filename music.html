@@ -222,6 +222,8 @@ footer a:hover{color:var(--clay-ink)}
   text-decoration: none; color: var(--muted); font: 400 .8rem/1 var(--sans);
 }
 .m-doi:hover { color: var(--clay-ink); }
+/* 14/12/2026 – điện thoại: liên kết DOI đầu trang có vùng chạm 44 px (trước 19 px) */
+@media (max-width: 640px) { .m-doi { display: inline-flex; align-items: center; min-height: 44px; } }
 .m-doi-nhan {
   background: var(--accent-soft); color: var(--clay-ink); border-radius: 5px;
   padding: 4px 7px; font: 700 .68rem/1 var(--sans); letter-spacing: .09em;
