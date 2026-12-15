@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Sinh bộ biểu tượng cài app bản v4 (15/12/2026): nền đất nung, chân dung Hương cắt rời có viền kem mảnh,
+/* Sinh bộ biểu tượng cài app bản v4 (15/12/2026): nền đất nung sáng, chân dung Hương cắt rời có viền kem mảnh,
    dòng «Je m'appelle Hương» màu kem nằm MỘT dòng bên dưới. Cùng kiểu với biểu tượng app M-AIDA.
 
    Dựng bằng Chromium (Playwright) như mọi ảnh logo khác của kho, không sửa tay tệp ảnh.
@@ -23,7 +23,7 @@ const HTML = `<!doctype html><meta charset="utf-8"><style>
 html,body{margin:0}
 .i{width:512px;height:512px;position:relative;overflow:hidden;
   background:radial-gradient(circle at 50% 40%,rgba(255,232,206,.42) 0%,rgba(255,232,206,.16) 30%,transparent 52%),
-             radial-gradient(120% 100% at 50% 30%,#b7755d 0%,#a3674f 48%,#8c5743 100%)}
+             radial-gradient(120% 100% at 50% 30%,#e09a7b 0%,#d08363 48%,#b86e50 100%)}
 .nguoi{position:absolute;left:50%;transform:translateX(-50%);background:url('${u('assets/img/huong-ai-chan-dung-v2.webp')}') center top/100% no-repeat;
   filter:drop-shadow(0 0 2px #fff6e8) drop-shadow(0 0 2px #fff6e8) drop-shadow(0 0 1px #fff6e8) drop-shadow(0 10px 14px rgba(60,25,15,.35));
   -webkit-mask-image:linear-gradient(#000 0 93%,transparent 100%);mask-image:linear-gradient(#000 0 93%,transparent 100%)}
