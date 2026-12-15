@@ -569,6 +569,13 @@ footer.wrap{position:relative;overflow:hidden}
 .gd-ten b{display:block;margin-top:3px;font:600 .95rem/1.3 var(--serif);color:var(--ink)}
 .gd-chon{display:block;margin:0;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit}
 .gd-chon:focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:4px}
+/* 14/12/2026 – điện thoại: vùng chạm tối thiểu 44 px cho tên học phần (trước 23 px), liên kết cuối thẻ dự án (17 px)
+   và «Mọi tin tức» (19 px). Chữ giữ nguyên cỡ. */
+@media(max-width:640px){
+  .gd-chon{padding:11px 0;min-height:44px}
+  .tile .go,.tile .gos .go{display:inline-flex;align-items:center;min-height:44px;padding-top:0}
+  .xemhet{display:inline-flex;align-items:center;min-height:44px;margin-top:4px}
+}
 .gd-bang tr.chon .gd-ten b{color:var(--clay-ink)}
 .gd-bang td .mat{display:flex;width:fit-content;max-width:100%;margin:0 0 6px;font-size:.76rem;white-space:normal}
 .gd-bang td .mat[data-loai=doi]{white-space:normal;word-break:break-all;max-width:100%}
