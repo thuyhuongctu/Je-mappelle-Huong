@@ -1,0 +1,32 @@
+/* ============================================================
+   BẾN SÔNG (16/12/2026, Trạm du hành): lối vào ở đầu trang chủ. Đặt --bs (0–1) và data-buoc (1–3) cho
+   section.ben-song theo vị trí cuộn; CSS mờ dần ba cảnh: áo dài ở bến sông → thay trang phục → cất cánh.
+   Giảm chuyển động: không làm gì (CSS hiện cảnh đầu và đủ chữ). Không đổi bố cục khi chạy, nên không xô trang.
+   ============================================================ */
+(function () {
+  'use strict';
+  var s = document.getElementById('ben-song');
+  if (!s) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var a1 = s.querySelector('.bs-1'), a2 = s.querySelector('.bs-2'), a3 = s.querySelector('.bs-3');
+  function ke(x, a, b) { return Math.max(0, Math.min(1, (x - a) / (b - a))); }
+  var cho = false, buocTruoc = '';
+  function ve() {
+    cho = false;
+    if (!s.offsetHeight) return;                       // bị ẩn (giao diện sáng, bố cục Cổ điển)
+    var r = s.getBoundingClientRect(), dai = s.offsetHeight - (s.querySelector('.bs-ghim').offsetHeight || innerHeight);
+    var p = ke(-r.top, 0, Math.max(1, dai));
+    var v2 = ke(p, 0.26, 0.42), v3 = ke(p, 0.6, 0.76);
+    a2.style.opacity = String(v2 * (1 - v3));
+    a1.style.opacity = String(1 - v2);
+    a3.style.opacity = String(v3);
+    s.style.setProperty('--bs3', String(ke(p, 0.6, 1)));
+    var b = v3 > 0.5 ? '3' : v2 > 0.5 ? '2' : '1';
+    if (b !== buocTruoc) { s.setAttribute('data-buoc', b); buocTruoc = b; }
+  }
+  function hen() { if (!cho) { cho = true; requestAnimationFrame(ve); } }
+  addEventListener('scroll', hen, { passive: true });
+  addEventListener('resize', hen);
+  new MutationObserver(hen).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bang-mau', 'data-theme', 'data-bo-cuc'] });
+  ve();
+})();

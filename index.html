@@ -703,6 +703,25 @@ footer.wrap{position:relative;overflow:hidden}
       <li><a href="#lien-he-nhanh"><span class="vt-nhan-ch"><span class="vt-so" aria-hidden="true">06</span><span class="vt-ten"><span class="lang-vi">Câu hỏi tiếp theo</span><span class="lang-en">The next question</span><span class="lang-fr">La question suivante</span></span></span></a></li>
     </ol>
   </nav>
+  <!-- 16/12/2026: «Bến sông», lối vào Trạm du hành (docs/vu-tru-3d/tram-du-hanh.md). Cuộn để xem ba cảnh: Hương áo dài ở
+       bến sông → áo dài hóa thành trang phục phi hành gia → cất cánh; sau đó là cảnh vũ trụ bên dưới. Ảnh do chị tạo bằng
+       Google Stitch. Chỉ hiện ở giao diện đêm, bố cục Vũ trụ; assets/js/ben-song.js điều khiển theo vị trí cuộn. -->
+  <section class="ben-song" id="ben-song" data-buoc="1" aria-labelledby="bs-td">
+    <div class="bs-ghim">
+      <img class="bs-canh bs-1" src="assets/img/huong-ao-dai-ben-song-v1.webp" width="1376" height="768" fetchpriority="high" decoding="async" alt="Hương in a white áo dài holding a pink lotus on a wooden pier on the Hậu River at dusk">
+      <img class="bs-canh bs-2" src="assets/img/huong-thay-trang-phuc-v1.webp" width="1376" height="768" loading="lazy" decoding="async" alt="A swirl of light turns Hương’s áo dài into a space suit on the pier">
+      <div class="bs-canh bs-3" aria-hidden="true"><span class="bs-song"></span><img class="bs-bay" src="assets/img/huong-phi-hanh-gia-bay-v2.webp" width="390" height="760" loading="lazy" decoding="async" alt=""></div>
+      <div class="bs-chu">
+        <p class="bs-k"><span class="lang-vi">Bến sông · Cần Thơ</span><span class="lang-en">The riverside · Cần Thơ</span><span class="lang-fr">Le quai · Cần Thơ</span></p>
+        <h2 id="bs-td"><span class="lang-vi">Xin chào, tôi là Hương</span><span class="lang-en">Hello, I am Hương</span><span class="lang-fr">Bonjour, je suis Hương</span></h2>
+        <p class="bs-loi" data-buoc="1"><span class="lang-vi">Mọi chuyến đi của tôi bắt đầu từ bến sông Hậu.</span><span class="lang-en">Every journey of mine starts from the Hậu River.</span><span class="lang-fr">Chacun de mes voyages part du fleuve Hậu.</span></p>
+        <p class="bs-loi" data-buoc="2"><span class="lang-vi">Áo dài hóa thành trang phục phi hành gia: hành trang cho chuyến đi xa.</span><span class="lang-en">The áo dài becomes a space suit, ready for a long journey.</span><span class="lang-fr">L’áo dài devient une combinaison spatiale, prête pour un long voyage.</span></p>
+        <p class="bs-loi" data-buoc="3"><span class="lang-vi">Cất cánh tới Trạm Hương: sáu tầng nghiên cứu, giảng dạy và sáng tác.</span><span class="lang-en">Lift-off to Hương Station: six decks of research, teaching and creative work.</span><span class="lang-fr">Décollage vers la station Hương : six ponts de recherche, d’enseignement et de création.</span></p>
+        <a class="bs-cuon" href="#vu-tru"><span class="lang-vi">Cuộn để cất cánh</span><span class="lang-en">Scroll to lift off</span><span class="lang-fr">Défiler pour décoller</span> <span aria-hidden="true">↓</span></a>
+      </div>
+      <ol class="bs-buoc" aria-hidden="true"><li></li><li></li><li></li></ol>
+    </div>
+  </section>
   <!-- 12/12/2026: cảnh mở đầu «Hành trình từ bến Phù Sa» (hướng B, docs/vu-tru-3d/ke-hoach.md); cảnh 3D ở assets/js/vu-tru-trang-chu.js -->
   <div class="hero vu-tru" id="vu-tru">
     <script>/* bố cục chị chọn lần trước (Vũ trụ mặc định / Cổ điển): đặt trước khi vẽ để khỏi nháy */try{if(localStorage.getItem('jshuong_bo_cuc')==='co-dien'){document.currentScript.parentNode.classList.remove('vu-tru');document.documentElement.setAttribute('data-bo-cuc','co-dien');}}catch(e){}</script>
@@ -769,7 +788,7 @@ footer.wrap{position:relative;overflow:hidden}
         <p><span class="lang-vi">Luận án tiến sĩ của tôi hỏi: quốc tế hóa có cải thiện hiệu quả hoạt động kinh doanh của doanh nghiệp ở châu Á hay không, và trong điều kiện thể chế nào thì quan hệ đó mạnh lên hay yếu đi.</span><span class="lang-en">My dissertation asks whether internationalization improves firm performance in Asia, and under which institutional conditions that relationship strengthens or breaks down.</span><span class="lang-fr">Ma thèse pose une question : l'internationalisation améliore-t-elle la performance des entreprises en Asie, et sous quelles conditions institutionnelles ?</span></p>
         <p class="vt-the-nut"><a class="btn primary" href="#research" data-toi="research"><span class="lang-vi">Đọc phần nghiên cứu</span><span class="lang-en">Read the research</span><span class="lang-fr">Lire la recherche</span></a> <a class="btn" href="publications.html"><span class="lang-vi">Công bố</span><span class="lang-en">Publications</span><span class="lang-fr">Publications</span></a></p>
       </div>
-      <img class="vt-nguoi" src="assets/img/huong-ai-cuon-thu-v3.webp" width="510" height="820" alt="" loading="lazy" decoding="async">
+      <img class="vt-nguoi" src="assets/img/huong-phi-hanh-gia-doc-sach-v2.webp" width="321" height="760" alt="" loading="lazy" decoding="async">
       </div>
     </section>
     <section class="vt-canh vt-phai" id="canh-ban-do-50" data-chuong="ban-do-50" aria-labelledby="canh-ban-do-50-td">
@@ -781,7 +800,7 @@ footer.wrap{position:relative;overflow:hidden}
         <p><span class="lang-vi">Khung dữ liệu của luận án: khảo sát doanh nghiệp của Ngân hàng Thế giới (WBES) trên 50 nền kinh tế châu Á và Thái Bình Dương, ghép với bộ chỉ số quản trị toàn cầu (WGI) theo cặp quốc gia-năm.</span><span class="lang-en">The dissertation’s data frame: World Bank Enterprise Surveys across 50 Asia-Pacific economies, matched to the Worldwide Governance Indicators by country-year.</span><span class="lang-fr">Le cadre de données de la thèse : enquêtes d’entreprises de la Banque mondiale sur 50 économies d’Asie-Pacifique, appariées aux Worldwide Governance Indicators par pays-année.</span></p>
         <p class="vt-the-nut"><a class="btn primary" href="#ban-do-50" data-toi="ban-do-50"><span class="lang-vi">Xem bản đồ 50 nền kinh tế</span><span class="lang-en">See the map of 50 economies</span><span class="lang-fr">Voir la carte des 50 économies</span></a></p>
       </div>
-      <img class="vt-nguoi" src="assets/img/lumina-aodai-nhac-v2-tinh.webp" width="354" height="768" alt="" loading="lazy" decoding="async">
+      <img class="vt-nguoi" src="assets/img/huong-phi-hanh-gia-bay-v2.webp" width="390" height="760" alt="" loading="lazy" decoding="async">
       </div>
     </section>
     <section class="vt-canh vt-trai" id="canh-teaching" data-chuong="teaching" aria-labelledby="canh-teaching-td">
@@ -794,7 +813,7 @@ footer.wrap{position:relative;overflow:hidden}
         <ul class="vt-the-so"><li><b>8</b> <span class="lang-vi">học phần</span><span class="lang-en">courses</span><span class="lang-fr">cours</span></li><li><b>16</b> <span class="lang-vi">học liệu mở</span><span class="lang-en">open materials</span><span class="lang-fr">ressources ouvertes</span></li><li><b>4</b> <span class="lang-vi">ứng dụng trên CH Play</span><span class="lang-en">apps on Google Play</span><span class="lang-fr">applications Google Play</span></li></ul>
         <p class="vt-the-nut"><a class="btn primary" href="#teaching" data-toi="teaching"><span class="lang-vi">Xem tám học phần</span><span class="lang-en">See the eight courses</span><span class="lang-fr">Voir les huit cours</span></a></p>
       </div>
-      <img class="vt-nguoi" src="assets/img/huong-ai-doc-sach-v3.webp" width="633" height="820" alt="" loading="lazy" decoding="async">
+      <img class="vt-nguoi" src="assets/img/huong-phi-hanh-gia-ghi-so-v2.webp" width="358" height="760" alt="" loading="lazy" decoding="async">
       </div>
     </section>
     <section class="vt-canh vt-phai" id="canh-projects" data-chuong="projects" aria-labelledby="canh-projects-td">
@@ -806,7 +825,7 @@ footer.wrap{position:relative;overflow:hidden}
         <p>M-AIDA · BizOn · EnQuiz · Chansonia · ComDraft · CHAM · Gravity Lab</p>
         <p class="vt-the-nut"><a class="btn primary" href="#projects" data-toi="projects"><span class="lang-vi">Xem các phần mềm</span><span class="lang-en">See the software</span><span class="lang-fr">Voir les logiciels</span></a> <a class="btn" href="apps.html"><span class="lang-vi">Ứng dụng</span><span class="lang-en">Apps</span><span class="lang-fr">Applications</span></a></p>
       </div>
-      <img class="vt-nguoi" src="assets/img/lumina-aodai-gioi-thieu-v2-tinh.webp" width="356" height="768" alt="" loading="lazy" decoding="async">
+      <img class="vt-nguoi" src="assets/img/huong-phi-hanh-gia-bang-sang-v2.webp" width="346" height="760" alt="" loading="lazy" decoding="async">
       </div>
     </section>
     <section class="vt-canh vt-trai" id="canh-lien-he" data-chuong="lien-he-nhanh" aria-labelledby="canh-lien-he-td">
@@ -818,7 +837,7 @@ footer.wrap{position:relative;overflow:hidden}
         <p><span class="lang-vi">Hợp tác nghiên cứu, thỉnh giảng, hay dùng BizOn cho lớp học: Hương sẵn lòng trao đổi.</span><span class="lang-en">Research collaboration, guest lectures, or using BizOn in class: I am happy to talk.</span><span class="lang-fr">Collaboration de recherche, conférences invitées, BizOn en classe : écrivez-moi.</span></p>
         <p class="vt-the-nut"><a class="btn primary" href="lien-he.html"><span class="lang-vi">Liên hệ</span><span class="lang-en">Contact</span><span class="lang-fr">Contact</span></a> <a class="btn" href="mailto:thuyhuongctu@gmail.com">✉ <span class="lang-vi">Email</span><span class="lang-en">Email</span><span class="lang-fr">Courriel</span></a></p>
       </div>
-      <img class="vt-nguoi" src="assets/img/huong-ai-sen-v4.webp" width="333" height="1100" alt="" loading="lazy" decoding="async">
+      <img class="vt-nguoi" src="assets/img/huong-phi-hanh-gia-vay-chao-v2.webp" width="367" height="760" alt="" loading="lazy" decoding="async">
       </div>
     </section>
     <p class="vt-cuon-goi" aria-hidden="true"><span class="lang-vi">Cuộn để bay</span><span class="lang-en">Scroll to fly</span><span class="lang-fr">Faites défiler pour voler</span> ↓</p>
@@ -1740,6 +1759,7 @@ footer.wrap{position:relative;overflow:hidden}
 <script data-goatcounter="https://thuyhuongctu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="assets/js/site-chrome.js" defer></script>
 <script src="assets/js/vu-tru-chuong.js" defer></script>
+<script src="assets/js/ben-song.js" defer></script>
 <!-- Nhac nen cua trang chu: nut «Mo bang nhac» trong menu chung (site-chrome.js) bam ho nut #hm-nut do
      music.js dung. Commit 0c12122 (14/09) bo dai phim co tieng va bo luon music.js, nen tu do nut ay bam khong ra gi.
      Nhac van chi phat khi nguoi xem bam. -->
