@@ -119,7 +119,7 @@
       }
       // nhãn chòm (HTML, theo ngôn ngữ trang)
       ch.nhan = document.createElement('span'); ch.nhan.className = 'as-nhan';
-      ch.nhan.innerHTML = '<span class="lang-vi">' + ch.vi + '</span><span class="lang-en">' + ch.en + '</span><span class="lang-fr">' + ch.fr + '</span> <b>' + ds.length + '</b>';
+      ch.nhan.innerHTML = '<span class="lang-vi">' + ch.vi + '</span><span class="lang-en">' + ch.en + '</span><span class="lang-fr">' + ch.fr + '</span>';   // 16/12/2026: bỏ con số đếm theo ý chị
       ch.nhan.style.setProperty('--mau', '#' + new THREE.Color(ch.mau).getHexString());
       ch.dinh = new THREE.Vector3(0, -(ds.length === 1 ? 2.2 : 2.6 + 1.75 * Math.sqrt(ds.length - 1) * 0.78), 0);
       san.appendChild(ch.nhan);
