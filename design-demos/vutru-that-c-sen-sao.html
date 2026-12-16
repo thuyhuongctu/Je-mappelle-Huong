@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sen sao tri thức</title>
+<meta name="robots" content="noindex">
+<!-- Bản thử C (16/12/2026) cho «vũ trụ trông thật».
+     Nét riêng: không vẽ bộ não như video mẫu mà vẽ một bông sen bằng khoảng 26.000 hạt sáng
+     (tinh vân), quay chậm giữa trời sao. 25 nút sáng trên cánh là 14 công bố và 11 ứng dụng
+     thật của trang; mỗi 4 giây một nút bừng lên, tia sáng nối về nhụy, thẻ bên cạnh ghi tên.
+     Tông: hồng sen, vàng nhụy, nền chàm đêm. Bấm vào một dòng ở danh sách để nhảy tới nút đó. -->
+<style>
+@font-face{font-family:'Be Vietnam Pro';src:url(../assets/fonts/bevietnampro-400-vn.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Be Vietnam Pro';src:url(../assets/fonts/bevietnampro-600-vn.woff2) format('woff2');font-weight:600}
+:root{--nen:#07061a;--o:rgba(20,16,44,.72);--vien:rgba(255,190,210,.18);--chu:#f3ecf4;--mo:#a59cb6;--sen:#ff9fbd;--nhuy:#ffd27a}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(ellipse at 50% 35%,#141038 0%,var(--nen) 62%);color:var(--chu);font:400 15px/1.55 'Be Vietnam Pro',system-ui,sans-serif;min-height:100%}
+.dau{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:18px clamp(16px,3vw,36px) 0}
+.dau h1{margin:0;font-weight:600;font-size:clamp(1.5rem,3.4vw,2.4rem);letter-spacing:-.01em}
+.dau h1 span{color:var(--sen)}
+.dau p{margin:4px 0 0;color:var(--mo);font-size:.9rem}
+.dem{text-align:right;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mo)}
+.dem b{display:block;font-size:1.6rem;letter-spacing:0;color:var(--nhuy);font-weight:600}
+.giua{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;align-items:stretch}
+#sen{position:relative;height:min(74vh,640px);min-height:380px}
+.the{margin:24px clamp(16px,3vw,36px) 24px 0;background:var(--o);border:1px solid var(--vien);border-radius:16px;padding:18px 18px 14px;align-self:center}
+.the .loai{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sen);font-weight:600}
+.the h2{margin:6px 0 8px;font-size:1.05rem;line-height:1.35;font-weight:600}
+.the p{margin:0;color:var(--mo);font-size:.84rem}
+.the .stt{margin-top:12px;font-size:.72rem;color:var(--mo)}
+.ds{padding:6px clamp(16px,3vw,36px) 28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.ds button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:baseline;padding:9px 12px;border:1px solid var(--vien);border-radius:12px;font-size:.82rem;color:var(--chu);min-height:44px;box-sizing:border-box}
+.ds button i{font-style:normal;color:var(--mo);font-size:.7rem;min-width:22px}
+.ds button[aria-current=true]{border-color:var(--nhuy);background:rgba(255,210,122,.08)}
+.ds button:focus-visible{outline:2px solid var(--nhuy);outline-offset:2px}
+.chan{padding:0 clamp(16px,3vw,36px) 20px;font-size:.72rem;color:var(--mo)}
+@media(max-width:860px){.giua{grid-template-columns:1fr}.the{margin:0 16px 16px}#sen{height:420px}}
+</style>
+</head>
+<body>
+<header class="dau"><div><h1>Sen sao <span>tri thức</span></h1><p>Mỗi nút sáng trên cánh sen là một công bố hoặc một ứng dụng của Đỗ Thùy Hương.</p></div>
+  <div class="dem">Đã thắp<b id="dem">1 / 25</b></div></header>
+<main class="giua">
+  <div id="sen" aria-hidden="true"></div>
+  <aside class="the" aria-live="polite"><div class="loai" id="loai"></div><h2 id="ten"></h2><p id="mota"></p><div class="stt">Tự chuyển mỗi 4 giây · bấm danh sách để chọn</div></aside>
+</main>
+<nav class="ds" id="ds" aria-label="Công bố và ứng dụng"></nav>
+<p class="chan">Bản thử C, chưa gắn vào trang thật. Danh sách lấy từ trang Công bố (14) và Ứng dụng (11).</p>
+<script src="../assets/vendor/three-r128.min.js"></script>
+<script>
+(function(){
+  var NUT=[
+    ['Bài tạp chí','Institutional Completeness and the Internationalization – Performance Relationship'],
+    ['Bài tạp chí','Unveiling the impact of Chinese Manufacturing SMEs’ Internationalization on Performance'],
+    ['Bài tạp chí','Firm performance heterogeneity in emerging Asia'],
+    ['Bài tạp chí','Internationalization and Firm Performance of Firms in India: The Role of Top Management'],
+    ['Chương sách','Internationalization and Firm Performance: A meta-analysis Review'],
+    ['Chương sách','Internationalization and Turkish Manufacturing Firm Performance – Does Managerial Personality Matter?'],
+    ['Hội thảo','The moderating effects of managers’ experience and gender on internationalization and firm performance'],
+    ['Bản thảo','Tác động của khoảng cách, quy mô thị trường và dòng vốn FDI vào Việt Nam'],
+    ['Phần mềm nghiên cứu','M-AIDA: Meta-Analysis Intelligent Data Assistant'],
+    ['Phần mềm nghiên cứu','Gravity Lab: phòng thí nghiệm mô hình lực hấp dẫn cho FDI vào Việt Nam'],
+    ['Phần mềm nghiên cứu','AIBIS Global Market Engine: chọn phương thức thâm nhập thị trường'],
+    ['Phần mềm nghiên cứu','Research Office: văn phòng nghiên cứu 3D ngoại tuyến'],
+    ['Phần mềm nghiên cứu','Le Domaine de Hương: trang viên tri thức 3D'],
+    ['Phần mềm nghiên cứu','Distance, FDI and the Trade of Foreign-Invested Firms in Vietnam: mã và dữ liệu'],
+    ['Ứng dụng','BizOn: mô phỏng kinh doanh quốc tế'],['Ứng dụng','EnQuiz: khởi nghiệp'],
+    ['Ứng dụng','ComDraft: soạn thảo'],['Ứng dụng','CHAM Homestay: tình huống kinh doanh'],
+    ['Ứng dụng','Chansonia: sổ lời bài hát'],['Ứng dụng','We Create Tomorrow'],
+    ['Ứng dụng','Le Bureau de Hương'],['Ứng dụng','M-AIDA (bản ứng dụng)'],
+    ['Ứng dụng','Gravity Lab (bản ứng dụng)'],['Ứng dụng','AIBIS (bản ứng dụng)'],['Ứng dụng','Le Domaine de Hương (bản ứng dụng)']];
+  var khung=document.getElementById('sen'), giam=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var may=new THREE.WebGLRenderer({antialias:true,alpha:true}); may.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  khung.appendChild(may.domElement); may.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%';
+  var canh=new THREE.Scene(), cam=new THREE.PerspectiveCamera(40,1,.1,200); cam.position.set(0,2.3,7.2); cam.lookAt(0,.75,0);
+  var VS='attribute float co; attribute vec3 mau; varying vec3 vM; uniform float tl;'+
+    'void main(){ vM=mau; vec4 mv=modelViewMatrix*vec4(position,1.); gl_PointSize=co*tl*(30./-mv.z); gl_Position=projectionMatrix*mv; }';
+  var FS='varying vec3 vM; void main(){ float d=length(gl_PointCoord-.5); float a=smoothstep(.5,0.,d); gl_FragColor=vec4(vM*a,a); }';
+  function hat(pos,mau,co){var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));
+    g.setAttribute('mau',new THREE.BufferAttribute(new Float32Array(mau),3));g.setAttribute('co',new THREE.BufferAttribute(new Float32Array(co),1));
+    return new THREE.Points(g,new THREE.ShaderMaterial({uniforms:{tl:{value:may.getPixelRatio()}},vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));}
+  var rnd=Math.random, P=[],M=[],C=[], dinh=[];
+  // cánh sen: hai tầng, mỗi cánh là mặt cong hình giọt nước
+  [[8,2.0,.85,0],[8,1.45,1.35,Math.PI/8],[6,.95,1.6,0]].forEach(function(t,ti){
+    for(var c=0;c<t[0];c++){var goc=c/t[0]*Math.PI*2+t[3];
+      for(var k=0;k<3200-ti*700;k++){var u=Math.pow(rnd(),.8), v=(rnd()*2-1);
+        var rong=Math.pow(Math.sin(u*Math.PI*.92+.08),.7)*(1-u*.25)*t[1]*.36, x=v*rong, r=u*t[1], y=Math.pow(u,1.7)*t[2]*1.6;
+        var cx=Math.cos(goc)*r-Math.sin(goc)*x, cz=Math.sin(goc)*r+Math.cos(goc)*x;
+        var cong=(1-v*v)*.16*Math.sin(u*Math.PI);
+        P.push(cx+(rnd()-.5)*.04, y+cong+(rnd()-.5)*.04, cz+(rnd()-.5)*.04);
+        var h=u*.6+.4*rnd(); M.push((.55+.45*h)*.42, (.26+.25*h)*.42, (.42+.2*h)*.42); C.push(.45+rnd()*.8);}
+      dinh.push(new THREE.Vector3(Math.cos(goc)*t[1]*.92, Math.pow(.92,1.7)*t[2]*1.6+.05, Math.sin(goc)*t[1]*.92));}});
+  for(var k=0;k<2600;k++){var a=rnd()*Math.PI*2, r=Math.sqrt(rnd())*.38; P.push(Math.cos(a)*r,.25+rnd()*.3,Math.sin(a)*r); M.push(.5,.38,.18); C.push(.6+rnd()*.8);}
+  var nen=[],mn=[],cn=[]; for(var k=0;k<1800;k++){var u=rnd()*2-1,t=rnd()*Math.PI*2,s=Math.sqrt(1-u*u),R=30+rnd()*30;nen.push(R*s*Math.cos(t),R*u,R*s*Math.sin(t));var m=.4+rnd()*.5;mn.push(m,m*.92,m);cn.push(.6+rnd()*1.2);}
+  var sen=new THREE.Group(); canh.add(sen); sen.add(hat(P,M,C)); canh.add(hat(nen,mn,cn));
+  // 25 nút sáng: 22 đỉnh cánh + 3 điểm giữa nhụy
+  var viTri=dinh.slice(0,22).concat([new THREE.Vector3(.2,.75,0),new THREE.Vector3(-.15,.8,.15),new THREE.Vector3(0,.85,-.2)]);
+  var nutHat=hat([].concat.apply([],viTri.map(function(v){return [v.x,v.y,v.z];})),[].concat.apply([],viTri.map(function(){return [1,.85,.55];})),viTri.map(function(){return 7;}));
+  sen.add(nutHat);
+  var tiaG=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,.5,0),new THREE.Vector3()]);
+  var tia=new THREE.Line(tiaG,new THREE.LineBasicMaterial({color:0xffd27a,transparent:true,opacity:.85})); sen.add(tia);
+  var sang=hat([0,0,0],[1,.9,.6],[26]); sen.add(sang);
+  var ds=document.getElementById('ds'), i=0, hen=null;
+  NUT.forEach(function(n,k){var b=document.createElement('button');b.type='button';b.innerHTML='<i>'+String(k+1).padStart(2,'0')+'</i><span></span>';b.querySelector('span').textContent=n[1];
+    b.addEventListener('click',function(){chon(k,true);});ds.appendChild(b);});
+  function chon(k,tay){i=k;var n=NUT[k];document.getElementById('loai').textContent=n[0];document.getElementById('ten').textContent=n[1];
+    document.getElementById('mota').textContent=(k<14?'Công bố ':'Ứng dụng ')+'số '+(k+1)+' trên bông sen.';
+    document.getElementById('dem').textContent=(k+1)+' / 25';
+    [].forEach.call(ds.children,function(b,j){b.setAttribute('aria-current',j===k?'true':'false');});
+    var v=viTri[k]; tiaG.attributes.position.setXYZ(1,v.x,v.y,v.z); tiaG.attributes.position.needsUpdate=true; sang.position.copy(v);
+    if(tay){clearInterval(hen);hen=giam?null:setInterval(function(){chon((i+1)%25);},4000);}}
+  chon(0); if(!giam) hen=setInterval(function(){chon((i+1)%25);},4000);
+  function coLai(){var w=khung.clientWidth,h=khung.clientHeight;if(!w||!h)return;may.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<600?9.4:7.4;cam.updateProjectionMatrix();}
+  new ResizeObserver(coLai).observe(khung); coLai();
+  var t0=performance.now();
+  function ve(now){ if(!giam) requestAnimationFrame(ve); var t=(now-t0)/1000; sen.rotation.y=t*.06; sang.scale.setScalar(1+.25*Math.sin(t*3)); may.render(canh,cam); }
+  requestAnimationFrame(ve);
+})();
+</script>
+</body>
+</html>

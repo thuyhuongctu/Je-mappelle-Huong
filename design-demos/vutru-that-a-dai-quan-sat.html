@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đài quan sát Phù Sa</title>
+<meta name="robots" content="noindex">
+<!-- Bản thử A (16/12/2026) cho «vũ trụ trông thật».
+     Nét riêng: nhìn từ quỹ đạo thấp xuống Đông Nam Á lúc bình minh, Mekong Delta (Việt Nam) là gốc mọi cung bay
+     (49 nền kinh tế còn lại trong dữ liệu luận án). Tông «phù sa»: vàng phù sa + xanh sông đêm,
+     chữ Lora cho tiêu đề. Bảng bên phải là nhật ký trạm với số liệu thật của trang. -->
+<style>
+@font-face{font-family:'Be Vietnam Pro';src:url(../assets/fonts/bevietnampro-400-vn.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Be Vietnam Pro';src:url(../assets/fonts/bevietnampro-600-vn.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Be Vietnam Pro';src:url(../assets/fonts/bevietnampro-500-vn.woff2) format('woff2');font-weight:500}
+:root{--nen:#05080d;--o:#0b1118;--vien:rgba(214,190,150,.16);--chu:#efe6d6;--mo:#9c9384;--phusa:#e3b46b;--song:#6fb3c8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--nen);color:var(--chu);font:400 15px/1.55 'Be Vietnam Pro',system-ui,sans-serif}
+.dau{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,3vw,32px);border-bottom:1px solid var(--vien)}
+.dau b{font:400 1.05rem 'Be Vietnam Pro',sans-serif;letter-spacing:.02em}
+.dau small{color:var(--mo);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+.gio{font-variant-numeric:tabular-nums;color:var(--phusa);font-weight:600}
+.chinh{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0;min-height:min(78vh,760px)}
+.troi{position:relative;min-height:440px;overflow:hidden}
+.troi .chu{position:absolute;left:clamp(16px,3vw,36px);top:clamp(16px,3vw,32px);z-index:2;max-width:30ch;pointer-events:none}
+.troi .k{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--song)}
+.troi h1{letter-spacing:-.02em;font:500 clamp(1.9rem,4.4vw,3.2rem)/1.05 'Be Vietnam Pro',sans-serif;margin:.25em 0 .3em}
+.troi p{margin:0;color:var(--mo);font-size:.92rem}
+.troi .goc{position:absolute;left:clamp(16px,3vw,36px);bottom:14px;z-index:2;font-size:.72rem;color:var(--mo)}
+.ben{border-left:1px solid var(--vien);padding:22px 22px 18px;display:flex;flex-direction:column;gap:18px;background:linear-gradient(#070b11,#05080d)}
+.so{font:400 2.6rem/1 'Be Vietnam Pro',sans-serif;color:var(--phusa)}
+.nho{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mo)}
+.hang{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--vien);font-size:.88rem}
+.hang span:last-child{color:var(--phusa);font-variant-numeric:tabular-nums}
+.thanh{height:5px;border-radius:3px;background:#17212b;overflow:hidden;margin-top:4px}
+.thanh i{display:block;height:100%;background:linear-gradient(90deg,var(--song),var(--phusa))}
+.luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--vien);border-top:1px solid var(--vien)}
+.o{background:var(--o);padding:18px 20px 20px;min-height:170px}
+.o h2{font:600 .72rem 'Be Vietnam Pro',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mo);margin:0 0 12px}
+.o ul{list-style:none;margin:0;padding:0}
+.o li{display:flex;justify-content:space-between;gap:8px;font-size:.86rem;padding:4px 0}
+.o li em{font-style:normal;color:var(--song)}
+.cot{display:flex;align-items:flex-end;gap:10px;height:96px;margin-top:6px}
+.cot div{flex:1;background:linear-gradient(var(--phusa),#8a6534);border-radius:4px 4px 0 0;position:relative}
+.cot div b{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:.78rem;color:var(--chu);font-weight:600}
+.cot-ten{display:flex;gap:10px;font-size:.68rem;color:var(--mo);margin-top:6px}
+.cot-ten span{flex:1;text-align:center}
+.tdt-nhan{position:absolute;left:0;top:0;white-space:nowrap;font-size:.7rem;color:#dfe9f2;padding:2px 7px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(5,10,16,.62);margin:-22px 0 0 8px;transition:opacity .3s}
+.tdt-nhan-goc{border-color:var(--phusa);color:var(--phusa)}
+.chan{padding:14px clamp(16px,3vw,32px);font-size:.72rem;color:var(--mo);border-top:1px solid var(--vien)}
+@media(max-width:860px){.chinh{grid-template-columns:1fr}.ben{border-left:0;border-top:1px solid var(--vien)}.troi{min-height:420px}}
+</style>
+</head>
+<body>
+<header class="dau"><div><b>Đài quan sát Phù Sa</b><br><small>jemappellehuong.com · bản thử A</small></div><span class="gio" id="gio">--:--</span></header>
+<main>
+<section class="chinh">
+  <div class="troi" id="troi">
+    <div class="chu"><span class="k">Bình minh trên đồng bằng</span>
+      <h1>Từ Việt Nam nhìn ra 49 nền kinh tế</h1>
+      <p>Đỗ Thùy Hương · kinh doanh quốc tế · thể chế và hiệu quả quốc tế hóa của doanh nghiệp châu Á</p></div>
+    <span class="goc">Ảnh bề mặt: NASA Blue Marble, Black Marble (phạm vi công cộng)</span>
+  </div>
+  <aside class="ben" aria-label="Nhật ký trạm">
+    <div><div class="nho">Dữ liệu luận án</div><div class="so">50</div><div>nền kinh tế châu Á – Thái Bình Dương</div></div>
+    <div><div class="hang"><span>Quan sát quốc gia-năm</span><span>107</span></div>
+      <div class="hang"><span>Giai đoạn</span><span>2006–2026</span></div>
+      <div class="hang"><span>Chỉ số thể chế</span><span>WGI</span></div></div>
+    <div><div class="nho">Công bố theo loại (14)</div>
+      <div class="hang"><span>Bài tạp chí</span><span>4</span></div><div class="thanh"><i style="width:29%"></i></div>
+      <div class="hang"><span>Chương sách</span><span>2</span></div><div class="thanh"><i style="width:14%"></i></div>
+      <div class="hang"><span>Phần mềm nghiên cứu</span><span>6</span></div><div class="thanh"><i style="width:43%"></i></div>
+      <div class="hang"><span>Hội thảo · bản thảo</span><span>2</span></div><div class="thanh"><i style="width:14%"></i></div></div>
+  </aside>
+</section>
+<section class="luoi" aria-label="Các khoang">
+  <div class="o"><h2>Ứng dụng đang bay</h2><ul>
+    <li>BizOn <em>mô phỏng kinh doanh</em></li><li>M-AIDA <em>phân tích tổng hợp</em></li>
+    <li>Gravity Lab <em>mô hình lực hấp dẫn</em></li><li>AIBIS <em>chọn phương thức thâm nhập</em></li>
+    <li>EnQuiz <em>khởi nghiệp</em></li><li>ComDraft <em>soạn thảo</em></li></ul></div>
+  <div class="o"><h2>Công bố theo loại</h2>
+    <div class="cot"><div style="height:57%"><b>4</b></div><div style="height:29%"><b>2</b></div><div style="height:86%"><b>6</b></div><div style="height:29%"><b>2</b></div></div>
+    <div class="cot-ten"><span>Tạp chí</span><span>Chương</span><span>Phần mềm</span><span>Khác</span></div></div>
+  <div class="o"><h2>Âm nhạc</h2><ul><li>Bài hát <em>37</em></li><li>Video ca nhạc <em>20</em></li><li>Ngôn ngữ <em>Việt · Anh · Pháp</em></li></ul></div>
+  <div class="o"><h2>Điểm xuất phát</h2><ul><li>Mekong Delta <em>Việt Nam</em></li><li>Giờ địa phương <em id="gio2">--</em></li><li>Ranh ngày đêm <em>tính theo giờ thật</em></li></ul></div>
+</section>
+</main>
+<footer class="chan">Bản thử để chị chọn hướng, chưa gắn vào trang thật. Số liệu lấy từ trang chủ, trang Công bố và Ứng dụng.</footer>
+<script src="../assets/vendor/three-r128.min.js"></script>
+<script src="vutru-that/trai-dat-that.js"></script>
+<script>
+(function(){
+  function gio(){var d=new Date(),s=d.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'});
+    document.getElementById('gio').textContent=s+' · Việt Nam';document.getElementById('gio2').textContent=s;}
+  gio();setInterval(gio,30000);
+  // 49 nền kinh tế còn lại (tâm gần đúng, như dia-cau-3d.js)
+  var NUOC=[[33.9,67.7],[40.1,45],[40.1,47.6],[23.7,90.4],[27.5,90.4],[4.5,114.7],[12.6,104.9],[35.9,104.2],[-17.7,178.1],[42.3,43.4],[20.6,79],[-0.8,113.9],[33.2,43.7],[31,34.9],[36.2,138.3],[30.6,36.2],[48,66.9],[29.3,47.5],[41.2,74.8],[19.9,102.5],[33.9,35.9],[4.2,102],[46.9,103.8],[21.9,96],[28.4,84.1],[21.5,55.9],[30.4,69.3],[-6.3,144],[12.9,121.8],[25.35,51.2],[35.9,127.8],[23.9,45.1],[-9.6,160.2],[7.9,80.8],[23.7,121],[38.9,71.3],[15.9,101],[-8.9,125.7],[39,59.6],[41.4,64.6],[-15.4,167],[15.6,48.5],[22.3,114.2],[1.35,103.8],[3.2,73.2],[26.07,50.56],[1.45,173],[-13.76,-172.1],[-21.18,-175.2]];
+  TraiDatThat.tao({khung:document.getElementById('troi'),camera:[0,0.35,4.3],nhin:[-0.7,0.12,0],goc:34,
+    xoayDau:2.95,tocXoay:-0.004,matTroi:[1,0.18,0.12],
+    cung:{goc:[10.03,105.78],den:NUOC,nhanGoc:'Mekong Delta · Việt Nam',mau:0xe3b46b},
+    quyDao:[{r:1.55,dep:0.9,nghieng:0.95,xoay:0.4,tocDo:0.06,ve:[{ten:'BizOn',pha:0},{ten:'M-AIDA',pha:2.1},{ten:'Gravity Lab',pha:4.2}]}],
+    camTheoKhung:function(c,w,h){ if(w<700){c.position.set(0,0.2,5.2);c.lookAt(0,-0.55,0);} }});
+})();
+</script>
+</body>
+</html>
