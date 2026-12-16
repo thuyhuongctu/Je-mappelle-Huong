@@ -264,7 +264,7 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
 @media (min-width:1321px){.ben-song{--bs-dau:57px}}
 .bs-ghim{position:sticky;top:var(--bs-dau);height:calc(100vh - var(--bs-dau));height:calc(100svh - var(--bs-dau));overflow:hidden;isolation:isolate}
 .bs-canh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0}
-.bs-1{object-position:27% 55%}
+.bs-1{object-position:62% 50%}
 .bs-2{object-position:48% 55%;opacity:0}
 .bs-3{opacity:0;background:
   radial-gradient(80% 40% at 50% 112%,rgba(255,158,122,.35),transparent 70%),
@@ -296,7 +296,7 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
 .bs-buoc li{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35)}
 .ben-song[data-buoc="1"] .bs-buoc li:nth-child(1),.ben-song[data-buoc="2"] .bs-buoc li:nth-child(2),.ben-song[data-buoc="3"] .bs-buoc li:nth-child(3){background:#ffbb4a;box-shadow:0 0 0 4px rgba(255,187,74,.25)}
 @media (max-width:720px){
-  .bs-1{object-position:24% 50%}.bs-2{object-position:47% 50%}
+  .bs-1{object-position:44% 50%}.bs-2{object-position:47% 50%}
   .bs-chu{left:12px;right:12px;width:auto;bottom:16px;padding:14px 16px}
   .bs-buoc{right:10px}
   .bs-bay{bottom:28%;height:48%}
@@ -325,3 +325,15 @@ html.vt-hanh-trinh.vt-chua-toi .vt-cuon-goi{opacity:0!important}
     background:linear-gradient(90deg,rgba(4,6,11,.82) 0%,rgba(4,6,11,.6) 55%,transparent 100%)}
   html.vt-hanh-trinh .hero.vu-tru > div:first-of-type{position:relative;z-index:1}
 }
+
+/* ===== Chữ 3D đất sét noir (17/12/2026, theo Gravity Lab «Clay noir»): tiêu đề trang chủ trong ba giao diện đêm như nặn
+   bằng đất sét kem dưới đèn vàng ấm: mặt chữ chuyển kem sáng → kem sẫm, khối dày bốn lớp màu than chì, bóng đổ mềm,
+   viền lạnh xanh ngọc rất nhẹ. Chỉ tiêu đề (h1, h2); chữ thường giữ nguyên để dễ đọc. ===== */
+html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] #main :is(h1,h2){
+  color:#efe6d6;
+  background:linear-gradient(172deg,#fff6e6 0%,#f0e4cf 38%,#cdbfa8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  text-shadow:0 1px 0 #a89b87,0 2px 0 #8a7e6c,0 3px 0 #6c6254,0 4px 0 #4c443a,0 5px 1px rgba(0,0,0,.45),0 10px 18px rgba(0,0,0,.55),-1px -1px 0 rgba(79,209,197,.18);
+  letter-spacing:.005em}
+html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] #main :is(h1,h2) *{-webkit-text-fill-color:transparent}
+@media (forced-colors:active){#main :is(h1,h2){-webkit-text-fill-color:CanvasText!important;background:none!important;text-shadow:none!important}}
+@media print{#main :is(h1,h2){-webkit-text-fill-color:#000!important;background:none!important;text-shadow:none!important}}
