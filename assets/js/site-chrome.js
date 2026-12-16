@@ -888,7 +888,23 @@
     ve();
     veLai.push(ve);
     doiTrangPhuc(tg);
+    veCuaKinh(tg);
     if (laTrang('apps.html')) veBangDieuKhien();
+    if (laTrang('publications.html')) veBangCongBo();
+  }
+  /* O cua kinh lon o dau cac trang khong co hinh nhan vat (Cong bo, CV, Blog, Vuon so, Hanh trinh, Am nhac,
+     So luu niem): trang danh dau khoi dau trang bang data-tram-o; CSS chua san le phai (chi giao dien dem, man
+     >= 900 px) nen chen o cua vao khong xo trang. Hinh Huong theo tu the cua tang. */
+  function veCuaKinh(tg) {
+    var hd = document.querySelector('[data-tram-o]');
+    if (!hd || hd.querySelector('.tram-o')) return;
+    var o = document.createElement('div');
+    o.className = 'tram-o'; o.setAttribute('aria-hidden', 'true');
+    o.style.setProperty('--tram-mau', tg.mau);
+    o.innerHTML = '<span class="to-kinh"><canvas width="192" height="192"></canvas></span>' +
+      '<img src="' + hgCua(tg) + '" width="' + tg.hgW + '" height="760" alt="" loading="lazy" decoding="async">';
+    veKinh(o.querySelector('canvas'), tg.mau);
+    hd.appendChild(o);
   }
   /* Huong phi hanh gia thay hinh nhan vat o dau trang (chi trong giao dien dem, do CSS quyet) */
   function doiTrangPhuc(tg) {
@@ -936,6 +952,48 @@
     }
     b.setAttribute('aria-labelledby', 'sc-dk-h');
     b.innerHTML = dau();
+    main.insertBefore(b, main.firstChild);
+    veLai.push(function () { var mo = b.querySelector('details').open; b.innerHTML = dau(); b.querySelector('details').open = mo; });
+  }
+
+  /* Bang dieu khien trang Cong bo: moi loai cong bo mot dong (so luong, so co DOI, nam), dem tu chinh cac
+     article.pub tren trang; nut «Loc» bam vao nut loc san co cua trang. */
+  function veBangCongBo() {
+    var main = document.getElementById('main');
+    var ds = main ? [].slice.call(main.querySelectorAll('article.pub')) : [];
+    if (!ds.length || document.getElementById('sc-dieukhien')) return;
+    var loai = {}, thuTu = [], doi = 0;
+    ds.forEach(function (a) {
+      var k = a.getAttribute('data-type') || '', y = +a.getAttribute('data-year') || 0, coDoi = !!a.querySelector('a[href*="doi.org/"]');
+      if (!loai[k]) { loai[k] = { n: 0, doi: 0, tu: y, den: y }; thuTu.push(k); }
+      var l = loai[k]; l.n++; if (coDoi) { l.doi++; doi++; }
+      if (y) { l.tu = Math.min(l.tu || y, y); l.den = Math.max(l.den, y); }
+    });
+    function nutLoc(k) { return document.querySelector('.pub-filters button[data-f="' + k.replace(/"/g, '') + '"]'); }
+    var b = document.createElement('section');
+    b.className = 'sc-dieukhien sc-dk-cb'; b.id = 'sc-dieukhien';
+    function dau() {
+      var dong = thuTu.map(function (k) {
+        var l = loai[k], n = nutLoc(k);
+        return '<tr><th scope="row">' + (n ? n.innerHTML : k) + '</th><td>' + l.n + '</td><td>' + l.doi + '</td>' +
+          '<td class="b-nhom">' + (l.tu && l.tu !== l.den ? l.tu + '–' + l.den : (l.den || '–')) + '</td>' +
+          '<td>' + (n ? '<button type="button" class="b-loc" data-f="' + k + '">' + t('Lọc', 'Filter', 'Filtrer') + '</button>' : '') + '</td></tr>';
+      }).join('');
+      return '<details class="b-mo-bang"><summary class="b-tren"><h2 id="sc-dk-h">' + t('Bảng điều khiển', 'Control panel', 'Tableau de bord') + '</h2>' +
+        '<span class="b-so">' + ds.length + ' ' + t('công bố', 'works', 'travaux') + ' · ' + doi + ' DOI · ' + thuTu.length + ' ' + t('loại', 'types', 'types') + '</span>' +
+        '<span class="b-nut"><span class="b-n-mo">' + t('Mở bảng', 'Open panel', 'Ouvrir') + '</span><span class="b-n-dong">' + t('Thu bảng', 'Close panel', 'Fermer') + '</span></span></summary>' +
+        '<div class="b-cuon"><table><caption class="sr-only">' + t('Công bố theo loại: số lượng, số có DOI, các năm', 'Works by type: count, with DOI, years', 'Travaux par type : nombre, avec DOI, années') + '</caption>' +
+        '<thead><tr><th scope="col">' + t('Loại', 'Type', 'Type') + '</th><th scope="col">' + t('Số lượng', 'Count', 'Nombre') + '</th><th scope="col">DOI</th><th scope="col">' + t('Năm', 'Years', 'Années') + '</th><th scope="col"><span class="sr-only">' + t('Lọc danh sách', 'Filter the list', 'Filtrer la liste') + '</span></th></tr></thead>' +
+        '<tbody>' + dong + '</tbody></table></div></details>';
+    }
+    b.setAttribute('aria-labelledby', 'sc-dk-h');
+    b.innerHTML = dau();
+    b.addEventListener('click', function (e) {
+      var nut = e.target.closest && e.target.closest('.b-loc');
+      if (!nut) return;
+      var n = nutLoc(nut.getAttribute('data-f'));
+      if (n) { n.click(); var f = document.querySelector('.pub-filters'); if (f) f.scrollIntoView({ block: 'start' }); n.focus({ preventScroll: true }); }
+    });
     main.insertBefore(b, main.firstChild);
     veLai.push(function () { var mo = b.querySelector('details').open; b.innerHTML = dau(); b.querySelector('details').open = mo; });
   }

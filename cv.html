@@ -123,7 +123,7 @@ html.sc-san:not(.sc-co-menu) body::before{height:85px}
 </div>
 <script>(function(){var r=document.documentElement;try{var s0=localStorage.getItem('huong_theme');if(s0)r.setAttribute('data-theme',s0);}catch(e0){}var t=document.getElementById('cv-theme');if(t)t.addEventListener('click',function(){var c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('huong_theme',n);}catch(e1){}});var b=document.querySelectorAll('#cv-lang button');function set(l){r.setAttribute('lang',l);b.forEach(function(x){x.classList.toggle('active',x.getAttribute('data-lang')===l);});try{localStorage.setItem('huong_lang',l);}catch(e){}}b.forEach(function(x){x.addEventListener('click',function(){set(x.getAttribute('data-lang'));});});try{set(localStorage.getItem('huong_lang')||'en');}catch(e){set('en');}})();</script>
 <div class="cv" id="main" data-khoa-email="p.venue">
-  <header>
+  <header data-tram-o>
     <h1>Do Thuy Huong<span class="lang-vi"> · Đỗ Thùy Hương</span>
       <small>«Je m'appelle Hương» · Lecturer &amp; Researcher</small>
     </h1>
