@@ -48,3 +48,11 @@ chị. Tách nền, lưu `assets/img/huong-phi-hanh-gia-<tư thế>-v1.webp`, ca
 
 Tư thế mỗi tầng khai ở trường `hg` (kèm bề rộng `hgW`) trong `TANG`. Bản chibi cũ `huong-phi-hanh-gia-v1.webp` chỉ còn
 dùng trong `design-demos/`.
+
+### Bản -v2 (16/12/2026, đang dùng)
+
+Chị chưa ưng bản Figma, tự tạo lại bằng Google Stitch theo bộ prompt `docs/vu-tru-3d/prompt-huong-phi-hanh-gia.md`
+(đoạn chung khóa khuôn mặt, dáng cao ~8 đầu, bộ đồ Gravity Lab; mỗi tầng một đoạn tư thế). Bảy tư thế tách nền thành
+`assets/img/huong-phi-hanh-gia-<tư thế>-v2.webp` (cao 760 px; tư thế ôm sen nay là quỳ một gối). Hai ảnh cảnh mở đầu
+cho PR 3 lưu sẵn: `huong-ao-dai-ben-song-v1.webp` (áo dài ở bến sông Hậu) và `huong-thay-trang-phuc-v1.webp`
+(khoảnh khắc áo dài hóa thành bộ đồ phi hành gia), 1376×768. Bản -v1 (Figma) để lại trong kho, không dùng.
