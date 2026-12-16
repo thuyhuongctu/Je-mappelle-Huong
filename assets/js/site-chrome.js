@@ -864,7 +864,8 @@
       var phong = tg.phong.map(function (p) {
         return '<a href="' + p[0] + '"' + (laTrang(p[0]) ? ' aria-current="page"' : '') + '>' + t(p[1], p[2], p[3]) + '</a>';
       }).join('<span aria-hidden="true">·</span>');
-      var thang = '<li><a class="tr-ben" href="index.html"><b>' + t('Bến sông', 'Riverside', 'Quai') + '</b><span>' + t('Lối vào', 'Entrance', 'Entrée') + '</span></a></li>' +
+      var thang = '<li><a class="tr-ben" href="index.html"><b>' + t('Bến phù sa', 'Mekong landing', 'Quai du Mékong') + '</b><span>' + t('Lối vào', 'Entrance', 'Entrée') + '</span></a></li>' +
+        '<li><a class="tr-ben tr-sodo" href="tram.html"><b>' + t('Sơ đồ', 'Map', 'Plan') + '</b><span>' + t('Cả trạm', 'Whole station', 'Toute la station') + '</span></a></li>' +
         TANG.map(function (k) {
           var on = k === tg;
           return '<li><a href="' + k.phong[0][0] + '"' + (on ? ' aria-current="true"' : '') + ' style="--tram-mau:' + k.mau + '"><b>' + t('Tầng', 'Deck', 'Pont') + ' ' + k.so + '</b><span>' + t(k.ten[0], k.ten[1], k.ten[2]) + '</span></a></li>';

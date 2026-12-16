@@ -67,6 +67,12 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://jemappellehuong.com/tram.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.5</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://jemappellehuong.com/tin-tuc.html</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
