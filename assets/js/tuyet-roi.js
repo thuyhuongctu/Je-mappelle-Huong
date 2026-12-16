@@ -8,7 +8,8 @@
    - Khách bấm «Ẩn tuyết»: nhớ theo mùa (khóa localStorage 'tuyet_an' = mã mùa, ví dụ '2026-27'), mùa sau lại rơi.
    - Không chạy khi khách bật «giảm chuyển động». Canvas không nhận chuột, không đổi bố cục trang.
    - Thuộc tính trên thẻ <script>: data-dong="<bộ chọn CSS>" các nút để tuyết đọng lên (nút tròn thì đọng theo vòm),
-     data-vi-tri="trai|phai" chỗ đặt nút «Ẩn tuyết» (mặc định trai).
+     data-vi-tri="trai|phai" chỗ đặt nút «Ẩn tuyết» (mặc định trai), data-cach-day="<px>" cách đáy (mặc định 14).
+   - Nền trang sáng: bông tuyết có viền xanh xám để vẫn thấy.
    ============================================================ */
 (function () {
   'use strict';
@@ -17,6 +18,7 @@
   var sc = document.currentScript;
   var DONG = (sc && sc.getAttribute('data-dong')) || '';
   var VI_TRI = (sc && sc.getAttribute('data-vi-tri')) === 'phai' ? 'phai' : 'trai';
+  var CACH_DAY = parseInt((sc && sc.getAttribute('data-cach-day')) || '14', 10) || 14;   // khoảng cách nút «Ẩn tuyết» tới đáy (px)
 
   // ---- mùa tuyết, theo giờ Việt Nam ----
   var bay = new Date(Date.now() + 7 * 3600e3);                 // giờ VN đọc bằng các hàm UTC
@@ -44,7 +46,7 @@
     var nut = document.createElement('button');
     nut.type = 'button';
     nut.className = 'tuyet-an';
-    nut.style.cssText = 'position:fixed;' + (VI_TRI === 'phai' ? 'right' : 'left') + ':14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:66;' +
+    nut.style.cssText = 'position:fixed;' + (VI_TRI === 'phai' ? 'right' : 'left') + ':14px;bottom:calc(' + CACH_DAY + 'px + env(safe-area-inset-bottom,0px));z-index:66;' +
       'display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 10px;border-radius:999px;cursor:pointer;' +
       'font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#eef3f8;background:rgba(18,24,38,.78);' +
       'border:1px solid rgba(255,255,255,.22);box-shadow:0 6px 18px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)';
@@ -54,6 +56,16 @@
     new MutationObserver(veNut).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
     var W = 0, H = 0, R = 1, BUOC = 3, nen = [], bong = [], muc = [], raf = 0, chay = true, tTruoc = 0, demKhung = 0;
+    // nền trang sáng hay tối (đo lại mỗi 60 khung vì khách có thể đổi giao diện): nền sáng thì bông tuyết có viền
+    var sang = false;
+    function doNen() {
+      var els = [document.body, document.documentElement];
+      for (var i = 0; i < els.length; i++) {
+        var m = (getComputedStyle(els[i]).backgroundColor || '').match(/\d+(\.\d+)?/g);
+        if (m && (m.length < 4 || +m[3] > 0.5)) { sang = (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) > 150; return; }
+      }
+      sang = false;
+    }
     function doKhung() {
       R = Math.min(window.devicePixelRatio || 1, 1.5);
       W = innerWidth; H = innerHeight;
@@ -95,6 +107,7 @@
       raf = 0;
       if (!chay) return;
       var dt = tTruoc ? Math.min(3, (now - tTruoc) / 16.7) : 1; tTruoc = now;
+      if (demKhung % 60 === 0) doNen();
       if (demKhung++ % 15 === 0) doMuc();
       x.clearRect(0, 0, W, H);
       var t = now / 1000;
@@ -122,13 +135,14 @@
         if (roi) { bong[i] = moi(false); continue; }
         x.beginPath(); x.arc(b.x, b.y, b.r, 0, 6.283);
         x.fillStyle = 'rgba(255,255,255,' + b.a + ')'; x.fill();
-        if (b.r > 1.4) { x.lineWidth = 0.6; x.strokeStyle = 'rgba(110,140,165,.35)'; x.stroke(); }
+        if (sang) { x.lineWidth = 0.9; x.strokeStyle = 'rgba(70,105,135,.55)'; x.stroke(); }
+        else if (b.r > 1.4) { x.lineWidth = 0.6; x.strokeStyle = 'rgba(110,140,165,.35)'; x.stroke(); }
       }
       // lớp tuyết ở đáy màn hình: tan rất chậm, có bóng nhẹ phía trên
       x.beginPath(); x.moveTo(0, H);
       for (var n = 0; n < nen.length; n++) { nen[n] = Math.max(0, nen[n] - 0.0025 * dt); x.lineTo(n * BUOC, H - nen[n]); }
       x.lineTo(W, H); x.closePath();
-      x.fillStyle = 'rgba(255,255,255,.92)'; x.shadowColor = 'rgba(90,120,150,.35)'; x.shadowBlur = 4; x.fill(); x.shadowBlur = 0;
+      x.fillStyle = 'rgba(255,255,255,.92)'; x.shadowColor = sang ? 'rgba(60,90,120,.6)' : 'rgba(90,120,150,.35)'; x.shadowBlur = sang ? 6 : 4; x.fill(); x.shadowBlur = 0;
       // tuyết đọng trên nút
       for (var p = 0; p < muc.length; p++) {
         var mm = muc[p], co = false;
