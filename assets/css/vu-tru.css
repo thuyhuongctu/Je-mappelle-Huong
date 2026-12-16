@@ -255,7 +255,7 @@ html.vt-hanh-trinh.vt-dau .vt-cuon-goi{opacity:1}
 /* ============================================================
    BẾN SÔNG (16/12/2026, Trạm du hành, docs/vu-tru-3d/tram-du-hanh.md): lối vào ở đầu trang chủ.
    Khung cao 300vh, phần ghim đứng yên trong lúc cuộn; ben-song.js đặt --bs (0–1) theo vị trí cuộn,
-   ba cảnh chồng lên nhau và mờ dần sang nhau: áo dài ở bến sông → thay trang phục → cất cánh.
+   ba cảnh chồng lên nhau và mờ dần sang nhau: áo dài ở Bến phù sa → thay trang phục → cất cánh.
    Chỉ hiện ở giao diện đêm khi đang tối và bố cục Vũ trụ; giao diện khác và bố cục Cổ điển: ẩn.
    ============================================================ */
 .ben-song{display:none}
@@ -277,7 +277,7 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
   radial-gradient(1px 1px at 8% 76%,#fff 60%,transparent),radial-gradient(1.3px 1.3px at 54% 80%,#ffe1a8 60%,transparent),
   radial-gradient(1px 1px at 93% 70%,#fff 60%,transparent),radial-gradient(1.1px 1.1px at 36% 8%,#fff 60%,transparent);
   background-size:420px 420px;opacity:.9}
-/* bến sông nhỏ dần ở đáy khi Hương bay lên */
+/* Bến phù sa nhỏ dần ở đáy khi Hương bay lên */
 .bs-song{position:absolute;left:50%;bottom:0;width:min(560px,90vw);height:24%;transform:translateX(-50%);
   background:radial-gradient(60% 100% at 50% 100%,rgba(255,180,120,.45),rgba(255,140,110,.12) 55%,transparent 75%)}
 .bs-bay{position:absolute;left:50%;bottom:8%;height:min(62%,520px);width:auto;transform:translate(-50%,calc((1 - var(--bs3,0)) * 30%));
@@ -306,9 +306,9 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
   .ben-song{height:auto}.bs-ghim{position:relative;top:0;height:min(80vh,720px)}
   .bs-2,.bs-3,.bs-buoc,.bs-cuon{display:none}
   .ben-song .bs-loi{display:block}}
-/* ra khỏi Bến sông: cảnh vũ trụ bên dưới không cần con thuyền cũ nữa (Bến sông đã kể đoạn ấy) */
+/* ra khỏi Bến phù sa: cảnh vũ trụ bên dưới không cần con thuyền cũ nữa (Bến phù sa đã kể đoạn ấy) */
 html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark]:not([data-bo-cuc=co-dien]) .hero.vu-tru .vt-thuyen{display:none}
-/* còn ở phần Bến sông: lớp cảnh 3D ghim chưa hiện (vu-tru-trang-chu.js đặt lớp vt-chua-toi) */
+/* còn ở phần Bến phù sa: lớp cảnh 3D ghim chưa hiện (vu-tru-trang-chu.js đặt lớp vt-chua-toi) */
 html.vt-hanh-trinh.vt-chua-toi .vt-ghim{opacity:0!important}
 html.vt-hanh-trinh.vt-chua-toi .vt-cuon-goi{opacity:0!important}
 /* khung mở đầu trên máy tính rộng (16/12/2026, chị: «chỉnh bố cục và quả địa cầu lại cho phù hợp»): chữ dồn trái, quả địa
