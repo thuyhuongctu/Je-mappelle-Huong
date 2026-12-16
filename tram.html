@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://thuyhuongctu.goatcounter.com https://*.jemappellehuong.com; font-src 'self' data:; media-src 'self' blob: https://*.jemappellehuong.com; connect-src 'self' https://ceytblfelodpnudomccn.supabase.co https://zenodo.org https://api.worldbank.org https://docs.google.com https://thuyhuongctu.goatcounter.com; frame-src 'self' https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Je m&#39;appelle Hương">
+<title>Station map · Sơ đồ Trạm Hương - Je m'appelle Hương</title>
+<meta name="description" content="Station map of Do Thuy Huong's site: six decks on one cube, from research to the recording studio.">
+<link rel="canonical" href="https://jemappellehuong.com/tram.html">
+<meta property="og:title" content="Station map · Sơ đồ Trạm Hương - Je m'appelle Hương">
+<meta property="og:description" content="Six decks on one cube: research, logbook, software, garden, studio and comms.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jemappellehuong.com/tram.html">
+<meta property="og:site_name" content="Je m'appelle Hương">
+<meta property="og:image" content="https://jemappellehuong.com/assets/img/og-default-2.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo «Je m'appelle Hương · Lecturer & Researcher» bên chữ Je m'appelle Hương, PhD Candidate · Can Tho University, trên nền giấy kem">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Station map · Sơ đồ Trạm Hương - Je m'appelle Hương">
+<meta name="twitter:description" content="Six decks on one cube: research, logbook, software, garden, studio and comms.">
+<meta name="twitter:image" content="https://jemappellehuong.com/assets/img/og-default-2.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v4.png">
+<link rel="icon" href="favicon-v2.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-v4.png">
+<style>
+:root{--paper:#f6f1e7;--surface:#fffcf5;--ink:#1c1814;--muted:#6f6459;--line:#e2d8c7;
+--accent:#c45c3a;--clay-ink:#a54d31;--on-clay:#fff;--accent-soft:#f3e4da;--gold:#b8842c;--accent2:#3f6f68;
+--serif:"Iowan Old Style",Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--shadow:0 1px 1px rgba(60,40,28,.05),0 10px 22px rgba(90,60,40,.09);
+--ra:cubic-bezier(.23,1,.32,1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#17130f;--surface:#201914;--ink:#efe6d8;--muted:#a6998a;--line:#332a22;--accent:#e08055;--clay-ink:#e08055;--on-clay:#17130f;--accent-soft:#3a251c;--gold:#d6a24e;--accent2:#79b3a6;--shadow:0 1px 1px rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.42)}}
+:root[data-theme=dark]{--paper:#17130f;--surface:#201914;--ink:#efe6d8;--muted:#a6998a;--line:#332a22;--accent:#e08055;--clay-ink:#e08055;--on-clay:#17130f;--accent-soft:#3a251c;--gold:#d6a24e;--accent2:#79b3a6;--shadow:0 1px 1px rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.42)}
+:root[data-theme=light]{--paper:#f6f1e7;--surface:#fffcf5;--ink:#1c1814;--muted:#6f6459;--line:#e2d8c7;--accent:#c45c3a;--clay-ink:#a54d31;--on-clay:#fff;--accent-soft:#f3e4da;--gold:#b8842c;--accent2:#3f6f68;--shadow:0 1px 1px rgba(60,40,28,.05),0 10px 22px rgba(90,60,40,.09)}
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(20px,4vw,48px) 18px;padding-top:96px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+a{color:var(--clay-ink)}
+.skip{position:absolute;left:-999px;top:0;background:var(--clay-ink);color:var(--on-clay);padding:10px 16px;z-index:99}
+.skip:focus{left:12px;top:12px;border-radius:10px;text-decoration:none}
+.skip-link{position:absolute;top:-48px;left:0;background:var(--clay-ink);color:var(--on-clay);font-weight:700;padding:10px 18px;z-index:100;border-radius:0 0 10px 0;text-decoration:none}
+.skip-link:focus{top:0}
+.brandmini{position:fixed;top:10px;left:12px;z-index:6;display:none;width:min(230px,calc(100vw - 190px));height:auto;text-decoration:none;line-height:0}
+.brandmini img{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:560px){.brandmini{top:6px;left:6px;width:96px;background:rgba(255,253,248,.7);border-radius:14px;padding:3px 8px}}
+.topctl{position:fixed;top:58px;right:14px;display:flex;gap:8px;z-index:61;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 24px)}
+@media(max-width:760px){.topctl{top:52px;gap:6px}}
+.toggle{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:6px 13px;font-size:.74rem;cursor:pointer;box-shadow:var(--shadow)}
+.langtog{display:inline-flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.langtog button{border:none;background:transparent;color:var(--muted);font:700 .72rem var(--sans);padding:6px 11px;cursor:pointer}
+.langtog button.active{background:var(--clay-ink);color:var(--on-clay)}
+html[lang="vi"] .lang-en,html[lang="vi"] .lang-fr{display:none}
+html[lang="en"] .lang-vi,html[lang="en"] .lang-fr{display:none}
+html[lang="fr"] .lang-vi,html[lang="fr"] .lang-en{display:none}
+header.page{margin:40px 0 14px;text-align:center;position:relative}
+header.page h1{font-size:clamp(1.7rem,5vw,2.5rem);margin:0 0 8px}
+.page-kicker{margin:0 0 6px;font:700 .7rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--clay-ink)}
+header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent-soft),var(--accent),var(--accent-soft))}
+.sub{color:var(--muted)}
+/* ---- Sơ đồ Trạm Hương (16/12/2026): sáu tầng là sáu mặt một khối lập phương -------------------------------
+   Mặc định (không JS, giảm chuyển động): sáu thẻ xếp lưới. so-do-tram.js thêm lớp .sd-3d để dựng khối 3D bằng CSS
+   (chạy mọi trình duyệt); Chrome 157+ có HTML-in-Canvas thì bảng tầng đang xem được vẽ lại qua canvas có lớp kính. */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sd{margin:26px 0 40px}
+.sd-luoi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.sd-mat{--m:#7fd1db;position:relative;display:flex;flex-direction:column;gap:6px;min-height:260px;padding:18px 18px 16px;border-radius:20px;overflow:hidden;
+  background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--m) 30%,transparent),transparent 60%),linear-gradient(160deg,#101a2c,#070b14);
+  border:1px solid color-mix(in srgb,var(--m) 45%,transparent);color:#eef3f8;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.sd-so{margin:0;font:700 12px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+.sd-mat h2{font:700 1.35rem/1.2 var(--sans);color:#fff;margin:0;max-width:62%}
+.sd-mat p.mo{margin:0;font-size:.88rem;line-height:1.45;color:#c7d0db;max-width:62%}
+.sd-mat ul{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.sd-mat ul a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;text-decoration:none;font-size:.82rem;font-weight:700;
+  color:#fff;background:rgba(9,14,26,.72);border:1px solid color-mix(in srgb,var(--m) 55%,transparent)}
+.sd-mat ul a:hover{background:color-mix(in srgb,var(--m) 22%,rgba(9,14,26,.8))}
+.sd-mat ul a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sd-mat img{position:absolute;right:-4px;bottom:0;height:86%;width:auto;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+/* khối 3D */
+.sd-3d .sd-san{position:relative;height:min(86vw,440px);perspective:1400px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.sd-3d .sd-san.dang-keo{cursor:grabbing}
+.sd-3d .sd-luoi{--c:min(74vw,380px);position:absolute;left:50%;top:50%;width:var(--c);height:var(--c);margin:calc(var(--c) / -2) 0 0 calc(var(--c) / -2);
+  display:block;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.23,1,.32,1)}
+.sd-3d .sd-san.dang-keo .sd-luoi{transition:none}
+.sd-3d .sd-luoi.sd-tuc{transition:none}
+.sd-3d .sd-luoi.sd-yen{transform:none!important}
+.sd-3d .sd-luoi.sd-yen .sd-mat{visibility:hidden}
+.sd-3d .sd-luoi.sd-yen .sd-mat[aria-current=true]{visibility:visible;transform:translateZ(calc(var(--c) / 2))}
+.sd-3d .sd-mat{position:absolute;inset:0;min-height:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sd-3d .sd-mat[data-i="0"]{transform:translateZ(calc(var(--c) / 2))}
+.sd-3d .sd-mat[data-i="1"]{transform:rotateY(90deg) translateZ(calc(var(--c) / 2))}
+.sd-3d .sd-mat[data-i="2"]{transform:rotateY(180deg) translateZ(calc(var(--c) / 2))}
+.sd-3d .sd-mat[data-i="3"]{transform:rotateY(-90deg) translateZ(calc(var(--c) / 2))}
+.sd-3d .sd-mat[data-i="4"]{transform:rotateX(90deg) translateZ(calc(var(--c) / 2))}
+.sd-3d .sd-mat[data-i="5"]{transform:rotateX(-90deg) translateZ(calc(var(--c) / 2))}
+.sd-3d .sd-mat::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.14),rgba(255,255,255,0) 38%)}
+.sd-dk{display:none}
+.sd-3d .sd-dk{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 0}
+.sd-dk button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--m,#7fd1db) 45%,transparent);background:rgba(9,14,26,.6);
+  color:#d6dde6;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.sd-dk button[aria-pressed="true"]{color:#fff;background:color-mix(in srgb,var(--m,#7fd1db) 22%,rgba(9,14,26,.8));border-color:var(--m,#7fd1db)}
+.sd-dk button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sd-goi{margin:10px 0 0;text-align:center;font-size:.82rem;color:var(--muted)}
+/* bảng tầng đang xem (lớp kính HTML-in-Canvas khi trình duyệt có) */
+.sd-bang{margin:22px auto 0;max-width:640px}
+.sd-bang canvas{display:block;width:100%}
+.sd-the{--m:#7fd1db;padding:16px 18px;border-radius:16px;background:rgba(9,14,26,.82);border:1px solid color-mix(in srgb,var(--m) 40%,transparent);color:#d6dde6}
+.sd-the b{color:var(--m);font:700 12px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
+.sd-the p{margin:6px 0 0;font-size:.92rem;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.sd-3d .sd-luoi{transition:none}}
+@media(max-width:520px){.sd-mat h2,.sd-mat p.mo{max-width:66%}.sd-3d .sd-mat h2{font-size:1.1rem}.sd-3d .sd-mat p.mo{font-size:.78rem}}
+</style>
+
+<style>
+/* ===== đầu trang dùng chung (kiểu DeepMind) ===== */
+.dmnav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 16px;
+  background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);transition:padding .25s ease,box-shadow .25s ease}
+.dmnav.shrink{padding:6px 16px;box-shadow:0 2px 12px rgba(60,30,30,.12)}
+.dmnav .dmlogo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);line-height:0;flex-shrink:0}
+.dmnav .dmlogo img{height:30px;width:auto}
+.dmnav .dmlabel{font:600 .78rem/1 var(--serif);color:var(--ink);letter-spacing:.02em}
+.dmnav .dmlabel small{display:block;font:600 .56rem/1.2 var(--sans);color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.dmnav .dmright{margin-left:auto;display:flex;align-items:center;gap:6px;overflow-x:auto;max-width:calc(100vw - 170px)}
+.dmnav .dmright a{color:var(--ink);text-decoration:none;font:500 .76rem/1.4 var(--sans);padding:6px 8px;white-space:nowrap;
+  background-image:linear-gradient(var(--accent),var(--accent));background-size:0% 1.5px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .28s ease,color .2s}
+.dmnav .dmright a:hover{color:var(--clay-ink);background-size:100% 1.5px}
+.dmnav .dmico{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:50%;color:var(--muted);font-size:.9rem;text-decoration:none;transition:color .2s,background .2s}
+.dmnav .dmico:hover{color:var(--clay-ink);background:var(--accent-soft)}
+@media(max-width:760px){.dmnav{padding:7px 10px;gap:6px;flex-wrap:nowrap}.dmnav .dmlabel small{display:none}.dmnav .dmlabel{font-size:.7rem}
+.dmnav .dmright{max-width:calc(100vw - 150px);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.dmnav .dmright::-webkit-scrollbar{display:none}
+.dmnav .dmright a{font-size:.66rem;padding:5px 5px;white-space:nowrap;flex-shrink:0}
+.dmnav .dmico{width:28px;height:28px;font-size:.8rem;flex-shrink:0}.dmnav .dmico:last-child{display:none}.dmnav .dmright{min-width:0}
+.dmnav{max-width:100%;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;flex-shrink:1}.dmnav::-webkit-scrollbar{display:none}}
+</style>
+<script>/* 13/12/2026: dat lai MOT LAN cho khach cu ve giao dien Vu tru. Bo lua chon giao dien, Sang/Toi va bo cuc
+   trang chu da luu tu truoc; danh dau bang khoa huong_dat_lai de khong lap lai. Sau lan nay lua chon moi cua khach
+   duoc giu nhu thuong. Phai dung TRUOC hai doan script ben duoi vi chung doc cac khoa nay. */
+(function(){try{var l=localStorage;if(l.getItem('huong_dat_lai')!=='1'){l.removeItem('huong_bang_mau');l.removeItem('huong_theme');l.removeItem('jshuong_bo_cuc');l.setItem('huong_dat_lai','1');}}catch(e){}})();</script>
+<script>/* Lua chon sang/toi dung chung ca site (khoa huong_theme). Dat trong <head>
+   de trang khong nhay mau khi tai. */
+(function(){try{var s=localStorage.getItem('huong_theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
+<script>(function(h){var b=null,t=null;try{b=localStorage.getItem('huong_bang_mau');t=localStorage.getItem('huong_theme')}catch(e){}if(b!=='aqua'&&b!=='dat-set'&&b!=='sen-dem'&&b!=='mekong')b='vu-tru';if(b!=='aqua')h.setAttribute('data-bang-mau',b);if(b!=='aqua'&&b!=='dat-set'&&t!=='light')h.setAttribute('data-theme','dark')})(document.documentElement)</script>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/bang-mau.css">
+<link rel="stylesheet" href="assets/css/site-chrome.css">
+<script>/* giữ chỗ cho thanh đầu trang trước khi site-chrome.js chèn nó vào, để nội dung không bị đẩy xuống */(function(r){r.classList.add("sc-san");function bo(){if(!r.classList.contains("sc-co-menu"))r.classList.remove("sc-san");}addEventListener("load",function(){setTimeout(bo,300);});setTimeout(bo,20000);})(document.documentElement);</script>
+</head><body>
+  <div class="dmnav" id="dmnav">
+    <a class="dmlogo" href="index.html"><img src="assets/img/logo-huong-144.webp" alt="Je m'appelle Hương" onerror="this.style.display='none'"><span class="dmlabel">Je m'appelle Hương<small>Lecturer &amp; Researcher</small></span></a>
+    <div class="dmright">
+      <a href="index.html"><span class="lang-vi">Trang chủ</span><span class="lang-en">Home</span><span class="lang-fr">Accueil</span></a>
+      <a href="cv.html">CV</a>
+      <a href="garden.html">🪷 <span class="lang-vi">Vườn số</span><span class="lang-en">Garden</span><span class="lang-fr">Jardin</span></a>
+      <a href="so-luu-niem.html" aria-current="page"><span class="lang-vi">Sổ lưu niệm</span><span class="lang-en">Guest book</span><span class="lang-fr">Livre d'or</span></a>
+      <a class="dmico" href="https://orcid.org/0000-0002-7711-2487" target="_blank" rel="noopener" title="ORCID">🆔</a>
+      <a class="dmico" href="https://github.com/thuyhuongctu" target="_blank" rel="noopener" title="GitHub">💻</a>
+      <a class="dmico" href="mailto:thuyhuongctu@gmail.com" title="Email">✉️</a>
+    </div>
+  </div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main"><span class="lang-vi">Nhảy đến sơ đồ trạm</span><span class="lang-en">Skip to the station map</span><span class="lang-fr">Aller au plan de la station</span></a>
+<a class="brandmini" href="./" aria-label="Je m'appelle Hương · Lecturer &amp; Researcher" title="Je m'appelle Hương · Lecturer &amp; Researcher"><img loading="lazy" src="assets/img/logo-huong-chu.webp" alt="Je m'appelle Hương · Lecturer &amp; Researcher" fetchpriority="high"></a>
+<div class="topctl"><span class="langtog"><button type="button" data-lang="vi" class="active">🇻🇳 VI</button><button type="button" data-lang="en">🇬🇧 EN</button><button type="button" data-lang="fr">🇫🇷 FR</button></span><button type="button" class="toggle" id="tg"><span class="lang-vi">◐ Sáng / Tối</span><span class="lang-en">◐ Light / Dark</span><span class="lang-fr">◐ Clair / Sombre</span></button></div>
+
+<div class="wrap">
+
+<header class="page">
+  <div class="page-kicker"><span class="lang-vi">Trạm Hương</span><span class="lang-en">Hương Station</span><span class="lang-fr">Station Hương</span></div>
+  <h1><span class="lang-vi">Sơ đồ trạm</span><span class="lang-en">Station map</span><span class="lang-fr">Plan de la station</span></h1>
+  <p class="sub"><span class="lang-vi">Sáu tầng của trang này là sáu mặt một khối lập phương. Kéo để xoay, bấm một phòng để đi tới.</span><span class="lang-en">The six decks of this site are the six faces of one cube. Drag to turn it, tap a room to go there.</span><span class="lang-fr">Les six ponts du site sont les six faces d’un cube. Faites-le tourner, touchez une pièce pour y aller.</span></p>
+</header>
+
+<main id="main">
+<section class="sd" id="sd" aria-labelledby="sd-h">
+  <h2 class="sr-only" id="sd-h"><span class="lang-vi">Sáu tầng của trạm</span><span class="lang-en">The six decks</span><span class="lang-fr">Les six ponts</span></h2>
+  <div class="sd-san">
+  <ul class="sd-luoi">
+    <li class="sd-mat" data-i="0" style="--m:#7fd1db">
+      <p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 01</p>
+      <h2><span class="lang-vi">Phòng nghiên cứu</span><span class="lang-en">Research deck</span><span class="lang-fr">Pont recherche</span></h2>
+      <p class="mo"><span class="lang-vi">Công bố khoa học, hồ sơ học thuật: quốc tế hoá, hiệu quả doanh nghiệp, FDI.</span><span class="lang-en">Publications and the academic record: internationalization, firm performance, FDI.</span><span class="lang-fr">Publications et dossier académique : internationalisation, performance, IDE.</span></p>
+      <img src="assets/img/huong-phi-hanh-gia-doc-sach-v2.webp" width="321" height="760" alt="" loading="lazy" decoding="async">
+      <ul><li><a href="publications.html"><span class="lang-vi">Công bố</span><span class="lang-en">Publications</span><span class="lang-fr">Publications</span></a></li><li><a href="cv.html"><span class="lang-vi">CV</span><span class="lang-en">CV</span><span class="lang-fr">CV</span></a></li></ul>
+    </li>
+    <li class="sd-mat" data-i="1" style="--m:#ffbb4a">
+      <p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 02</p>
+      <h2><span class="lang-vi">Phòng nhật ký</span><span class="lang-en">Logbook deck</span><span class="lang-fr">Pont journal</span></h2>
+      <p class="mo"><span class="lang-vi">Ghi chép học thuật, tin tức và những điều Hương đang làm.</span><span class="lang-en">Academic notes, news and what Hương is working on.</span><span class="lang-fr">Notes, actualités et travaux en cours de Hương.</span></p>
+      <img src="assets/img/huong-phi-hanh-gia-ghi-so-v2.webp" width="358" height="760" alt="" loading="lazy" decoding="async">
+      <ul><li><a href="blog.html"><span class="lang-vi">Blog</span><span class="lang-en">Blog</span><span class="lang-fr">Blog</span></a></li><li><a href="tin-tuc.html"><span class="lang-vi">Tin tức</span><span class="lang-en">News</span><span class="lang-fr">Actualités</span></a></li></ul>
+    </li>
+    <li class="sd-mat" data-i="2" style="--m:#ff9e7a">
+      <p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 03</p>
+      <h2><span class="lang-vi">Xưởng phần mềm</span><span class="lang-en">Software workshop</span><span class="lang-fr">Atelier logiciel</span></h2>
+      <p class="mo"><span class="lang-vi">Các ứng dụng có DOI, bản Google Play, hợp tác và dịch vụ.</span><span class="lang-en">Apps with DOIs, Google Play builds, workshops and services.</span><span class="lang-fr">Applications avec DOI, versions Google Play, ateliers et services.</span></p>
+      <img src="assets/img/huong-phi-hanh-gia-bang-sang-v2.webp" width="346" height="760" alt="" loading="lazy" decoding="async">
+      <ul><li><a href="apps.html"><span class="lang-vi">Ứng dụng</span><span class="lang-en">Apps</span><span class="lang-fr">Applications</span></a></li><li><a href="hop-tac.html"><span class="lang-vi">Hợp tác</span><span class="lang-en">Workshops</span><span class="lang-fr">Ateliers</span></a></li></ul>
+    </li>
+    <li class="sd-mat" data-i="3" style="--m:#9be3a5">
+      <p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 04</p>
+      <h2><span class="lang-vi">Vườn sáng tạo</span><span class="lang-en">Creative garden</span><span class="lang-fr">Jardin créatif</span></h2>
+      <p class="mo"><span class="lang-vi">Vườn số, trang viên 3D, văn phòng và nhật ký sáng tạo.</span><span class="lang-en">The digital garden, the 3D estate, the office and the creative journal.</span><span class="lang-fr">Jardin numérique, domaine 3D, bureau et journal créatif.</span></p>
+      <img src="assets/img/huong-phi-hanh-gia-om-sen-v2.webp" width="503" height="760" alt="" loading="lazy" decoding="async">
+      <ul><li><a href="garden.html"><span class="lang-vi">Vườn số</span><span class="lang-en">Garden</span><span class="lang-fr">Jardin</span></a></li><li><a href="trangvien.html"><span class="lang-vi">Trang viên 3D</span><span class="lang-en">3D estate</span><span class="lang-fr">Domaine 3D</span></a></li><li><a href="vanphong.html"><span class="lang-vi">Văn phòng</span><span class="lang-en">Office</span><span class="lang-fr">Bureau</span></a></li><li><a href="journey.html"><span class="lang-vi">Hành trình</span><span class="lang-en">Journey</span><span class="lang-fr">Parcours</span></a></li></ul>
+    </li>
+    <li class="sd-mat" data-i="4" style="--m:#b9a6ff">
+      <p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 05</p>
+      <h2><span class="lang-vi">Phòng thu</span><span class="lang-en">Recording studio</span><span class="lang-fr">Studio</span></h2>
+      <p class="mo"><span class="lang-vi">Bài hát, sổ bài hát và các bản thu lời dẫn.</span><span class="lang-en">Songs, the songbook and narration recordings.</span><span class="lang-fr">Chansons, recueil et enregistrements.</span></p>
+      <img src="assets/img/huong-phi-hanh-gia-hat-v2.webp" width="369" height="760" alt="" loading="lazy" decoding="async">
+      <ul><li><a href="music.html"><span class="lang-vi">Âm nhạc</span><span class="lang-en">Music</span><span class="lang-fr">Musique</span></a></li><li><a href="songbook.html"><span class="lang-vi">Sổ bài hát</span><span class="lang-en">Songbook</span><span class="lang-fr">Recueil</span></a></li><li><a href="audio.html"><span class="lang-vi">Bản thu</span><span class="lang-en">Recordings</span><span class="lang-fr">Enregistrements</span></a></li></ul>
+    </li>
+    <li class="sd-mat" data-i="5" style="--m:#ff8fb3">
+      <p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 06</p>
+      <h2><span class="lang-vi">Phòng liên lạc</span><span class="lang-en">Comms deck</span><span class="lang-fr">Pont communications</span></h2>
+      <p class="mo"><span class="lang-vi">Liên hệ với Hương và để lại lời trong sổ lưu niệm.</span><span class="lang-en">Contact Hương and leave a note in the guest book.</span><span class="lang-fr">Contacter Hương et laisser un mot dans le livre d’or.</span></p>
+      <img src="assets/img/huong-phi-hanh-gia-vay-chao-v2.webp" width="367" height="760" alt="" loading="lazy" decoding="async">
+      <ul><li><a href="lien-he.html"><span class="lang-vi">Liên hệ</span><span class="lang-en">Contact</span><span class="lang-fr">Contact</span></a></li><li><a href="so-luu-niem.html"><span class="lang-vi">Sổ lưu niệm</span><span class="lang-en">Guest book</span><span class="lang-fr">Livre d’or</span></a></li></ul>
+    </li>
+  </ul>
+  </div>
+  <div class="sd-dk" role="group" aria-label="Chọn tầng / Choose a deck"></div>
+  <p class="sd-goi" hidden><span class="lang-vi">Kéo hoặc dùng phím mũi tên để xoay khối.</span><span class="lang-en">Drag, or use the arrow keys, to turn the cube.</span><span class="lang-fr">Faites glisser ou utilisez les flèches pour tourner le cube.</span></p>
+  <div class="sd-bang" aria-live="polite"></div>
+</section>
+</main>
+
+</div>
+
+<script>document.getElementById('tg').addEventListener('click',function(){var r=document.documentElement;var c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('huong_theme',n);}catch(e){}});</script>
+<script>(function(){var r=document.documentElement;var b=document.querySelectorAll(".langtog button[data-lang]");function set(l){r.setAttribute("lang",l);b.forEach(function(x){x.classList.toggle("active",x.getAttribute("data-lang")===l);});try{localStorage.setItem("huong_lang",l);}catch(e){}}b.forEach(function(x){x.addEventListener("click",function(){set(x.getAttribute("data-lang"));});});var s="en";try{s=localStorage.getItem("huong_lang")||"en";}catch(e){}set(s);})();</script>
+<script src="assets/js/so-do-tram.js" defer></script>
+<script src="assets/js/music.js" defer></script>
+<script src="assets/js/site-chrome.js" defer></script>
+</body></html>

@@ -29,8 +29,8 @@
     var x = chu.getContext('2d');
     x.fillStyle = '#000'; x.fillRect(0, 0, w, h);
     var vi = root.getAttribute('lang') === 'vi';
-    var dong = vi ? ['404 · LẠC NGOÀI VŨ TRỤ', 'TRẠM HƯƠNG MẤT TÍN HIỆU', 'QUAY VỀ BẾN SÔNG'] :
-      ['404 · LOST IN SPACE', 'HƯƠNG STATION · SIGNAL LOST', 'RETURN TO THE RIVERSIDE'];
+    var dong = vi ? ['404 · LẠC NGOÀI VŨ TRỤ', 'TRẠM HƯƠNG MẤT TÍN HIỆU', 'QUAY VỀ BẾN PHÙ SA'] :
+      ['404 · LOST IN SPACE', 'HƯƠNG STATION · SIGNAL LOST', 'RETURN TO THE MEKONG LANDING'];
     var co = Math.max(20, Math.round(Math.min(w, h) / 13));
     x.font = '800 ' + co + 'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
     x.textBaseline = 'middle';
