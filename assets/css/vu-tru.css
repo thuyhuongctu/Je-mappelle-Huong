@@ -260,7 +260,7 @@ html.vt-hanh-trinh.vt-dau .vt-cuon-goi{opacity:1}
    ============================================================ */
 .ben-song{display:none}
 html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark]:not([data-bo-cuc=co-dien]) .ben-song{display:block}
-.ben-song{--bs:0;--bs-dau:59px;position:relative;margin-inline:calc(50% - 50vw);height:300vh;height:300svh;background:#05070d;color:#f6f7f9}
+.ben-song{--bs:0;--bs-dau:59px;position:relative;padding:0;border:0;margin-inline:calc(50% - 50vw);height:300vh;height:300svh;background:#05070d;color:#f6f7f9}
 @media (min-width:1321px){.ben-song{--bs-dau:57px}}
 .bs-ghim{position:sticky;top:var(--bs-dau);height:calc(100vh - var(--bs-dau));height:calc(100svh - var(--bs-dau));overflow:hidden;isolation:isolate}
 .bs-canh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0}
@@ -299,7 +299,8 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
   .bs-1{object-position:24% 50%}.bs-2{object-position:47% 50%}
   .bs-chu{left:12px;right:12px;width:auto;bottom:16px;padding:14px 16px}
   .bs-buoc{right:10px}
-  .bs-bay{bottom:28%;height:48%}}
+  .bs-bay{bottom:28%;height:48%}
+  html:has(.tuyet-an) .bs-chu{bottom:62px}}   /* mùa tuyết: chừa chỗ cho nút «Ẩn tuyết» ở góc trái dưới */
 /* giảm chuyển động hoặc không có JS: không ghim, chỉ cảnh đầu và đủ chữ */
 @media (prefers-reduced-motion:reduce){
   .ben-song{height:auto}.bs-ghim{position:relative;top:0;height:min(80vh,720px)}
