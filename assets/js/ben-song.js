@@ -7,6 +7,11 @@
   'use strict';
   var s = document.getElementById('ben-song');
   if (!s) return;
+  var vid = s.querySelector('video.bs-1');
+  var tietKiem = !!(navigator.connection && navigator.connection.saveData);
+  if (vid && (tietKiem || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches))) {
+    vid.removeAttribute('autoplay'); vid.preload = 'none'; try { vid.pause(); } catch (e) {}   // chỉ ảnh chờ, không tải video
+  }
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var a1 = s.querySelector('.bs-1'), a2 = s.querySelector('.bs-2'), a3 = s.querySelector('.bs-3');
   function ke(x, a, b) { return Math.max(0, Math.min(1, (x - a) / (b - a))); }
@@ -19,6 +24,7 @@
     var v2 = ke(p, 0.26, 0.42), v3 = ke(p, 0.6, 0.76);
     a2.style.opacity = String(v2 * (1 - v3));
     a1.style.opacity = String(1 - v2);
+    if (vid && !tietKiem) { var thay = v2 < 1 && r.bottom > 0; if (thay && vid.paused) { var h = vid.play(); if (h && h.catch) h.catch(function () {}); } else if (!thay && !vid.paused) vid.pause(); }
     a3.style.opacity = String(v3);
     s.style.setProperty('--bs3', String(ke(p, 0.6, 1)));
     var b = v3 > 0.5 ? '3' : v2 > 0.5 ? '2' : '1';
