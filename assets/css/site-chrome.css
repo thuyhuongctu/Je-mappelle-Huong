@@ -476,4 +476,21 @@ html.sc-san.sc-san-tram:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-
 .b-den.on{background:#5be38f;box-shadow:0 0 8px #5be38f}.b-den.play{background:#7fd1db;box-shadow:0 0 8px #7fd1db}
 .sc-dieukhien .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.tr-thang{scroll-behavior:auto}}
-@media print{.sc-tram,.sc-dieukhien{display:none!important}}
+/* Ô cửa kính lớn ở đầu trang không có hình nhân vật (khối có data-tram-o): chừa lề phải bằng CSS ngay lần vẽ đầu
+   nên chèn ô cửa vào không xô trang; chỉ giao diện đêm, màn từ 900 px (điện thoại đã có ô cửa nhỏ trong dải). */
+.tram-o{display:none}
+@media(min-width:900px){
+  html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] [data-tram-o]{position:relative;box-sizing:border-box;padding-right:310px;min-height:290px}
+  html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] .tram-o{display:block}}
+.tram-o{--tram-mau:#7fd1db;position:absolute;right:6px;top:50%;width:290px;height:290px;transform:translateY(-50%);pointer-events:none}
+.to-kinh{position:absolute;left:0;top:34px;width:216px;height:216px;border-radius:50%;overflow:hidden;
+  box-shadow:0 0 0 9px #1a2232,0 0 0 11px #2c3a50,0 0 0 12px rgba(255,255,255,.1),0 0 46px color-mix(in srgb,var(--tram-mau) 50%,transparent)}
+.to-kinh canvas{display:block;width:100%;height:100%}
+.to-kinh::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,0) 42%);box-shadow:inset 0 0 26px rgba(0,0,0,.65)}
+.tram-o img{position:absolute;right:0;bottom:0;height:290px;width:auto;filter:drop-shadow(0 16px 20px rgba(0,0,0,.55))}
+.sc-dk-cb table{min-width:520px}
+.sc-dk-cb .b-loc{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,187,74,.55);background:transparent;color:#ffbb4a;font:700 13px/1 var(--sans,system-ui);cursor:pointer}
+.sc-dk-cb .b-loc:hover{background:rgba(255,187,74,.12)}
+.sc-dk-cb .b-loc:focus-visible{outline:2px solid #fff;outline-offset:2px}
+html.sc-san.sc-san-tram:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark]:not(.sc-co-tram) #main:has(> article.pub)::before{content:"";display:block;height:52px;margin:26px 0 8px}
+@media print{.sc-tram,.sc-dieukhien,.tram-o{display:none!important}[data-tram-o]{padding-right:0!important;min-height:0!important}}
