@@ -784,9 +784,150 @@
     veLai.push(function () { s.innerHTML = noiDung(); });
   }
 
+  /* ============================================================
+     7. TRAM DU HANH (16/12/2026, chi chon huong C «Tram du hanh» cho
+     toan trang; ban nhap: design-demos/vutru2-c-tram.html)
+     Ca trang web la mot tram vu tru: trang chu la «Ben song» (loi vao),
+     cac trang con chia vao sau tang. Ngay duoi menu, moi trang co mot dai
+     buong lai: o cua kinh nho (hanh tinh mau cua tang), ten tang, cac
+     phong cung tang, va thang may sang tang khac. Trang co hinh nhan vat
+     o dau trang (header.page.co-anh) thi Huong mac trang phuc phi hanh
+     gia cua Gravity Lab. Trang Ung dung co them bang dieu khien dung tu
+     chinh danh sach ung dung tren trang.
+     Chi hien o ba giao dien dem (Vu tru, Sen dem, Mekong); Aqua va Dat set
+     giu nhu cu (CSS an di). Tat bang data-chrome="no-tram".
+     ============================================================ */
+  var TANG = [
+    { so: '01', mau: '#7fd1db', ten: ['Phòng nghiên cứu', 'Research deck', 'Pont recherche'],
+      phong: [['publications.html', 'Công bố', 'Publications', 'Publications'], ['cv.html', 'CV', 'CV', 'CV']] },
+    { so: '02', mau: '#ffbb4a', ten: ['Phòng nhật ký', 'Logbook deck', 'Pont journal'],
+      phong: [['blog.html', 'Blog', 'Blog', 'Blog'], ['tin-tuc.html', 'Tin tức', 'News', 'Actualités']] },
+    { so: '03', mau: '#ff9e7a', ten: ['Xưởng phần mềm', 'Software workshop', 'Atelier logiciel'],
+      phong: [['apps.html', 'Ứng dụng', 'Apps', 'Applications'], ['hop-tac.html', 'Hợp tác &amp; dịch vụ', 'Workshops &amp; services', 'Ateliers &amp; services']] },
+    { so: '04', mau: '#9be3a5', ten: ['Vườn sáng tạo', 'Creative garden', 'Jardin créatif'],
+      phong: [['garden.html', 'Vườn số', 'Digital garden', 'Jardin numérique'], ['trangvien.html', 'Trang viên 3D', '3D estate', 'Domaine 3D'], ['vanphong.html', 'Văn phòng', 'Office', 'Bureau'], ['journey.html', 'Hành trình', 'Journey', 'Parcours']] },
+    { so: '05', mau: '#b9a6ff', ten: ['Phòng thu', 'Recording studio', 'Studio'],
+      phong: [['music.html', 'Âm nhạc', 'Music', 'Musique'], ['songbook.html', 'Sổ bài hát', 'Songbook', 'Recueil'], ['audio.html', 'Bản thu', 'Recordings', 'Enregistrements']] },
+    { so: '06', mau: '#ff8fb3', ten: ['Phòng liên lạc', 'Comms deck', 'Pont communications'],
+      phong: [['lien-he.html', 'Liên hệ', 'Contact', 'Contact'], ['so-luu-niem.html', 'Sổ lưu niệm', 'Guestbook', 'Livre d’or']] }
+  ];
+  var HG_PHI_HANH = 'assets/img/huong-phi-hanh-gia-v1.webp';
+  function laDem() {   // trạm chỉ hiện ở ba giao diện đêm khi đang tối (CSS cùng điều kiện)
+    return /^(vu-tru|sen-dem|mekong)$/.test(root.getAttribute('data-bang-mau') || '') && root.getAttribute('data-theme') === 'dark';
+  }
+  function tangCuaTrang() {
+    for (var i = 0; i < TANG.length; i++) {
+      for (var j = 0; j < TANG[i].phong.length; j++) if (laTrang(TANG[i].phong[j][0])) return TANG[i];
+    }
+    return null;
+  }
+  /* o cua kinh: hanh tinh mau cua tang tren nen sao, ve mot lan vao canvas */
+  function veKinh(cv, mau) {
+    var w = cv.width = 192, h = cv.height = 192, x = cv.getContext && cv.getContext('2d');
+    if (!x) return;
+    x.fillStyle = '#03050b'; x.fillRect(0, 0, w, h);
+    var r = 7; for (var k = 0; k < mau.length; k++) r = (r * 31 + mau.charCodeAt(k)) % 2147483647;
+    function R() { r = (r * 16807) % 2147483647; return r / 2147483647; }
+    for (var i = 0; i < 90; i++) { x.fillStyle = 'rgba(225,232,248,' + (0.25 + R() * 0.6) + ')'; x.beginPath(); x.arc(R() * w, R() * h, R() * 1.5, 0, 7); x.fill(); }
+    var g = x.createRadialGradient(66, 70, 6, 92, 100, 78);
+    g.addColorStop(0, '#fff6e6'); g.addColorStop(0.35, mau); g.addColorStop(1, '#0d1220');
+    x.fillStyle = g; x.beginPath(); x.arc(92, 100, 58, 0, 7); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 2.5; x.beginPath(); x.ellipse(92, 100, 88, 18, -0.25, 0, 7); x.stroke();
+    var l = x.createLinearGradient(0, 0, w, h); l.addColorStop(0, 'rgba(255,255,255,.12)'); l.addColorStop(0.4, 'rgba(255,255,255,0)');
+    x.fillStyle = l; x.fillRect(0, 0, w, h);
+  }
+  function veTram() {
+    if (tat('no-tram') || tat('no-menu') || document.getElementById('sc-tram')) return;   // trang không có menu chung (trang viên 3D toàn màn hình) thì không chen dải
+    var tg = tangCuaTrang();
+    if (!tg) return;
+    root.classList.add('sc-co-tram');
+    var d = document.createElement('nav');
+    d.className = 'sc-tram'; d.id = 'sc-tram';
+    d.style.setProperty('--tram-mau', tg.mau);
+    function noiDung() {
+      var phong = tg.phong.map(function (p) {
+        return '<a href="' + p[0] + '"' + (laTrang(p[0]) ? ' aria-current="page"' : '') + '>' + t(p[1], p[2], p[3]) + '</a>';
+      }).join('<span aria-hidden="true">·</span>');
+      var thang = '<li><a class="tr-ben" href="index.html"><b>' + t('Bến sông', 'Riverside', 'Quai') + '</b><span>' + t('Lối vào', 'Entrance', 'Entrée') + '</span></a></li>' +
+        TANG.map(function (k) {
+          var on = k === tg;
+          return '<li><a href="' + k.phong[0][0] + '"' + (on ? ' aria-current="true"' : '') + ' style="--tram-mau:' + k.mau + '"><b>' + t('Tầng', 'Deck', 'Pont') + ' ' + k.so + '</b><span>' + t(k.ten[0], k.ten[1], k.ten[2]) + '</span></a></li>';
+        }).join('');
+      return '<div class="tr-in">' +
+        '<span class="tr-kinh" aria-hidden="true"><canvas width="192" height="192"></canvas></span>' +
+        '<div class="tr-chu"><p class="tr-hud"><span class="tr-den" aria-hidden="true"></span>' + t('Trạm Hương', 'Hương Station', 'Station Hương') + ' · ' + t('Tầng', 'Deck', 'Pont') + ' ' + tg.so + ' · ' + t(tg.ten[0], tg.ten[1], tg.ten[2]) + '</p>' +
+        '<p class="tr-phong">' + phong + '</p></div>' +
+        '<ul class="tr-thang">' + thang + '</ul></div>';
+    }
+    function ve() {
+      d.innerHTML = noiDung();
+      d.setAttribute('aria-label', t('Các tầng của trạm', 'Station decks', 'Ponts de la station'));
+      veKinh(d.querySelector('canvas'), tg.mau);
+      var on = d.querySelector('.tr-thang [aria-current]');   // thang tầng tràn (điện thoại): cuộn để tầng đang đứng nằm trong khung
+      var u = d.querySelector('.tr-thang');
+      if (on && u.scrollWidth > u.clientWidth + 1) { u.scrollLeft = Math.max(0, on.getBoundingClientRect().left - u.getBoundingClientRect().left + u.scrollLeft - 16); }
+    }
+    var menu = document.getElementById('sc-head');
+    menu.parentNode.insertBefore(d, menu.nextSibling);
+    ve();
+    veLai.push(ve);
+    doiTrangPhuc();
+    if (laTrang('apps.html')) veBangDieuKhien();
+  }
+  /* Huong phi hanh gia thay hinh nhan vat o dau trang (chi trong giao dien dem, do CSS quyet) */
+  function doiTrangPhuc() {
+    var fig = document.querySelector('header.page.co-anh .dau-anh');
+    if (!fig || fig.querySelector('.tram-hg')) return;
+    var hd = fig.closest('header'); hd.classList.add('tram-cua');
+    // giao diện đêm lúc mở trang: không nạp tờ tranh động của nhân vật cũ (bị ẩn, tốn ~300 KB). site-chrome.js nạp trước
+    // tranh-dong-2d.js nên gỡ thuộc tính kịp; đổi sang Aqua/Đất sét giữa chừng thì nhân vật cũ hiện ảnh tĩnh.
+    if (laDem()) [].forEach.call(fig.querySelectorAll('img[data-tranh-dong]'), function (i) { i.removeAttribute('data-tranh-dong'); });
+    var im = document.createElement('img');
+    im.className = 'tram-hg'; im.src = HG_PHI_HANH; im.width = 393; im.height = 640; im.decoding = 'async';
+    im.alt = t('Hương mặc trang phục phi hành gia', 'Hương in a space suit', 'Hương en combinaison spatiale');
+    fig.appendChild(im);
+    veLai.push(function () { im.alt = t('Hương mặc trang phục phi hành gia', 'Hương in a space suit', 'Hương en combinaison spatiale'); });
+  }
+  /* Bang dieu khien trang Ung dung: mot dong cho moi muc li.app tren trang, lay chu tu chinh
+     muc ay (giu cac the .lang-*), nen them ung dung vao trang la bang tu co them dong. */
+  function veBangDieuKhien() {
+    var main = document.getElementById('main');
+    var ds = main ? [].slice.call(main.querySelectorAll('section.nhom li.app')) : [];
+    if (!ds.length || document.getElementById('sc-dieukhien')) return;
+    var doi = 0, play = 0;
+    var dong = ds.map(function (li, i) {
+      if (!li.id) li.id = 'ud-' + (i + 1);
+      var h3 = li.querySelector('h3'), sec = li.closest('section.nhom'), h2 = sec && sec.querySelector('h2');
+      var mo = li.querySelector('h3 ~ p:not(.dc)');
+      var coDoi = !!li.querySelector('a[href*="doi.org/"]'), coPlay = !!li.querySelector('.nhan.play');
+      if (coDoi) doi++; if (coPlay) play++;
+      return '<tr><th scope="row"><a href="#' + li.id + '">' + (h3 ? h3.innerHTML : '') + '</a></th>' +
+        '<td class="b-nhom">' + (h2 ? h2.innerHTML : '') + '</td>' +
+        '<td class="b-mo">' + (mo ? mo.innerHTML : '') + '</td>' +
+        '<td><span class="b-den' + (coDoi ? ' on' : '') + '"></span><span class="sr-only">' + (coDoi ? 'DOI' : '–') + '</span></td>' +
+        '<td><span class="b-den' + (coPlay ? ' play' : '') + '"></span><span class="sr-only">' + (coPlay ? 'Google Play' : '–') + '</span></td></tr>';
+    }).join('');
+    var b = document.createElement('section');
+    b.className = 'sc-dieukhien'; b.id = 'sc-dieukhien';
+    function dau() {
+      // thanh gọn cao cố định (CSS giữ chỗ sẵn trước khi JS chạy, khỏi xô trang); bấm thì mở bảng
+      return '<details class="b-mo-bang"><summary class="b-tren"><h2 id="sc-dk-h">' + t('Bảng điều khiển', 'Control panel', 'Tableau de bord') + '</h2>' +
+        '<span class="b-so">' + ds.length + ' ' + t('ứng dụng', 'apps', 'applications') + ' · ' + doi + ' DOI · ' + play + ' Google Play</span>' +
+        '<span class="b-nut"><span class="b-n-mo">' + t('Mở bảng', 'Open panel', 'Ouvrir') + '</span><span class="b-n-dong">' + t('Thu bảng', 'Close panel', 'Fermer') + '</span></span></summary>' +
+        '<div class="b-cuon"><table><caption class="sr-only">' + t('Mọi ứng dụng trên trang: nhóm, việc làm được, DOI, bản Google Play', 'Every app on this page: group, purpose, DOI, Google Play build', 'Toutes les applications : groupe, usage, DOI, version Google Play') + '</caption>' +
+        '<thead><tr><th scope="col">' + t('Ứng dụng', 'App', 'Application') + '</th><th scope="col">' + t('Nhóm', 'Group', 'Groupe') + '</th><th scope="col">' + t('Việc làm được', 'What it does', 'Usage') + '</th><th scope="col">DOI</th><th scope="col">Play</th></tr></thead>' +
+        '<tbody>' + dong + '</tbody></table></div></details>';
+    }
+    b.setAttribute('aria-labelledby', 'sc-dk-h');
+    b.innerHTML = dau();
+    main.insertBefore(b, main.firstChild);
+    veLai.push(function () { var mo = b.querySelector('details').open; b.innerHTML = dau(); b.querySelector('details').open = mo; });
+  }
+
   /* ---------- khoi dong ---------- */
   function chay() {
     veMenu();
+    veTram();
     veBanDo();
     veNganKeo();
     veDiTiep();

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản nháp C · Trạm du hành</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<!-- Bản nháp 16/12/2026, hướng C «Trạm du hành»: cả trang web là một trạm vũ trụ nhiều tầng; mỗi khu là một tầng
+     (Nghiên cứu, Công bố, Giảng dạy, Dự án, Sáng tác, Nhật ký). Hương phi hành gia đứng trước ô cửa kính dẫn khách;
+     nội dung hiện như bảng điều khiển: mỗi dòng một mục thật, đèn báo cho biết có DOI, có bản Google Play.
+     Ví dụ: tầng 04 «Xưởng phần mềm» = 12 ứng dụng thật. -->
+<style>
+:root{--chu:#eef3f8;--mo:#b9c3cf;--vang:#ffbb4a;--ngoc:#7fd1db;--vien:rgba(127,209,219,.28);--nen:#070b14}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--chu);background:linear-gradient(180deg,#060912,#0b1120);overflow:hidden}
+.dau{height:56px;display:flex;align-items:center;gap:28px;padding:0 28px;font-size:14px;color:var(--mo);border-bottom:1px solid rgba(255,255,255,.08)}
+.dau b{color:var(--chu);font-size:15px}.dau .ph{margin-left:auto;display:flex;gap:20px}
+.hud{display:flex;align-items:center;gap:14px;padding:12px 28px;border-bottom:1px solid var(--vien);font:600 12px/1 ui-monospace,"SFMono-Regular",Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ngoc)}
+.hud .den{width:8px;height:8px;border-radius:50%;background:#5be38f;box-shadow:0 0 10px #5be38f}
+.hud .phai{margin-left:auto;color:var(--mo)}
+.than{display:grid;grid-template-columns:440px 1fr;gap:26px;padding:20px 28px 0;height:calc(100% - 56px - 39px - 92px)}
+.cua{position:relative}
+.kinh{position:absolute;left:10px;top:6px;width:400px;height:400px;border-radius:50%;overflow:hidden;
+ box-shadow:0 0 0 14px #1a2232,0 0 0 16px #2c3a50,0 0 0 30px #121a28,0 24px 60px rgba(0,0,0,.6),inset 0 0 60px rgba(0,0,0,.8)}
+.kinh canvas{width:100%;height:100%}
+.oc{position:absolute;width:10px;height:10px;border-radius:50%;background:#3a4a63;box-shadow:inset 0 1px 2px #8aa}
+.huong{position:absolute;left:238px;top:182px;height:330px;filter:drop-shadow(0 16px 20px rgba(0,0,0,.7))}
+.chu-tang{position:absolute;left:0;top:440px;width:250px}
+.k{font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--vang)}
+h1{font-size:34px;line-height:1.1;margin:8px 0 8px}
+.chu-tang p{margin:0;color:var(--mo);font-size:14.5px;line-height:1.55}
+.bang{border:1px solid var(--vien);border-radius:18px;background:rgba(9,14,26,.82);overflow:hidden;align-self:start}
+.bang .tren{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--vien);font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ngoc)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mo);padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+td{padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.05);color:var(--mo)}
+td:first-child{color:var(--chu);font-weight:700}
+tr.chon td{background:rgba(255,187,74,.1)}tr.chon td:first-child{color:var(--vang)}
+.nhom{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.nhom i{width:9px;height:9px;border-radius:2px}
+.dd{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2a3446}
+.dd.on{background:#5be38f;box-shadow:0 0 8px #5be38f}.dd.play{background:var(--ngoc);box-shadow:0 0 8px var(--ngoc)}
+.tang{position:fixed;left:28px;right:28px;bottom:18px;height:74px;display:grid;grid-template-columns:110px repeat(6,1fr);gap:8px}
+.tang div{border:1px solid var(--vien);border-radius:14px;padding:10px 12px;font-size:12px;color:var(--mo);background:rgba(9,14,26,.7)}
+.tang div b{display:block;font:700 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--ngoc)}
+.tang div.on{border-color:var(--vang);background:rgba(255,187,74,.12);color:var(--chu)}.tang div.on b{color:var(--vang)}
+.tang .ben{border-style:dashed}
+</style></head><body>
+<div class="dau"><b>Je m'appelle Hương</b><span style="font-size:12px">Giảng viên &amp; Nhà nghiên cứu</span><div class="ph"><span>Nghiên cứu</span><span>Công bố</span><span>Giảng dạy</span><span style="color:#ffbb4a">Dự án</span><span>Sáng tác</span><span>Blog</span></div></div>
+<div class="hud"><span class="den"></span>Trạm Hương · Tầng 04 · Xưởng phần mềm<span class="phai">12 ứng dụng · 12 DOI · 4 Google Play</span></div>
+<div class="than">
+  <div class="cua">
+    <div class="kinh"><canvas id="kinh"></canvas></div>
+    <span class="oc" style="left:206px;top:-14px"></span><span class="oc" style="left:206px;top:418px"></span><span class="oc" style="left:-12px;top:202px"></span><span class="oc" style="left:424px;top:202px"></span>
+    <img class="huong" src="../assets/img/huong-phi-hanh-gia-v1.webp" alt="Hương mặc trang phục phi hành gia đứng trước ô cửa kính">
+    <div class="chu-tang"><div class="k">Tầng 04</div><h1>Xưởng phần mềm</h1><p>Ngoài ô cửa là hành tinh Dự án. Bảng bên phải là mười hai phần mềm tôi viết, mỗi dòng mở ra thẻ chi tiết.</p></div>
+  </div>
+  <div class="bang">
+    <div class="tren"><span>Bảng điều khiển · Ứng dụng</span><span style="color:var(--mo)">● DOI &nbsp; ● Google Play</span></div>
+    <table><thead><tr><th scope="col">Ứng dụng</th><th scope="col">Nhóm</th><th scope="col">Việc làm được</th><th scope="col">DOI</th><th scope="col">Play</th></tr></thead><tbody id="dong"></tbody></table>
+  </div>
+</div>
+<nav class="tang" id="tang" aria-label="Các tầng của trạm"></nav>
+<script src="vutru2-chung.js"></script>
+<script>
+const V=window.VT2;
+document.getElementById('dong').innerHTML=V.ungDung.map(a=>{const n=V.nhom[a.nhom];return `<tr class="${a.ten==='BizOn'?'chon':''}"><td>${a.ten}</td><td><span class="nhom"><i style="background:${n.mau}"></i>${n.ten}</span></td><td>${a.mo}</td><td><span class="dd on" title="Có DOI"></span></td><td><span class="dd ${a.play?'play':''}" title="${a.play?'Có bản Google Play':'Chưa có'}"></span></td></tr>`}).join('');
+document.getElementById('tang').innerHTML='<div class="ben"><b>BẾN SÔNG</b>Lối vào</div>'+V.khu.map((k,i)=>`<div class="${i===3?'on':''}"><b>TẦNG 0${i+1}</b>${k.ten} · ${k.so}</div>`).join('');
+// ô cửa kính: hành tinh Dự án, sao, Trái Đất xa
+const c=document.getElementById('kinh'),x=c.getContext('2d'),w=c.width=800,h=c.height=800;
+x.fillStyle='#03050b';x.fillRect(0,0,w,h);let r=21;const R=()=>(r=(r*16807)%2147483647)/2147483647;
+for(let i=0;i<500;i++){x.fillStyle=`rgba(225,232,248,${.2+R()*.7})`;x.beginPath();x.arc(R()*w,R()*h,R()*2,0,7);x.fill()}
+const g=x.createRadialGradient(250,250,20,320,320,260);g.addColorStop(0,'#fff0d4');g.addColorStop(.35,'#ffbb4a');g.addColorStop(.75,'#c4602f');g.addColorStop(1,'#2c140b');
+x.shadowColor='rgba(255,187,74,.5)';x.shadowBlur=80;x.fillStyle=g;x.beginPath();x.arc(320,330,230,0,7);x.fill();x.shadowBlur=0;
+x.strokeStyle='rgba(255,231,190,.4)';x.lineWidth=4;x.beginPath();x.ellipse(320,330,360,70,-.22,0,7);x.stroke();
+V.ungDung.forEach((a,i)=>{const goc=i/12*Math.PI*2,px=320+360*Math.cos(goc)*Math.cos(-.22)-70*Math.sin(goc)*Math.sin(-.22),py=330+360*Math.cos(goc)*Math.sin(-.22)+70*Math.sin(goc)*Math.cos(-.22);
+ x.fillStyle=V.nhom[a.nhom].mau;x.beginPath();x.arc(px,py,a.ten==='BizOn'?14:9,0,7);x.fill()});
+const ph=x.createLinearGradient(0,0,w,h);ph.addColorStop(0,'rgba(255,255,255,.10)');ph.addColorStop(.4,'rgba(255,255,255,0)');x.fillStyle=ph;x.fillRect(0,0,w,h);
+</script>
+</body></html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản nháp · Mở đầu thay trang phục</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<!-- Bản nháp 16/12/2026: cảnh mở đầu dùng chung cho cả ba hướng A, B, C. Ba khung nối nhau khi cuộn:
+     (1) Hương áo dài cầm sen ở bến sông lúc chạng vạng; (2) Hương đã thay trang phục phi hành gia Gravity Lab,
+     ôm mũ, cầm bảng sáng; (3) Hương bay lên, bến sông nhỏ dần, vào bầu trời sao của trang.
+     Hai hình nhân vật lấy từ kho Gravity Lab (cast/huong-ao-dai.webp, cast/suit/huong.webp), đã tách nền, lưu tệp mới. -->
+<style>
+:root{--chu:#f6f7f9;--mo:#c9ced6;--vang:#ffbb4a}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--chu);background:#05070d}
+.dau{height:56px;display:flex;align-items:center;gap:28px;padding:0 28px;font-size:14px;color:var(--mo);border-bottom:1px solid rgba(255,255,255,.08)}
+.dau b{color:var(--chu);font-size:15px}
+.tieu{padding:22px 28px 6px}.tieu .k{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--vang)}
+.tieu h1{margin:6px 0 4px;font-size:32px}.tieu p{margin:0;color:var(--mo);font-size:15px;max-width:900px;line-height:1.55}
+.ba{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px 28px 28px}
+.khung{position:relative;height:560px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.khung canvas{position:absolute;inset:0;width:100%;height:100%}
+.khung img{position:absolute;left:50%;transform:translateX(-50%);filter:drop-shadow(0 12px 18px rgba(0,0,0,.55))}
+.so{position:absolute;left:14px;top:12px;font-size:12px;font-weight:800;letter-spacing:.12em;background:rgba(5,7,13,.6);border-radius:999px;padding:4px 10px}
+.loi{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(5,7,13,.72);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.5;color:var(--mo)}
+.loi b{color:var(--chu)}
+.vet{position:absolute;left:50%;width:6px;margin-left:-3px;border-radius:3px;background:linear-gradient(180deg,rgba(255,187,74,.9),rgba(255,143,179,.35),transparent)}
+@media (max-width:820px){.ba{grid-template-columns:1fr}.khung{height:520px}}
+</style></head><body>
+<div class="dau"><b>Je m'appelle Hương</b><span style="font-size:12px">Cảnh mở đầu · dùng chung cho A, B, C</span></div>
+<div class="tieu"><div class="k">Mở đầu · cuộn để bay</div><h1>Từ bến sông lên vũ trụ</h1>
+<p>Khách vào trang gặp Hương mặc áo dài ở bến sông. Cuộn xuống, Hương thay trang phục phi hành gia của Gravity Lab. Cuộn tiếp, Hương bay lên và trang mở ra vũ trụ. Từ đây, mọi trang trong vũ trụ đều có Hương phi hành gia dẫn đường.</p></div>
+<div class="ba">
+  <div class="khung"><canvas data-canh="0"></canvas><img src="../assets/img/huong-ao-dai-gl-v1.webp" alt="Hương mặc áo dài trắng cầm hoa sen" style="bottom:118px;height:330px"><span class="so">01 · Bến sông</span>
+    <div class="loi"><b>«Xin chào, tôi là Hương.»</b> Chạng vạng trên sông Hậu. Hương áo dài, cầm hoa sen, đứng trên bến gỗ.</div></div>
+  <div class="khung"><canvas data-canh="1"></canvas><img src="../assets/img/huong-phi-hanh-gia-v1.webp" alt="Hương mặc trang phục phi hành gia, ôm mũ" style="bottom:118px;height:300px"><span class="so">02 · Thay trang phục</span>
+    <div class="loi"><b>Cuộn xuống:</b> ánh sáng quét qua, áo dài chuyển thành bộ đồ phi hành gia Gravity Lab. Hương ôm mũ, cầm bảng sáng.</div></div>
+  <div class="khung"><canvas data-canh="2"></canvas><div class="vet" style="top:300px;height:160px"></div><img src="../assets/img/huong-phi-hanh-gia-v1.webp" alt="Hương phi hành gia bay lên" style="top:92px;height:200px;transform:translateX(-50%) rotate(-8deg)"><span class="so">03 · Cất cánh</span>
+    <div class="loi"><b>Cuộn tiếp:</b> bến sông nhỏ dần phía dưới, sao hiện ra. Trang mở vào vũ trụ của Hương (hướng A, B hoặc C).</div></div>
+</div>
+<script>
+// Vẽ cùng một bến sông ở ba thời khắc: chạng vạng, chập tối, đêm nhìn từ trên cao.
+const TROI=[['#2b2a5a','#c0617a','#ffb36b'],['#141b3e','#4a3b6e','#b8607a'],['#03050b','#070c1c','#141d3a']];
+document.querySelectorAll('canvas[data-canh]').forEach(c=>{
+  const k=+c.dataset.canh,w=c.width=c.clientWidth*2,h=c.height=c.clientHeight*2,x=c.getContext('2d');
+  let r=5+k;const R=()=>(r=(r*16807)%2147483647)/2147483647;
+  const ngang=k===2?h*.86:h*.6,t=TROI[k];
+  const g=x.createLinearGradient(0,0,0,ngang);g.addColorStop(0,t[0]);g.addColorStop(.6,t[1]);g.addColorStop(1,t[2]);x.fillStyle=g;x.fillRect(0,0,w,ngang);
+  const soSao=[10,90,520][k];for(let i=0;i<soSao;i++){x.fillStyle=`rgba(235,240,255,${.25+R()*.6})`;x.beginPath();x.arc(R()*w,R()*ngang*.85,R()*2.2,0,7);x.fill()}
+  if(k<2){x.fillStyle=k?'rgba(255,220,180,.5)':'#ffe0a8';x.beginPath();x.arc(w*.74,ngang-70,k?26:44,0,7);x.fill()}
+  // hàng dừa và mái nhà xa
+  x.fillStyle=k===2?'#05080f':(k?'#151229':'#3a2340');const day=ngang;x.beginPath();x.moveTo(0,day);
+  for(let X=0;X<=w;X+=18){x.lineTo(X,day-(k===2?6:18)-R()*(k===2?8:30))}x.lineTo(w,day);x.fill();
+  if(k<2)for(let i=0;i<5;i++){const px=40+R()*(w-80),ph=110+R()*60;x.strokeStyle=x.fillStyle;x.lineWidth=7;x.beginPath();x.moveTo(px,day);x.quadraticCurveTo(px+14,day-ph*.6,px+6,day-ph);x.stroke();
+    for(let j=0;j<6;j++){const a=-Math.PI/2+(j-2.5)*.55;x.beginPath();x.moveTo(px+6,day-ph);x.quadraticCurveTo(px+6+Math.cos(a)*40,day-ph+Math.sin(a)*40-10,px+6+Math.cos(a)*70,day-ph+Math.sin(a)*45+20);x.lineWidth=5;x.stroke()}}
+  // mặt sông và vệt phản chiếu
+  const s=x.createLinearGradient(0,ngang,0,h);s.addColorStop(0,k===2?'#0b1426':(k?'#2a2850':'#a85a6a'));s.addColorStop(1,k===2?'#03060c':'#120f22');x.fillStyle=s;x.fillRect(0,ngang,w,h-ngang);
+  x.strokeStyle=k?'rgba(255,200,160,.22)':'rgba(255,224,168,.5)';x.lineWidth=3;for(let i=0;i<26;i++){const yy=ngang+12+i*((h-ngang)/26),ww=60+R()*140;x.beginPath();x.moveTo(w*.74-ww/2+R()*30,yy);x.lineTo(w*.74+ww/2,yy);x.stroke()}
+  // bến gỗ (khung 1, 2); khung 3: bến nhỏ xíu nhìn từ trên
+  if(k<2){x.fillStyle='#5a3a24';x.fillRect(w*.18,h*.74,w*.64,26);x.fillStyle='#3e2717';for(let i=0;i<5;i++)x.fillRect(w*.2+i*w*.15,h*.74+20,14,h*.12)}
+  else{x.fillStyle='rgba(255,187,74,.7)';x.fillRect(w*.46,h*.9,w*.08,6)}
+  if(k===1){const q=x.createLinearGradient(w*.2,0,w*.8,0);q.addColorStop(0,'rgba(127,209,219,0)');q.addColorStop(.5,'rgba(127,209,219,.28)');q.addColorStop(1,'rgba(127,209,219,0)');x.fillStyle=q;x.fillRect(0,h*.16,w,h*.58);const v=x.createLinearGradient(0,h*.16,0,h*.74);v.addColorStop(0,'#141b3e');v.addColorStop(.25,'rgba(20,27,62,0)');x.fillStyle=v;x.fillRect(0,h*.16,w,h*.2)}
+});
+</script>
+</body></html>

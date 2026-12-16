@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản nháp A · Thiên hà Hương</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<!-- Bản nháp 16/12/2026, hướng A «Thiên hà Hương»: cả trang web là một thiên hà, Hương ở tâm; mỗi khu là một hành tinh,
+     mỗi mục nội dung là một mặt trăng của hành tinh ấy. Ví dụ: mở đầu trang Dự án, 12 mặt trăng = 12 ứng dụng thật. -->
+<style>
+:root{--troi:#04060b;--chu:#f6f7f9;--mo:#c9ced6;--vang:#ffbb4a;--hong:#ff8fb3;--ngoc:#7fd1db}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--chu);background:
+ radial-gradient(60% 50% at 70% 55%,rgba(64,104,150,.28),transparent 70%),
+ radial-gradient(30% 24% at 12% 18%,rgba(255,187,74,.08),transparent 70%),linear-gradient(180deg,#04060b,#0a0f19);overflow:hidden}
+#sao{position:fixed;inset:0}
+.dau{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:28px;padding:0 28px;font-size:14px;color:var(--mo);
+ border-bottom:1px solid rgba(255,255,255,.08);background:rgba(4,6,11,.6);backdrop-filter:blur(8px);z-index:5}
+.dau b{color:var(--chu);font-size:15px}.dau .ph{margin-left:auto;display:flex;gap:20px}
+/* bản đồ thiên hà thu nhỏ: biết mình đang ở hành tinh nào */
+.thienha{position:fixed;top:72px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;z-index:4;
+ background:rgba(10,14,22,.7);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 14px 6px 8px;font-size:12px}
+.thienha .tam{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3cf,#ffbb4a 55%,#a4621b);box-shadow:0 0 14px #ffbb4a}
+.thienha span{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:999px;color:var(--mo)}
+.thienha span i{width:10px;height:10px;border-radius:50%;background:#6d7482}
+.thienha span.on{background:rgba(255,187,74,.16);color:var(--chu)}.thienha span.on i{background:var(--vang);box-shadow:0 0 0 3px rgba(255,187,74,.35)}
+.chu{position:fixed;left:64px;top:170px;width:430px;z-index:3}
+.k{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--vang)}
+h1{font-size:46px;line-height:1.08;margin:10px 0 14px;font-weight:800}
+.chu p{color:var(--mo);font-size:16px;line-height:1.6;margin:0 0 18px}
+.so{display:flex;gap:22px;margin:0 0 22px}.so div b{display:block;font-size:30px;color:var(--chu)}.so div{font-size:12px;color:var(--mo)}
+.nut{display:inline-flex;gap:10px}.nut a{padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none}
+.nut a:first-child{background:linear-gradient(92deg,#ffbb4a,#ff9e7a 55%,#ff8fb3);color:#2a1206}.nut a:last-child{border:1px solid rgba(255,255,255,.25);color:var(--chu)}
+#hanh{position:fixed;left:430px;top:56px;width:calc(100vw - 430px);height:calc(100vh - 56px)}
+.nhan{position:absolute;transform:translate(-50%,-140%);font-size:12px;white-space:nowrap;background:rgba(8,11,18,.78);border:1px solid rgba(255,255,255,.16);
+ border-radius:999px;padding:3px 9px;color:var(--chu);pointer-events:none}
+.nhan.play::after{content:" ▶";color:var(--ngoc)}
+.chuthich{position:fixed;right:28px;bottom:24px;background:rgba(246,241,231,.96);color:#1c1814;border-radius:18px;padding:14px 16px;width:300px;font-size:13px;line-height:1.5;z-index:4}
+.chuthich b{font-size:15px}.chuthich .dong{display:flex;align-items:center;gap:8px;margin-top:6px}.chuthich i{width:10px;height:10px;border-radius:50%}
+.huong{position:fixed;height:230px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+</style></head><body>
+<canvas id="sao"></canvas>
+<div class="dau"><b>Je m'appelle Hương</b><span style="font-size:12px">Giảng viên &amp; Nhà nghiên cứu</span><div class="ph"><span>Nghiên cứu</span><span>Công bố</span><span>Giảng dạy</span><span style="color:#ffbb4a">Dự án</span><span>Sáng tác</span><span>Blog</span></div></div>
+<nav class="thienha" id="thienha" aria-label="Bản đồ thiên hà"></nav>
+<div class="chu">
+  <div class="k">Hành tinh 04 · Dự án</div>
+  <h1>Mười hai ứng dụng, mười hai mặt trăng</h1>
+  <p>Mỗi phần mềm tôi viết cho nghiên cứu và lớp học quay quanh hành tinh Dự án. Bấm một mặt trăng để mở thẻ của ứng dụng, xem DOI, bản chạy trên web và bản trên Google Play.</p>
+  <div class="so"><div><b>12</b>ứng dụng</div><div><b>12</b>có DOI Zenodo</div><div><b>4</b>trên Google Play</div></div>
+  <div class="nut"><a href="#">Bay quanh hành tinh</a><a href="#">Xem dạng danh sách</a></div>
+</div>
+<canvas id="hanh"></canvas>
+<img class="huong" src="../assets/img/huong-phi-hanh-gia-v1.webp" alt="Hương phi hành gia đứng trên hành tinh Dự án">
+<div id="nhan"></div>
+<div class="chuthich"><b>Ba quỹ đạo, bốn màu nhóm</b><div id="cc"></div><div class="dong" style="color:#6f6459">▶ = có bản trên Google Play</div></div>
+<script src="vutru2-chung.js"></script>
+<script>
+const V=window.VT2;
+document.getElementById('thienha').innerHTML='<span class="tam" title="Hương"></span>'+V.khu.map((k,i)=>`<span class="${i===3?'on':''}"><i></i>${k.ten}</span>`).join('');
+document.getElementById('cc').innerHTML=V.nhom.map(n=>`<div class="dong"><i style="background:${n.mau}"></i>${n.ten}</div>`).join('');
+// bầu trời sao
+const s=document.getElementById('sao'),sx=s.getContext('2d');s.width=innerWidth;s.height=innerHeight;
+let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647;
+for(let i=0;i<420;i++){sx.fillStyle=`rgba(${R()<.2?'255,214,150':'220,228,240'},${.25+R()*.6})`;sx.beginPath();sx.arc(R()*s.width,R()*s.height,R()*1.3,0,7);sx.fill()}
+// hành tinh Dự án và 12 mặt trăng trên ba quỹ đạo
+const c=document.getElementById('hanh'),x=c.getContext('2d');c.width=c.clientWidth;c.height=c.clientHeight;
+const cx=c.width/2,cy=c.height/2+30,quy=[[150,58],[225,88],[300,118]],nhan=document.getElementById('nhan');
+quy.forEach(([a,b])=>{x.strokeStyle='rgba(255,255,255,.14)';x.setLineDash([3,6]);x.beginPath();x.ellipse(cx,cy,a,b,-.18,0,7);x.stroke()});x.setLineDash([]);
+const g=x.createRadialGradient(cx-40,cy-50,10,cx,cy,120);g.addColorStop(0,'#fff0d4');g.addColorStop(.35,'#ffbb4a');g.addColorStop(.75,'#c4602f');g.addColorStop(1,'#3b1d12');
+x.shadowColor='rgba(255,187,74,.55)';x.shadowBlur=60;x.fillStyle=g;x.beginPath();x.arc(cx,cy,110,0,7);x.fill();x.shadowBlur=0;
+const hg=document.querySelector('.huong');hg.style.left=(430+cx+20)+'px';hg.style.top=(56+cy-96-230)+'px'; // Hương đứng trên đỉnh hành tinh
+x.strokeStyle='rgba(255,231,190,.35)';x.lineWidth=2;for(let k=-2;k<=2;k++){x.beginPath();x.ellipse(cx,cy+k*28,110*Math.sqrt(1-(k*28/110)**2),9,0,0,7);x.stroke()}
+V.ungDung.forEach((a,i)=>{const q=quy[i%3],goc=(i/12)*Math.PI*2+.4,px=cx+q[0]*Math.cos(goc)*Math.cos(-.18)-q[1]*Math.sin(goc)*Math.sin(-.18),py=cy+q[0]*Math.cos(goc)*Math.sin(-.18)+q[1]*Math.sin(goc)*Math.cos(-.18);
+ const m=V.nhom[a.nhom].mau,rr=11+(a.play?4:0);const gg=x.createRadialGradient(px-4,py-4,1,px,py,rr);gg.addColorStop(0,'#fff');gg.addColorStop(.4,m);gg.addColorStop(1,'#1a1f2b');
+ x.fillStyle=gg;x.beginPath();x.arc(px,py,rr,0,7);x.fill();
+ const el=document.createElement('div');el.className='nhan'+(a.play?' play':'');el.textContent=a.ten;el.style.left=(430+px)+'px';el.style.top=(56+py)+'px';el.style.position='fixed';nhan.appendChild(el)});
+</script>
+</body></html>

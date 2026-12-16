@@ -60,3 +60,12 @@
 - Chị trả lời «Ok» kèm ảnh chụp đúng phương án A → làm A (commit đầu của PR #179).
 - Sau đó chị chốt lại «Chọn c» → bỏ A, làm **C**: phim chuyển xuống sau khối Nghiên cứu, tràn hết bề ngang màn hình, cao 16:9 nhưng không quá một màn, `object-fit: cover`, tâm ảnh 50% 40% để còn khoảng trên đầu mà vẫn giữ lá cờ; rộng trừ thanh cuộn, cao trừ thanh menu. Ảnh bìa nạp lười vì phim không còn ở màn đầu.
 - Sau khi C lên web (#179), chị gửi lại ảnh chụp cách A (phim cỡ vừa, bo góc, ngay dưới tên và địa cầu) kèm lời «Tôi chọn mẫu này. Bạn xem lại có phải mẫu này được triển khai không» → «Chọn c» trước đó là hiểu nhầm; trả về **A** (bản ở commit 02547a1).
+
+---
+
+## Vũ trụ chi tiết cho toàn trang (16/12/2026)
+
+- Chị muốn «xây dựng 1 vũ trụ chi tiết cho trang cá nhân, chứ k phải chỉ khám phá sơ lược», và dặn: «Áo dài trước khi bay vào vũ trụ sẽ thay trang phục phi hành gia của gravity lab».
+- Tạo hình lấy từ lịch sử kho Gravity Lab: `cast/huong-ao-dai.webp` (áo dài cầm sen) và `cast/suit/huong.webp` (phi hành gia ôm mũ), tách nền, lưu tệp mới `assets/img/huong-ao-dai-gl-v1.webp`, `assets/img/huong-phi-hanh-gia-v1.webp`.
+- Đã cho xem: cảnh mở đầu chung (`vutru2-mo-dau.html`: bến sông áo dài → thay trang phục → cất cánh) và ba hướng cho trang Dự án với dữ liệu thật 12 ứng dụng: A Thiên hà (`vutru2-a-thien-ha.html`), B Chòm sao (`vutru2-b-chom-sao.html`), C Trạm du hành (`vutru2-c-tram.html`).
+- **Chị chọn (nguyên văn): «Chọn Trạm du hành, dựng cho toàn trang».** Kế hoạch chia PR: `docs/vu-tru-3d/tram-du-hanh.md`.
