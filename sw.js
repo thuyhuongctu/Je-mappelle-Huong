@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v386';
+const CACHE = 'jshuong-v390';
 /* 13/12/2026 – danh sách tải trước chỉ giữ thứ trang cần để mở được khi mất mạng: các trang HTML, CSS, JS,
    phông của trang chủ, dữ liệu nhỏ và ảnh từ 30 KB trở xuống (thêm ảnh tĩnh của cảnh mở đầu). Trước đây danh sách
    gồm cả tờ tranh động, bìa nhạc, biểu tượng 512 px, three.js và phông của trang con: khoảng 6,7 MB tải ngầm ở lần ghé
@@ -32,6 +32,8 @@ const CORE = [
   'assets/js/giangday-3d.js',
   'assets/js/vu-tru-trang-chu.js',
   'assets/js/vu-tru-chuong.js',
+  'assets/js/ben-song.js',
+  'assets/img/huong-ao-dai-ben-song-v1.webp',
   'assets/js/atlas-sao.js',
   'assets/js/bay-cung-huong.js',
   'assets/js/dia-cau-3d.js',
@@ -117,6 +119,9 @@ const CORE = [
   'assets/img/huong-ai-sen-v3.webp',
   'assets/img/huong-ai-chao-v3.webp',
   'assets/img/huong-ai-cuon-thu-v3.webp',
+  'assets/img/huong-phi-hanh-gia-bang-sang-v2.webp',
+  'assets/img/huong-phi-hanh-gia-ghi-so-v2.webp',
+  'assets/img/huong-phi-hanh-gia-vay-chao-v2.webp',
   'assets/img/huong-ai-sen-sang-v3.webp',
   'assets/img/huong-ai-doc-sach-v3.webp',
   'assets/img/huong-ai-dan-nguyet-v3.webp',

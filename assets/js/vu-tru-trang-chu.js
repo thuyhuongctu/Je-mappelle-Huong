@@ -293,7 +293,8 @@
     // tìm điểm tiếp tuyến xa nhất của mặt cầu trong mặt phẳng x = 0, rồi dò góc nhìn cho điểm ấy rơi đúng chỗ.
     var dem = parseFloat(getComputedStyle(khung).paddingBottom) || h * 0.3;
     // hành trình: canvas ghim cả màn hình, nên tính chỗ chân trời theo vị trí khung mở đầu khi trang ở đầu
-    var yPix = hanhTrinh ? khung.getBoundingClientRect().top + (window.scrollY || 0) + khung.offsetHeight - dem + 36 : h - dem + 36;
+    var bsCao = (document.getElementById('ben-song') || {}).offsetHeight || 0;   // phần Bến sông phía trên (16/12/2026): tính như khi khung mở đầu nằm đầu màn hình
+    var yPix = hanhTrinh ? khung.getBoundingClientRect().top + (window.scrollY || 0) - bsCao + khung.offsetHeight - dem + 36 : h - dem + 36;
     var muc = 1 - 2 * Math.min(0.92, Math.max(0.5, yPix / h));
     cam.clearViewOffset();
     var C = tdat.position, d = cam.position.clone().sub(C), D = d.length(), dh = d.clone().normalize();
@@ -447,6 +448,8 @@
      máy quay đuổi theo êm, nảy lên giữa hai trạm, vệt sao kéo dài theo tốc độ cuộn. Chỉ bật ở giao diện
      Vũ trụ (nền tối) và khi không giảm chuyển động; giao diện khác giữ cảnh trong khung mở đầu như cũ. */
   var root = document.documentElement, hanhTrinh = false, hienBay = true, lop = null;
+  // vị trí đầu khung mở đầu trên trang (0 khi khung nằm đầu trang; dưới phần Bến sông thì lớn hơn)
+  function dauKhung() { return khung.getBoundingClientRect().top + (window.scrollY || 0); }
   var P = [], L = [], dich0 = 0, cur = 0, cuonY = 0, daBay = false, tTruoc = 0;
   var nhinBay = new THREE.Vector3(), tmpL = new THREE.Vector3();
   var khoiHT = document.getElementById('vt-hanhtrinh');
@@ -468,8 +471,8 @@
     while (P.length < CHUONG.length) { P.push(P[P.length - 1].clone()); L.push(L[L.length - 1].clone()); }
     P.length = L.length = CHUONG.length;
     // máy tính: thẻ trái thì vật thể sang phải (lệch âm), thẻ phải thì vật thể sang trái; điện thoại: vật thể lên nửa trên
-    OX = CHUONG.map(function (el, i) { return i === 0 || hep ? 0 : (el.classList.contains('vt-phai') ? 0.2 : -0.2); });
-    OY = CHUONG.map(function (el, i) { return i === 0 || !hep ? 0 : 0.2; });
+    OX = CHUONG.map(function (el, i) { return hep ? 0 : i === 0 ? (w0 >= 1100 ? -0.3 : 0) : (el.classList.contains('vt-phai') ? 0.2 : -0.2); });   // khung mở đầu (16/12/2026): máy tính rộng thì chữ bên trái, quả địa cầu dời sang phải
+    OY = CHUONG.map(function (el, i) { return i === 0 ? (!hep && w0 >= 1100 ? 0.17 : 0) : !hep ? 0 : 0.2; });   // khung mở đầu máy tính rộng: nâng quả địa cầu lên nửa phải
   }
   // vệt sao giữa hai trạm, theo tốc độ cuộn (như warp của Gravity Lab)
   var WN = HEP ? 160 : 420, wPos = new Float32Array(WN * 6), wHat = [];
@@ -495,7 +498,9 @@
     var cuoi = CHUONG[n - 1], rc = cuoi ? cuoi.getBoundingClientRect() : null;
     var qua = rc ? y > rc.top + cuonY + rc.height * 0.8 : false;
     root.classList.toggle('vt-qua', qua);
-    root.classList.toggle('vt-dau', cuonY < 40);
+    root.classList.toggle('vt-dau', Math.abs(cuonY - dauKhung()) < 40);
+    // còn ở phần Bến sông phía trên: ẩn lớp cảnh 3D, tới gần đầu khung mở đầu mới hiện (khỏi đè lên chữ đang trồi lên)
+    root.classList.toggle('vt-chua-toi', cuonY < dauKhung() - innerHeight * 0.15);
     hienBay = !qua;
   }
   var choCuon = false;
@@ -522,7 +527,7 @@
     if (!daBay || tinh) { nhinBay.copy(tmpL); daBay = true; } else nhinBay.lerp(tmpL, 1 - Math.pow(0.88, dt * 60));
     cam.lookAt(nhinBay);
     // chặng đầu: ảnh trôi lên cùng khung mở đầu (con thuyền vẫn ngồi trên chân trời), rồi máy quay bay hẳn lên
-    var lech = i === 0 ? Math.max(0, Math.min(cuonY, khung.offsetHeight)) * (1 - e) : 0;
+    var lech = i === 0 ? Math.max(0, Math.min(cuonY - dauKhung(), khung.offsetHeight)) * (1 - e) : 0;   // tính từ đầu khung mở đầu (từ 16/12/2026 có Bến sông nằm trên)
     // vật thể né sang phía không có thẻ (như các cảnh lệch bên của Gravity Lab)
     var ngangX = (OX[i] + (OX[i + 1] - OX[i]) * e) * w0, docY = (OY[i] + (OY[i + 1] - OY[i]) * e) * h0 + lech;
     if (Math.abs(docY) > 0.5 || Math.abs(ngangX) > 0.5) cam.setViewOffset(w0, h0, ngangX, docY, w0, h0); else cam.clearViewOffset();

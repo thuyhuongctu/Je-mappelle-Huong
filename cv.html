@@ -109,7 +109,7 @@ html.sc-san:not(.sc-co-menu) body::before{height:85px}
 @media(min-width:641px){html.sc-san:not(.sc-co-menu) body::before{height:87px}}
 @media(min-width:1321px){html.sc-san:not(.sc-co-menu) body::before{height:91px}}
 </style>
-<script>/* giữ chỗ cho thanh đầu trang trước khi site-chrome.js chèn nó vào, để nội dung không bị đẩy xuống */(function(r){r.classList.add("sc-san");function bo(){if(!r.classList.contains("sc-co-menu"))r.classList.remove("sc-san");}addEventListener("load",function(){setTimeout(bo,300);});setTimeout(bo,20000);})(document.documentElement);</script>
+<script>/* giữ chỗ cho thanh đầu trang trước khi site-chrome.js chèn nó vào, để nội dung không bị đẩy xuống */(function(r){r.classList.add("sc-san","sc-san-tram");function bo(){if(!r.classList.contains("sc-co-menu"))r.classList.remove("sc-san");}addEventListener("load",function(){setTimeout(bo,300);});setTimeout(bo,20000);})(document.documentElement);</script>
 </head>
 <body>
 <div class="tools">

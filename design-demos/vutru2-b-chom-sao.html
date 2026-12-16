@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản nháp B · Bầu trời chòm sao</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<!-- Bản nháp 16/12/2026, hướng B «Bầu trời chòm sao»: cả trang web là một bầu trời; mỗi khu là một chòm sao dựng TỪ CHÍNH
+     nội dung của khu (như Atlas sao ở trang Công bố, mở rộng ra mọi trang). Ví dụ: chòm «Dự án», 12 sao = 12 ứng dụng,
+     nối thành bốn nhánh theo nhóm. Góc dưới là bản đồ cả bầu trời, sáng chòm đang xem. -->
+<style>
+:root{--chu:#f6f7f9;--mo:#c9ced6;--vang:#ffbb4a;--ngoc:#7fd1db}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--chu);overflow:hidden;background:
+ radial-gradient(70% 60% at 62% 40%,rgba(40,58,110,.35),transparent 70%),linear-gradient(180deg,#03050a,#090d18)}
+canvas{position:fixed;inset:0}
+.dau{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:28px;padding:0 28px;font-size:14px;color:var(--mo);border-bottom:1px solid rgba(255,255,255,.08);background:rgba(3,5,10,.55);backdrop-filter:blur(8px);z-index:5}
+.dau b{color:var(--chu);font-size:15px}.dau .ph{margin-left:auto;display:flex;gap:20px}
+.chu{position:fixed;left:64px;top:118px;width:420px;z-index:3}
+.k{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--vang)}
+h1{font-size:46px;line-height:1.08;margin:10px 0 14px;font-weight:800;font-family:Georgia,"Noto Serif",serif;font-style:italic}
+.chu p{color:var(--mo);font-size:16px;line-height:1.6;margin:0 0 16px}
+.ct{display:grid;gap:8px;font-size:13px;color:var(--mo)}.ct span{display:flex;align-items:center;gap:10px}
+.ct i{width:12px;height:12px;transform:rotate(45deg);border-radius:2px}
+.ct .vien{background:none;border:1.5px solid #fff;border-radius:50%;transform:none}
+.nhan{position:fixed;font-size:12.5px;white-space:nowrap;color:var(--chu);transform:translate(12px,-50%);text-shadow:0 1px 6px #000;pointer-events:none}
+.nhan small{display:block;color:var(--mo);font-size:11px;max-width:210px;white-space:normal}
+.nhom{position:fixed;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+.bando{position:fixed;left:64px;bottom:28px;width:330px;height:170px;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:rgba(8,12,22,.72);z-index:4;padding:10px 12px}
+.bando b{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mo)}
+.bando canvas{position:absolute;left:0;top:26px;width:100%;height:144px}
+.huong{position:fixed;right:362px;bottom:22px;height:250px;z-index:4;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+.the{position:fixed;right:40px;bottom:32px;width:310px;background:rgba(246,241,231,.97);color:#1c1814;border-radius:18px;padding:16px 18px;z-index:4;font-size:13.5px;line-height:1.5}
+.the .k{color:#a54d31}.the b{display:block;font-size:19px;margin:4px 0}.the a{color:#3f6f68;font-weight:700}
+</style></head><body>
+<canvas id="troi"></canvas>
+<div class="dau"><b>Je m'appelle Hương</b><span style="font-size:12px">Giảng viên &amp; Nhà nghiên cứu</span><div class="ph"><span>Nghiên cứu</span><span>Công bố</span><span>Giảng dạy</span><span style="color:#ffbb4a">Dự án</span><span>Sáng tác</span><span>Blog</span></div></div>
+<div class="chu">
+  <div class="k">Chòm sao Dự án · 12 sao</div>
+  <h1>Mỗi phần mềm là một ngôi sao có tên</h1>
+  <p>Bầu trời của trang này dựng từ chính danh sách ứng dụng bên dưới. Sao nối với nhau khi cùng phục vụ một việc: nghiên cứu, lớp học, không gian số hay sáng tác. Thêm ứng dụng mới thì bầu trời tự có thêm sao.</p>
+  <div class="ct"><span><i style="background:#ffbb4a"></i>Hình thoi: có DOI Zenodo (cả 12)</span><span><i class="vien"></i>Vòng sáng: có bản trên Google Play (4)</span></div>
+</div>
+<div id="nhan"></div>
+<div class="bando"><b>Cả bầu trời của Hương</b><canvas id="mini"></canvas></div>
+<img class="huong" src="../assets/img/huong-phi-hanh-gia-v1.webp" alt="Hương phi hành gia dẫn đường">
+<div class="the"><div class="k">Sao đang chọn</div><b>BizOn</b>Mô phỏng kinh doanh 3D đất sét cho môn khởi nghiệp. Nối với EnQuiz, ComDraft (cùng lớp học) và với học phần «Khởi nghiệp» ở chòm Giảng dạy.<br><a href="#">Mở thẻ BizOn ↓</a></div>
+<script src="vutru2-chung.js"></script>
+<script>
+const V=window.VT2,c=document.getElementById('troi'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+let r=11;const R=()=>(r=(r*16807)%2147483647)/2147483647;
+for(let i=0;i<650;i++){x.fillStyle=`rgba(${R()<.2?'255,214,150':'215,225,245'},${.15+R()*.55})`;x.beginPath();x.arc(R()*c.width,R()*c.height,R()*1.2,0,7);x.fill()}
+// dải ngân hà mờ
+const ng=x.createLinearGradient(500,0,1300,860);ng.addColorStop(0,'rgba(120,140,200,0)');ng.addColorStop(.5,'rgba(120,140,200,.10)');ng.addColorStop(1,'rgba(120,140,200,0)');x.fillStyle=ng;x.fillRect(0,0,c.width,c.height);
+// vị trí sao: bốn nhánh của chòm
+const W=c.width,H=c.height,ox=W*.6,oy=H*.46,tam={x:ox,y:oy};
+const nhanh=[[-.3,-1],[.95,-.35],[-.75,.55],[.55,.85]];
+const pos=[];const dem=[0,0,0,0];
+V.ungDung.forEach(a=>{const k=dem[a.nhom]++,d=nhanh[a.nhom],buoc=95+k*78,lech=(k%2?1:-1)*22;pos.push({x:ox+d[0]*buoc+(-d[1])*lech,y:oy+d[1]*buoc*.78+d[0]*lech,a})});
+// đường nối: từ tâm ra sao đầu mỗi nhánh, rồi nối tiếp trong nhánh
+x.lineWidth=1.2;
+V.nhom.forEach((n,ni)=>{const ds=pos.filter(p=>p.a.nhom===ni);x.strokeStyle=n.mau+'99';x.beginPath();x.moveTo(tam.x,tam.y);ds.forEach(p=>x.lineTo(p.x,p.y));x.stroke();
+ const cuoi=ds[ds.length-1],el=document.createElement('div');el.className='nhom';el.style.color=n.mau;el.textContent=n.ten;el.style.left=(cuoi.x+(nhanh[ni][0]>0?24:-160))+'px';el.style.top=(cuoi.y+(nhanh[ni][1]>0?30:-38))+'px';document.getElementById('nhan').appendChild(el)});
+// sao tâm: «Dự án»
+x.shadowColor='#ffbb4a';x.shadowBlur=30;x.fillStyle='#fff3cf';x.beginPath();x.arc(tam.x,tam.y,7,0,7);x.fill();x.shadowBlur=0;
+pos.forEach(p=>{const m=V.nhom[p.a.nhom].mau,s=p.a.ten==='BizOn'?10:7;
+ x.save();x.translate(p.x,p.y);x.rotate(Math.PI/4);x.shadowColor=m;x.shadowBlur=18;x.fillStyle=m;x.fillRect(-s/2,-s/2,s,s);x.restore();
+ if(p.a.play){x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=1.3;x.beginPath();x.arc(p.x,p.y,s+6,0,7);x.stroke()}
+ if(p.a.ten==='BizOn'){x.strokeStyle='#ffbb4a';x.setLineDash([4,4]);x.beginPath();x.arc(p.x,p.y,24,0,7);x.stroke();x.setLineDash([])}
+ const el=document.createElement('div');el.className='nhan';el.style.left=p.x+'px';el.style.top=p.y+'px';el.innerHTML=p.a.ten;document.getElementById('nhan').appendChild(el)});
+// bản đồ cả bầu trời: sáu chòm, chòm Dự án sáng
+const m=document.getElementById('mini'),mx=m.getContext('2d');m.width=330;m.height=144;
+const cho=[[50,40],[120,95],[185,40],[250,90],[300,38],[80,110]];
+V.khu.forEach((k,i)=>{const [cx,cy]=cho[i],on=i===3;mx.strokeStyle=on?'#ffbb4a':'rgba(255,255,255,.3)';mx.fillStyle=on?'#ffbb4a':'rgba(255,255,255,.55)';
+ let rr=i*7+3;const pts=[];for(let j=0;j<5;j++){rr=(rr*16807)%2147483647;pts.push([cx+((rr%40)-20),cy+(((rr>>8)%30)-15)])}
+ mx.beginPath();pts.forEach((p,j)=>j?mx.lineTo(p[0],p[1]):mx.moveTo(p[0],p[1]));mx.stroke();pts.forEach(p=>{mx.beginPath();mx.arc(p[0],p[1],on?2.4:1.6,0,7);mx.fill()});
+ mx.font=(on?'700 ':'')+'10px sans-serif';mx.fillStyle=on?'#ffbb4a':'rgba(220,226,236,.75)';mx.fillText(k.ten,cx-22,cy+28)});
+</script>
+</body></html>

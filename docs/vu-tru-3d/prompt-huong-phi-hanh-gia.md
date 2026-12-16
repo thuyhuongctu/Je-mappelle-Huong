@@ -1,0 +1,80 @@
+# Prompt ảnh: Hương phi hành gia (Trạm du hành)
+
+## Cách dùng
+
+- Mỗi lần tạo ảnh, đính kèm hai ảnh mẫu:
+  1. `mau-dang.png`: Hương AI áo dài, để giữ khuôn mặt, tóc và dáng cao.
+  2. `mau-do.png`: bộ đồ phi hành gia Gravity Lab, chỉ lấy trang phục.
+- Dán **đoạn chung** trước, rồi dán **một đoạn tư thế** ngay sau.
+- Khổ dọc 2:3, nền trơn màu kem để em tách nền sạch.
+- Ảnh xong chị gửi em bản gốc, độ phân giải đầy đủ. Em tách nền, đặt tên `-v2` và gắn vào trang (không ghi đè bản cũ).
+
+---
+
+## Đoạn chung (dán đầu mọi prompt)
+
+```
+Use the FIRST reference image for the character's face, hair and body proportions, and the SECOND reference image only for the costume. Do not copy the second image's cartoon proportions.
+
+Full-body 3D clay-style character render, soft matte clay texture, premium stylized 3D animation look, consistent with the first reference.
+The character: an elegant young Vietnamese woman in her late twenties, tall and slender, realistic adult proportions of about 8 heads tall, long legs, narrow waist, small head, NOT chibi, NOT childlike, NOT a big head, NOT stocky.
+Face exactly like the first reference: soft oval face, warm light skin, gentle dark-brown eyes, natural brows, small kind smile. Long wavy chestnut-brown hair falling below the shoulders, a small cream flower clip on the left side of the hair.
+Costume from the second reference, but tailored and slim-fitting on an adult body: deep indigo-purple astronaut suit with thin glowing teal piping along the arms and legs, a coral-pink collar ring and coral cuffs, a cream chest plate with a round navy badge showing a small golden map of Vietnam, purple gloves, purple space boots.
+Front or three-quarter view, the whole figure visible from the top of the hair to the soles of the boots with a little margin, centered. Soft studio lighting from the upper left, gentle shading.
+Plain flat light cream background (#F3EFE8), no floor line, no pedestal, no shadow plate, no text, no logo, no watermark.
+```
+
+---
+
+## Bảy tư thế (mỗi tầng một tư thế)
+
+### 1. Bến sông: cất cánh (trang chủ)
+```
+Pose: flying upward in zero gravity, body tilted diagonally, one arm reaching up toward the top right, the other arm open to the side, legs gracefully together and slightly bent, long hair flowing upward, joyful confident smile. The round space helmet with a dark visor held in the lower hand.
+```
+
+### 2. Tầng 01 · Phòng nghiên cứu: đọc tài liệu
+```
+Pose: standing in three-quarter view, holding an open research journal in her left hand, right index finger touching a small glowing teal holographic chart floating above the page, eyes on the chart, thoughtful smile.
+```
+
+### 3. Tầng 02 · Phòng nhật ký: ghi sổ
+```
+Pose: standing, writing with a pen in a small brown leather logbook held at chest height, head slightly tilted, calm focused smile. The round space helmet resting on the ground beside her right boot.
+```
+
+### 4. Tầng 03 · Xưởng phần mềm: bảng điều khiển
+```
+Pose: standing in three-quarter view facing right, both hands raised touching a floating translucent teal holographic screen with small app icons, confident smile, looking at the screen.
+```
+
+### 5. Tầng 04 · Vườn sáng tạo: chậu sen
+```
+Pose: kneeling elegantly on one knee, back straight, holding a small terracotta pot with a blooming pink lotus in both hands at chest height, looking at it tenderly. The round space helmet on the ground beside her.
+```
+
+### 6. Tầng 05 · Phòng thu: hát
+```
+Pose: standing, singing into a vintage silver handheld microphone in her right hand, left arm open to the side, eyes softly closed, chin slightly lifted, a few small glowing teal music notes floating near her shoulder.
+```
+
+### 7. Tầng 06 · Phòng liên lạc: vẫy chào
+```
+Pose: standing upright, waving hello with her right hand raised beside her face, left hand holding the round space helmet against her hip, warm welcoming smile, looking at the viewer.
+```
+
+---
+
+## Ảnh cho cảnh mở đầu (trang chủ «Bến sông», làm ở PR 3)
+
+Hai ảnh này không dùng đoạn chung ở trên (vì có cảnh nền). Chỉ đính kèm ảnh mẫu 1.
+
+### A. Áo dài ở bến sông
+```
+3D clay-style render, the same young Vietnamese woman as the reference image: tall and slender, about 8 heads tall, long wavy chestnut-brown hair with a small cream flower clip. She wears a flowing white áo dài with white trousers and holds a single pink lotus. She stands on a small wooden pier on the Hậu River in Cần Thơ at dusk, coconut palms and stilt houses silhouetted on the far bank, warm orange-pink sky reflecting on calm water, the first stars appearing. Full body visible, wide 16:9 composition with the character on the left third. No text.
+```
+
+### B. Khoảnh khắc thay trang phục
+```
+3D clay-style render, the same young Vietnamese woman as the reference image, tall and slender, standing on a wooden pier at twilight. A soft spiral of glowing teal and golden light swirls around her: the white áo dài dissolves into sparkles from the shoulders down and transforms into a slim deep indigo-purple astronaut suit with teal piping, coral collar ring and a cream chest plate with a golden map-of-Vietnam badge. Half of the outfit is still white silk, half is already the space suit. Calm magical mood, full body visible, wide 16:9, no text.
+```

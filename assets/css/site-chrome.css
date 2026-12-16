@@ -395,3 +395,85 @@ html.sc-co-menu [id]{scroll-margin-top:72px}
   .dt-chu b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.dt-the,.dt-anh img,.dt-mui{transition:none}.dt-the:hover{transform:none}.dt-the:hover .dt-anh img{transform:none}}
 @media print{.sc-ditiep{display:none}}
+
+/* ============================================================
+   7. TRẠM DU HÀNH (16/12/2026, chị chọn hướng C cho toàn trang; site-chrome.js mục 7)
+   Dải buồng lái dưới menu: ô cửa kính, tên tầng, các phòng cùng tầng, thang máy sang tầng khác.
+   Màu cố định (đêm) vì chỉ hiện ở ba giao diện đêm: Vũ trụ, Sen đêm, Mekong. Aqua và Đất sét: ẩn hết.
+   ============================================================ */
+.sc-tram,.sc-dieukhien,header.page.co-anh .dau-anh > img.tram-hg{display:none}
+/* Giữ chỗ cho dải (cùng cách giữ chỗ menu ở mục 5): trang có tầng gắn thêm lớp .sc-san-tram trong đoạn script đầu
+   trang, nên ngay lần vẽ đầu đã chừa đủ menu + dải, nội dung không bị đẩy xuống khi site-chrome.js chèn dải vào.
+   Chiều cao dải cố định (--tram-h) để chỗ giữ khớp. Hình nhân vật cũ ở đầu trang ẩn trước (giữ nguyên chỗ) để khỏi loé. */
+html{--tram-h:79px}
+@media(max-width:720px){html{--tram-h:131px}}
+html.sc-san.sc-san-tram:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark]:not(.sc-co-menu) body::before{height:calc(59px + var(--tram-h))}
+@media (min-width:1321px){html.sc-san.sc-san-tram:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark]:not(.sc-co-menu) body::before{height:calc(57px + var(--tram-h))}}
+html.sc-san.sc-san-tram:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark]:not(.sc-co-tram) header.page.co-anh .dau-anh > img{visibility:hidden}
+html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] .sc-tram{display:block}
+html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] .sc-dieukhien{display:block}
+.sc-tram{--tram-mau:#7fd1db;position:relative;box-sizing:border-box;height:var(--tram-h);overflow:hidden;z-index:5;color:#eef3f8;font:400 14px/1.4 var(--sans,system-ui);
+  background:linear-gradient(180deg,rgba(9,14,26,.92),rgba(9,14,26,.78));border-bottom:1px solid rgba(127,209,219,.28);
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.04)}
+.tr-in{box-sizing:border-box;height:100%;max-width:1240px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:16px}
+.tr-kinh{flex:none;width:58px;height:58px;border-radius:50%;overflow:hidden;
+  box-shadow:0 0 0 4px #1a2232,0 0 0 5px #2c3a50,0 0 18px color-mix(in srgb,var(--tram-mau) 45%,transparent)}
+.tr-kinh canvas{display:block;width:100%;height:100%}
+.tr-chu{min-width:0;flex:none}
+.tr-hud{margin:0;display:flex;align-items:center;gap:9px;white-space:nowrap;
+  font:700 12px/1.3 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--tram-mau)}
+.tr-den{width:8px;height:8px;border-radius:50%;background:#5be38f;box-shadow:0 0 10px #5be38f;flex:none}
+.tr-phong{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:#b9c3cf;font-size:13.5px}
+.tr-phong a{color:#d6dde6;text-decoration:none;border-bottom:1px solid transparent}
+.tr-phong a:hover{border-bottom-color:currentColor}
+.tr-phong a[aria-current]{color:#fff;font-weight:700;border-bottom-color:var(--tram-mau)}
+.tr-thang{list-style:none;margin:0 0 0 auto;padding:2px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;min-width:0}
+.tr-thang a{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:5px 11px;border-radius:12px;text-decoration:none;
+  border:1px solid rgba(127,209,219,.22);background:rgba(9,14,26,.6);color:#b9c3cf;white-space:nowrap;font-size:12px;line-height:1.25}
+.tr-thang a b{font:700 10.5px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--tram-mau)}
+.tr-thang a.tr-ben{border-style:dashed}.tr-thang a.tr-ben b{color:#ffbb4a}
+.tr-thang a:hover{border-color:var(--tram-mau);color:#fff}
+.tr-thang a[aria-current]{border-color:var(--tram-mau);background:color-mix(in srgb,var(--tram-mau) 16%,rgba(9,14,26,.8));color:#fff}
+.tr-thang a:focus-visible,.tr-phong a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:1480px){.tr-thang a span{display:none}}
+@media(max-width:720px){
+  .tr-in{flex-wrap:wrap;gap:8px 12px;padding:8px 16px}
+  .tr-kinh{width:44px;height:44px}
+  .tr-chu{flex:1 1 0}
+  .tr-hud{font-size:11px;letter-spacing:.08em;white-space:normal}
+  .tr-thang{margin:0;flex:1 1 100%}}
+
+/* Hương phi hành gia thay hình nhân vật ở đầu trang (header.page.co-anh) trong giao diện đêm */
+html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] .tram-cua .dau-anh > :not(.dia-cau-ve):not(.tram-hg){display:none!important}
+html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] header.page.co-anh.tram-cua .dau-anh > img.tram-hg{display:block;position:relative;
+  width:auto;filter:drop-shadow(0 18px 22px rgba(0,0,0,.55))}
+
+/* Bảng điều khiển trang Ứng dụng (dựng từ chính các mục li.app) */
+.sc-dieukhien{min-width:0;max-width:100%;margin:26px 0 8px;border:1px solid rgba(127,209,219,.28);border-radius:18px;background:rgba(9,14,26,.82);color:#b9c3cf;overflow:hidden}
+.sc-dieukhien .b-tren{box-sizing:border-box;height:50px;display:flex;align-items:center;gap:6px 16px;padding:0 16px;cursor:pointer;list-style:none;overflow:hidden}
+.sc-dieukhien .b-tren::-webkit-details-marker{display:none}
+.sc-dieukhien details[open] > .b-tren{border-bottom:1px solid rgba(127,209,219,.28)}
+.sc-dieukhien .b-so{font:600 12px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#b9c3cf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sc-dieukhien .b-nut{margin-left:auto;flex:none;font-size:13px;font-weight:700;color:#ffbb4a}
+.sc-dieukhien .b-nut::after{content:" ▾"}.sc-dieukhien details[open] .b-nut::after{content:" ▴"}
+.sc-dieukhien .b-n-dong,.sc-dieukhien details[open] .b-n-mo{display:none}.sc-dieukhien details[open] .b-n-dong{display:inline}
+.sc-dieukhien .b-tren:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+/* giữ chỗ thanh bảng (50px + viền 2px + lề) trên trang Ứng dụng trước khi site-chrome.js dựng nó */
+html.sc-san.sc-san-tram:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark]:not(.sc-co-tram) #main:has(> section.nhom li.app)::before{content:"";display:block;height:52px;margin:26px 0 8px}
+@media(max-width:560px){.sc-dieukhien .b-so{display:none}}
+.sc-dieukhien h2{margin:0;font:700 12.5px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#7fd1db}
+.sc-dieukhien .b-cuon{overflow-x:auto;position:relative}   /* relative: chữ ẩn .sr-only (position:absolute) ở lại trong khung cuộn, khỏi tràn trang */
+.sc-dieukhien table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+.sc-dieukhien thead th{text-align:left;font:600 11px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#b9c3cf;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sc-dieukhien td,.sc-dieukhien tbody th{padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;vertical-align:top;font-weight:400}
+.sc-dieukhien tbody tr:last-child > *{border-bottom:0}
+.sc-dieukhien tbody th a{color:#fff;font-weight:700;text-decoration:none}
+.sc-dieukhien tbody th a:hover{color:#ffbb4a;text-decoration:underline}
+.sc-dieukhien tbody tr:hover > *{background:rgba(255,187,74,.07)}
+.sc-dieukhien .b-nhom{white-space:nowrap;color:#d6dde6}
+.sc-dieukhien .b-mo{color:#b9c3cf;max-width:46ch}
+.b-den{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2a3446;margin-top:5px}
+.b-den.on{background:#5be38f;box-shadow:0 0 8px #5be38f}.b-den.play{background:#7fd1db;box-shadow:0 0 8px #7fd1db}
+.sc-dieukhien .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.tr-thang{scroll-behavior:auto}}
+@media print{.sc-tram,.sc-dieukhien{display:none!important}}
