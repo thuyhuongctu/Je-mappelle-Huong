@@ -108,7 +108,7 @@ html:not([lang="fr"]) .lang-fr{display:none}
 /* ===== the sign map ===================================================== */
 #bando{position:relative;width:100%;aspect-ratio:1376/768;border-radius:26px;overflow:hidden;
   border:5px solid var(--surface);box-shadow:var(--lift);margin:14px 0 30px;
-  background:url('assets/img/garden_hub.webp') center/cover no-repeat}
+  background:url('assets/img/garden_hub-v2.webp') center/cover no-repeat}
 :root[data-theme=dark] #bando,:root:not([data-theme=light]) #bando{filter:saturate(.94) brightness(.82) contrast(1.02)}
 .bd-buom{position:absolute;z-index:2;pointer-events:none;font-size:clamp(.9rem,1.8vw,1.35rem);opacity:.9;will-change:transform}
 @media(prefers-reduced-motion:no-preference){
@@ -316,7 +316,7 @@ footer.wrap{position:relative;overflow:hidden}
     <nav class="mainnav" aria-label="Garden">
       <a href="#estate"><span class="lang-vi">Trang viên</span><span class="lang-en">Estate</span><span class="lang-fr">Domaine</span></a>
       <a href="#gallery"><span class="lang-vi">Nhân vật ảo</span><span class="lang-en">Character</span><span class="lang-fr">Personnage</span></a>
-      <a href="#workshop"><span class="lang-vi">Xưởng đất</span><span class="lang-en">Workshop</span><span class="lang-fr">Atelier</span></a>
+      <a href="#workshop"><span class="lang-vi">Muôn nơi</span><span class="lang-en">Out &amp; about</span><span class="lang-fr">Escales</span></a>
       <a href="#media"><span class="lang-vi">Âm nhạc</span><span class="lang-en">Music</span><span class="lang-fr">Musique</span></a>
       <a href="#worlddata"><span class="lang-vi">Dữ liệu</span><span class="lang-en">World data</span><span class="lang-fr">Données</span></a>
       <a class="home" href="index.html">← <span class="lang-vi">Trang học thuật</span><span class="lang-en">Academic home</span><span class="lang-fr">Page académique</span></a>
@@ -330,7 +330,7 @@ footer.wrap{position:relative;overflow:hidden}
     <h4 class="navdup"><span class="lang-vi">Trong vườn</span><span class="lang-en">In the garden</span><span class="lang-fr">Dans le jardin</span></h4>
     <a class="navdup" href="#estate"><span class="lang-vi">Trang viên 3D</span><span class="lang-en">3D estate</span><span class="lang-fr">Domaine 3D</span></a>
     <a class="navdup" href="#gallery"><span class="lang-vi">Nhân vật ảo</span><span class="lang-en">Virtual character</span><span class="lang-fr">Personnage</span></a>
-    <a class="navdup" href="#workshop"><span class="lang-vi">Xưởng đất</span><span class="lang-en">Clay workshop</span><span class="lang-fr">Atelier d'argile</span></a>
+    <a class="navdup" href="#workshop"><span class="lang-vi">Hương đi muôn nơi</span><span class="lang-en">Out in the world</span><span class="lang-fr">Par le monde</span></a>
     <a class="navdup" href="#media"><span class="lang-vi">Âm nhạc &amp; songbook</span><span class="lang-en">Music &amp; songbook</span><span class="lang-fr">Musique</span></a>
     <a class="navdup" href="#worlddata"><span class="lang-vi">Dữ liệu thế giới</span><span class="lang-en">World data</span><span class="lang-fr">Données</span></a>
     <h4><span class="lang-vi">Thêm</span><span class="lang-en">More</span><span class="lang-fr">Plus</span></h4>
@@ -418,7 +418,7 @@ footer.wrap{position:relative;overflow:hidden}
            alt="Clay-modelled figure of Huong AI in a white ao dai holding a lotus" loading="lazy">
       <div>
         <p><span class="lang-vi">Hương AI được nặn bằng đất sét: áo dài trắng, sen trên tay, một ánh đèn studio duy nhất. Cùng một chất liệu ấy trở lại trong từng thẻ và từng nút trên trang.</span><span class="lang-en">Huong AI is modelled in clay: a white áo dài, a lotus in hand, a single studio light. The same material comes back in every card and button on the site.</span><span class="lang-fr">Hương IA est modelée en argile : áo dài blanc, lotus à la main, une seule lumière de studio.</span></p>
-        <p class="claynote"><span class="lang-vi">Các tư thế bên dưới được dùng trong EnQuiz, M-AIDA, BizOn, ComDraft và trang âm nhạc.</span><span class="lang-en">The poses below are the ones used across EnQuiz, M-AIDA, BizOn, ComDraft and the music page.</span><span class="lang-fr">Les poses ci-dessous sont utilisées dans EnQuiz, M-AIDA, BizOn, ComDraft et la page musique.</span></p>
+        <p class="claynote"><span class="lang-vi">Mọi tư thế bên dưới cùng một tạo hình đất sét, dùng chung trên khắp trang.</span><span class="lang-en">Every pose below shares one clay figure, used across the whole site.</span><span class="lang-fr">Toutes les poses ci-dessous partagent une même figure d'argile, utilisée sur tout le site.</span></p>
       </div>
     </div>
     <figure class="hdd-khung">
@@ -429,16 +429,15 @@ footer.wrap{position:relative;overflow:hidden}
         <button type="button" class="hdd-nut" hidden><span class="khi-chay"><span class="lang-vi">Tạm dừng</span><span class="lang-en">Pause</span><span class="lang-fr">Pause</span></span><span class="khi-dung"><span class="lang-vi">Đi tiếp</span><span class="lang-en">Keep walking</span><span class="lang-fr">Reprendre</span></span></button></figcaption>
     </figure>
     <div class="gal">
-      <figure><img class="vua" src="assets/img/greet_hero-v3.webp" alt="Huong AI greeting, 3D render in a white ao dai" loading="lazy"><figcaption><span class="lang-vi">Chào mừng</span><span class="lang-en">Welcome</span><span class="lang-fr">Bienvenue</span></figcaption></figure>
-      <figure><img src="assets/img/pose_gioithieu2_fix-v2.webp" alt="Huong AI pointing to introduce a place" loading="lazy"><figcaption><span class="lang-vi">Hướng dẫn công nghệ</span><span class="lang-en">Tech guide</span><span class="lang-fr">Guide tech</span></figcaption></figure>
-      <figure><img src="assets/img/pose_gioithieu_fix-v3.webp" alt="Huong AI gesturing while presenting" loading="lazy"><figcaption><span class="lang-vi">Thuyết trình</span><span class="lang-en">Presenting</span><span class="lang-fr">Présentation</span></figcaption></figure>
-      <figure><img src="assets/img/pose_reo_fix-v3.webp" alt="Huong AI raising both arms enthusiastically" loading="lazy"><figcaption><span class="lang-vi">Giảng dạy</span><span class="lang-en">Teaching</span><span class="lang-fr">Enseignement</span></figcaption></figure>
-      <figure><img src="assets/img/huong_silver_tablet-480.webp" alt="Huong AI holding a holographic tablet" loading="lazy"><figcaption><span class="lang-vi">Phân tích dữ liệu</span><span class="lang-en">Data analysis</span><span class="lang-fr">Analyse</span></figcaption></figure>
-      <figure><img src="assets/img/huong_silver_room-480.webp" alt="Huong AI presenting at the command room" loading="lazy"><figcaption><span class="lang-vi">Phòng chỉ huy</span><span class="lang-en">Command room</span><span class="lang-fr">Salle de commande</span></figcaption></figure>
-      <figure><img src="assets/img/pose_teo2_fix-v2.webp" alt="Huong AI standing calmly in quiet reflection" loading="lazy"><figcaption><span class="lang-vi">Suy ngẫm</span><span class="lang-en">Reflection</span><span class="lang-fr">Réflexion</span></figcaption></figure>
-      <figure><img src="assets/img/huong-ao-dai-sen.webp" alt="Huong AI in a white ao dai holding a pink lotus" loading="lazy"><figcaption><span class="lang-vi">Sen trên tay</span><span class="lang-en">Lotus in hand</span><span class="lang-fr">Lotus à la main</span></figcaption></figure>
-      <figure><img src="assets/img/huong-nghe-nhac-ngoi-v2.webp" alt="Huong AI seated on a bench listening to music through headphones" loading="lazy"><figcaption><span class="lang-vi">Nghe nhạc</span><span class="lang-en">Listening</span><span class="lang-fr">À l’écoute</span></figcaption></figure>
-      <figure><img src="assets/img/comdraft-character.webp" alt="Huong AI in a cream ao dai embroidered with a gold sunrise, drafting on a tablet" loading="lazy"><figcaption><span class="lang-vi">Soạn thảo</span><span class="lang-en">Drafting</span><span class="lang-fr">Rédaction</span></figcaption></figure>
+      <figure><img class="vua" src="assets/img/huong-ai-chao-v3.webp" alt="Clay-modelled Huong AI in a white ao dai waving hello" loading="lazy"><figcaption><span class="lang-vi">Chào mừng</span><span class="lang-en">Welcome</span><span class="lang-fr">Bienvenue</span></figcaption></figure>
+      <figure><img class="vua" src="assets/img/lumina-aodai-nhac-v2-tinh.webp" alt="Clay-modelled Huong AI raising a finger to explain" loading="lazy"><figcaption><span class="lang-vi">Hướng dẫn</span><span class="lang-en">Guiding</span><span class="lang-fr">Guide</span></figcaption></figure>
+      <figure><img class="vua" src="assets/img/huong-ai-cuon-thu-v3.webp" alt="Clay-modelled Huong AI presenting with an open scroll" loading="lazy"><figcaption><span class="lang-vi">Thuyết trình</span><span class="lang-en">Presenting</span><span class="lang-fr">Présentation</span></figcaption></figure>
+      <figure><img class="vua" src="assets/img/huong-ai-doc-sach-v3.webp" alt="Clay-modelled Huong AI reading a study guide at a wooden desk" loading="lazy"><figcaption><span class="lang-vi">Giảng dạy</span><span class="lang-en">Teaching</span><span class="lang-fr">Enseignement</span></figcaption></figure>
+      <figure><img class="vua" src="assets/img/huong-ai-sen-sang-v3.webp" alt="Clay-modelled Huong AI holding a glowing lotus, eyes calm" loading="lazy"><figcaption><span class="lang-vi">Suy ngẫm</span><span class="lang-en">Reflection</span><span class="lang-fr">Réflexion</span></figcaption></figure>
+      <figure><img class="vua" src="assets/img/huong-ai-sen-v4.webp" alt="Clay-modelled Huong AI in a white ao dai holding a pink lotus" loading="lazy"><figcaption><span class="lang-vi">Sen trên tay</span><span class="lang-en">Lotus in hand</span><span class="lang-fr">Lotus à la main</span></figcaption></figure>
+      <figure><img class="vua" src="assets/img/huong-ai-dan-nguyet-v3.webp" alt="Clay-modelled Huong AI playing the moon lute" loading="lazy"><figcaption><span class="lang-vi">Đàn nguyệt</span><span class="lang-en">Moon lute</span><span class="lang-fr">Luth en lune</span></figcaption></figure>
+      <figure><img class="vua" src="assets/img/huong-ai-thuyen-v3.webp" alt="Clay-modelled Huong AI rowing a wooden boat full of lotus" loading="lazy"><figcaption><span class="lang-vi">Chèo xuồng</span><span class="lang-en">Rowing</span><span class="lang-fr">À la rame</span></figcaption></figure>
+      <figure><img class="vua" src="assets/img/huong-ai-xe-dap-v3.webp" alt="Clay-modelled Huong AI riding a bicycle with a flower basket" loading="lazy"><figcaption><span class="lang-vi">Đạp xe</span><span class="lang-en">Cycling</span><span class="lang-fr">À vélo</span></figcaption></figure>
     </div>
     <div class="gal-dong">
       <figure><img src="assets/img/lumina-aodai-gioi-thieu-v2-tinh.webp" width="356" height="768" alt="Huong AI in a cream ao dai gesturing to introduce" loading="lazy" decoding="async" data-tranh-dong="assets/img/tranh-dong/lumina-aodai-gioi-thieu-v2"><figcaption><span class="lang-vi">Mời vào</span><span class="lang-en">Come in</span><span class="lang-fr">Bienvenue</span></figcaption></figure>
@@ -449,23 +448,17 @@ footer.wrap{position:relative;overflow:hidden}
 
   <section id="workshop" class="rv">
     <div class="shead">
-      <span class="k"><span class="lang-vi">Xưởng đất</span><span class="lang-en">The clay workshop</span><span class="lang-fr">L'atelier d'argile</span></span>
-      <h2><span class="lang-vi">Nơi mọi thứ được nặn ra</span><span class="lang-en">Where the pieces are made</span><span class="lang-fr">Où tout est modelé</span></h2>
-      <p><span class="lang-vi">Trang này dựng trên một ý: đất sét là vật liệu, không phải sân khấu. Mỗi nhân vật, mỗi thẻ trên trang đều bắt đầu từ một khối đất trên bàn.</span><span class="lang-en">The whole site rests on one idea: clay is a material, not a stage set. Every character and every card starts as a lump of clay on a table.</span><span class="lang-fr">Tout le site repose sur une idée : l'argile est une matière, pas un décor.</span></p>
+      <span class="k"><span class="lang-vi">Hương đi muôn nơi</span><span class="lang-en">Out in the world</span><span class="lang-fr">Par le monde</span></span>
+      <h2><span class="lang-vi">Một nhân vật, nhiều bến đỗ</span><span class="lang-en">One character, many landings</span><span class="lang-fr">Un personnage, bien des escales</span></h2>
+      <p><span class="lang-vi">Cùng một Hương đất sét, áo dài trắng và cành sen, đi từ bến phù sa ra phố, xuống xuồng, rồi lên đường. Mọi cảnh trên trang dùng chung tạo hình này.</span><span class="lang-en">The same clay Hương, white áo dài and a lotus, goes from the alluvial landing into town, onto the boat and out on the road. Every scene on the site uses this one figure.</span><span class="lang-fr">La même Hương d'argile, áo dài blanc et lotus, du quai alluvial à la ville, puis sur la barque et en route. Chaque scène du site reprend cette figure.</span></p>
     </div>
     <div class="scenes">
-      <figure><img src="assets/img/scene_clay_studio-800.webp" srcset="assets/img/scene_clay_studio-800.webp 800w, assets/img/scene_clay_studio.webp 1500w" sizes="(max-width:720px) 88vw, 300px" width="1500" height="844" loading="lazy"
-        alt="A workshop table of unfired pots, with a clay figurine held up to the light"><figcaption><span class="lang-vi">Nặn nhân vật</span><span class="lang-en">Modelling a character</span><span class="lang-fr">Modelage</span></figcaption></figure>
-      <figure><img src="assets/img/scene_clay_crate-800.webp" srcset="assets/img/scene_clay_crate-800.webp 800w, assets/img/scene_clay_crate.webp 1500w" sizes="(max-width:720px) 88vw, 300px" width="1500" height="844" loading="lazy"
-        alt="A wooden crate of small clay figures being packed beside a river"><figcaption><span class="lang-vi">Xếp vào thùng gỗ bên sông</span><span class="lang-en">Packing the crate by the river</span><span class="lang-fr">Mise en caisse au bord du fleuve</span></figcaption></figure>
-      <figure><img src="assets/img/xuong-dat-nan-tuong-800.webp" srcset="assets/img/xuong-dat-nan-tuong-800.webp 800w, assets/img/xuong-dat-nan-tuong.webp 1500w" sizes="(max-width:720px) 88vw, 300px" width="1500" height="844" loading="lazy"
-        alt="Hình đất sét: Hương trong áo dài trắng cúi xuống bàn gỗ, hai tay đang nặn một khối đất thành tượng nhỏ, quanh bàn là bút nặn và chum vại chưa nung"><figcaption><span class="lang-vi">Từ khối đất thành hình</span><span class="lang-en">From a lump to a figure</span><span class="lang-fr">De la motte à la figurine</span></figcaption></figure>
-      <figure><img src="assets/img/xuong-dat-ben-song-800.webp" srcset="assets/img/xuong-dat-ben-song-800.webp 800w, assets/img/xuong-dat-ben-song.webp 1500w" sizes="(max-width:720px) 88vw, 300px" width="1500" height="844" loading="lazy"
-        alt="Hình đất sét: Hương đứng giữa những kệ gỗ đầy chum vại, trên tay là một tượng nhỏ vừa nặn xong, ngoài cửa sổ là dòng sông lúc nắng chiều"><figcaption><span class="lang-vi">Kệ gỗ và cửa sổ nhìn ra sông</span><span class="lang-en">Shelves, and a window on the river</span><span class="lang-fr">Étagères et fenêtre sur le fleuve</span></figcaption></figure>
-      <figure><img src="assets/img/scene_go_global-800.webp" srcset="assets/img/scene_go_global-800.webp 800w, assets/img/scene_go_global.webp 1500w" sizes="(max-width:720px) 88vw, 300px" width="1500" height="844" loading="lazy"
-        alt="A Vietnamese flag held against a distant skyline at dusk"><figcaption><span class="lang-vi">Ra thế giới - hình ảnh cho BizOn GO GlObal</span><span class="lang-en">Going global - artwork for BizOn GO GlObal</span><span class="lang-fr">À l'international - illustration pour BizOn GO GlObal</span></figcaption></figure>
-      <figure><img src="assets/img/ra-the-gioi-sa-mac-800.webp" srcset="assets/img/ra-the-gioi-sa-mac-800.webp 800w, assets/img/ra-the-gioi-sa-mac.webp 1500w" sizes="(max-width:720px) 88vw, 300px" width="1500" height="844" loading="lazy"
-        alt="Hương trong áo dài trắng bước giữa đồi cát, phía xa là đường chân trời Dubai lúc nắng xế"><figcaption><span class="lang-vi">Sa mạc và đường chân trời - cùng mạch, nhân vật của trang này thay cho hình đất sét bên BizOn</span><span class="lang-en">Desert and skyline - same thread, this site's character in place of BizOn's clay figure</span><span class="lang-fr">Désert et horizon - même fil, le personnage de ce site à la place de la figurine de BizOn</span></figcaption></figure>
+      <figure><img src="assets/img/huong-ao-dai-ben-song-v1-800.webp" srcset="assets/img/huong-ao-dai-ben-song-v1-800.webp 800w, assets/img/huong-ao-dai-ben-song-v1.webp 1376w" sizes="(max-width:720px) 88vw, 300px" width="1376" height="768" loading="lazy"
+        alt="Clay-modelled Hương in a white áo dài holding a lotus on a wooden landing, the river glowing at dusk"><figcaption><span class="lang-vi">Bến phù sa lúc chiều tà</span><span class="lang-en">The alluvial landing at dusk</span><span class="lang-fr">Le quai alluvial au crépuscule</span></figcaption></figure>
+      <figure><img src="assets/img/huong-cheo-xuong-v3-poster.webp" width="960" height="540" loading="lazy"
+        alt="Clay-modelled Hương rowing a small wooden boat with a basket of lotus on the Mekong"><figcaption><span class="lang-vi">Chèo xuồng trên sông Mekong</span><span class="lang-en">Rowing on the Mekong</span><span class="lang-fr">À la rame sur le Mékong</span></figcaption></figure>
+      <figure><img src="assets/img/huong-dap-xe-v3-poster.webp" width="960" height="540" loading="lazy"
+        alt="Clay-modelled Hương cycling down a flowered street with a basket of blossoms"><figcaption><span class="lang-vi">Đạp xe qua phố hoa</span><span class="lang-en">Cycling down a street in bloom</span><span class="lang-fr">À vélo dans une rue fleurie</span></figcaption></figure>
     </div>
   </section>
 
@@ -519,7 +512,7 @@ footer.wrap{position:relative;overflow:hidden}
 
 <button id="tourbtn" type="button" hidden>🚲 <span class="lang-vi">Dạo cùng Hương</span><span class="lang-en">Take the tour</span><span class="lang-fr">Faire le tour</span></button>
 <div id="hg" hidden>
-  <img id="hg-img" src="assets/img/huong_chi-v2.webp" alt="">
+  <img id="hg-img" src="assets/img/huong-ai-chao-v3.webp" alt="">
   <div id="hg-bien"><button type="button" id="hg-next" title="Đi tiếp"><span id="hg-ten"></span><small id="hg-phu"></small></button><button type="button" id="hg-loi" title="Nghe lời dẫn">🔊</button><button type="button" id="hg-tat" aria-label="Đóng tour">✕</button></div>
 </div>
 
@@ -578,8 +571,10 @@ addEventListener('DOMContentLoaded', function(){
   var bd=document.getElementById('bando');
   var co=null;
   if(bd && typeof Huong3D!=='undefined'){
-    co=Huong3D.gan({khung:bd,cao:.285,duong:.93,batDau:.5,zIndex:2,
-      anh:{xedap:'assets/img/huong_xedap_full-v2.webp',chi:'assets/img/huong_chi-v2.webp'}});
+    /* 16/12/2026: một nhân vật duy nhất trên bảng, cùng tạo hình đất sét với cả trang;
+       ảnh nền garden_hub-v2 đã bỏ Hương áo bạc, chừa bục trống ở giữa cho cô đứng. */
+    co=Huong3D.gan({khung:bd,cao:.46,duong:.915,batDau:.5,zIndex:2,latHuong:true,vien:Huong3D.VIEN_DAT_SET,
+      anh:{xedap:'assets/img/huong-ai-xe-dap-v3-phai.webp',chi:'assets/img/huong-ai-chao-v3.webp'}});
   }
   var busy=false;
   function mo(den){
@@ -602,7 +597,7 @@ addEventListener('DOMContentLoaded', function(){
 (function(){
   var hg=document.getElementById('hg'), btn=document.getElementById('tourbtn');
   var anh=document.getElementById('hg-img'), ten=document.getElementById('hg-ten'), phu=document.getElementById('hg-phu');
-  var XE='assets/img/huong_xedap_full-v2.webp', CHI='assets/img/huong_chi-v2.webp';
+  var XE='assets/img/huong-ai-xe-dap-v3-phai.webp', CHI='assets/img/huong-ai-chao-v3.webp';
   var KHU=[
     ['estate',{vi:'🏡 Trang viên',en:'🏡 The estate',fr:'🏡 Le domaine'},{vi:'Đi tiếp →',en:'Ride on →',fr:'Pédalez →'},
       {vi:'Đây là những nơi bạn có thể ghé trong vườn: trang viên đất sét 3D, trò chơi lịch sử, nhật ký sáng tạo và blog.',

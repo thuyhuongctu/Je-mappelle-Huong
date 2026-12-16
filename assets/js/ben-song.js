@@ -1,6 +1,6 @@
 /* ============================================================
    BẾN SÔNG (16/12/2026, Trạm du hành): lối vào ở đầu trang chủ. Đặt --bs (0–1) và data-buoc (1–3) cho
-   section.ben-song theo vị trí cuộn; CSS mờ dần ba cảnh: áo dài ở bến sông → thay trang phục → cất cánh.
+   section.ben-song theo vị trí cuộn; CSS mờ dần ba cảnh: áo dài ở Bến phù sa → thay trang phục → cất cánh.
    Giảm chuyển động: không làm gì (CSS hiện cảnh đầu và đủ chữ). Không đổi bố cục khi chạy, nên không xô trang.
    ============================================================ */
 (function () {
