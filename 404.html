@@ -69,6 +69,23 @@ background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:
 /* 13/12/2026: trang 404 theo ngôn ngữ khách đã chọn (khóa huong_lang); chưa chọn thì tiếng Anh như cả site. */
 html[lang="en"] .lang-vi{display:none}
 html:not([lang="en"]) .lang-en{display:none}
+/* 16/12/2026: giao diện đêm (Vũ trụ, Sen đêm, Mekong): «chân trời sự kiện» – lỗ đen bẻ cong chữ nền
+   (/assets/js/chan-troi-su-kien.js); Hương phi hành gia trôi lạc thay Hương AI áo dài. */
+.hg-bay{display:none}
+html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark]{background:#03050b}
+html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] body{background:transparent;color:#eef3f8}
+html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] .card{position:relative;z-index:1;background:rgba(9,14,26,.84);border-color:rgba(127,209,219,.3);box-shadow:0 20px 60px rgba(0,0,0,.55)}
+html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] .card h1{color:#fff}
+html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] .card p{color:#c7d0db}
+html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] .card .code{background:linear-gradient(92deg,#ffbb4a 10%,#7fd1db 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] .links a{background:rgba(255,255,255,.06);border-color:rgba(127,209,219,.3);color:#eef3f8}
+html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] .links a.home{background:linear-gradient(92deg,#ffbb4a,#ff8fb3);color:#1a1020;border-color:transparent}
+html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] .chi-duong{display:none}
+html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] .hg-bay{display:block;height:170px;width:auto;margin:-12px auto 4px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.6));animation:hg-troi 7s ease-in-out infinite}
+@media(max-width:720px){html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] .card{margin:auto auto 190px}}   /* điện thoại: chừa khoảng dưới thẻ cho lỗ đen */
+@keyframes hg-troi{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.hg-bay{animation:none!important}}
+.ctsk{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
 </style>
 <script>(function(){var l='en';try{l=localStorage.getItem('huong_lang')||'en'}catch(e){}document.documentElement.setAttribute('lang',l==='vi'?'vi':'en')})();</script>
 <script>/* 13/12/2026: dat lai MOT LAN cho khach cu ve giao dien Vu tru. Bo lua chon giao dien, Sang/Toi va bo cuc
@@ -85,6 +102,7 @@ html:not([lang="en"]) .lang-en{display:none}
 <body>
 <main class="card">
   <img class="chi-duong" src="/assets/img/lumina-aodai-gioi-thieu-v2-tinh.webp" width="356" height="768" alt="" decoding="async" data-tranh-dong="/assets/img/tranh-dong/lumina-aodai-gioi-thieu-v2">
+  <img class="hg-bay" src="/assets/img/huong-phi-hanh-gia-bay-v2.webp" width="390" height="760" alt="" loading="lazy" decoding="async">
   <p class="code">404</p>
   <h1><span class="lang-en">Page not found</span><span class="lang-vi" lang="vi">Không tìm thấy trang này</span></h1>
   <p class="lang-en">This page does not exist or has moved. Please return to Do Thuy Huong's personal academic site.</p>
@@ -99,4 +117,5 @@ html:not([lang="en"]) .lang-en{display:none}
 <script src="/assets/js/music.js" defer></script>
 <script src="/assets/js/site-chrome.js" defer></script>
 <script src="/assets/js/tranh-dong-2d.js" defer></script>
+<script src="/assets/js/chan-troi-su-kien.js" defer></script>
 </body></html>
