@@ -798,20 +798,22 @@
      giu nhu cu (CSS an di). Tat bang data-chrome="no-tram".
      ============================================================ */
   var TANG = [
-    { so: '01', mau: '#7fd1db', ten: ['Phòng nghiên cứu', 'Research deck', 'Pont recherche'],
+    { so: '01', mau: '#7fd1db', hg: 'doc-sach', hgW: 284, ten: ['Phòng nghiên cứu', 'Research deck', 'Pont recherche'],
       phong: [['publications.html', 'Công bố', 'Publications', 'Publications'], ['cv.html', 'CV', 'CV', 'CV']] },
-    { so: '02', mau: '#ffbb4a', ten: ['Phòng nhật ký', 'Logbook deck', 'Pont journal'],
+    { so: '02', mau: '#ffbb4a', hg: 'ghi-so', hgW: 263, ten: ['Phòng nhật ký', 'Logbook deck', 'Pont journal'],
       phong: [['blog.html', 'Blog', 'Blog', 'Blog'], ['tin-tuc.html', 'Tin tức', 'News', 'Actualités']] },
-    { so: '03', mau: '#ff9e7a', ten: ['Xưởng phần mềm', 'Software workshop', 'Atelier logiciel'],
+    { so: '03', mau: '#ff9e7a', hg: 'bang-sang', hgW: 316, ten: ['Xưởng phần mềm', 'Software workshop', 'Atelier logiciel'],
       phong: [['apps.html', 'Ứng dụng', 'Apps', 'Applications'], ['hop-tac.html', 'Hợp tác &amp; dịch vụ', 'Workshops &amp; services', 'Ateliers &amp; services']] },
-    { so: '04', mau: '#9be3a5', ten: ['Vườn sáng tạo', 'Creative garden', 'Jardin créatif'],
+    { so: '04', mau: '#9be3a5', hg: 'om-sen', hgW: 613, ten: ['Vườn sáng tạo', 'Creative garden', 'Jardin créatif'],
       phong: [['garden.html', 'Vườn số', 'Digital garden', 'Jardin numérique'], ['trangvien.html', 'Trang viên 3D', '3D estate', 'Domaine 3D'], ['vanphong.html', 'Văn phòng', 'Office', 'Bureau'], ['journey.html', 'Hành trình', 'Journey', 'Parcours']] },
-    { so: '05', mau: '#b9a6ff', ten: ['Phòng thu', 'Recording studio', 'Studio'],
+    { so: '05', mau: '#b9a6ff', hg: 'hat', hgW: 314, ten: ['Phòng thu', 'Recording studio', 'Studio'],
       phong: [['music.html', 'Âm nhạc', 'Music', 'Musique'], ['songbook.html', 'Sổ bài hát', 'Songbook', 'Recueil'], ['audio.html', 'Bản thu', 'Recordings', 'Enregistrements']] },
-    { so: '06', mau: '#ff8fb3', ten: ['Phòng liên lạc', 'Comms deck', 'Pont communications'],
+    { so: '06', mau: '#ff8fb3', hg: 'vay-chao', hgW: 307, ten: ['Phòng liên lạc', 'Comms deck', 'Pont communications'],
       phong: [['lien-he.html', 'Liên hệ', 'Contact', 'Contact'], ['so-luu-niem.html', 'Sổ lưu niệm', 'Guestbook', 'Livre d’or']] }
   ];
-  var HG_PHI_HANH = 'assets/img/huong-phi-hanh-gia-v1.webp';
+  /* Huong phi hanh gia: moi tang mot tu the (ve bang Figma AI 16/12/2026, dang cao nhu bo Huong AI, bo do tim
+     Gravity Lab). Tep: assets/img/huong-phi-hanh-gia-<tu the>-v1.webp; tu the «bay» danh cho Ben song (trang chu). */
+  function hgCua(tg) { return 'assets/img/huong-phi-hanh-gia-' + tg.hg + '-v1.webp'; }
   function laDem() {   // trạm chỉ hiện ở ba giao diện đêm khi đang tối (CSS cùng điều kiện)
     return /^(vu-tru|sen-dem|mekong)$/.test(root.getAttribute('data-bang-mau') || '') && root.getAttribute('data-theme') === 'dark';
   }
@@ -871,11 +873,11 @@
     menu.parentNode.insertBefore(d, menu.nextSibling);
     ve();
     veLai.push(ve);
-    doiTrangPhuc();
+    doiTrangPhuc(tg);
     if (laTrang('apps.html')) veBangDieuKhien();
   }
   /* Huong phi hanh gia thay hinh nhan vat o dau trang (chi trong giao dien dem, do CSS quyet) */
-  function doiTrangPhuc() {
+  function doiTrangPhuc(tg) {
     var fig = document.querySelector('header.page.co-anh .dau-anh');
     if (!fig || fig.querySelector('.tram-hg')) return;
     var hd = fig.closest('header'); hd.classList.add('tram-cua');
@@ -883,7 +885,7 @@
     // tranh-dong-2d.js nên gỡ thuộc tính kịp; đổi sang Aqua/Đất sét giữa chừng thì nhân vật cũ hiện ảnh tĩnh.
     if (laDem()) [].forEach.call(fig.querySelectorAll('img[data-tranh-dong]'), function (i) { i.removeAttribute('data-tranh-dong'); });
     var im = document.createElement('img');
-    im.className = 'tram-hg'; im.src = HG_PHI_HANH; im.width = 393; im.height = 640; im.decoding = 'async';
+    im.className = 'tram-hg'; im.src = hgCua(tg); im.width = tg.hgW; im.height = 760; im.decoding = 'async';   // kích thước thật của tệp: khung giữ đúng chỗ trước khi ảnh tải xong
     im.alt = t('Hương mặc trang phục phi hành gia', 'Hương in a space suit', 'Hương en combinaison spatiale');
     fig.appendChild(im);
     veLai.push(function () { im.alt = t('Hương mặc trang phục phi hành gia', 'Hương in a space suit', 'Hương en combinaison spatiale'); });

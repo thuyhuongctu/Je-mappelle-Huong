@@ -29,3 +29,22 @@ Bảng nằm một chỗ: `TANG` trong `assets/js/site-chrome.js` (mục 7). Tr�
 
 Mỗi PR: tăng `jshuong-vNN`, `python3 scripts/check-site.py`, chụp 1366 và 390 px, `/code-review` mức high, PR nháp,
 chỉ gộp khi chị nói «Gộp».
+
+## Tạo hình Hương phi hành gia (16/12/2026)
+
+Chị thấy bản Gravity Lab «lùn và mập» (kiểu chibi) và muốn nhiều tư thế. Đã vẽ mới bằng Figma AI (chị duyệt), dáng cao
+như bộ Hương AI, giữ bộ đồ tím có huy hiệu bản đồ Việt Nam; tệp Figma «Hương phi hành gia – 7 tư thế» trong bản nháp của
+chị. Tách nền, lưu `assets/img/huong-phi-hanh-gia-<tư thế>-v1.webp`, cao 760 px:
+
+| Tư thế | Dùng ở |
+|---|---|
+| `bay` | Bến sông (trang chủ, PR 3) |
+| `doc-sach` | Tầng 01 |
+| `ghi-so` | Tầng 02 |
+| `bang-sang` | Tầng 03 |
+| `om-sen` | Tầng 04 |
+| `hat` | Tầng 05 |
+| `vay-chao` | Tầng 06 |
+
+Tư thế mỗi tầng khai ở trường `hg` (kèm bề rộng `hgW`) trong `TANG`. Bản chibi cũ `huong-phi-hanh-gia-v1.webp` chỉ còn
+dùng trong `design-demos/`.
