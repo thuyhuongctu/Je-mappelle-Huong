@@ -158,6 +158,19 @@
     document.head.appendChild(sc);
   })();
 
+  /* tuyết rơi mùa đông (16/12/2026, như Google Stitch, có nút «Ẩn tuyết»): tệp tự kiểm mùa (1/12–10/1) và lựa chọn
+     ẩn của khách. Không nạp ở trang 3D toàn màn hình (data-chrome="no-util": trang viên). Tuyết đọng trên nút nhạc. */
+  (function () {
+    if (tat('no-util') || window.__tuyetRoi || document.querySelector('script[src*="tuyet-roi.js"]')) return;
+    var me = document.currentScript && document.currentScript.src;
+    var sc = document.createElement('script');
+    sc.src = me ? me.replace(/site-chrome\.js(\?.*)?$/, 'tuyet-roi.js') : 'assets/js/tuyet-roi.js';
+    sc.defer = true;
+    sc.setAttribute('data-dong', '#hm-nut');
+    sc.setAttribute('data-vi-tri', 'trai');
+    document.head.appendChild(sc);
+  })();
+
   /* danh sach ham ve lai khi doi ngon ngu */
   var veLai = [];
 
