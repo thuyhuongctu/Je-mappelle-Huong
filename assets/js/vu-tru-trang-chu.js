@@ -317,6 +317,50 @@
   tram.rotation.set(0.5, 0.4, 0.2); veTinh.rotation.set(0.3, 0, 0.6);
   var nhanTram = document.createElement('span'); nhanTram.className = 'vt-nhan vt-nhan-tram'; nhanTram.setAttribute('aria-hidden', 'true');
   nhanTram.textContent = 'La Maison de Madame Hương'; // tên riêng của trạm, giữ nguyên ở cả ba thứ tiếng (17/12/2026)
+  /* 17/12/2026 (chị: «trang có thể làm sáng tạo hơn ở chỗ kết hợp bấm chọn trên quả địa cầu 3D, ví dụ có Hương Station»):
+     trạm bay quanh địa cầu bấm được. Bấm (hoặc chạm) vào trạm hay nhãn của nó thì mở «cửa trạm»: khối lập phương sáu tầng của
+     trang Sơ đồ trạm (tram.html?nhung=1) trong một hộp thoại kính; bấm một phòng trên khối là tới trang ấy. Nhãn có thêm dòng mời
+     bấm. Bàn phím và trình đọc màn hình dùng nút «Vào Hương Station» cạnh nút «Bay cùng Hương» (cùng mở hộp thoại này). */
+  var moiTram = document.createElement('small'); moiTram.className = 'vt-moi-tram';
+  moiTram.innerHTML = '<span class="lang-vi">Bấm để mở 6 tầng</span><span class="lang-en">Tap to open the 6 decks</span><span class="lang-fr">Touchez pour ouvrir les 6 ponts</span>';
+  nhanTram.appendChild(moiTram);
+  var tramMH = { x: -999, y: -999, hien: false }, cuaTram = null, nutTram = document.getElementById('vt-mo-tram');
+  function ganTram(x, y, dich, rong) {
+    if (!tramMH.hien || !khung.classList.contains('vu-tru')) return false;
+    if (dich && dich.closest && dich.closest('a, button, input, select, textarea, label, summary, dialog, [role=button]')) return false;
+    var nr = nhanTram.getBoundingClientRect();   // nhãn có thể bị kéo vào trong khung (mép màn hình hẹp), nên đo chính nó
+    if (x >= nr.left - 10 && x <= nr.right + 10 && y >= nr.top - 10 && y <= nr.bottom + 10) return true;
+    var rc = r.domElement.getBoundingClientRect(), dx = x - rc.left - tramMH.x, dy = y - rc.top - tramMH.y;
+    return dx * dx + dy * dy < rong * rong;   // thân trạm
+  }
+  function moCuaTram() {
+    if (!cuaTram) {
+      cuaTram = document.createElement('dialog'); cuaTram.className = 'vt-cua-tram'; cuaTram.setAttribute('aria-labelledby', 'vt-ct-ten');
+      cuaTram.innerHTML = '<div class="vt-ct-dau"><p class="vt-ct-ten" id="vt-ct-ten"><span class="vt-ct-den" aria-hidden="true"></span>Hương Station · <span class="lang-vi">sáu tầng trên một khối</span><span class="lang-en">six decks on one cube</span><span class="lang-fr">six ponts sur un cube</span></p>' +
+        '<button type="button" class="vt-ct-dong"><span class="lang-vi">Đóng</span><span class="lang-en">Close</span><span class="lang-fr">Fermer</span> <span aria-hidden="true">✕</span></button></div>' +
+        '<iframe class="vt-ct-khung" title="Hương Station: six decks on one cube" loading="lazy"></iframe>' +
+        '<p class="vt-ct-chan"><span class="lang-vi">Kéo để xoay khối, bấm một phòng để đi tới.</span><span class="lang-en">Drag to turn the cube, tap a room to go there.</span><span class="lang-fr">Faites tourner le cube, touchez une pièce pour y aller.</span> <a href="tram.html"><span class="lang-vi">Mở trang Sơ đồ trạm</span><span class="lang-en">Open the station map</span><span class="lang-fr">Ouvrir le plan</span> →</a></p>';
+      document.body.appendChild(cuaTram);
+      cuaTram.querySelector('.vt-ct-dong').addEventListener('click', function () { cuaTram.close(); });
+      cuaTram.addEventListener('click', function (e) { if (e.target === cuaTram) cuaTram.close(); });   // bấm ra nền mờ thì đóng
+      cuaTram.addEventListener('close', function () { root.classList.remove('vt-cua-mo'); });
+    }
+    var kh = cuaTram.querySelector('iframe'); if (!kh.getAttribute('src')) kh.setAttribute('src', 'tram.html?nhung=1');
+    if (typeof cuaTram.showModal !== 'function') { location.href = 'tram.html'; return; }   // trình duyệt rất cũ: mở thẳng trang sơ đồ
+    if (!cuaTram.open) { cuaTram.showModal(); root.classList.add('vt-cua-mo'); }
+  }
+  if (nutTram) { nutTram.hidden = false; nutTram.addEventListener('click', moCuaTram); }
+  window.__vtTram = { gan: ganTram, mo: moCuaTram, mh: tramMH };   // cho test
+  var xNhan = 0, yNhan = 0;
+  document.addEventListener('pointerdown', function (e) { xNhan = e.clientX; yNhan = e.clientY; }, true);
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || Math.abs(e.clientX - xNhan) + Math.abs(e.clientY - yNhan) > 10) return;   // vừa kéo quả cầu thì không tính là bấm
+    if (ganTram(e.clientX, e.clientY, e.target, 46)) { e.preventDefault(); moCuaTram(); }
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    root.classList.toggle('vt-tro-tram', ganTram(e.clientX, e.clientY, e.target, 40));
+  }, { passive: true });
   var nuaTram = 0;
   san.appendChild(nhanTram);
   var viTram = new THREE.Vector3(), tamTD = new THREE.Vector3();
@@ -588,6 +632,7 @@
     if (!nuaTram) nuaTram = nhanTram.offsetWidth / 2 + 8; // nhãn dài: giữ trọn trong khung
     nhanTram.style.transform = 'translate(' + Math.min(Math.max((viTram.x + 1) / 2 * w0, nuaTram), Math.max(nuaTram, w0 - nuaTram)).toFixed(1) + 'px,' + ((1 - viTram.y) / 2 * h0).toFixed(1) + 'px) translate(-50%,-46px)';
     nhanTram.classList.toggle('hien', !cheTram && (!hanhTrinh || cur < 1.6) && !(HEP && (!hanhTrinh || cur < 0.4)) && viTram.z < 1 && Math.abs(viTram.x) < 0.95 && Math.abs(viTram.y) < 0.9);
+    tramMH.x = (viTram.x + 1) / 2 * w0; tramMH.y = (1 - viTram.y) / 2 * h0; tramMH.hien = nhanTram.classList.contains('hien');
     if (!daVe) { daVe = true; khung.classList.add('vt-san-sang'); }
   }
   // Thời gian chỉ trôi khi đang vẽ: dừng rồi chạy tiếp thì cảnh nối liền, không nhảy

@@ -150,6 +150,13 @@ header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/bang-mau.css">
 <link rel="stylesheet" href="assets/css/site-chrome.css">
+<script>/* 17/12/2026: trang chủ mở khối sáu tầng này trong «cửa trạm» khi khách bấm vào Hương Station trên quả địa cầu (tram.html?nhung=1).
+   Ở chế độ nhúng chỉ còn khối lập phương; liên kết mở ở cửa sổ chính. */
+if(/[?&]nhung=1(&|$)/.test(location.search)){var r=document.documentElement;r.classList.add('nhung');r.setAttribute('data-chrome','no-menu no-tram no-foot no-map no-util no-next no-protect no-deu');var b=document.createElement('base');b.target='_top';document.head.appendChild(b);}</script>
+<style>html.nhung,html.nhung body{background:transparent!important;min-height:0}
+html.nhung body>*:not(.wrap),html.nhung .wrap>*:not(main),html.nhung main>*:not(#sd){display:none!important}
+html.nhung body::before,html.nhung body::after{display:none!important}
+html.nhung .wrap{margin:0 auto;padding:6px 10px 10px;max-width:none}html.nhung #sd{margin:0;padding-top:0}</style>
 <script>/* giữ chỗ cho thanh đầu trang trước khi site-chrome.js chèn nó vào, để nội dung không bị đẩy xuống */(function(r){r.classList.add("sc-san");function bo(){if(!r.classList.contains("sc-co-menu"))r.classList.remove("sc-san");}addEventListener("load",function(){setTimeout(bo,300);});setTimeout(bo,20000);})(document.documentElement);</script>
 </head><body>
   <div class="dmnav" id="dmnav">
