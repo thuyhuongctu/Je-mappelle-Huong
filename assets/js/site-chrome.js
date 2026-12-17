@@ -1025,6 +1025,47 @@
   }
 
   /* ---------- khoi dong ---------- */
+  /* ============================================================
+     CANH DEU CHU (17/12/2026). Chi: «Chu can canh deu, cac doan van ban dang lon xon khong deu».
+     Doan van (p, li, figcaption, dd, blockquote) dai tu hai dong tro len duoc canh deu hai ben; doan dang canh giua thi
+     canh deu va giu dong cuoi o giua. Chu mot dong, tieu de, nut, menu, loi bai hat (co xuong dong <br>) va khoi co
+     khoi con ben trong thi giu nguyen. Canh deu khong doi cho ngat dong nen trang khong xo lech. Tat: data-chrome="no-deu".
+     ============================================================ */
+  function canhDeu() {
+    if (tat('no-deu') || !window.getComputedStyle) return;
+    var ds = document.body.querySelectorAll('p, li, figcaption, dd, blockquote');   // nhieu trang dat noi dung ngoai <main> (dau trang, bai viet), nen quet ca than trang
+    var viec = [];
+    for (var i = 0; i < ds.length; i++) {
+      var el = ds[i];
+      if (el.closest('nav, #sc-head, .sc-tram, dialog, pre, [hidden], [data-khong-deu]')) continue;
+      if (el.querySelector('br, p, ul, ol, div, table, figure, img, video, audio, canvas, svg, button, input, select, textarea, h1, h2, h3, h4, pre')) continue;
+      var chu = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (chu.length < 60) continue;
+      var cs = getComputedStyle(el);
+      if (cs.display !== 'block' && cs.display !== 'list-item') continue;
+      var dong = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5;
+      var cao = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var nhieu = cao > dong * 1.6, ta = cs.textAlign;
+      var giua = ta === 'center' || ta === '-webkit-center';
+      var deu = el.classList.contains('sc-deu') || el.classList.contains('sc-deu-giua');
+      if (!deu && !(ta === 'start' || ta === 'left' || giua)) continue;   // canh phai, canh rieng: de nguyen
+      viec.push([el, nhieu, deu ? el.classList.contains('sc-deu-giua') : giua]);
+    }
+    viec.forEach(function (v) {
+      v[0].classList.toggle('sc-deu', v[1] && !v[2]);
+      v[0].classList.toggle('sc-deu-giua', v[1] && v[2]);
+    });
+  }
+  function veCanhDeu() {
+    if (tat('no-deu')) return;
+    var hen = 0, lai = function () { clearTimeout(hen); hen = setTimeout(canhDeu, 180); };
+    canhDeu();
+    window.addEventListener('load', lai);
+    window.addEventListener('resize', lai);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lai);
+    veLai.push(lai);
+  }
+
   function chay() {
     veMenu();
     veTram();
@@ -1032,6 +1073,7 @@
     veNganKeo();
     veDiTiep();
     veChanTrang();
+    veCanhDeu();
     if (!tat('no-protect')) veBaoVe();
     setInterval(nhipDongHo, 30000);
     if ('MutationObserver' in window) {

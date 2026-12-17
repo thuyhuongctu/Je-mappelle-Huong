@@ -542,3 +542,12 @@ html.sc-san.sc-san-tram:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-
 .sc-dk-cb .b-loc:focus-visible{outline:2px solid #fff;outline-offset:2px}
 html.sc-san.sc-san-tram:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark]:not(.sc-co-tram) #main:has(> article.pub)::before{content:"";display:block;height:52px;margin:26px 0 8px}
 @media print{.sc-tram,.sc-dieukhien,.tram-o{display:none!important}[data-tram-o]{padding-right:0!important;min-height:0!important}}
+
+/* ============================================================
+   8. CANH ĐỀU CHỮ (17/12/2026; site-chrome.js «CANH DEU CHU»). Chị: «Chữ cần canh đều, các đoạn văn bản đang lộn xộn không đều».
+   Đoạn văn từ hai dòng trở lên canh đều hai bên; đoạn vốn canh giữa thì canh đều, dòng cuối vẫn ở giữa.
+   Không tự ngắt từ (tiếng Việt không ngắt giữa tiếng); khoảng cách chữ do trình duyệt dàn.
+   ============================================================ */
+.sc-deu{text-align:justify;text-justify:inter-word;hyphens:manual}
+.sc-deu-giua{text-align:justify;text-justify:inter-word;text-align-last:center;hyphens:manual}
+@media print{.sc-deu,.sc-deu-giua{text-align:justify}}
