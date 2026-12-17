@@ -58,7 +58,7 @@
 
   function batDau() {
     var cv = document.createElement('canvas');
-    cv.setAttribute('aria-hidden', 'true');
+    cv.setAttribute('aria-hidden', 'true'); cv.className = 'tuyet-nen';   // để trang tự ẩn tuyết bằng CSS (trang chủ, bố cục Vũ trụ)
     cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:65;transition:opacity .6s ease';
     document.body.appendChild(cv);
     var x = cv.getContext('2d');
@@ -127,6 +127,13 @@
     function ve(now) {
       raf = 0;
       if (!chay) return;
+      // 17/12/2026: trang có thể tự ẩn tuyết bằng CSS (.tuyet-nen{display:none}, trang chủ jemappellehuong.com ở bố cục
+      // Vũ trụ). Khi ấy đừng vẽ mỗi khung vào canvas vô hình cho tốn pin: mỗi giây xem lại một lần.
+      if (!cv.getClientRects().length) {
+        tTruoc = 0;
+        setTimeout(function () { if (chay && !raf && !document.hidden) raf = requestAnimationFrame(ve); }, 1000);
+        return;
+      }
       var dt = tTruoc ? Math.min(3, (now - tTruoc) / 16.7) : 1; tTruoc = now;
       if (demKhung % 60 === 0) doNen();
       if (demKhung++ % 15 === 0) doMuc();
