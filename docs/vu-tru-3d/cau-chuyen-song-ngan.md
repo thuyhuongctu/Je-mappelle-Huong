@@ -61,10 +61,20 @@ Ba dạng đường cong trong bản thử là hình dạng mà tài liệu đã
 - chữ U (Ruigrok & Wagner, 2003);
 - ba giai đoạn (Contractor et al., 2003; Lu & Beamish, 2004).
 
-Câu về phân tích tổng hợp chỉ nói định tính và chỉ dẫn hai phân tích tổng hợp quốc tế đã đăng tạp chí
-(Bausch & Krist, 2007; Marano et al., 2016). **Không** dẫn bài phân tích tổng hợp của chị: trang Công bố ghi
-bài kỷ yếu là năm 2024, còn trang blog đã đính chính ngày 25/10/2026 rằng kết quả gộp chỉ công bố sau khi bảng
-mã hoá được khoá lại. Khi có kết quả chính thức thì thêm vào, kèm trích dẫn đúng năm. Câu chốt của hồi, rằng
+Câu về phân tích tổng hợp dẫn **bài kỷ yếu đã in** của chị (Do & Phan, 2025), theo bản thảo chị gửi ngày
+17/12/2026 («Bài kỷ yếu»): 113 nghiên cứu, 200 hệ số, giai đoạn 1977–2022, mô hình hiệu ứng ngẫu nhiên; r = 0,07
+(khoảng tin cậy 95% từ 0,04 đến 0,09); I² = 87,92%; khoảng dự báo từ −0,13 đến 0,26. Câu ấy cũng ghi đúng giới
+hạn mà chính bài nêu: phân tích tổng hợp không trả lời được câu hỏi nhân quả. Kèm hai phân tích tổng hợp quốc tế
+(Bausch & Krist, 2007; Marano et al., 2016).
+
+Bộ dữ liệu này **khác** bảng mã hoá của luận án (236 nghiên cứu, 286 bản ghi) mà blog đã đính chính ngày
+25/10/2026 và đang kiểm toán lại. Trang chỉ dẫn số đã in, không dẫn gì từ bảng của luận án.
+
+**Chị xem lại giúp em:** số liệu lấy từ bản docx. Em chưa đối chiếu với trang 469 của bản in, vì công cụ đọc Drive
+chỉ trả về 80 trang đầu. Nếu bản in có sửa số thì báo em. Bài còn ghi «Hitt et al. (1977)» ở phần lý thuyết;
+có lẽ là 1997 (bài trong *Academy of Management Journal*).
+
+Câu chốt của hồi, rằng
 câu hỏi chuyển sang bối cảnh thể chế, dựa trên quan điểm dựa trên thể chế (Peng et al., 2008) và câu hỏi
 nghiên cứu đã có sẵn trên trang chủ, **không nêu kết quả**.
 
@@ -86,7 +96,7 @@ thang 0–4: trung bình theo vùng là 0,37–1,32, nên kéo tới 4 là ngo�
 - **Bài phân tích tổng hợp:** trang Công bố ghi năm 2024, tên hội thảo «The Sixth International Conference on
   Sustainable development in Economics, Business, and Finance». Bìa kỷ yếu in **2025**, tên sách «Proceedings of
   the Sixth International Conference in Business, Economics and Finance», Volume 2, Can Tho University Publishing
-  House, trang 469 trở đi. Hội thảo họp ngày 12/12/2024. Theo APA 7 thì ghi năm xuất bản 2025. Bìa có tên
+  House, trang 469–489 (theo mục lục). Hội thảo họp ngày 12/12/2024. Theo APA 7 thì ghi năm xuất bản 2025. Bìa có tên
   PGS.TS. Lê Khương Ninh nhưng không ghi rõ vai trò chủ biên; chị xác nhận rồi mới thêm «(Ed.)».
 - **Bài mô hình lực hấp dẫn:** ORCID ghi ngày xuất bản 27/03/2019, đường dẫn tạp chí ghi số 114; trang Công bố
   ghi 2020. Bản thử theo ORCID (2019). Chưa có số trang.
@@ -132,6 +142,10 @@ https://doi.org/10.1007/s11575-007-0019-1
 Contractor, F. J., Kundu, S. K., & Hsu, C.-C. (2003). A three-stage theory of international expansion: The link
 between multinationality and performance in the service sector. *Journal of International Business Studies,
 34*(1), 5–18. https://doi.org/10.1057/palgrave.jibs.8400003
+
+Do, T. H., & Phan, A. T. (2025). Internationalization and firm performance: A meta-analysis review. In
+*Proceedings of the Sixth International Conference in Business, Economics and Finance* (Vol. 2, pp. 469–489).
+Can Tho University Publishing House.
 
 Do, T. H., & Phan, A. T. (2026). Firm performance heterogeneity in emerging Asia. *Vietnam Economic & Financial
 Review, 2*(1), 111–115.
