@@ -827,6 +827,17 @@
   /* Huong phi hanh gia: moi tang mot tu the. Ban -v2 (16/12/2026) do chi tao bang Google Stitch theo bo prompt
      trong docs/vu-tru-3d/prompt-huong-phi-hanh-gia.md, giu bo do Gravity Lab; ban -v1 (Figma AI) chi doi lai, khong dung.
      Tep: assets/img/huong-phi-hanh-gia-<tu the>-v2.webp; tu the «bay» danh cho Ben song (trang chu). */
+  /* Bieu tuong cua tung o tren thang tram (net ve 24 x 24, tu ve): xuong, ban do gap, sach mo, so ghi, the ma, mam cay, not nhac, loi nhan */
+  var HINH_TANG = {
+    ben: '<path d="M3 14h18l-2.5 4.5h-13z"/><path d="M12 3.5V11M12 4.5l4.5 6.5H12"/>',
+    sodo: '<path d="M9 4 3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
+    '01': '<path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5C17 4.6 14 5 12 6.5z"/><path d="M12 6.5v13"/>',
+    '02': '<path d="M6 3.5h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6z"/><path d="M6 3.5v17M10 8h4.5M10 12h4.5"/>',
+    '03': '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/>',
+    '04': '<path d="M12 21v-9"/><path d="M12 12c0-4-3-6.5-7.5-6.5C4.5 10 7.5 12 12 12z"/><path d="M12 14.5c0-3 2.5-5 7-5 0 3.5-2.5 5-7 5z"/>',
+    '05': '<path d="M9 18V5l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="15" r="2.5"/>',
+    '06': '<path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10.5h8"/>'
+  };
   function hgCua(tg) { return 'assets/img/huong-phi-hanh-gia-' + tg.hg + '-v2.webp'; }
   function laDem() {   // trạm chỉ hiện ở ba giao diện đêm khi đang tối (CSS cùng điều kiện)
     return /^(vu-tru|sen-dem|mekong)$/.test(root.getAttribute('data-bang-mau') || '') && root.getAttribute('data-theme') === 'dark';
@@ -872,11 +883,15 @@
         return '<a href="' + p[0] + '"' + (laTrang(p[0]) ? ' aria-current="page"' : '') + '>' + t(p[1], p[2], p[3]) + '</a>';
       }).join('<span aria-hidden="true">·</span>');
       if (laBen) phong = '<span class="tr-moi">' + t('Chọn một tầng để vào trạm', 'Pick a deck to enter the station', 'Choisissez un pont pour entrer dans la station') + '</span>';
-      var thang = '<li><a class="tr-ben" href="index.html"' + (laBen ? ' aria-current="page"' : '') + '><b>' + t('Bến phù sa', 'Mekong landing', 'Quai du Mékong') + '</b><span>' + t('Lối vào', 'Entrance', 'Entrée') + '</span></a></li>' +
-        '<li><a class="tr-ben tr-sodo" href="tram.html"><b>' + t('Sơ đồ', 'Map', 'Plan') + '</b><span>' + t('Cả trạm', 'Whole station', 'Toute la station') + '</span></a></li>' +
+      /* 17/12/2026 (chi: «cac chu o thanh ngang tren nhu Ben phu sa, So do… tao lai dang 3D dat set noir, co the them icon»):
+         moi o la mot mieng dat set noir noi khoi, co vien bi dat set mau cua tang mang bieu tuong (xuong, ban do, sach, so, ma, mam, not nhac, loi nhan). */
+      var o = function (lop, href, hien, mau, hinh, tren, duoi) {
+        return '<li><a' + (lop ? ' class="' + lop + '"' : '') + ' href="' + href + '"' + hien + ' style="--tram-mau:' + mau + '"><i class="tr-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + HINH_TANG[hinh] + '</svg></i><span class="tr-nh"><b>' + tren + '</b><span class="tr-ten">' + duoi + '</span></span></a></li>';
+      };
+      var thang = o('tr-ben', 'index.html', laBen ? ' aria-current="page"' : '', '#ffbb4a', 'ben', t('Bến phù sa', 'Mekong landing', 'Quai du Mékong'), t('Lối vào', 'Entrance', 'Entrée')) +
+        o('tr-ben tr-sodo', 'tram.html', '', '#ffbb4a', 'sodo', t('Sơ đồ', 'Map', 'Plan'), t('Cả trạm', 'Whole station', 'Toute la station')) +
         TANG.map(function (k) {
-          var on = k === tg;
-          return '<li><a href="' + k.phong[0][0] + '"' + (on ? ' aria-current="true"' : '') + ' style="--tram-mau:' + k.mau + '"><b>' + t('Tầng', 'Deck', 'Pont') + ' ' + k.so + '</b><span>' + t(k.ten[0], k.ten[1], k.ten[2]) + '</span></a></li>';
+          return o('', k.phong[0][0], k === tg ? ' aria-current="true"' : '', k.mau, k.so, t('Tầng', 'Deck', 'Pont') + ' ' + k.so, t(k.ten[0], k.ten[1], k.ten[2]));
         }).join('');
       return '<div class="tr-in">' +
         '<span class="tr-kinh" aria-hidden="true"><canvas width="192" height="192"></canvas></span>' +

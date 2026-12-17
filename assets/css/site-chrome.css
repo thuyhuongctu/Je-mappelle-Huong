@@ -428,14 +428,43 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
 .tr-phong a:hover{border-bottom-color:currentColor}
 .tr-phong a[aria-current]{color:#fff;font-weight:700;border-bottom-color:var(--tram-mau)}
 .tr-thang{list-style:none;margin:0 0 0 auto;padding:2px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;min-width:0}
-.tr-thang a{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:5px 11px;border-radius:12px;text-decoration:none;
-  border:1px solid rgba(127,209,219,.22);background:rgba(9,14,26,.6);color:#b9c3cf;white-space:nowrap;font-size:12px;line-height:1.25}
-.tr-thang a b{font:700 10.5px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--tram-mau)}
-.tr-thang a.tr-ben{border-style:dashed}.tr-thang a.tr-ben b{color:#ffbb4a}
-.tr-thang a:hover{border-color:var(--tram-mau);color:#fff}
-.tr-thang a[aria-current]{border-color:var(--tram-mau);background:color-mix(in srgb,var(--tram-mau) 16%,rgba(9,14,26,.8));color:#fff}
+/* 17/12/2026 (chị: «các chữ ở thanh ngang trên như Bến phù sa, Sơ đồ… tạo lại dạng 3D đất sét noir, có thể thêm icon»): mỗi ô là một
+   miếng đất sét than chì nổi khối (mặt trên hắt sáng, cạnh dưới dày, bóng đổ mềm); chữ nặn bằng đất sét kem như tiêu đề trang
+   (vu-tru.css «Chữ 3D đất sét noir»); viên bi đất sét mang màu của tầng giữ biểu tượng. Ô đang đứng: miếng đất sét kem, lún xuống. */
+.tr-thang{padding:3px 3px 9px}
+.tr-thang a{display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 13px 5px 7px;border-radius:15px;text-decoration:none;white-space:nowrap;
+  border:0;color:#cfc6b6;font-size:12px;line-height:1.25;
+  background:linear-gradient(172deg,#4a4239 0%,#332d26 46%,#201c17 100%);
+  box-shadow:inset 0 1.5px 0 rgba(255,246,230,.22),inset 0 -2px 3px rgba(0,0,0,.45),0 4px 0 #14110d,0 7px 12px rgba(0,0,0,.5),-1px -1px 0 rgba(79,209,197,.14);
+  transition:transform .14s ease,box-shadow .14s ease}
+.tr-ic{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#231d16;
+  background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--tram-mau) 55%,#fff) 0%,var(--tram-mau) 46%,color-mix(in srgb,var(--tram-mau) 62%,#000) 100%);
+  box-shadow:inset 0 -2px 3px rgba(0,0,0,.35),inset 0 1.5px 1px rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.45),0 3px 6px rgba(0,0,0,.4)}
+.tr-ic svg{display:block;filter:drop-shadow(0 1px 0 rgba(255,255,255,.35))}
+.tr-nh{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.tr-thang a b{font:800 12.5px/1.25 var(--sans,system-ui,sans-serif);letter-spacing:.02em;color:#f3e9d6;
+  text-shadow:0 1px 0 #8a7e6c,0 2px 0 #4c443a,0 3px 3px rgba(0,0,0,.55)}
+.tr-thang a .tr-ten{color:#bdb3a2;font-size:11.5px;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.tr-thang a:hover{transform:translateY(-1px);color:#fff;
+  box-shadow:inset 0 1.5px 0 rgba(255,246,230,.3),inset 0 -2px 3px rgba(0,0,0,.45),0 5px 0 #14110d,0 10px 16px rgba(0,0,0,.55),0 0 0 1.5px color-mix(in srgb,var(--tram-mau) 70%,transparent)}
+.tr-thang a:active{transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(0,0,0,.5),0 1px 0 #14110d,0 2px 5px rgba(0,0,0,.45)}
+.tr-thang a[aria-current]{transform:translateY(2px);color:#4a4034;
+  background:linear-gradient(172deg,#fff6e6 0%,#f0e4cf 42%,#cdbfa8 100%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -2px 3px rgba(108,98,84,.5),0 2px 0 #6c6254,0 4px 9px rgba(0,0,0,.5),0 0 0 2px color-mix(in srgb,var(--tram-mau) 80%,transparent)}
+.tr-thang a[aria-current] b{color:#2a241d;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.tr-thang a[aria-current] .tr-ten{color:#5a4f42;text-shadow:none}
 .tr-thang a:focus-visible,.tr-phong a:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@media(max-width:1480px){.tr-thang a span{display:none}}
+@media(max-width:1480px){.tr-thang a .tr-ten{display:none}}
+/* Màn vừa (máy tính bảng ngang, máy tính xách tay): ô xếp dọc, viên bi ở trên, «Tầng 01» ở dưới, để cả tám ô nằm gọn một hàng
+   cạnh dòng tên tầng mà không phải vuốt ngang (iPad ngang 1 180 px). */
+@media(min-width:721px) and (max-width:1480px){
+  .sc-tram:not(.sc-tram-ben) .tr-thang{gap:5px;padding:3px 3px 7px}
+  .sc-tram:not(.sc-tram-ben) .tr-thang a{flex-direction:column;gap:2px;min-height:46px;padding:4px 8px 3px;border-radius:13px}
+  .sc-tram:not(.sc-tram-ben) .tr-ic{width:24px;height:24px}
+  .sc-tram:not(.sc-tram-ben) .tr-ic svg{width:15px;height:15px}
+  .sc-tram:not(.sc-tram-ben) .tr-thang a b{font-size:10.5px;letter-spacing:.01em}}
+@media(prefers-reduced-motion:reduce){.tr-thang a{transition:none}.tr-thang a:hover,.tr-thang a:active{transform:none}}
+@media(forced-colors:active){.tr-thang a{border:1px solid ButtonText;background:ButtonFace;box-shadow:none}.tr-thang a b,.tr-thang a .tr-ten{text-shadow:none;color:ButtonText}}
 @media(max-width:720px){
   .tr-in{flex-wrap:wrap;gap:8px 12px;padding:8px 16px}
   .tr-kinh{width:44px;height:44px}
@@ -448,13 +477,19 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
    để vẫn thấy cảnh; tên từng tầng luôn hiện (ở trang con, màn hẹp chỉ hiện số tầng). Điện thoại: bỏ ô cửa kính cho gọn. */
 .bs-ghim > .sc-tram-ben{position:absolute;left:0;right:0;top:0;height:auto;z-index:6;border-bottom:0;box-shadow:none;
   background:linear-gradient(180deg,rgba(5,7,13,.9),rgba(5,7,13,.72) 62%,rgba(5,7,13,0))}
-.sc-tram-ben .tr-in{padding-bottom:22px}
-.sc-tram-ben .tr-thang a span{display:block}
+.sc-tram-ben .tr-kinh{display:none}
+.sc-tram-ben .tr-in{flex-wrap:wrap;gap:7px 14px;padding:9px 22px 22px}
+.sc-tram-ben .tr-chu{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
+.sc-tram-ben .tr-phong{margin:0}
+.sc-tram-ben .tr-thang{flex:1 1 100%;margin:0;gap:5px}
+.sc-tram-ben .tr-thang li{flex:1 0 auto}
+.sc-tram-ben .tr-thang a{padding:5px 10px 5px 6px;gap:7px}
+.sc-tram-ben .tr-thang a .tr-ten{display:block}
 .sc-tram-ben .tr-moi{color:#d6dde6}
 @media(max-width:720px){
   .sc-tram-ben .tr-kinh,.sc-tram-ben .tr-phong{display:none}
   .sc-tram-ben .tr-in{gap:6px 12px;padding:8px 12px 20px}
-  .sc-tram-ben .tr-thang a{padding:5px 10px}}
+  .sc-tram-ben .tr-thang a{padding:5px 12px 5px 7px}}
 
 /* Hương phi hành gia thay hình nhân vật ở đầu trang (header.page.co-anh) trong giao diện đêm */
 html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] .tram-cua .dau-anh > :not(.dia-cau-ve):not(.tram-hg){display:none!important}
