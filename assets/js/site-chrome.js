@@ -1027,8 +1027,10 @@
   /* ---------- khoi dong ---------- */
   /* ============================================================
      CANH DEU CHU (17/12/2026). Chi: «Chu can canh deu, cac doan van ban dang lon xon khong deu».
-     Doan van (p, li, figcaption, dd, blockquote) dai tu hai dong tro len duoc canh deu hai ben; doan dang canh giua thi
-     canh deu va giu dong cuoi o giua. Chu mot dong, tieu de, nut, menu, loi bai hat (co xuong dong <br>) va khoi co
+     Doan van (p, li, figcaption, dd, blockquote) dai tu hai dong tro len duoc canh deu hai ben.
+     17/12/2026 (chi: «canh deu nhung can linh dong cac noi dung canh giua»): doan von canh giua (loi dan dau trang, chu thich)
+     giu nguyen canh giua; doan co mot chuoi dai lien mach (dia chi thu, duong dan) khong canh deu, vi dong dung truoc chuoi ay
+     bi gian khoang trang rat rong. Chu mot dong, tieu de, nut, menu, loi bai hat (co xuong dong <br>) va khoi co
      khoi con ben trong thi giu nguyen. Canh deu khong doi cho ngat dong nen trang khong xo lech. Tat: data-chrome="no-deu".
      ============================================================ */
   function canhDeu() {
@@ -1046,10 +1048,11 @@
       var dong = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5;
       var cao = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
       var nhieu = cao > dong * 1.6, ta = cs.textAlign;
-      var giua = ta === 'center' || ta === '-webkit-center';
-      var deu = el.classList.contains('sc-deu') || el.classList.contains('sc-deu-giua');
-      if (!deu && !(ta === 'start' || ta === 'left' || giua)) continue;   // canh phai, canh rieng: de nguyen
-      viec.push([el, nhieu, deu ? el.classList.contains('sc-deu-giua') : giua]);
+      el.classList.remove('sc-deu-giua');
+      var deu = el.classList.contains('sc-deu');
+      if (!deu && !(ta === 'start' || ta === 'left')) continue;   // canh giua, canh phai, canh rieng: de nguyen
+      if (/\S{22,}/.test(chu)) { el.classList.remove('sc-deu'); continue; }   // chuoi dai lien mach (thu, duong dan): khong canh deu
+      viec.push([el, nhieu, false]);
     }
     viec.forEach(function (v) {
       v[0].classList.toggle('sc-deu', v[1] && !v[2]);
