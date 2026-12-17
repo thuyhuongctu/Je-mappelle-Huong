@@ -8,6 +8,9 @@
   var s = document.getElementById('ben-song');
   if (!s) return;
   var vid = s.querySelector('video.bs-1');
+  // 17/12/2026 (chị: «Màu clip hơi tái và mờ»): điện thoại cầm dọc dùng bản clip dọc nét hơn (thẻ <source media> trong index.html);
+  // ảnh chờ cũng đổi sang bản dọc cho khớp, để lúc chưa tải xong hoặc khi chỉ hiện ảnh chờ không bị mờ.
+  if (vid && window.matchMedia && matchMedia('(max-width:720px) and (orientation:portrait)').matches) vid.poster = 'assets/img/huong-cheo-xuong-doc-v4-poster.webp';
   var tietKiem = !!(navigator.connection && navigator.connection.saveData);
   if (vid && (tietKiem || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches))) {
     vid.removeAttribute('autoplay'); vid.preload = 'none'; try { vid.pause(); } catch (e) {}   // chỉ ảnh chờ, không tải video

@@ -572,6 +572,13 @@ nội dung sinh ra, không theo [`LICENSE`](LICENSE) của kho này. Ảnh bìa
 `assets/img/huong-cheo-xuong-v3-poster.webp`, `assets/img/huong-dap-xe-v3-poster.webp`
 cắt từ chính hai video nên cùng tình trạng.
 
+### `assets/video/huong-cheo-xuong-doc-v4.mp4` (17/12/2026)
+
+Bản dọc cho điện thoại, dựng lại từ **cùng đoạn gốc 1280×720** của Google Gemini ở trên: cắt khung 480×720 quanh
+nhân vật, phóng lên 720×1080, làm nét nhẹ và tăng tương phản, độ đậm màu; vòng lặp 9 giây như bản ngang, bỏ tiếng,
+H.264, `faststart`. Ảnh bìa `assets/img/huong-cheo-xuong-doc-v4-poster.webp` cắt từ video này. Cùng tình trạng
+bản quyền với bản ngang.
+
 **Đã gỡ dấu hiệu bốn cánh của Gemini** (theo ý tác giả, 13/12/2026) ở góc dưới
 phải, cùng cách với mục 4: một lớp trắng mờ 48×48 điểm ảnh, độ phủ tối đa 0,31,
 đo chính xác trên đoạn nền xanh (màu nền đã biết) rồi giải ngược phép trộn trên

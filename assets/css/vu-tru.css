@@ -267,6 +267,9 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
 .bs-ghim{position:sticky;top:var(--bs-dau);height:calc(100vh - var(--bs-dau));height:calc(100svh - var(--bs-dau));overflow:hidden;isolation:isolate}
 .bs-canh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0}
 .bs-1{object-position:62% 50%}
+/* 17/12/2026 (chị: «Màu clip hơi tái và mờ»): clip ngang đậm màu hơn một chút; bản dọc cho điện thoại đã chỉnh màu sẵn trong tệp */
+.bs-1{filter:contrast(1.08) saturate(1.2)}
+@media (max-width:720px) and (orientation:portrait){.bs-1{filter:none}}
 .bs-2{object-position:48% 55%;opacity:0}
 .bs-3{opacity:0;background:
   radial-gradient(80% 40% at 50% 112%,rgba(255,158,122,.35),transparent 70%),
