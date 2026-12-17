@@ -545,9 +545,9 @@ html.sc-san.sc-san-tram:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-
 
 /* ============================================================
    8. CANH ĐỀU CHỮ (17/12/2026; site-chrome.js «CANH DEU CHU»). Chị: «Chữ cần canh đều, các đoạn văn bản đang lộn xộn không đều».
-   Đoạn văn từ hai dòng trở lên canh đều hai bên; đoạn vốn canh giữa thì canh đều, dòng cuối vẫn ở giữa.
+   Đoạn văn từ hai dòng trở lên canh đều hai bên. Đoạn canh giữa (kể cả canh giữa thừa hưởng từ khối cha, như phần
+   đầu trang trên điện thoại), chữ cỡ lớn từ 22px và cột quá hẹp thì giữ nguyên, không canh đều.
    Không tự ngắt từ (tiếng Việt không ngắt giữa tiếng); khoảng cách chữ do trình duyệt dàn.
    ============================================================ */
 .sc-deu{text-align:justify;text-justify:inter-word;hyphens:manual}
-.sc-deu-giua{text-align:justify;text-justify:inter-word;text-align-last:center;hyphens:manual}
-@media print{.sc-deu,.sc-deu-giua{text-align:justify}}
+@media print{.sc-deu{text-align:justify}}
