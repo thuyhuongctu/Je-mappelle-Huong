@@ -8,6 +8,9 @@
  *   3. không có giọng nào hoặc khách tắt tiếng: chỉ phụ đề, tự sang chương theo độ dài lời.
  * Phụ đề luôn hiện (aria-live). Có nút tạm dừng, chương sau, tắt tiếng, dừng; phím Esc dừng. Khách tự cuộn (bánh xe, vuốt,
  * phím cuộn) thì dừng chuyến bay, như «Tự khám phá» của Gravity Lab. Nhạc của trang không tắt: nó tự nhỏ xuống dưới lời kể rồi lên lại (từ 13/12/2026).
+ * 17/12/2026 (chị: «Hương AI dẫn tour thì bạn cho tự động và thủ công»): hai chế độ, đổi ngay trên bảng, máy nhớ lựa chọn.
+ *   · Tự động: như trước, kể xong một chặng thì tự bay sang chặng sau; khách tự cuộn thì dừng chuyến bay.
+ *   · Thủ công: kể xong thì chờ; khách bấm «Chặng trước», «Chặng sau», hoặc tự cuộn tới chặng nào Hương kể chặng ấy.
  * © 2026 Đỗ Thùy Hương. */
 (function () {
   'use strict';
@@ -40,16 +43,23 @@
       en: 'Final stop: the next question. If you would like to research together, invite me to teach, or use BizOn in your class, please write to me. Thank you for flying with Huong.',
       fr: 'Dernière étape : la question suivante. Si vous souhaitez chercher ensemble, m’inviter à enseigner ou utiliser BizOn en classe, écrivez-moi. Merci d’avoir volé avec Huong.' }
   ];
-  var NHAN = { vi: { dung: 'Tạm dừng', tiep: 'Tiếp tục', sau: 'Chương sau', tat: 'Tắt tiếng', bat: 'Bật tiếng', thoat: 'Dừng chuyến bay', het: 'Hết chuyến bay. Cảm ơn bạn!', chuong: 'Chặng' },
-    en: { dung: 'Pause', tiep: 'Resume', sau: 'Next stop', tat: 'Mute', bat: 'Unmute', thoat: 'End the flight', het: 'The flight is over. Thank you!', chuong: 'Stop' },
-    fr: { dung: 'Pause', tiep: 'Reprendre', sau: 'Étape suivante', tat: 'Couper le son', bat: 'Activer le son', thoat: 'Arrêter le vol', het: 'Fin du vol. Merci !', chuong: 'Étape' } };
+  var NHAN = { vi: { dung: 'Tạm dừng', tiep: 'Tiếp tục', sau: 'Chặng sau', tat: 'Tắt tiếng', bat: 'Bật tiếng', thoat: 'Dừng chuyến bay', het: 'Hết chuyến bay. Cảm ơn bạn!', chuong: 'Chặng',
+      truoc: 'Chặng trước', truocN: 'Trước', sauN: 'Sau', thoatN: 'Dừng', td: 'Tự động', tc: 'Thủ công', nhom: 'Chế độ dẫn tour', goiY: 'Bấm «Chặng sau» hoặc tự cuộn: tới chặng nào, Hương kể chặng ấy.' },
+    en: { dung: 'Pause', tiep: 'Resume', sau: 'Next stop', tat: 'Mute', bat: 'Unmute', thoat: 'End the flight', het: 'The flight is over. Thank you!', chuong: 'Stop',
+      truoc: 'Previous stop', truocN: 'Back', sauN: 'Next', thoatN: 'End', td: 'Auto', tc: 'Manual', nhom: 'Tour mode', goiY: 'Tap “Next stop” or scroll: Huong narrates the stop you reach.' },
+    fr: { dung: 'Pause', tiep: 'Reprendre', sau: 'Étape suivante', tat: 'Couper le son', bat: 'Activer le son', thoat: 'Arrêter le vol', het: 'Fin du vol. Merci !', chuong: 'Étape',
+      truoc: 'Étape précédente', truocN: 'Préc.', sauN: 'Suiv.', thoatN: 'Arrêter', td: 'Auto', tc: 'Manuel', nhom: 'Mode de visite', goiY: 'Touchez « Étape suivante » ou faites défiler : Huong raconte l’étape atteinte.' } };
   var MA = { vi: 'vi-VN', en: 'en-US', fr: 'fr-FR' };
   var giam = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var coGiong = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
   function ngonNgu() { var l = document.documentElement.getAttribute('lang') || 'vi'; return LOI[0][l] ? l : 'vi'; }
 
   var eSo = bang.querySelector('.bch-so'), eLoi = bang.querySelector('.bch-loi'),
-    nDung = bang.querySelector('.bch-dung'), nSau = bang.querySelector('.bch-sau'), nTieng = bang.querySelector('.bch-tieng'), nThoat = bang.querySelector('.bch-thoat');
+    nDung = bang.querySelector('.bch-dung'), nSau = bang.querySelector('.bch-sau'), nTieng = bang.querySelector('.bch-tieng'), nThoat = bang.querySelector('.bch-thoat'),
+    nTruoc = bang.querySelector('.bch-truoc'), nTD = bang.querySelector('.bch-td'), nTC = bang.querySelector('.bch-tc'), eNhom = bang.querySelector('.bch-chedo'), eGoiY = bang.querySelector('.bch-goi-y');
+  // chế độ dẫn tour: tự động (mặc định) hoặc thủ công; máy nhớ lựa chọn lần trước
+  var KHOA_CD = 'jshuong-bch-che-do', thuCong = false, choBam = false;   // choBam: đã kể xong chặng, đang chờ khách (thủ công)
+  try { thuCong = localStorage.getItem(KHOA_CD) === 'thu-cong'; } catch (e) {}
   var dangBay = false, tamDung = false, imLang = false, chuong = 0, cau = [], soCau = 0, hen = 0, luot = 0, amThanh = null, giongChi = {}, dungGiongChi = false;
 
   // giọng chị thu sẵn (nếu có): danh-sach.json là mảng tên tệp theo thứ tự chương
@@ -69,8 +79,27 @@
   function veNut() {
     var n = NHAN[ngonNgu()];
     nDung.textContent = tamDung ? '▶ ' + n.tiep : '❚❚ ' + n.dung;
-    nSau.textContent = '⏭ ' + n.sau; nTieng.textContent = imLang ? '🔈 ' + n.bat : '🔇 ' + n.tat; nThoat.textContent = '✕ ' + n.thoat;
+    // điện thoại hẹp: nhãn ngắn cho vừa ba cột, tên đầy đủ nằm ở aria-label
+    var hep = !!(window.matchMedia && matchMedia('(max-width:600px)').matches);
+    nSau.textContent = '⏭ ' + (hep ? n.sauN : n.sau); nSau.setAttribute('aria-label', n.sau);
+    nTieng.textContent = imLang ? '🔈 ' + n.bat : '🔇 ' + n.tat;
+    nThoat.textContent = '✕ ' + (hep ? n.thoatN : n.thoat); nThoat.setAttribute('aria-label', n.thoat);
     nSau.hidden = chuong >= LOI.length - 1;
+    if (nTruoc) { nTruoc.textContent = '⏮ ' + (hep ? n.truocN : n.truoc); nTruoc.setAttribute('aria-label', n.truoc); nTruoc.hidden = !thuCong || chuong < 1; }
+    if (nTD && nTC) {
+      nTD.textContent = n.td; nTC.textContent = n.tc;
+      nTD.setAttribute('aria-pressed', String(!thuCong)); nTC.setAttribute('aria-pressed', String(thuCong));
+      if (eNhom) eNhom.setAttribute('aria-label', n.nhom);
+    }
+    if (eGoiY) { eGoiY.textContent = n.goiY; eGoiY.hidden = !thuCong; }
+    bang.classList.toggle('bch-cho', thuCong && choBam);
+  }
+  // kể xong một chặng: tự động thì bay tiếp, thủ công thì chờ khách bấm hoặc cuộn
+  function hetChuong(ma) {
+    hen = setTimeout(function () {
+      if (ma !== luot || !dangBay) return;
+      if (thuCong) { choBam = true; ne(false); veNut(); } else sangChuong(chuong + 1);
+    }, 900);
   }
   /* 13/12/2026: nhạc không còn bị tắt khi cất cánh. Lúc lời dẫn đang nói, nhạc tự nhỏ xuống (HUONG_MUSIC.duck) để
      không lấn tiếng, rồi lên lại khi tạm dừng, tắt tiếng lời dẫn hoặc hạ cánh. Giữa hai chặng vẫn giữ mức nhỏ để
@@ -86,7 +115,7 @@
   function docTiep(l) {
     var ma = ++luot;
     if (!dangBay || tamDung) return;
-    if (soCau >= cau.length) { hen = setTimeout(function () { if (ma === luot) sangChuong(chuong + 1); }, 900); return; }
+    if (soCau >= cau.length) { hetChuong(ma); return; }
     var c = cau[soCau], giong = imLang ? null : chonGiong(l);
     function xong() { if (ma !== luot || !dangBay || tamDung) return; soCau++; docTiep(l); }
     if (!giong) { ne(false); hen = setTimeout(xong, Math.max(1800, c.length * 70)); return; } // chỉ phụ đề: khoảng 14 ký tự mỗi giây
@@ -97,14 +126,14 @@
     speechSynthesis.speak(u);
   }
   function docChuong() {
-    var l = ngonNgu(), t = LOI[chuong][l]; cau = []; soCau = 0; dungGiongChi = false;
+    var l = ngonNgu(), t = LOI[chuong][l]; cau = []; soCau = 0; dungGiongChi = false; choBam = false;
     eSo.textContent = NHAN[l].chuong + ' ' + (chuong + 1) + '/' + LOI.length; eLoi.textContent = t; veNut();
     taiGiongChi(l).then(function (ds) {
       if (!dangBay || tamDung) return;
       if (ds && !imLang) { // giọng chị: một tệp cho cả chương
         dungGiongChi = true; var ma = ++luot; amThanh = new Audio('assets/audio/bay-cung-huong/' + l + '/' + ds[chuong]);
         ne(true);
-        amThanh.onended = function () { if (ma === luot) hen = setTimeout(function () { if (ma === luot) sangChuong(chuong + 1); }, 900); };
+        amThanh.onended = function () { if (ma === luot) hetChuong(ma); };
         amThanh.play().catch(function () { amThanh = null; dungGiongChi = false; cau = tachCau(t); soCau = 0; docTiep(l); });
         return;
       }
@@ -114,7 +143,8 @@
   function sangChuong(i) {
     im(); ++luot;
     if (i >= LOI.length) { ketThuc(true); return; }
-    chuong = i; tamDung = false;
+    if (i < 0) i = 0;
+    chuong = i; tamDung = false; choBam = false;
     var a = ray.querySelector('a[href="#' + LOI[i].id + '"]');
     dangTuBay = true; if (a) a.click(); setTimeout(function () { dangTuBay = false; }, 200);
     var ma = luot; hen = setTimeout(function () { if (ma === luot && dangBay) docChuong(); }, giam ? 250 : 1300);
@@ -130,10 +160,10 @@
     nDung.focus({ preventScroll: true });
   }
   function ketThuc(xongHet) {
-    im(); ++luot; dangBay = false; tamDung = false; ne(false);
+    im(); ++luot; dangBay = false; tamDung = false; choBam = false; ne(false);
     document.documentElement.classList.remove('bch-dang-bay');
     SU_KIEN.forEach(function (ev) { removeEventListener(ev, tuCuon, true); });
-    if (xongHet) { eSo.textContent = ''; eLoi.textContent = NHAN[ngonNgu()].het; nDung.hidden = nSau.hidden = nTieng.hidden = true; hen = setTimeout(dong, 3500); }
+    if (xongHet) { eSo.textContent = ''; eLoi.textContent = NHAN[ngonNgu()].het; nDung.hidden = nSau.hidden = nTieng.hidden = true; if (nTruoc) nTruoc.hidden = true; if (eGoiY) eGoiY.hidden = true; hen = setTimeout(dong, 3500); }
     else dong();
   }
   function dong() { bang.hidden = true; nDung.hidden = nTieng.hidden = false; try { nutMo.focus({ preventScroll: true }); } catch (e) {} }
@@ -141,14 +171,42 @@
   var SU_KIEN = ['wheel', 'touchmove', 'keydown'], PHIM = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '];
   function tuCuon(e) {
     if (!dangBay || dangTuBay) return;
-    if (e.type === 'keydown') { if (e.key === 'Escape') { ketThuc(false); return; } if (bang.contains(e.target) || PHIM.indexOf(e.key) < 0) return; }
-    if (e.type === 'touchmove' && bang.contains(e.target)) return;
+    if (e.type === 'keydown') { if (e.key === 'Escape') { ketThuc(false); return; } if ((e.target instanceof Node && bang.contains(e.target)) || PHIM.indexOf(e.key) < 0) return; }
+    if (e.type === 'touchmove' && e.target instanceof Node && bang.contains(e.target)) return;
+    // đang chạm để xoay quả địa cầu (vu-tru-trang-chu.js): không phải tự cuộn
+    if (e.type === 'touchmove' && document.documentElement.classList.contains('vt-cham-cau')) return;
+    if (thuCong) return;   // thủ công: khách cứ cuộn, Hương kể theo chặng khách tới (xem theoRay)
     ketThuc(false);
+  }
+  // Thủ công: thanh chương đổi chặng đang xem (aria-current) thì Hương kể chặng ấy, chờ 0,7 giây cho khách cuộn xong
+  var henRay = 0;
+  function theoRay() {
+    if (!dangBay || !thuCong || dangTuBay) return;
+    var a = ray.querySelector('a[aria-current]'); if (!a) return;
+    var id = (a.getAttribute('href') || '').slice(1), i = -1;
+    for (var k = 0; k < LOI.length; k++) if (LOI[k].id === id) i = k;
+    clearTimeout(henRay);
+    if (i < 0 || i === chuong) return;
+    henRay = setTimeout(function () {
+      if (!dangBay || !thuCong || i === chuong) return;
+      im(); ++luot; chuong = i; tamDung = false; choBam = false;
+      eSo.textContent = NHAN[ngonNgu()].chuong + ' ' + (i + 1) + '/' + LOI.length; veNut();
+      docChuong();
+    }, 700);
+  }
+  if ('MutationObserver' in window) new MutationObserver(theoRay).observe(ray, { attributes: true, subtree: true, attributeFilter: ['aria-current'] });
+  function datCheDo(tc) {
+    if (tc === thuCong) return;
+    thuCong = tc; try { localStorage.setItem(KHOA_CD, tc ? 'thu-cong' : 'tu-dong'); } catch (e) {}
+    // đang chờ ở cuối chặng mà chuyển sang tự động: bay tiếp luôn
+    if (!tc && dangBay && choBam && !tamDung) { choBam = false; veNut(); sangChuong(chuong + 1); return; }
+    veNut();
   }
   // chạy tiếp chương đang dở: đang bay giữa hai chương thì bay lại; giọng thu sẵn thì đọc lại cả chương; giọng máy thì từ câu đang dở
   function tiepTuc() {
     var l = ngonNgu();
     if (eLoi.textContent === '…') { sangChuong(chuong); return; }
+    if (thuCong && choBam) return;   // đã kể xong chặng này, đang chờ khách
     if (dungGiongChi || (giongChi[l] && !imLang) || !cau.length) { docChuong(); return; }
     docTiep(l);
   }
@@ -161,6 +219,9 @@
     veNut();
   });
   nSau.addEventListener('click', function () { if (dangBay) sangChuong(chuong + 1); });
+  if (nTruoc) nTruoc.addEventListener('click', function () { if (dangBay) sangChuong(chuong - 1); });
+  if (nTD) nTD.addEventListener('click', function () { datCheDo(false); });
+  if (nTC) nTC.addEventListener('click', function () { datCheDo(true); });
   nTieng.addEventListener('click', function () {
     imLang = !imLang; veNut(); if (imLang) ne(false);
     if (dangBay && !tamDung) { im(); ++luot; tiepTuc(); }

@@ -579,6 +579,14 @@ nhân vật, phóng lên 720×1080, làm nét nhẹ và tăng tương phản, đ
 H.264, `faststart`. Ảnh bìa `assets/img/huong-cheo-xuong-doc-v4-poster.webp` cắt từ video này. Cùng tình trạng
 bản quyền với bản ngang.
 
+### `assets/video/huong-cheo-xuong-v4.mp4`, `assets/video/huong-dap-xe-v4.mp4` (17/12/2026)
+
+Hai bản ngang lên màu lại từ chính hai tệp `-v3` ở trên (tác giả: «cho màu cho 2 video như màu đã làm ở trang chủ»):
+chuyển sang BT.709, làm nét nhẹ, tăng tương phản 1,10, độ đậm màu 1,25, gamma 0,95 (cùng thông số với bản dọc `-v4`);
+khung hình, vòng lặp 9 giây, dòng bản quyền và siêu dữ liệu giữ nguyên. Ảnh bìa
+`assets/img/huong-cheo-xuong-v4-poster.webp`, `assets/img/huong-dap-xe-v4-poster.webp` là khung đầu của hai video này.
+Trang dùng bản `-v4`; hai tệp `-v3` giữ lại làm bản gốc chưa lên màu. Cùng tình trạng bản quyền với bản `-v3`.
+
 **Đã gỡ dấu hiệu bốn cánh của Gemini** (theo ý tác giả, 13/12/2026) ở góc dưới
 phải, cùng cách với mục 4: một lớp trắng mờ 48×48 điểm ảnh, độ phủ tối đa 0,31,
 đo chính xác trên đoạn nền xanh (màu nền đã biết) rồi giải ngược phép trộn trên

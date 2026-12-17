@@ -31,6 +31,8 @@
    viền Việt Nam, Mặt Trăng (bối cảnh thể chế, WGI) ở đúng tuần trăng âm lịch. Ảnh tĩnh lúc chờ: vu-tru-poster-v5.webp.
    Cùng ngày, bổ sung năm yếu tố còn thiếu: Mặt Trời ló trên đường cong Trái Đất, Trạm Hương + vệ tinh + tàu thăm dò tự dựng,
    mây vệ tinh thật, dải Ngân Hà (NASA SVS), sao nhấp nháy, sao băng, Mặt Trăng trôi chậm.
+   17/12/2026 (chị: «cho quả địa cầu có thể chạm vào để xoay»): chạm hoặc bấm giữ lên quả địa cầu rồi kéo để xoay; thả tay thì
+   quả cầu trôi thêm một chút, vài giây sau tự quay về chỗ Việt Nam. Trên điện thoại kéo ngang là xoay, vuốt dọc vẫn là cuộn trang.
    ============================================================ */
 (function () {
   'use strict';
@@ -423,6 +425,106 @@
     datTram(hep);
   }
 
+  /* ---- Chạm để xoay quả địa cầu (17/12/2026) ----
+     qKeo là phần xoay do người xem kéo, nhân trước phần xoay gốc (Cần Thơ giữa khung). Canvas nằm sau nội dung và không
+     nhận sự kiện, nên nghe ở document rồi dò tia xem điểm chạm có rơi trên quả cầu không; chạm vào thẻ chữ, nút, liên kết
+     thì bỏ qua. Góc xoay tính sao cho mặt đất đi theo ngón tay. Thả tay: trôi theo đà, 5 giây sau từ từ quay về. */
+  var qKeo = new THREE.Quaternion(), qTamKeo = new THREE.Quaternion(), qDonVi = new THREE.Quaternion();
+  var trucKeo = new THREE.Vector3(), tiaKeo = new THREE.Raycaster(), ndcKeo = new THREE.Vector2(), cauKeo = new THREE.Sphere();
+  var dangKeo = false, daXoay = false, tocKeoX = 0, tocKeoY = 0, tThaKeo = 0, tVeKeo = 0, xKeo = 0, yKeo = 0, tDiKeo = 0, goiY = null;
+  var KHONG_KEO = 'a,button,input,select,textarea,label,summary,video,audio,[role="button"],.vt-the,.bch-bang,header,nav,footer,dialog,h1,h2,h3,p,li,blockquote';
+  function trungCau(x, y, dich) {
+    if (!daTai || !daVe || !khung.classList.contains('vu-tru')) return false;
+    if (dich && dich.closest && dich.closest(KHONG_KEO)) return false;
+    if (hanhTrinh && (!hienBay || cur > 2.6 || root.classList.contains('vt-chua-toi'))) return false;
+    var rc = r.domElement.getBoundingClientRect();
+    if (!rc.width || !rc.height || x < rc.left || x > rc.right || y < rc.top || y > rc.bottom) return false;
+    ndcKeo.set((x - rc.left) / rc.width * 2 - 1, 1 - (y - rc.top) / rc.height * 2);
+    tiaKeo.setFromCamera(ndcKeo, cam);
+    cauKeo.set(tdat.position, R * 1.01);
+    return tiaKeo.ray.intersectsSphere(cauKeo);
+  }
+  // số radian cho mỗi điểm ảnh kéo: mặt cầu ngay dưới máy quay đi đúng bằng quãng ngón tay đi
+  function gocMoiDiem() {
+    var d = Math.max(6, cam.position.distanceTo(tdat.position) - R);
+    return Math.min(0.012, 2 * d * Math.tan(cam.fov * RAD / 2) / (Math.max(1, h0) * R));
+  }
+  function xoayKeo(gx, gy) {
+    if (gx) { trucKeo.set(0, 1, 0).applyQuaternion(cam.quaternion); qKeo.premultiply(qTamKeo.setFromAxisAngle(trucKeo, gx)); }
+    if (gy) { trucKeo.set(1, 0, 0).applyQuaternion(cam.quaternion); qKeo.premultiply(qTamKeo.setFromAxisAngle(trucKeo, gy)); }
+    qKeo.normalize();
+  }
+  function capNhatKeo(now) {
+    var dt = tVeKeo ? Math.min(0.05, Math.max(0.001, (now - tVeKeo) / 1000)) : 0.016; tVeKeo = now;
+    if (dangKeo || !daXoay) return;
+    if (Math.abs(tocKeoX) > 0.002 || Math.abs(tocKeoY) > 0.002) {   // trôi theo đà
+      xoayKeo(tocKeoX * dt, tocKeoY * dt);
+      var ham = Math.pow(0.94, dt * 60); tocKeoX *= ham; tocKeoY *= ham;
+    } else if (now - tThaKeo > 5000) {   // quay về chỗ Việt Nam
+      qKeo.slerp(qDonVi, 1 - Math.pow(0.975, dt * 60));
+      if (Math.abs(qKeo.w) > 0.99999) { qKeo.copy(qDonVi); daXoay = false; }
+    }
+  }
+  function batDauKeo(x, y) {
+    dangKeo = true; daXoay = true; xKeo = x; yKeo = y; tocKeoX = tocKeoY = 0; tDiKeo = performance.now();
+    root.classList.add('vt-dang-keo');
+    if (goiY) { goiY.remove(); goiY = null; }
+  }
+  function diKeo(x, y, caDoc) {
+    var k = gocMoiDiem(), gx = (x - xKeo) * k, gy = caDoc ? (y - yKeo) * k : 0, now = performance.now(), dt = Math.max(0.008, (now - tDiKeo) / 1000);
+    xKeo = x; yKeo = y; tDiKeo = now;
+    xoayKeo(gx, gy);
+    tocKeoX = tocKeoX * 0.5 + gx / dt * 0.5; tocKeoY = tocKeoY * 0.5 + gy / dt * 0.5;
+    if (!chay && daTai) ve(now);   // đang «Dừng chuyển động» hoặc giảm chuyển động: vẽ một khung theo tay kéo
+  }
+  function thaKeo() {
+    if (!dangKeo) return;
+    dangKeo = false; tThaKeo = performance.now();
+    if (tThaKeo - tDiKeo > 120 || giam || !chay) tocKeoX = tocKeoY = 0;   // dừng tay rồi mới thả thì không trôi
+    tocKeoX = Math.max(-2.5, Math.min(2.5, tocKeoX)); tocKeoY = Math.max(-2.5, Math.min(2.5, tocKeoY));
+    root.classList.remove('vt-dang-keo', 'vt-cham-cau');
+  }
+  // chuột và bút: kéo cả hai chiều
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'touch' || e.button !== 0 || dangKeo || !trungCau(e.clientX, e.clientY, e.target)) return;
+    e.preventDefault();   // khỏi bôi chữ, khỏi kéo ảnh
+    batDauKeo(e.clientX, e.clientY);
+    function di(ev) { diKeo(ev.clientX, ev.clientY, true); }
+    function tha() { removeEventListener('pointermove', di); removeEventListener('pointerup', tha); removeEventListener('pointercancel', tha); thaKeo(); }
+    addEventListener('pointermove', di); addEventListener('pointerup', tha); addEventListener('pointercancel', tha);
+  });
+  var choTro = false;
+  document.addEventListener('pointermove', function (e) {   // con trỏ thành bàn tay khi nằm trên quả cầu
+    if (e.pointerType === 'touch' || dangKeo || choTro) return;
+    choTro = true;
+    requestAnimationFrame(function () { choTro = false; root.classList.toggle('vt-tro-cau', trungCau(e.clientX, e.clientY, e.target)); });
+  }, { passive: true });
+  // cảm ứng: kéo ngang là xoay (chặn cuộn), vuốt dọc thì để trang cuộn như thường
+  document.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1 || dangKeo) return;
+    var c = e.touches[0];
+    if (!trungCau(c.clientX, c.clientY, e.target)) return;
+    var x0 = c.clientX, y0 = c.clientY, id = c.identifier, khoa = 0;   // khoa: 0 chưa rõ, 1 xoay, 2 cuộn
+    root.classList.add('vt-cham-cau');   // báo cho «Bay cùng Hương»: cú chạm này có thể là xoay, đừng coi là tự cuộn
+    function tim(ds) { for (var i = 0; i < ds.length; i++) if (ds[i].identifier === id) return ds[i]; return null; }
+    function di(ev) {
+      var t = tim(ev.touches); if (!t) return;
+      if (!khoa) {
+        var dx = Math.abs(t.clientX - x0), dy = Math.abs(t.clientY - y0);
+        if (dx < 6 && dy < 6) return;
+        khoa = dx > dy * 1.15 ? 1 : 2;
+        if (khoa === 1) batDauKeo(t.clientX, t.clientY); else root.classList.remove('vt-cham-cau');
+      }
+      if (khoa === 1) { if (ev.cancelable) ev.preventDefault(); diKeo(t.clientX, t.clientY, false); }
+    }
+    function tha(ev) {
+      if (ev.type !== 'touchcancel' && tim(ev.touches)) return;
+      removeEventListener('touchmove', di); removeEventListener('touchend', tha); removeEventListener('touchcancel', tha);
+      root.classList.remove('vt-cham-cau'); thaKeo();
+    }
+    addEventListener('touchmove', di, { passive: false }); addEventListener('touchend', tha); addEventListener('touchcancel', tha);
+  }, { passive: true });
+
   var t0 = 0, chay = false, hien = true, raf = 0, daVe = false;
   var tmp = new THREE.Vector3(), huongCam = new THREE.Vector3();
   function ve(now) {
@@ -435,7 +537,8 @@
       cam.lookAt(0, nhinGoc + k * 6, -10);
     }
     // Đung đưa rất nhẹ quanh trục qua Cần Thơ, để Cần Thơ đứng yên giữa khung
-    dia.quaternion.copy(new THREE.Quaternion().setFromAxisAngle(dich, giam ? 0 : Math.sin(t * 0.06) * 0.09).multiply(qGoc));
+    capNhatKeo(now);
+    dia.quaternion.copy(qKeo).multiply(qTamKeo.setFromAxisAngle(dich, giam ? 0 : Math.sin(t * 0.06) * 0.09)).multiply(qGoc);
     for (var i = 0; i < CUNG.length; i++) {
       var c = CUNG[i];
       if (!giam) c.g.setDrawRange(0, Math.floor(Math.max(0, Math.min(1, (t - c.tre) / 1.8)) * c.tong / 6) * 6);
@@ -515,6 +618,11 @@
     });
     khung.appendChild(nutDung);
   }
+  // gợi ý một lần: quả địa cầu kéo được (CSS cho hiện khi cảnh đã vẽ rồi tự mờ; kéo lần đầu thì gỡ)
+  goiY = document.createElement('p');
+  goiY.className = 'vt-goi-y'; goiY.setAttribute('aria-hidden', 'true');
+  goiY.innerHTML = '<span aria-hidden="true">↔</span> <span class="lang-vi">Chạm và kéo để xoay địa cầu</span><span class="lang-en">Drag the globe to spin it</span><span class="lang-fr">Faites glisser le globe pour le tourner</span>';
+  khung.appendChild(goiY);
   r.domElement.addEventListener('webglcontextlost', function (e) {
     e.preventDefault(); chay = false; khung.classList.remove('vt-san-sang');
     NHAN.forEach(function (n) { n.el.classList.remove('hien'); }); nhanTrang.classList.remove('hien'); nhanTram.classList.remove('hien');
@@ -728,7 +836,7 @@
     batTat();
     if (!chay && daTai) ve(performance.now());
   }
-  window.__vtBay = { thongSo: function () { return { hanhTrinh: hanhTrinh, cur: cur, dich: dich0, chay: chay, hien: hienBay, tram: P.length }; } };
+  window.__vtBay = { thongSo: function () { return { hanhTrinh: hanhTrinh, cur: cur, dich: dich0, chay: chay, hien: hienBay, tram: P.length, xoay: 2 * Math.acos(Math.min(1, Math.abs(qKeo.w))), dangKeo: dangKeo }; } };
   new MutationObserver(apCheDo).observe(root, { attributes: true, attributeFilter: ['data-bang-mau', 'data-theme'] });
 
   doKhung();

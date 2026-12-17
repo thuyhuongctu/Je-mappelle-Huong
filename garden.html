@@ -108,8 +108,8 @@ html:not([lang="fr"]) .lang-fr{display:none}
 /* ===== the sign map ===================================================== */
 #bando{position:relative;width:100%;aspect-ratio:1376/768;border-radius:26px;overflow:hidden;
   border:5px solid var(--surface);box-shadow:var(--lift);margin:14px 0 30px;
-  background:url('assets/img/garden_hub-v2.webp') center/cover no-repeat}
-:root[data-theme=dark] #bando,:root:not([data-theme=light]) #bando{filter:saturate(.94) brightness(.82) contrast(1.02)}
+  background:url('assets/img/garden_hub-v3.webp') center/cover no-repeat}
+/* 17/12/2026 (chị: «ảnh vườn số hơi chói»): garden_hub-v3 đã hạ vùng sáng và phủ tông chiều muộn ngay trong ảnh, nên bỏ bộ lọc làm tối cũ */
 .bd-buom{position:absolute;z-index:2;pointer-events:none;font-size:clamp(.9rem,1.8vw,1.35rem);opacity:.9;will-change:transform}
 @media(prefers-reduced-motion:no-preference){
   .bd-buom{animation:buomDrift 9s ease-in-out infinite}
@@ -579,7 +579,7 @@ addEventListener('DOMContentLoaded', function(){
   var co=null;
   if(bd && typeof Huong3D!=='undefined'){
     /* 16/12/2026: một nhân vật duy nhất trên bảng, cùng tạo hình đất sét với cả trang;
-       ảnh nền garden_hub-v2 đã bỏ Hương áo bạc, chừa bục trống ở giữa cho cô đứng. */
+       ảnh nền garden_hub-v3 (bản dịu của -v2) đã bỏ Hương áo bạc, chừa bục trống ở giữa cho cô đứng. */
     co=Huong3D.gan({khung:bd,cao:.46,duong:.915,batDau:.5,zIndex:2,latHuong:true,vien:Huong3D.VIEN_DAT_SET,
       anh:{xedap:'assets/img/huong-ai-xe-dap-v3-phai.webp',chi:'assets/img/huong-ai-chao-v3.webp'}});
   }
