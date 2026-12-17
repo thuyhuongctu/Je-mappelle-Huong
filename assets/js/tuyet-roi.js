@@ -6,6 +6,8 @@
 
    - Chỉ chạy trong mùa: 1/12 đến hết 10/1 (giờ Việt Nam). Thử ngoài mùa: thêm ?tuyet=1; tắt hẳn: ?tuyet=0.
    - Khách bấm «Ẩn tuyết»: nhớ theo mùa (khóa localStorage 'tuyet_an' = mã mùa, ví dụ '2026-27'), mùa sau lại rơi.
+   - 17/12/2026 (chị: «Có làm nút bật tuyết»): đã ẩn thì trong mùa vẫn còn một nút tròn ❄ nhỏ ở đúng chỗ nút «Ẩn tuyết»;
+     bấm vào thì tuyết rơi lại và trang quên lựa chọn ẩn. Trước đây ẩn rồi thì chỉ còn cách thêm ?tuyet=1.
    - Không chạy khi khách bật «giảm chuyển động». Canvas không nhận chuột, không đổi bố cục trang; bắt đầu sau khi trang tải xong.
    - Thuộc tính trên thẻ <script>: data-dong="<bộ chọn CSS>" các nút để tuyết đọng lên (nút tròn thì đọng theo vòm),
      data-vi-tri="trai|phai" chỗ đặt nút «Ẩn tuyết» (mặc định trai), data-cach-day="<px>" cách đáy (mặc định 14).
@@ -29,11 +31,30 @@
   function doc(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function ghi(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } }
   if (ep) ghi('tuyet_an', null);
-  if (cam || (!trongMua && !ep) || doc('tuyet_an') === MUA) return;
+  if (cam || (!trongMua && !ep)) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var daAn = doc('tuyet_an') === MUA;   // khách đã ẩn trong mùa này: không rơi, chỉ để lại nút ❄ bật lại
 
   function ng() { var l = (document.documentElement.lang || 'vi').slice(0, 2); return l === 'en' || l === 'fr' ? l : 'vi'; }
   function chuNut() { return { vi: 'Ẩn tuyết', en: 'Hide snow', fr: 'Masquer la neige' }[ng()]; }
+  function chuBat() { return { vi: 'Bật tuyết rơi', en: 'Show snow', fr: 'Afficher la neige' }[ng()]; }
+  var CHO_NUT = 'position:fixed;' + (VI_TRI === 'phai' ? 'right' : 'left') + ':14px;bottom:calc(' + CACH_DAY + 'px + env(safe-area-inset-bottom,0px));z-index:66;';
+
+  // Nút tròn ❄ bật lại tuyết (hiện khi khách đã ẩn): nhỏ, mờ hơn nút «Ẩn tuyết» để không giành chú ý
+  function nutBat() {
+    if (document.querySelector('.tuyet-bat')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tuyet-bat';
+    b.style.cssText = CHO_NUT + 'display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:50%;cursor:pointer;' +
+      'font:400 18px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#eef3f8;background:rgba(18,24,38,.6);' +
+      'border:1px solid rgba(255,255,255,.22);box-shadow:0 6px 18px rgba(0,0,0,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)';
+    b.innerHTML = '<span aria-hidden="true">❄</span>';
+    function ten() { b.setAttribute('aria-label', chuBat()); b.title = chuBat(); }
+    ten();
+    var mo = new MutationObserver(ten); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    b.addEventListener('click', function () { mo.disconnect(); b.remove(); ghi('tuyet_an', null); batDau(); });
+    document.body.appendChild(b);
+  }
 
   function batDau() {
     var cv = document.createElement('canvas');
@@ -46,14 +67,14 @@
     var nut = document.createElement('button');
     nut.type = 'button';
     nut.className = 'tuyet-an';
-    nut.style.cssText = 'position:fixed;' + (VI_TRI === 'phai' ? 'right' : 'left') + ':14px;bottom:calc(' + CACH_DAY + 'px + env(safe-area-inset-bottom,0px));z-index:66;' +
+    nut.style.cssText = CHO_NUT +
       'display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 10px;border-radius:999px;cursor:pointer;' +
       'font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#eef3f8;background:rgba(18,24,38,.78);' +
       'border:1px solid rgba(255,255,255,.22);box-shadow:0 6px 18px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)';
     function veNut() { nut.innerHTML = '<span aria-hidden="true">❄</span><span>' + chuNut() + '</span><span aria-hidden="true" style="opacity:.75;font-size:15px">×</span>'; }
     veNut();
     document.body.appendChild(nut);
-    new MutationObserver(veNut).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    var moNut = new MutationObserver(veNut); moNut.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
     var W = 0, H = 0, R = 1, BUOC = 3, nen = [], bong = [], muc = [], raf = 0, chay = true, tTruoc = 0, demKhung = 0;
     // nền trang sáng hay tối (đo lại mỗi 60 khung vì khách có thể đổi giao diện): nền sáng thì bông tuyết có viền
@@ -169,8 +190,9 @@
     }
     nut.addEventListener('click', function () {
       chay = false; ghi('tuyet_an', MUA);
-      cv.style.opacity = '0'; nut.remove();
-      setTimeout(function () { if (raf) cancelAnimationFrame(raf); cv.remove(); }, 700);
+      cv.style.opacity = '0'; nut.remove(); moNut.disconnect();
+      removeEventListener('resize', doKhung); document.removeEventListener('visibilitychange', batTat);
+      setTimeout(function () { if (raf) cancelAnimationFrame(raf); cv.remove(); nutBat(); }, 700);
     });
     addEventListener('resize', doKhung);
     document.addEventListener('visibilitychange', batTat);
@@ -180,6 +202,6 @@
   }
   // Chỉ bắt đầu sau khi trang tải xong và đứng yên một nhịp: vòng vẽ chạy sớm làm lộ khung hình dở dang của trang
   // (đo trên AIBIS: CLS 0,003 → 0,12 khi tuyết chạy ngay lúc DOMContentLoaded).
-  function hen() { setTimeout(batDau, 800); }
+  function hen() { setTimeout(daAn ? nutBat : batDau, 800); }
   if (document.readyState === 'complete') hen(); else addEventListener('load', hen, { once: true });
 })();

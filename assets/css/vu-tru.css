@@ -327,7 +327,7 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
   .bs-chu{left:12px;right:12px;width:auto;bottom:16px;padding:14px 16px}
   .bs-buoc{right:10px}
   .bs-bay{bottom:28%;height:48%}
-  html:has(.tuyet-an) .bs-chu{bottom:62px}}   /* mùa tuyết: chừa chỗ cho nút «Ẩn tuyết» ở góc trái dưới */
+  html:has(.tuyet-an,.tuyet-bat) .bs-chu{bottom:62px}}   /* mùa tuyết: chừa chỗ cho nút «Ẩn tuyết» ở góc trái dưới */
 /* giảm chuyển động hoặc không có JS: không ghim, chỉ cảnh đầu và đủ chữ */
 @media (prefers-reduced-motion:reduce){
   .ben-song{height:auto}.bs-ghim{position:relative;top:0;height:min(80vh,720px)}
