@@ -31,7 +31,7 @@ Chỗ mạnh, phải giữ: cảnh Hương đất sét chèo xuồng, và quả 
 - **Người Việt gọi Dải Ngân Hà là sông Ngân** (Hoàng Phê, 2003). Mekong và sông Ngân vì thế là một hình ảnh liền
   mạch: từ sông sang trời mà không cần bộ đồ phi hành gia.
 - **Mô hình trọng lực trong thương mại** có cùng dạng với định luật vạn vật hấp dẫn (Tinbergen, 1962). Đây đúng
-  là thứ ứng dụng Gravity Lab của chị dạy, nên vật lý vũ trụ và câu hỏi quốc tế hóa là **cùng một phương trình**,
+  là thứ chị đã dùng để đọc dòng vốn FDI vào Việt Nam (Phan & Do, 2019) và ứng dụng Gravity Lab đang dạy, nên vật lý vũ trụ và câu hỏi quốc tế hóa là **cùng một phương trình**,
   không phải ẩn dụ gán vào.
 
 ## Năm hồi
@@ -40,7 +40,7 @@ Chỗ mạnh, phải giữ: cảnh Hương đất sét chèo xuồng, và quả 
 |---|---|---|---|
 | 1 | Phù sa | Có những hạt phù sa đã theo dòng Mekong xuôi từ tận cao nguyên Tây Tạng (MRC, 2010); doanh nghiệp cũng rời bến nhà | cảnh chèo xuồng có sẵn |
 | 2 | Sông Ngân | Dòng Mekong soi bóng sông Ngân; máy quay ngửa từ mặt nước lên trời | canvas đất sét (bản thử) |
-| 3 | Nhiều quỹ đạo cho một câu hỏi | Tài liệu đã vẽ nhiều dạng quan hệ quốc tế hóa – hiệu quả; câu hỏi chuyển sang bối cảnh thể chế | ống đất sét (bản thử) |
+| 3 | Nhiều quỹ đạo · Lá chắn số | Tài liệu đã vẽ nhiều dạng quan hệ quốc tế hóa – hiệu quả; trở ngại thể chế như mây, công nghệ như khiên (Do & Phan, 2026) | ống đất sét (bản thử) |
 | 4 | Chòm sao các nền kinh tế | Phân tích tổng hợp như chồng nhiều lần phơi sáng để thấy thiên hà mờ | quả địa cầu đang có |
 | 5 | Cầu Ô Thước | Giảng dạy và phần mềm là cầu nối nghiên cứu với người học; lời mời hợp tác | thay «Phòng liên lạc» |
 
@@ -67,6 +67,32 @@ bài kỷ yếu là năm 2024, còn trang blog đã đính chính ngày 25/10/20
 mã hoá được khoá lại. Khi có kết quả chính thức thì thêm vào, kèm trích dẫn đúng năm. Câu chốt của hồi, rằng
 câu hỏi chuyển sang bối cảnh thể chế, dựa trên quan điểm dựa trên thể chế (Peng et al., 2008) và câu hỏi
 nghiên cứu đã có sẵn trên trang chủ, **không nêu kết quả**.
+
+### Lá chắn số: kết quả đã công bố của chị
+
+Phần thứ hai của hồi 3 dùng bài đã đăng của chị (Do & Phan, 2026). Bài dùng 40.633 doanh nghiệp ở 17 nền kinh tế
+châu Á mới nổi, WBES 2009–2024. Mỗi bậc trở ngại thể chế gắn với năng suất thấp hơn khoảng 12,5% ở doanh nghiệp
+chưa ứng dụng công nghệ, chỉ khoảng 2,3% ở doanh nghiệp đã ứng dụng, tức công nghệ bù khoảng 83%. Hai ống đất sét
+vẽ thẳng từ hệ số Bảng 2: trở ngại −0,133, tương tác +0,110, năng suất tương đối = exp(β·x). Em đã đối chiếu:
+exp(−0,133) = 0,875 và exp(−0,023) = 0,977, khớp 12,5% và 2,3% trong bài. Trang ghi rõ hai điều: công nghệ đo
+bằng việc dùng thư điện tử, và đây là liên hệ chứ chưa phải nhân quả. Trục ngang chỉ vẽ trong khoảng 0–2 của
+thang 0–4: trung bình theo vùng là 0,37–1,32, nên kéo tới 4 là ngoại suy.
+
+Đây chính là ẩn dụ «khí quyển» mà bản thử đầu muốn nói, nay có bằng chứng đã công bố đứng sau, và nó nói đúng
+điều bài báo kiểm định (công nghệ điều tiết tác động của trở ngại), không phải «thể chế tốt thì thoát dễ».
+
+### Hai chỗ trích dẫn trên trang Công bố cần chị xem
+
+- **Bài phân tích tổng hợp:** trang Công bố ghi năm 2024, tên hội thảo «The Sixth International Conference on
+  Sustainable development in Economics, Business, and Finance». Bìa kỷ yếu in **2025**, tên sách «Proceedings of
+  the Sixth International Conference in Business, Economics and Finance», Volume 2, Can Tho University Publishing
+  House, trang 469 trở đi. Hội thảo họp ngày 12/12/2024. Theo APA 7 thì ghi năm xuất bản 2025. Bìa có tên
+  PGS.TS. Lê Khương Ninh nhưng không ghi rõ vai trò chủ biên; chị xác nhận rồi mới thêm «(Ed.)».
+- **Bài mô hình lực hấp dẫn:** ORCID ghi ngày xuất bản 27/03/2019, đường dẫn tạp chí ghi số 114; trang Công bố
+  ghi 2020. Bản thử theo ORCID (2019). Chưa có số trang.
+- **ORCID** ghi bài phân tích tổng hợp ngày 12/12/2024, tức ngày hội thảo, không phải năm in kỷ yếu.
+- **Bài VEFR:** trang của bài ghi *Vietnam Economic & Financial Review*, Vol. 2, Issue 1, 2026, tr. 111–115;
+  tên tệp bìa trong Drive lại ghi «Vol 1 Issue 1». Theo trang bài thì là 2(1).
 
 Bản đầu của bản thử có thanh kéo «chất lượng thể chế», ngầm bảo rằng thể chế càng tốt thì doanh nghiệp càng dễ
 thoát ra. Đã bỏ: đó là một nhận định thực nghiệm không có nguồn đã công bố đứng sau. Khi luận án công bố, hồi 3
@@ -107,11 +133,17 @@ Contractor, F. J., Kundu, S. K., & Hsu, C.-C. (2003). A three-stage theory of in
 between multinationality and performance in the service sector. *Journal of International Business Studies,
 34*(1), 5–18. https://doi.org/10.1057/palgrave.jibs.8400003
 
+Do, T. H., & Phan, A. T. (2026). Firm performance heterogeneity in emerging Asia. *Vietnam Economic & Financial
+Review, 2*(1), 111–115.
+
 Hitt, M. A., Hoskisson, R. E., & Kim, H. (1997). International diversification: Effects on innovation and firm
 performance in product-diversified firms. *Academy of Management Journal, 40*(4), 767–798.
 https://doi.org/10.5465/256948
 
 Hoàng Phê (Chủ biên). (2003). *Từ điển tiếng Việt*. Nhà xuất bản Đà Nẵng; Trung tâm Từ điển học.
+
+Khanna, T., & Palepu, K. G. (2010). *Winning in emerging markets: A road map for strategy and execution*. Harvard
+Business Press.
 
 Lu, J. W., & Beamish, P. W. (2004). International diversification and firm performance: The S-curve hypothesis.
 *Academy of Management Journal, 47*(4), 598–609. https://doi.org/10.5465/20159604
@@ -125,6 +157,9 @@ Mekong River Commission. (2010). *State of the basin report 2010*. Mekong River 
 Peng, M. W., Wang, D. Y. L., & Jiang, Y. (2008). An institution-based view of international business strategy: A
 focus on emerging economies. *Journal of International Business Studies, 39*(5), 920–936.
 https://doi.org/10.1057/palgrave.jibs.8400377
+
+Phan, A. T., & Do, T. H. (2019). Tác động của khoảng cách, quy mô thị trường và dòng vốn FDI vào Việt Nam giai
+đoạn 2006–2015: Ứng dụng mô hình lực hấp dẫn. *Tạp chí Quản lý và Kinh tế quốc tế*, (114).
 
 Ruigrok, W., & Wagner, H. (2003). Internationalization and performance: An organizational learning perspective.
 *Management International Review, 43*(1), 63–83.
