@@ -4,7 +4,7 @@
    «pastel» của chế độ Vũ trụ trong app M-AIDA Lab 8.0 (12/12/2026, chị thấy bảng cũ chưa ổn).
    Chị chọn: trời đêm CHỈ ở cảnh mở đầu; các khu bên dưới giữ giao diện đang dùng
    (Aqua sáng/tối, Đất sét). Vì vậy mọi màu ở đây cố định, không theo biến giao diện.
-   Cảnh 3D: assets/js/vu-tru-trang-chu.js. Không có cảnh thì hiện ảnh tĩnh vu-tru-poster-v4.webp.
+   Cảnh 3D: assets/js/vu-tru-trang-chu.js. Không có cảnh thì hiện ảnh tĩnh vu-tru-poster-v5.webp.
    ============================================================ */
 html{overflow-x:clip}
 /* 13/12/2026 (chị gửi bản quay màn hình chế độ Cosmos của M-AIDA Lab 8.0: «xem giao diện vũ trụ 3D của M-AIDA để điều
@@ -31,7 +31,7 @@ html{--vt-troi:
 }
 /* lớp ảnh tĩnh: hiện khi chưa có / không có cảnh 3D */
 .vt-san{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.vt-san::before{content:"";position:absolute;inset:0;background:url(../img/vu-tru-poster-v4.webp) center bottom/cover no-repeat;transition:opacity .8s ease}
+.vt-san::before{content:"";position:absolute;inset:0;background:url(../img/vu-tru-poster-v5.webp) center bottom/cover no-repeat;transition:opacity .8s ease}
 .vt-san canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;opacity:0;transition:opacity .9s ease}
 .vu-tru.vt-san-sang .vt-san canvas{opacity:1}
 .vu-tru.vt-san-sang .vt-san::before{opacity:0}
@@ -39,6 +39,7 @@ html{--vt-troi:
   background:rgba(8,11,18,.72);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 9px;opacity:0;transition:opacity .2s}
 .vt-nhan.hien{opacity:1}
 .vt-nhan-trang{color:#9fe3ee;border-color:rgba(95,208,230,.45)}
+.vt-nhan-tram{color:#ffd9a0;border-color:rgba(255,196,107,.5)}
 
 .hero.vu-tru > div:first-of-type{max-width:none;margin:0 auto}
 .vu-tru .byline{justify-content:center}
