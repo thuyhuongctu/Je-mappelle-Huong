@@ -710,7 +710,7 @@ footer.wrap{position:relative;overflow:hidden}
     <div class="bs-ghim">
       <!-- 17/12/2026: cảnh đầu là Hương 3D đất sét chèo xuồng trên sông Mekong, có chuyển động (video 834 KB, ảnh chờ 960×540);
            ben-song.js dừng video khi khách chọn giảm chuyển động, bật Tiết kiệm dữ liệu, hoặc khi cảnh đã cuộn qua. -->
-      <video class="bs-canh bs-1" autoplay muted loop playsinline preload="auto" width="960" height="540" poster="assets/img/huong-cheo-xuong-v3-poster.webp" aria-label="Clay-style 3D Hương in a white áo dài rowing a small wooden boat on the Mekong"><source src="assets/video/huong-cheo-xuong-doc-v4.mp4" type="video/mp4" media="(max-width:720px) and (orientation:portrait)"><source src="assets/video/huong-cheo-xuong-v3.mp4" type="video/mp4"></video>
+      <video class="bs-canh bs-1" autoplay muted loop playsinline preload="auto" width="960" height="540" poster="assets/img/huong-cheo-xuong-v4-poster.webp" aria-label="Clay-style 3D Hương in a white áo dài rowing a small wooden boat on the Mekong"><source src="assets/video/huong-cheo-xuong-doc-v4.mp4" type="video/mp4" media="(max-width:720px) and (orientation:portrait)"><source src="assets/video/huong-cheo-xuong-v4.mp4" type="video/mp4"></video>
       <img class="bs-canh bs-2" src="assets/img/huong-thay-trang-phuc-v1.webp" width="1376" height="768" loading="lazy" decoding="async" alt="A swirl of light turns Hương’s áo dài into a space suit on the pier">
       <div class="bs-canh bs-3" aria-hidden="true"><span class="bs-song"></span><img class="bs-bay" src="assets/img/huong-phi-hanh-gia-bay-v2.webp" width="390" height="760" loading="lazy" decoding="async" alt=""></div>
       <div class="bs-chu">
@@ -1417,16 +1417,16 @@ footer.wrap{position:relative;overflow:hidden}
     <div class="spl">
     <figure class="spclip">
       <div class="spkhung">
-        <img src="assets/img/huong-cheo-xuong-v3-poster.webp" width="960" height="540" loading="lazy" decoding="async" alt="Clay-style animated Huong in a white ao dai rowing a small wooden boat with a basket of lotus flowers along a green Mekong Delta canal">
-        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/huong-cheo-xuong-v3.mp4"></video>
+        <img src="assets/img/huong-cheo-xuong-v4-poster.webp" width="960" height="540" loading="lazy" decoding="async" alt="Clay-style animated Huong in a white ao dai rowing a small wooden boat with a basket of lotus flowers along a green Mekong Delta canal">
+        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/huong-cheo-xuong-v4.mp4"></video>
         <button type="button" class="spnhac" data-bai="mekong_rise" aria-pressed="false" hidden><span class="spn-ic" aria-hidden="true">♪</span> <span class="spn-chu"><span class="lang-vi">Nghe nhạc</span><span class="lang-en">Play music</span><span class="lang-fr">Écouter</span> ·</span> <b>Mekong Sunfire</b></button>
       </div>
       <figcaption><span class="lang-vi">Chèo xuồng trên kênh miệt vườn</span><span class="lang-en">Rowing along a Mekong Delta canal</span><span class="lang-fr">À la rame sur un canal du delta du Mékong</span></figcaption>
     </figure>
     <figure class="spclip">
       <div class="spkhung">
-        <img src="assets/img/huong-dap-xe-v3-poster.webp" width="960" height="540" loading="lazy" decoding="async" alt="Clay-style animated Huong in a white ao dai riding a bicycle with a flower basket down a tree-lined street of old yellow houses">
-        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/huong-dap-xe-v3.mp4"></video>
+        <img src="assets/img/huong-dap-xe-v4-poster.webp" width="960" height="540" loading="lazy" decoding="async" alt="Clay-style animated Huong in a white ao dai riding a bicycle with a flower basket down a tree-lined street of old yellow houses">
+        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/huong-dap-xe-v4.mp4"></video>
         <button type="button" class="spnhac" data-bai="official" aria-pressed="false" hidden><span class="spn-ic" aria-hidden="true">♪</span> <span class="spn-chu"><span class="lang-vi">Nghe nhạc</span><span class="lang-en">Play music</span><span class="lang-fr">Écouter</span> ·</span> <b>Je m’appelle Hương</b></button>
       </div>
       <figcaption><span class="lang-vi">Đạp xe qua phố</span><span class="lang-en">Cycling through town</span><span class="lang-fr">À vélo en ville</span></figcaption>
@@ -1882,11 +1882,13 @@ footer.wrap{position:relative;overflow:hidden}
   if(document.readyState==='complete') tai(); else window.addEventListener('load',tai);
 })();
 </script>
-<!-- 13/12/2026: «Bay cùng Hương» (kế hoạch Vũ trụ 3D, PR 4): bảng phụ đề và nút điều khiển của chuyến bay có lời kể -->
+<!-- 13/12/2026: «Bay cùng Hương» (kế hoạch Vũ trụ 3D, PR 4): bảng phụ đề và nút điều khiển của chuyến bay có lời kể.
+     17/12/2026: thêm hai chế độ Tự động / Thủ công (chị: «Hương AI dẫn tour thì bạn cho tự động và thủ công») -->
 <section class="bch-bang" id="bch-bang" aria-label="Bay cùng Hương · Fly with Huong" hidden>
-  <p class="bch-so"></p>
+  <div class="bch-dau"><p class="bch-so"></p><div class="bch-chedo" role="group" aria-label="Chế độ dẫn tour"><button type="button" class="bch-td" aria-pressed="true"></button><button type="button" class="bch-tc" aria-pressed="false"></button></div></div>
   <p class="bch-loi" aria-live="polite"></p>
-  <div class="bch-nut"><button type="button" class="bch-dung"></button><button type="button" class="bch-sau"></button><button type="button" class="bch-tieng"></button><button type="button" class="bch-thoat"></button></div>
+  <p class="bch-goi-y" hidden></p>
+  <div class="bch-nut"><button type="button" class="bch-truoc" hidden></button><button type="button" class="bch-dung"></button><button type="button" class="bch-sau"></button><button type="button" class="bch-tieng"></button><button type="button" class="bch-thoat"></button></div>
 </section>
 <script src="assets/js/bay-cung-huong.js" defer></script>
 <script src="assets/js/huong-di-dao.js" defer></script>

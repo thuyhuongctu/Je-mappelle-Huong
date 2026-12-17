@@ -75,6 +75,16 @@ html{--vt-troi:
 .vt-dung:hover{border-color:var(--vt-cam)}
 .vt-dung:focus-visible{outline:3px solid var(--vt-cam);outline-offset:3px}
 .vt-dung[hidden]{display:none}
+/* 17/12/2026: quả địa cầu kéo để xoay. Con trỏ thành bàn tay khi nằm trên quả cầu; gợi ý hiện một lúc rồi tự mờ */
+html.vt-tro-cau{cursor:grab}
+html.vt-dang-keo,html.vt-dang-keo *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
+.vt-goi-y{position:absolute;right:max(12px,calc(50vw - 640px));bottom:128px;z-index:2;display:none;align-items:center;gap:6px;margin:0;
+  padding:6px 12px;border-radius:999px;font:600 .74rem var(--sans);color:#f6f7f9;background:rgba(8,10,16,.62);
+  border:1px solid rgba(255,255,255,.18);pointer-events:none}
+.hero.vu-tru.vt-san-sang .vt-goi-y{display:inline-flex}
+@media(prefers-reduced-motion:no-preference){
+  .hero.vu-tru.vt-san-sang .vt-goi-y{animation:vt-goi-y 11s ease 1.2s both}
+  @keyframes vt-goi-y{0%{opacity:0;transform:translateY(6px)}8%,82%{opacity:1;transform:none}100%{opacity:0;transform:none}}}
 
 /* Hương chèo thuyền, góc dưới trái */
 .vt-thuyen{position:absolute;left:max(12px,calc(50vw - 640px));bottom:18px;z-index:1;display:flex;align-items:flex-end;gap:10px;margin:0;text-align:left}
@@ -166,6 +176,16 @@ html[data-bo-cuc="co-dien"]{overflow-x:visible}
 .bch-bang[hidden]{display:none}
 .bch-so{margin:0 0 4px;font:700 .68rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#ffbb4a}
 .bch-so:empty{display:none}
+/* 17/12/2026: hai chế độ dẫn tour (Tự động / Thủ công) ở đầu bảng; thủ công có dòng gợi ý và nút «Chặng trước» */
+.bch-dau{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}
+.bch-dau .bch-so{margin:0}
+.bch-chedo{display:inline-flex;margin-left:auto;padding:3px;border-radius:999px;background:rgba(251,245,236,.1);border:1px solid rgba(251,245,236,.22)}
+.bch-chedo button{min-height:44px;min-width:44px;padding:4px 13px;border:0;border-radius:999px;background:transparent;color:#f6f7f9;font:600 .78rem var(--sans);cursor:pointer}
+.bch-chedo button[aria-pressed=true]{background:#ffbb4a;color:#1a1206}
+.bch-chedo button:focus-visible{outline:2px solid #ffbb4a;outline-offset:2px}
+.bch-goi-y{margin:6px 0 0;font:500 .78rem/1.45 var(--sans);color:rgba(246,247,249,.72)}
+.bch-goi-y[hidden]{display:none}
+.bch-bang.bch-cho .bch-sau{border-color:#ffbb4a;color:#ffbb4a}
 .bch-loi{margin:0;font:500 .98rem/1.55 var(--sans)}
 .bch-nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .bch-nut button{min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid rgba(251,245,236,.35);background:rgba(251,245,236,.08);
@@ -175,6 +195,10 @@ html[data-bo-cuc="co-dien"]{overflow-x:visible}
 .bch-nut button[hidden]{display:none}
 .bch-nut .bch-thoat{margin-left:auto}
 @media(max-width:600px){.bch-bang{bottom:max(78px,env(safe-area-inset-bottom))}.bch-loi{font-size:.92rem}.bch-nut .bch-thoat{margin-left:0}}
+/* điện thoại: nút xếp lưới ba cột cho bảng thấp lại, chữ nhỏ hơn một chút (vẫn cao 44 px) */
+@media(max-width:600px){.bch-bang{padding:12px 12px 10px}.bch-nut{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .bch-nut button{padding:6px 4px;font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bch-goi-y{font-size:.74rem}.bch-chedo button{min-height:44px;padding:4px 12px}}
 /* trong lúc bay: chừa chỗ để bảng không che chân trang */
 html.bch-dang-bay body{padding-bottom:180px}
 
@@ -267,9 +291,7 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
 .bs-ghim{position:sticky;top:var(--bs-dau);height:calc(100vh - var(--bs-dau));height:calc(100svh - var(--bs-dau));overflow:hidden;isolation:isolate}
 .bs-canh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0}
 .bs-1{object-position:62% 50%}
-/* 17/12/2026 (chị: «Màu clip hơi tái và mờ»): clip ngang đậm màu hơn một chút; bản dọc cho điện thoại đã chỉnh màu sẵn trong tệp */
-.bs-1{filter:contrast(1.08) saturate(1.2)}
-@media (max-width:720px) and (orientation:portrait){.bs-1{filter:none}}
+/* 17/12/2026: clip ngang -v4 đã lên màu sẵn trong tệp (cùng thông số với bản dọc -v4), nên bỏ bộ lọc CSS cũ của .bs-1 */
 .bs-2{object-position:48% 55%;opacity:0}
 .bs-3{opacity:0;background:
   radial-gradient(80% 40% at 50% 112%,rgba(255,158,122,.35),transparent 70%),

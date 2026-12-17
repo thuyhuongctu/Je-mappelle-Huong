@@ -6,7 +6,7 @@ gồm luận án + 4 phần mềm mở có mặt trên Zenodo/GitHub Pages.
 
 ## Tài sản thật (đã có trong repo, không cần lấy thêm)
 - Nhân vật thương hiệu: Hương AI, áo dài bạc ánh hồng, huy hiệu cờ VN — `assets/img/huong_silver_*.png`, `pro_aodai.png`
-- 4 banner claymorphism: `garden_hub.jpg` (hero), `innovation_banner.jpg` (tin tức), `creative_library.jpg` (âm nhạc), `research_map.jpg` (bản đồ nghiên cứu)
+- 4 banner claymorphism: `garden_hub-v3-huong.webp` (hero), `innovation_banner.jpg` (tin tức), `creative_library.jpg` (âm nhạc), `research_map.jpg` (bản đồ nghiên cứu)
 - Bảng màu trang web (v17): kem #f9f1e6 · bề mặt #fffdf8 · mực nâu #463029 · hồng sen #c4596b · xanh mạ #cdeacf · lam trời #dde6f6; bản tối #251b21/#e59aa8
 - Chữ: Georgia serif (display) + system-ui sans — không dùng webfont ngoài
 
