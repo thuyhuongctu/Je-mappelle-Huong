@@ -130,7 +130,10 @@
       var dt = tTruoc ? Math.min(3, (now - tTruoc) / 16.7) : 1; tTruoc = now;
       if (demKhung % 60 === 0) doNen();
       if (demKhung++ % 15 === 0) doMuc();
-      x.clearRect(0, 0, W, H);
+      // 17/12/2026 (chị: «Ảnh tuyết rơi bị lỗi», tuyết chỉ vẽ ở 2/3 màn hình, mép để lại vệt trắng): trên điện thoại, khi tab
+      // xuống nền rồi quay lại, trình duyệt có thể dựng lại canvas với trạng thái mặc định, mất phép co giãn đã đặt trong doKhung().
+      // Nên mỗi khung đặt lại phép co giãn và xoá cả canvas theo điểm ảnh thật, không dựa vào trạng thái cũ.
+      x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.setTransform(R, 0, 0, R, 0, 0);
       var t = now / 1000;
       // bông tuyết: trắng, viền xám-xanh rất nhạt để vẫn thấy trên nền sáng
       for (var i = 0; i < bong.length; i++) {
