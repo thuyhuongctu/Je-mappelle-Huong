@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đài quan sát và thủy triều</title>
+<meta name="robots" content="noindex">
+<!-- Bản thử ghép A + B (17/12/2026). Chị chọn «A và B ổn, kết hợp lại».
+     Một cảnh 3D ghim trên màn hình, cuộn để máy quay bay qua hai chương:
+       Chương 1 · Đài quan sát Phù Sa (từ A): Trái Đất cận cảnh lúc bình minh trên Mekong Delta,
+         49 cung bay từ Việt Nam, nhật ký trạm số liệu thật.
+       Chương 2 · Thủy triều thể chế (từ B): máy quay lùi ra, Mặt Trăng hiện ở đúng tuần trăng
+         âm lịch hôm nay, bốn thẻ chữ của luận án.
+     Sau cảnh là dải tuần trăng và các khoang số liệu. Màu: vàng phù sa cho số liệu (A),
+     xanh thủy triều cho thẻ chữ (B). Giảm chuyển động: không bay, chỉ đổi cảnh theo chương. -->
+<style>
+@font-face{font-family:'Be Vietnam Pro';src:url(../assets/fonts/bevietnampro-400-vn.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Be Vietnam Pro';src:url(../assets/fonts/bevietnampro-500-vn.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Be Vietnam Pro';src:url(../assets/fonts/bevietnampro-600-vn.woff2) format('woff2');font-weight:600}
+:root{--nen:#04080f;--o:#0a1118;--the:rgba(8,18,30,.74);--vien:rgba(190,205,220,.16);--chu:#ecebe6;--mo:#98a0a8;--phusa:#e3b46b;--trieu:#5fd0e6}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--nen);color:var(--chu);font:400 15px/1.55 'Be Vietnam Pro',system-ui,sans-serif}
+.dau{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,3vw,32px);background:linear-gradient(rgba(4,8,15,.85),rgba(4,8,15,0))}
+.dau b{font-weight:500}.dau small{display:block;color:var(--mo);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.gio{font-variant-numeric:tabular-nums;color:var(--phusa);font-weight:600;font-size:.9rem}
+.chuong-nut{display:flex;gap:6px}
+.chuong-nut a{font-size:.72rem;color:var(--mo);text-decoration:none;padding:6px 10px;border:1px solid var(--vien);border-radius:999px;min-height:32px;display:inline-flex;align-items:center}
+.chuong-nut a.on{color:var(--nen);background:var(--phusa);border-color:var(--phusa)}
+.chuong-nut a.on.c2{background:var(--trieu);border-color:var(--trieu)}
+.hanh-trinh{position:relative}
+.san{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#canh{position:absolute;inset:0}
+.chuong{position:relative;z-index:2;min-height:100vh;padding:86px clamp(16px,3vw,40px) 40px;pointer-events:none}
+.chuong:first-of-type{margin-top:-100vh;margin-top:-100svh}
+.chuong>*{pointer-events:auto}
+.k{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase}
+.c1 .k{color:var(--phusa)}.c2 .k{color:var(--trieu)}
+h1,h2.tieu{font-weight:500;letter-spacing:-.02em;margin:.25em 0 .35em;font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.08}
+.c1 .loi{max-width:30ch}
+.c1 .loi p{color:var(--mo);margin:0}
+.nhat-ky{position:absolute;right:clamp(16px,3vw,40px);top:96px;width:300px;background:var(--the);border:1px solid var(--vien);border-radius:16px;padding:16px 18px;backdrop-filter:blur(6px)}
+.nho{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mo)}
+.so{font-size:2.5rem;line-height:1;color:var(--phusa);font-weight:500}
+.hang{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--vien);font-size:.86rem}
+.hang span:last-child{color:var(--phusa);font-variant-numeric:tabular-nums}
+.c2{text-align:center}
+.c2 .mo-dau{max-width:56ch;margin:0 auto;color:var(--mo)}
+.bon{display:grid;grid-template-columns:270px 1fr 270px;gap:0 24px;margin-top:6vh;text-align:left}
+.bon .cot{display:flex;flex-direction:column;gap:18vh}
+.the{background:var(--the);border:1px solid var(--vien);border-radius:14px;padding:14px 16px;backdrop-filter:blur(6px)}
+.the h3{margin:0 0 8px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--trieu);font-weight:600}
+.the p{margin:0;font-size:.86rem}.the p+p{margin-top:6px;color:var(--mo)}
+.the b{color:var(--phusa);font-weight:600}
+.tuan{max-width:980px;margin:0 auto;padding:36px 16px 10px}
+.tuan h2,.luoi-dau{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mo);text-align:center;font-weight:600;margin:0 0 12px}
+.pha{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.pha div{text-align:center;font-size:.7rem;color:var(--mo);padding:8px 2px;border:1px solid transparent;border-radius:10px}
+.pha i{display:block;width:30px;height:30px;margin:0 auto 6px;border-radius:50%;background:#2a3340}
+.pha div.nay{border-color:var(--trieu);color:var(--chu)}
+.hom{text-align:center;color:var(--trieu);font-size:.86rem;margin:10px 0 0}
+.luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--vien);border-top:1px solid var(--vien);margin-top:30px}
+.o{background:var(--o);padding:18px 20px 20px}
+.o h3{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mo);margin:0 0 12px;font-weight:600}
+.o ul{list-style:none;margin:0;padding:0}
+.o li{display:flex;justify-content:space-between;gap:8px;font-size:.86rem;padding:4px 0}
+.o li em{font-style:normal;color:var(--phusa)}
+.tdt-nhan{position:absolute;left:0;top:0;white-space:nowrap;font-size:.7rem;color:#e6edf3;padding:2px 8px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(4,8,15,.62);margin:-24px 0 0 10px;transition:opacity .3s}
+.tdt-nhan-goc{border-color:var(--phusa);color:var(--phusa)}
+.tdt-nhan-trang{border-color:var(--trieu);color:var(--trieu)}
+.dang-c1 .tdt-nhan-trang{opacity:0!important}
+.chan{padding:16px clamp(16px,3vw,32px) 22px;font-size:.72rem;color:var(--mo);border-top:1px solid var(--vien)}
+@media(max-width:860px){
+  .nhat-ky{position:relative;right:auto;top:auto;width:auto;margin-top:64vh}
+  .bon{grid-template-columns:1fr;margin-top:48vh}.bon .giua{display:none}.bon .cot{gap:12px}.bon .cot+.cot,.bon .giua+.cot{margin-top:12px}
+  .pha{grid-template-columns:repeat(4,1fr)}.chuong-nut{display:none}}
+</style>
+</head>
+<body>
+<header class="dau"><div><b>Đài quan sát và thủy triều</b><small>jemappellehuong.com · bản thử ghép A + B</small></div>
+  <nav class="chuong-nut" aria-label="Chương"><a href="#c1" class="on" id="n1">1 · Đài quan sát</a><a href="#c2" class="c2" id="n2">2 · Thủy triều</a></nav>
+  <span class="gio" id="gio">--:--</span></header>
+<main>
+<div class="hanh-trinh" id="ht">
+  <div class="san"><div id="canh"></div></div>
+  <section class="chuong c1" id="c1">
+    <div class="loi"><span class="k">Chương 1 · Bình minh trên đồng bằng</span>
+      <h1>Từ Việt Nam nhìn ra 49 nền kinh tế</h1>
+      <p>Đỗ Thùy Hương · kinh doanh quốc tế · thể chế và hiệu quả quốc tế hóa của doanh nghiệp châu Á</p></div>
+    <aside class="nhat-ky" aria-label="Nhật ký trạm">
+      <div class="nho">Dữ liệu luận án</div><div class="so">50</div><div>nền kinh tế châu Á – Thái Bình Dương</div>
+      <div style="margin-top:10px"><div class="hang"><span>Quan sát quốc gia-năm</span><span>107</span></div>
+        <div class="hang"><span>Giai đoạn</span><span>2006–2026</span></div>
+        <div class="hang"><span>Chỉ số thể chế</span><span>WGI</span></div>
+        <div class="hang"><span>Công bố</span><span>14</span></div></div>
+    </aside>
+  </section>
+  <section class="chuong c2" id="c2">
+    <span class="k">Chương 2 · Luận án qua ẩn dụ quỹ đạo</span>
+    <h2 class="tieu">Thủy triều thể chế</h2>
+    <p class="mo-dau">Thể chế kéo, doanh nghiệp dâng hạ theo. Câu hỏi của luận án là sức kéo ấy đổi hiệu quả quốc tế hóa của doanh nghiệp châu Á ra sao.</p>
+    <div class="bon">
+      <div class="cot">
+        <section class="the"><h3>Lực kéo</h3><p>Mặt Trăng ở đây là <b>chất lượng thể chế</b> (WGI) của nền kinh tế nơi doanh nghiệp đứng.</p><p>Thể chế càng đầy đủ, doanh nghiệp càng dễ biến việc ra nước ngoài thành kết quả.</p></section>
+        <section class="the"><h3>Dữ liệu</h3><p><b>50</b> nền kinh tế, <b>107</b> quan sát quốc gia-năm, 2006–2026.</p><p>Doanh nghiệp từ khảo sát doanh nghiệp của Ngân hàng Thế giới (WBES).</p></section>
+      </div>
+      <div class="giua"></div>
+      <div class="cot">
+        <section class="the"><h3>Hai phía thủy triều · ý minh họa</h3><p>Dâng: khi thể chế đủ, quốc tế hóa nâng hiệu quả.</p><p>Hạ: khi thể chế thiếu, năng lực doanh nghiệp chạm trần sớm.</p></section>
+        <section class="the"><h3>Công cụ đi kèm</h3><p><b>M-AIDA</b> cho phân tích tổng hợp, <b>Gravity Lab</b> cho mô hình lực hấp dẫn FDI, <b>AIBIS</b> cho chọn phương thức thâm nhập.</p></section>
+      </div>
+    </div>
+  </section>
+</div>
+<section class="tuan" aria-label="Tuần trăng hôm nay">
+  <h2>Tuần trăng âm lịch</h2>
+  <div class="pha" id="pha"></div>
+  <p class="hom" id="hom"></p>
+</section>
+<section class="luoi" aria-label="Các khoang">
+  <div class="o"><h3>Ứng dụng đang bay</h3><ul>
+    <li>BizOn <em>mô phỏng kinh doanh</em></li><li>M-AIDA <em>phân tích tổng hợp</em></li>
+    <li>Gravity Lab <em>mô hình lực hấp dẫn</em></li><li>AIBIS <em>thâm nhập thị trường</em></li>
+    <li>EnQuiz <em>khởi nghiệp</em></li><li>ComDraft <em>soạn thảo</em></li></ul></div>
+  <div class="o"><h3>Công bố theo loại (14)</h3><ul><li>Bài tạp chí <em>4</em></li><li>Chương sách <em>2</em></li><li>Phần mềm nghiên cứu <em>6</em></li><li>Hội thảo · bản thảo <em>2</em></li></ul></div>
+  <div class="o"><h3>Âm nhạc</h3><ul><li>Bài hát <em>37</em></li><li>Video ca nhạc <em>20</em></li><li>Ngôn ngữ <em>Việt · Anh · Pháp</em></li></ul></div>
+  <div class="o"><h3>Điểm xuất phát</h3><ul><li>Mekong Delta <em>Việt Nam</em></li><li>Giờ Việt Nam <em id="gio2">--</em></li><li>Tuần trăng <em id="trang2">--</em></li></ul></div>
+</section>
+</main>
+<footer class="chan">Bản thử ghép, chưa gắn vào trang thật. Ảnh bề mặt: NASA Blue Marble, Black Marble, LRO (phạm vi công cộng). Ngày âm lịch là ước tính theo chu kỳ trăng.</footer>
+<script src="../assets/vendor/three-r128.min.js"></script>
+<script src="vutru-that/trai-dat-that.js"></script>
+<script>
+(function(){
+  function gio(){var s=new Date().toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'});
+    document.getElementById('gio').textContent=s+' · Việt Nam';document.getElementById('gio2').textContent=s;}
+  gio();setInterval(gio,30000);
+  /* tuần trăng hôm nay: kỳ trăng mới gốc 06/01/2000 18:14 UTC, chu kỳ 29,53 ngày */
+  var P=29.530588853, moc=Date.UTC(2000,0,6,18,14);
+  var tuoi=(((Date.now()-moc)/864e5)%P+P)%P, phan=tuoi/P;
+  var TEN=['Trăng mới','Lưỡi liềm đầu tháng','Thượng huyền','Trăng khuyết đầu','Trăng tròn','Trăng khuyết cuối','Hạ huyền','Lưỡi liềm cuối tháng'];
+  var chi=Math.round(phan*8)%8, box=document.getElementById('pha');
+  TEN.forEach(function(t,i){var d=document.createElement('div');if(i===chi)d.className='nay';var k=i/8,s=(1-Math.cos(k*2*Math.PI))/2;
+    d.innerHTML='<i style="background:radial-gradient(circle at '+(k<.5?'70%':'30%')+' 50%,#e8ebf0 '+Math.round(s*62)+'%,#2a3340 '+Math.round(s*62+8)+'%)"></i>'+t;box.appendChild(d);});
+  var hom=TEN[chi].toLowerCase()+', khoảng ngày '+(Math.floor(tuoi)+1)+' âm lịch';
+  document.getElementById('hom').textContent='Hôm nay: '+hom; document.getElementById('trang2').textContent=TEN[chi];
+
+  var NUOC=[[33.9,67.7],[40.1,45],[40.1,47.6],[23.7,90.4],[27.5,90.4],[4.5,114.7],[12.6,104.9],[35.9,104.2],[-17.7,178.1],[42.3,43.4],[20.6,79],[-0.8,113.9],[33.2,43.7],[31,34.9],[36.2,138.3],[30.6,36.2],[48,66.9],[29.3,47.5],[41.2,74.8],[19.9,102.5],[33.9,35.9],[4.2,102],[46.9,103.8],[21.9,96],[28.4,84.1],[21.5,55.9],[30.4,69.3],[-6.3,144],[12.9,121.8],[25.35,51.2],[35.9,127.8],[23.9,45.1],[-9.6,160.2],[7.9,80.8],[23.7,121],[38.9,71.3],[15.9,101],[-8.9,125.7],[39,59.6],[41.4,64.6],[-15.4,167],[15.6,48.5],[22.3,114.2],[1.35,103.8],[3.2,73.2],[26.07,50.56],[1.45,173],[-13.76,-172.1],[-21.18,-175.2]];
+  var giam=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mt=[1,0.18,0.12], gocMT=Math.atan2(mt[2],mt[0]);
+  /* hai chỗ đứng của máy quay: [vị trí, điểm nhìn], máy tính và điện thoại */
+  var A=[[0,0.35,4.3],[-0.7,0.12,0]], B=[[0,4.6,6.6],[0,-0.2,-0.95]];
+  var Ad=[[0,0.2,6.2],[0,0.75,0]], Bd=[[0,7.6,9.4],[0,-0.9,-1.1]];
+  var p=0, pHien=0, ht=document.getElementById('ht');
+  function lay(){var r=ht.getBoundingClientRect(),dai=ht.offsetHeight-innerHeight;return Math.max(0,Math.min(1,-r.top/Math.max(dai,1)));}
+  function em(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
+  function datCam(cam,w){var dt=w<860, a=dt?Ad:A, b=dt?Bd:B;
+    var k=em(Math.max(0,Math.min(1,(pHien-.3)/.4)));
+    cam.position.set(a[0][0]+(b[0][0]-a[0][0])*k,a[0][1]+(b[0][1]-a[0][1])*k,a[0][2]+(b[0][2]-a[0][2])*k);
+    cam.lookAt(a[1][0]+(b[1][0]-a[1][0])*k,a[1][1]+(b[1][1]-a[1][1])*k,a[1][2]+(b[1][2]-a[1][2])*k);}
+  var khung=document.getElementById('canh');
+  var tdt=TraiDatThat.tao({khung:khung,camera:A[0],nhin:A[1],goc:34,xoayDau:2.95,tocXoay:-0.004,matTroi:mt,
+    cung:{goc:[10.03,105.78],den:NUOC,nhanGoc:'Mekong Delta · Việt Nam',mau:0xe3b46b},
+    matTrang:{banKinh:2.6,coDo:0.34,tocDo:0,goc:gocMT-phan*2*Math.PI,nghieng:0.08,nhan:'Thể chế · Mặt Trăng',mauVien:0x5fd0e6},
+    quyDao:[{r:1.5,dep:0.92,nghieng:0.9,xoay:0.4,tocDo:0.06,mau:0xcfe3ff,doMo:.35,ve:[{ten:'BizOn',pha:0},{ten:'M-AIDA',pha:2.1},{ten:'Gravity Lab',pha:4.2}]}],
+    moiKhung:function(t,x){pHien+= (p-pHien)*(giam?1:.08); datCam(x.cam,khung.clientWidth);}});
+  function cuon(){p=lay(); if(giam){p=p<.5?0:1;}
+    var c2=p>.5; document.body.classList.toggle('dang-c1',p<.42); document.getElementById('n1').classList.toggle('on',!c2); document.getElementById('n2').classList.toggle('on',c2);
+    if(giam) tdt.veLai();}
+  addEventListener('scroll',cuon,{passive:true}); addEventListener('resize',cuon); cuon();
+})();
+</script>
+</body>
+</html>
