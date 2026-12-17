@@ -1032,9 +1032,16 @@
      giu nguyen canh giua; doan co mot chuoi dai lien mach (dia chi thu, duong dan) khong canh deu, vi dong dung truoc chuoi ay
      bi gian khoang trang rat rong. Chu mot dong, tieu de, nut, menu, loi bai hat (co xuong dong <br>) va khoi co
      khoi con ben trong thi giu nguyen. Canh deu khong doi cho ngat dong nen trang khong xo lech. Tat: data-chrome="no-deu".
+     17/12/2026 (chi: «cac cho chu canh giua bi canh deu can chinh»): moi lan quet go lop cu roi do lai, de doan canh giua do
+     thua huong (bo cuc dien thoai) khong bi lop cu de len; bo qua chu co lon (tu 22px) va cot qua hep.
      ============================================================ */
   function canhDeu() {
     if (tat('no-deu') || !window.getComputedStyle) return;
+    // Go lop cu truoc khi do: .sc-deu dat tren chinh doan van nen de len kieu canh giua THUA HUONG tu khoi cha. Khong go thi
+    // doan duoc canh deu luc bo cuc con canh trai (may tinh) se van canh deu khi bo cuc chuyen sang canh giua (xoay may, thu
+    // cua so), vi lan quet sau chi doc thay 'justify'. Canh deu khong doi cho ngat dong nen go roi gan lai khong lam trang xo.
+    var cu = document.body.querySelectorAll('.sc-deu, .sc-deu-giua');
+    for (var j = 0; j < cu.length; j++) cu[j].classList.remove('sc-deu', 'sc-deu-giua');
     var ds = document.body.querySelectorAll('p, li, figcaption, dd, blockquote');   // nhieu trang dat noi dung ngoai <main> (dau trang, bai viet), nen quet ca than trang
     var viec = [];
     for (var i = 0; i < ds.length; i++) {
@@ -1048,16 +1055,16 @@
       var dong = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5;
       var cao = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
       var nhieu = cao > dong * 1.6, ta = cs.textAlign;
-      el.classList.remove('sc-deu-giua');
-      var deu = el.classList.contains('sc-deu');
-      if (!deu && !(ta === 'start' || ta === 'left')) continue;   // canh giua, canh phai, canh rieng: de nguyen
-      if (/\S{22,}/.test(chu)) { el.classList.remove('sc-deu'); continue; }   // chuoi dai lien mach (thu, duong dan): khong canh deu
-      viec.push([el, nhieu, false]);
+      if (!(ta === 'start' || ta === 'left')) continue;   // canh giua, canh phai, canh rieng: de nguyen
+      if (/\S{22,}/.test(chu)) continue;   // chuoi dai lien mach (thu, duong dan): khong canh deu
+      var co = parseFloat(cs.fontSize) || 16;
+      if (co >= 22) continue;   // chu co lon (khau hieu, loi chao): canh deu lam gian khoang trang rat rong
+      if (el.clientWidth / co < 16) continue;   // cot qua hep (duoi khoang 32 ky tu mot dong): canh deu ra lo ho
+      if (nhieu) viec.push(el);
     }
-    viec.forEach(function (v) {
-      v[0].classList.toggle('sc-deu', v[1] && !v[2]);
-      v[0].classList.toggle('sc-deu-giua', v[1] && v[2]);
-    });
+    // Doan dang an luc quet (khoi gap, lop phu chua mo) thi khong do duoc: tra lai lop cu, khoi luc hien ra bi canh trai.
+    for (var k = 0; k < cu.length; k++) if (!cu[k].getClientRects().length) viec.push(cu[k]);
+    viec.forEach(function (el) { el.classList.add('sc-deu'); });
   }
   function veCanhDeu() {
     if (tat('no-deu')) return;
