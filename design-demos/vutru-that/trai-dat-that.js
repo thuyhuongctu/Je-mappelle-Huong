@@ -202,7 +202,9 @@
     }
     if (giam) { setTimeout(function () { capNhat(8); may.render(canh, cam); }, 400); }
     else requestAnimationFrame(ve);
-    return { canh: canh, cam: cam, dat: dat, viTri: viTri, dung: function () { dangChay = false; ro.disconnect(); } };
+    /* veLai: vẽ lại một khung ngay (dùng khi giảm chuyển động mà máy quay đổi chỗ theo cuộn) */
+    function veLai() { capNhat(giam ? 8 : (performance.now() - t0) / 1000); may.render(canh, cam); }
+    return { canh: canh, cam: cam, dat: dat, viTri: viTri, veLai: veLai, dung: function () { dangChay = false; ro.disconnect(); } };
   }
   g.TraiDatThat = { tao: tao, viTri: viTri };
 })(window);
