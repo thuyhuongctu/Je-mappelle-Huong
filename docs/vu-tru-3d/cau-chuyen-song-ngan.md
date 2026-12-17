@@ -98,8 +98,9 @@ thang 0–4: trung bình theo vùng là 0,37–1,32, nên kéo tới 4 là ngo�
   the Sixth International Conference in Business, Economics and Finance», Volume 2, Can Tho University Publishing
   House, trang 469–489 (theo mục lục). Hội thảo họp ngày 12/12/2024. Theo APA 7 thì ghi năm xuất bản 2025. Bìa có tên
   PGS.TS. Lê Khương Ninh nhưng không ghi rõ vai trò chủ biên; chị xác nhận rồi mới thêm «(Ed.)».
-- **Bài mô hình lực hấp dẫn:** ORCID ghi ngày xuất bản 27/03/2019, đường dẫn tạp chí ghi số 114; trang Công bố
-  ghi 2020. Bản thử theo ORCID (2019). Chưa có số trang.
+- **Bài mô hình lực hấp dẫn: đã xong (17/12/2026).** Chị gửi bản PDF: *Tạp chí Kinh tế đối ngoại*, số 114
+  (2/2019), tr. 14–26; duyệt đăng 10/12/2018. Trang Công bố đã sửa từ 2020 sang 2019, và tên tạp chí từ «Quản lý
+  và Kinh tế quốc tế» (tên sau này của tạp chí) về tên lúc đăng, đúng như APA 7 dặn.
 - **ORCID** ghi bài phân tích tổng hợp ngày 12/12/2024, tức ngày hội thảo, không phải năm in kỷ yếu.
 - **Bài VEFR:** trang của bài ghi *Vietnam Economic & Financial Review*, Vol. 2, Issue 1, 2026, tr. 111–115;
   tên tệp bìa trong Drive lại ghi «Vol 1 Issue 1». Theo trang bài thì là 2(1).
@@ -173,7 +174,7 @@ focus on emerging economies. *Journal of International Business Studies, 39*(5),
 https://doi.org/10.1057/palgrave.jibs.8400377
 
 Phan, A. T., & Do, T. H. (2019). Tác động của khoảng cách, quy mô thị trường và dòng vốn FDI vào Việt Nam giai
-đoạn 2006–2015: Ứng dụng mô hình lực hấp dẫn. *Tạp chí Quản lý và Kinh tế quốc tế*, (114).
+đoạn 2006–2015: Ứng dụng mô hình lực hấp dẫn. *Tạp chí Kinh tế đối ngoại*, (114), 14–26.
 
 Ruigrok, W., & Wagner, H. (2003). Internationalization and performance: An organizational learning perspective.
 *Management International Review, 43*(1), 63–83.
