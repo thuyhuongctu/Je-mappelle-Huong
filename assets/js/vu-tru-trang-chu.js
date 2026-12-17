@@ -314,7 +314,8 @@
   var qdTram = quyDao(tram, R * 1.15, 0.0, HEP ? 1.2 : 1.5), qdVeTinh = quyDao(veTinh, R * 1.32, 0.9, 1.6);
   tram.rotation.set(0.5, 0.4, 0.2); veTinh.rotation.set(0.3, 0, 0.6);
   var nhanTram = document.createElement('span'); nhanTram.className = 'vt-nhan vt-nhan-tram'; nhanTram.setAttribute('aria-hidden', 'true');
-  nhanTram.innerHTML = '<span class="lang-vi">Trạm Hương</span><span class="lang-en">Hương Station</span><span class="lang-fr">Station Hương</span>';
+  nhanTram.textContent = 'La Maison de Madame Hương'; // tên riêng của trạm, giữ nguyên ở cả ba thứ tiếng (17/12/2026)
+  var nuaTram = 0;
   san.appendChild(nhanTram);
   var viTram = new THREE.Vector3(), tamTD = new THREE.Vector3();
   function biTraiDatChe(p) {
@@ -481,8 +482,9 @@
     nhanTrang.style.transform = 'translate(' + ((viTrang.x + 1) / 2 * w0).toFixed(1) + 'px,' + ((1 - viTrang.y) / 2 * h0).toFixed(1) + 'px) translate(-50%,6px)';
     nhanTrang.classList.toggle('hien', trang.visible && cur > 0.6 && cur < 2.6 && viTrang.z < 1 && Math.abs(viTrang.x) < 0.95 && Math.abs(viTrang.y) < 0.95);
     tram.getWorldPosition(viTram); var cheTram = biTraiDatChe(viTram); viTram.project(cam);
-    nhanTram.style.transform = 'translate(' + ((viTram.x + 1) / 2 * w0).toFixed(1) + 'px,' + ((1 - viTram.y) / 2 * h0).toFixed(1) + 'px) translate(-50%,-46px)';
-    nhanTram.classList.toggle('hien', !cheTram && (!hanhTrinh || cur < 2.6) && viTram.z < 1 && Math.abs(viTram.x) < 0.95 && Math.abs(viTram.y) < 0.9);
+    if (!nuaTram) nuaTram = nhanTram.offsetWidth / 2 + 8; // nhãn dài: giữ trọn trong khung
+    nhanTram.style.transform = 'translate(' + Math.min(Math.max((viTram.x + 1) / 2 * w0, nuaTram), Math.max(nuaTram, w0 - nuaTram)).toFixed(1) + 'px,' + ((1 - viTram.y) / 2 * h0).toFixed(1) + 'px) translate(-50%,-46px)';
+    nhanTram.classList.toggle('hien', !cheTram && (!hanhTrinh || cur < 1.6) && !(HEP && (!hanhTrinh || cur < 0.4)) && viTram.z < 1 && Math.abs(viTram.x) < 0.95 && Math.abs(viTram.y) < 0.9);
     if (!daVe) { daVe = true; khung.classList.add('vt-san-sang'); }
   }
   // Thời gian chỉ trôi khi đang vẽ: dừng rồi chạy tiếp thì cảnh nối liền, không nhảy
@@ -713,12 +715,12 @@
     if (muon) {
       dungVatThe();
       if (!lop) { lop = document.createElement('div'); lop.className = 'vt-ghim'; lop.setAttribute('aria-hidden', 'true'); document.body.insertBefore(lop, document.body.firstChild); }
-      lop.appendChild(r.domElement); NHAN.forEach(function (x) { lop.appendChild(x.el); });
+      lop.appendChild(r.domElement); NHAN.forEach(function (x) { lop.appendChild(x.el); }); lop.appendChild(nhanTrang); lop.appendChild(nhanTram); // hai nhãn này phải theo canvas, nếu không sẽ trôi mất khi cuộn
       r.setPixelRatio(Math.min(window.devicePixelRatio || 1, HEP ? 1.25 : 1.5));
       root.classList.add('vt-hanh-trinh');
       cuonY = window.scrollY || 0; w0 = h0 = 0; doKhung(); dinhTram(); cur = dich0; daBay = false; tTruoc = 0;
     } else {
-      san.appendChild(r.domElement); NHAN.forEach(function (x) { san.appendChild(x.el); });
+      san.appendChild(r.domElement); NHAN.forEach(function (x) { san.appendChild(x.el); }); san.appendChild(nhanTrang); san.appendChild(nhanTram);
       r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
       root.classList.remove('vt-hanh-trinh', 'vt-qua'); cam.clearViewOffset(); vet.visible = false;
       w0 = h0 = 0; doKhung();
@@ -736,7 +738,7 @@
     doKhung();
     if (giam) ve(0); else { if (nutDung) nutDung.hidden = false; batTat(); }
   };
-  taiAnh.onError = function () { if (daTai) return; daTai = false; taiAnh.onLoad = function () {}; r.domElement.remove(); NHAN.forEach(function (n) { n.el.remove(); }); };
+  taiAnh.onError = function () { if (daTai) return; daTai = false; taiAnh.onLoad = function () {}; r.domElement.remove(); NHAN.forEach(function (n) { n.el.remove(); }); nhanTrang.remove(); nhanTram.remove(); };
 
   var doi = function () { doKhung(); if (giam && daTai) ve(0); };
   if ('ResizeObserver' in window) new ResizeObserver(doi).observe(san); else window.addEventListener('resize', doi);
