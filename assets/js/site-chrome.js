@@ -872,7 +872,7 @@
         }).join('');
       return '<div class="tr-in">' +
         '<span class="tr-kinh" aria-hidden="true"><canvas width="192" height="192"></canvas></span>' +
-        '<div class="tr-chu"><p class="tr-hud"><span class="tr-den" aria-hidden="true"></span>' + t('Trạm Hương', 'Hương Station', 'Station Hương') + ' · ' + t('Tầng', 'Deck', 'Pont') + ' ' + tg.so + ' · ' + t(tg.ten[0], tg.ten[1], tg.ten[2]) + '</p>' +
+        '<div class="tr-chu"><p class="tr-hud"><span class="tr-den" aria-hidden="true"></span>' + t('Hương Station', 'Hương Station', 'Station Hương') + ' · ' + t('Tầng', 'Deck', 'Pont') + ' ' + tg.so + ' · ' + t(tg.ten[0], tg.ten[1], tg.ten[2]) + '</p>' +
         '<p class="tr-phong">' + phong + '</p></div>' +
         '<ul class="tr-thang">' + thang + '</ul></div>';
     }
