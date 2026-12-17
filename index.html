@@ -1732,7 +1732,7 @@ footer.wrap{position:relative;overflow:hidden}
   function nap(src){ if(!cho[src]) cho[src]=new Promise(function(ok,loi){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=loi;document.body.appendChild(s);}); return cho[src]; }
   function three(){ return nap('assets/vendor/three-r128.min.js'); }
   /* cảnh mở đầu (12/12/2026): đợi trang tải xong rồi mới nạp three.js (khoảng 600 KB) để không giành băng thông
-     với chữ và ảnh tĩnh; trong lúc chờ, khung hiện ảnh tĩnh vu-tru-poster-v3.webp.
+     với chữ và ảnh tĩnh; trong lúc chờ, khung hiện ảnh tĩnh vu-tru-poster-v4.webp.
      Giao diện vũ trụ (mặc định): vu-tru-trang-chu.js; bật «giảm chuyển động» thì giữ ảnh tĩnh.
      Giao diện cổ điển (chị chọn bằng nút trên đầu trang): địa cầu dữ liệu cũ dia-cau-3d.js, như trước 12/12/2026.
      Đổi giao diện giữa chừng (sự kiện «vt-bo-cuc») thì nạp cảnh của giao diện mới nếu chưa nạp. */

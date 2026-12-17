@@ -23,10 +23,12 @@
 
    Tăng cường lũy tiến: trình nạp ở cuối index.html chỉ nạp tệp này khi có WebGL, không bật «Tiết kiệm
    dữ liệu», không ở mạng 2G/3G. Khi chưa có cảnh (hoặc không bao giờ có), khung hiện ảnh tĩnh
-   assets/img/vu-tru-poster-v3.webp. Giảm chuyển động: vẽ một khung đứng yên, cung đã đầy đủ.
+   assets/img/vu-tru-poster-v4.webp. Giảm chuyển động: vẽ một khung đứng yên, cung đã đầy đủ.
    Cuộn xuống thì máy quay cất cánh: bay lên, lùi xa khỏi Trái Đất (tiến độ do vu-tru-chuong.js báo
    qua sự kiện «vt-cuon»; PR 2, 12/12/2026). Ra khỏi màn hình hoặc ẩn tab thì dừng vẽ. Có nút «Dừng chuyển động» (WCAG 2.2.2, như nút dừng phim).
    Mất ngữ cảnh WebGL thì trả lại ảnh tĩnh. Cảnh chỉ để trang trí (aria-hidden).
+   17/12/2026: Trái Đất ảnh vệ tinh NASA thay Trái Đất đất sét (chị chọn bản ghép A + B, PR #270); cung vàng phù sa mảnh,
+   viền Việt Nam, Mặt Trăng (bối cảnh thể chế, WGI) ở đúng tuần trăng âm lịch. Ảnh tĩnh lúc chờ: vu-tru-poster-v4.webp.
    ============================================================ */
 (function () {
   'use strict';
@@ -167,10 +169,65 @@
     if (them) for (var k in them) m[k] = them[k];
     return m;
   }
-  var cau = new THREE.Mesh(new THREE.SphereGeometry(R, 128, 96), datSet(0xffffff, { roughness: 1 }));
+  /* 17/12/2026: Trái Đất ảnh vệ tinh (chị chọn bản ghép A + B, PR #270: «trông thật hơn», có nét riêng).
+     Ảnh NASA Blue Marble (ngày), Black Marble (đèn đêm), mặt nạ biển và địa hình (phạm vi công cộng, lấy qua gói
+     three-globe, MIT), trong assets/img/vu-tru-that/. Ranh ngày đêm theo hướng Mặt Trời: bình minh vừa qua Mekong Delta,
+     phía tây còn đêm với đèn thành phố. Mây sinh bằng nhiễu, không tải ảnh mây. Màn lớn tải ảnh 4K, còn lại 2K. */
+  var MAT_TROI = new THREE.Vector3(1, 0.32, -0.12).normalize();
+  var ANH_TD = 'assets/img/vu-tru-that/', lonManh = Math.max(screen.width || 0, screen.height || 0) * (window.devicePixelRatio || 1) >= 1800;
+  var taiAnh = new THREE.LoadingManager(), boTai = new THREE.TextureLoader(taiAnh), daTai = false;
+  function anhTD(ten) { var t = boTai.load(ANH_TD + ten); t.wrapS = THREE.RepeatWrapping; t.anisotropy = Math.min(4, r.capabilities.getMaxAnisotropy()); return t; }
+  var UNI = { ngay: { value: anhTD(lonManh ? 'trai-dat-ngay-4k.webp' : 'trai-dat-ngay-2k.webp') }, dem: { value: anhTD(lonManh ? 'trai-dat-dem-4k.webp' : 'trai-dat-dem-2k.webp') },
+    nuoc: { value: anhTD('trai-dat-nuoc-1k.webp') }, diaHinh: { value: anhTD('trai-dat-dia-hinh-1k.webp') }, matTroi: { value: MAT_TROI }, tg: { value: 0 } };
+  var VS_TD = 'varying vec2 vUv; varying vec3 vN; varying vec3 vW;' +
+    'void main(){ vUv=uv; vN=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }';
+  // ảnh phẳng có kinh độ 0 ở giữa; SphereGeometry bắt đầu u=0 ở -x: lệch một phần tư vòng cho khớp vec() (như bản đất sét cũ)
+  var FS_TD = 'uniform sampler2D ngay, dem, nuoc, diaHinh; uniform vec3 matTroi; uniform float tg; varying vec2 vUv; varying vec3 vN; varying vec3 vW;' +
+    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
+    'float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}' +
+    'float fbm(vec2 p){float v=0.0,a=0.5;for(int k=0;k<5;k++){v+=a*n2(p);p*=2.03;a*=0.5;}return v;}' +
+    'void main(){ vec2 u=vec2(vUv.x+0.25,vUv.y); vec3 N=normalize(vN), L=normalize(matTroi), V=normalize(cameraPosition-vW);' +
+    ' float d=dot(N,L), sang=smoothstep(-0.12,0.22,d); vec3 cN=texture2D(ngay,u).rgb, cD=texture2D(dem,u).rgb;' +
+    ' float bien=texture2D(nuoc,u).r, cao=texture2D(diaHinh,u).r; vec3 mau=cN*(0.06+1.05*max(d,0.0))*(0.92+0.16*cao);' +
+    ' vec3 H=normalize(L+V); mau+=vec3(1.0,0.93,0.8)*pow(max(dot(N,H),0.0),60.0)*bien*0.5*sang;' +
+    ' vec2 q=vec2(u.x*22.0+tg*0.01,u.y*11.0); float may=smoothstep(0.6,0.9,fbm(q+fbm(q*0.6)*1.4))*0.55;' +
+    ' mau=mix(mau,vec3(0.97)*(0.08+max(d,0.0)),may); vec3 den=cD*vec3(1.0,0.78,0.45)*1.7*(1.0-sang)*(1.0-may*0.8);' +
+    ' float fr=pow(1.0-max(dot(N,V),0.0),3.0); gl_FragColor=vec4(mau*sang+den+vec3(0.32,0.6,1.0)*fr*0.5*smoothstep(-0.3,0.5,d),1.0); }';
+  var FS_KQ = 'uniform vec3 matTroi; varying vec2 vUv; varying vec3 vN; varying vec3 vW;' +
+    'void main(){ vec3 N=normalize(vN), V=normalize(cameraPosition-vW); float fr=pow(1.0-abs(dot(N,V)),2.6);' +
+    ' gl_FragColor=vec4(0.35,0.62,1.0,fr*smoothstep(-0.45,0.35,dot(N,normalize(matTroi)))*0.85); }';
+  var cau = new THREE.Mesh(new THREE.SphereGeometry(R, 128, 96), new THREE.ShaderMaterial({ uniforms: UNI, vertexShader: VS_TD, fragmentShader: FS_TD }));
   dia.add(cau);
-  var khi = new THREE.Mesh(new THREE.SphereGeometry(R * 1.03, 96, 64), new THREE.MeshBasicMaterial({ color: 0x7fd1db, transparent: true, opacity: 0.26, side: THREE.BackSide, depthWrite: false }));
+  var khi = new THREE.Mesh(new THREE.SphereGeometry(R * 1.025, 96, 64), new THREE.ShaderMaterial({ uniforms: { matTroi: UNI.matTroi },
+    vertexShader: VS_TD, fragmentShader: FS_KQ, transparent: true, side: THREE.BackSide, blending: CONG, depthWrite: false }));
   tdat.add(khi);
+  /* Mặt Trăng (17/12/2026, từ bản ghép A + B): hình minh họa cho bối cảnh thể chế (WGI), biến điều tiết quan hệ
+     quốc tế hóa – hiệu quả trong luận án; không phải kết quả ước lượng. Ảnh NASA LRO. Đặt cạnh Trái Đất, hiện rõ ở
+     chặng «50 nền kinh tế» khi máy quay lùi xa. Phần sáng theo đúng tuần trăng âm lịch hôm nay (tuổi trăng tính từ kỳ
+     trăng mới 06/01/2000 18:14 UTC, chu kỳ 29,53 ngày): hướng chiếu sáng tính lại theo máy quay mỗi khung. */
+  var TUOI_TRANG = (((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % 29.530588853 + 29.530588853) % 29.530588853;
+  var PHA_TRANG = TUOI_TRANG / 29.530588853;
+  var UNI_MT = { anh: { value: anhTD('mat-trang-1k.webp') }, chieu: { value: new THREE.Vector3(1, 0, 0) } };
+  var trang = new THREE.Mesh(new THREE.SphereGeometry(16, 64, 48), new THREE.ShaderMaterial({ uniforms: UNI_MT, vertexShader: VS_TD,
+    fragmentShader: 'uniform sampler2D anh; uniform vec3 chieu; varying vec2 vUv; varying vec3 vN; varying vec3 vW;' +
+      'void main(){ vec3 c=texture2D(anh,vUv).rgb; float d=dot(normalize(vN),normalize(chieu)); gl_FragColor=vec4(c*(0.035+1.1*smoothstep(-0.04,0.3,d)),1.0); }' }));
+  trang.visible = false; sc.add(trang);   // chỗ đứng đặt trong datTram, theo khung nhìn chặng 3
+  var nhanTrang = document.createElement('span'); nhanTrang.className = 'vt-nhan vt-nhan-trang'; nhanTrang.setAttribute('aria-hidden', 'true');
+  nhanTrang.innerHTML = '<span class="lang-vi">Bối cảnh thể chế (WGI)</span><span class="lang-en">Institutional context (WGI)</span><span class="lang-fr">Contexte institutionnel (WGI)</span>';
+  san.appendChild(nhanTrang);
+  var trucDung = new THREE.Vector3(0, 1, 0), tuTrang = new THREE.Vector3(), viTrang = new THREE.Vector3();
+  function chieuTrang() {
+    // nhìn từ máy quay: trăng tròn khi Mặt Trời ở sau lưng người xem, trăng mới khi ở sau Mặt Trăng; trăng đầu tháng sáng bên phải
+    tuTrang.copy(cam.position).sub(trang.position).normalize();
+    UNI_MT.chieu.value.copy(tuTrang).applyAxisAngle(trucDung, Math.PI - PHA_TRANG * 2 * Math.PI);
+  }
+  // Việt Nam: viền vàng phù sa mảnh trên ảnh vệ tinh; Hoàng Sa, Trường Sa: chấm vàng (nhãn HTML như cũ)
+  dia.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(VN.map(function (p) { return vec(p[0], p[1]).multiplyScalar(R * 1.0015); })),
+    new THREE.LineBasicMaterial({ color: 0xffc46b, transparent: true, opacity: 0.95 })));
+  DAO.forEach(function (dd) { dd.cham.forEach(function (p) {
+    var c = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffc46b }));
+    c.position.copy(vec(p[0], p[1])).multiplyScalar(R + 0.1); dia.add(c);
+  }); });
 
   // Bến Phù Sa (Cần Thơ): viên đất sét vàng nhô lên, vòng đất sét san hô thở nhịp quanh chân
   var vCT = vec(CT[0], CT[1]);
@@ -180,7 +237,7 @@
   quang.position.copy(vCT).multiplyScalar(R + 0.15); quang.lookAt(vCT.clone().multiplyScalar(R * 2)); dia.add(quang);
 
   // 49 cung theo vòng lớn, cao dần theo khoảng cách
-  var CUNG = [], SO_DIEM = 64, hatGeo = new THREE.SphereGeometry(0.4, 16, 12);
+  var CUNG = [], SO_DIEM = 64, hatGeo = new THREE.SphereGeometry(0.3, 12, 10);
   NUOC.forEach(function (n, i) {
     if (n[0] === CT[0] && n[1] === CT[1]) return;
     var b = vec(n[0], n[1]), w = vCT.angleTo(b), s = Math.sin(w);
@@ -192,11 +249,12 @@
       diem.push(v.multiplyScalar(R * (1.004 + (0.012 + 0.065 * w) * Math.sin(Math.PI * t))));
     }
     // sợi đất sét tròn theo cung; vẽ dần theo từng đoạn ống (chỉ số tam giác xếp theo chiều dài)
-    var g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(diem), SO_DIEM, 0.16, 6, false);
+    var g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(diem), SO_DIEM, 0.085, 6, false);
     var tong = g.index.count;
     g.setDrawRange(0, giam ? tong : 0);
-    dia.add(new THREE.Mesh(g, datSet(MAU.soi[i % MAU.soi.length])));
-    var cham = new THREE.Mesh(hatGeo, datSet(MAU.kem));
+    // 17/12/2026: sợi vàng phù sa phát sáng mảnh, hợp với ảnh vệ tinh (thay sợi đất sét nhiều màu)
+    dia.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: [0xffc46b, 0xffd98f, 0xf2b35a][i % 3], transparent: true, opacity: 0.85 })));
+    var cham = new THREE.Mesh(hatGeo, new THREE.MeshBasicMaterial({ color: 0xfff1d0 }));
     cham.position.copy(b).multiplyScalar(R + 0.3); dia.add(cham);
     CUNG.push({ g: g, tong: tong, diem: diem, tre: 0.5 + (CUNG.length % 25) * 0.05, pha: Math.random() });
   });
@@ -215,67 +273,6 @@
     return { el: el, v: vec(d.at[0], d.at[1]).multiplyScalar(R + 0.3) };
   });
 
-  // Ảnh phẳng của đất liền, bọc lên quả cầu
-  function veDat(d) {
-    // Màn nhỏ hoặc mật độ điểm ảnh thấp: ảnh 2048 × 1024 là đủ, đỡ bộ nhớ trên điện thoại yếu
-    var lon = Math.max(screen.width || 0, screen.height || 0) * (window.devicePixelRatio || 1) >= 1800;
-    var W = lon ? 4096 : 2048, H = W / 2, c = document.createElement('canvas'); c.width = W; c.height = H;
-    var x = c.getContext('2d');
-    var gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, MAU.bien); gr.addColorStop(0.5, MAU.bienSang); gr.addColorStop(1, MAU.bien);
-    x.fillStyle = gr; x.fillRect(0, 0, W, H);
-    // ảnh gờ nổi (bump) ở một phần tư độ phân giải (đỡ bộ nhớ điện thoại): đất liền trắng, biển đen,
-    // làm mờ để mép tròn như đắp tay
-    var Wb = W / 4, Hb = H / 4, cb = document.createElement('canvas'); cb.width = Wb; cb.height = Hb;
-    var xb = cb.getContext('2d'); xb.fillStyle = '#000'; xb.fillRect(0, 0, Wb, Hb); xb.fillStyle = '#fff';
-    var sc10 = d.scale || 10;
-    x.fillStyle = MAU.dat; x.strokeStyle = MAU.vienDat; x.lineWidth = W / 1400; x.globalAlpha = 1;
-    function veVong(pts, toVien) {
-      [-W, 0, W].forEach(function (dx) {
-        x.beginPath(); xb.beginPath();
-        pts.forEach(function (p, j) {
-          if (j) { x.lineTo(p[0] + dx, p[1]); xb.lineTo((p[0] + dx) / 4, p[1] / 4); }
-          else { x.moveTo(p[0] + dx, p[1]); xb.moveTo((p[0] + dx) / 4, p[1] / 4); }
-        });
-        x.closePath(); x.fill(); if (toVien) x.stroke(); xb.closePath(); xb.fill();
-      });
-    }
-    d.rings.forEach(function (ring) {
-      var lon = 0, lat = 0, truoc = null, pts = [];
-      for (var k = 0; k + 1 < ring.length; k += 2) {
-        lon += ring[k]; lat += ring[k + 1];
-        var L = lon / sc10, B = lat / sc10;
-        if (truoc !== null) { while (L - truoc > 180) L -= 360; while (L - truoc < -180) L += 360; }
-        truoc = L; pts.push([(L + 180) / 360 * W, (90 - B) / 180 * H]);
-      }
-      veVong(pts, true);
-    });
-    // Việt Nam tô vàng
-    x.fillStyle = MAU.vn; x.strokeStyle = MAU.vienVN;
-    veVong(VN.map(function (p) { return [(p[0] + 180) / 360 * W, (90 - p[1]) / 180 * H]; }), true);
-    x.fillStyle = MAU.dao; xb.fillStyle = '#fff';
-    DAO.forEach(function (dd) { dd.cham.forEach(function (p) {
-      var X = (p[0] + 180) / 360 * W, Y = (90 - p[1]) / 180 * H;
-      x.beginPath(); x.arc(X, Y, W / 1500, 0, Math.PI * 2); x.fill();
-      xb.beginPath(); xb.arc(X / 4, Y / 4, W / 5000, 0, Math.PI * 2); xb.fill();
-    }); });
-    // mép tròn như đắp tay
-    var cm = document.createElement('canvas'); cm.width = Wb; cm.height = Hb; var xm = cm.getContext('2d');
-    if ('filter' in xm) { xm.filter = 'blur(' + Math.max(2, Math.round(Wb / 380)) + 'px)'; xm.drawImage(cb, 0, 0); xm.filter = 'none'; }
-    else {
-      // Safari cũ chưa có canvas filter: thu nhỏ rồi phóng to lại cũng làm mờ mép
-      var nho = document.createElement('canvas'); nho.width = Wb / 6; nho.height = Hb / 6;
-      var xn = nho.getContext('2d'); xn.imageSmoothingEnabled = true; xn.drawImage(cb, 0, 0, nho.width, nho.height);
-      xm.imageSmoothingEnabled = true; xm.drawImage(nho, 0, 0, Wb, Hb); nho.width = 0;
-    }
-    cb.width = 0; // trả bộ nhớ ảnh gờ thô
-    var gon = new THREE.CanvasTexture(cm); gon.wrapS = THREE.RepeatWrapping; gon.offset.x = 0.25;
-    cau.material.bumpMap = gon; cau.material.bumpScale = 1.1;
-    var tex = new THREE.CanvasTexture(c);
-    tex.anisotropy = Math.min(4, r.capabilities.getMaxAnisotropy());
-    // Ảnh phẳng có kinh độ 0 ở giữa; SphereGeometry bắt đầu u=0 ở -x. Lệch một phần tư vòng cho khớp vec().
-    tex.wrapS = THREE.RepeatWrapping; tex.offset.x = 0.25;
-    cau.material.map = tex; cau.material.needsUpdate = true;
-  }
 
   var w0 = 0, h0 = 0, camGoc = new THREE.Vector3(), nhinGoc = 0, tienCuon = 0;
   function doKhung() {
@@ -335,6 +332,7 @@
     }
     buiG.attributes.position.needsUpdate = true;
     thienHa.rotation.y = 0.2 + t * 0.01;
+    UNI.tg.value = t; trang.visible = hanhTrinh && cur > 0.5; chieuTrang(); trang.rotation.y = t * 0.004;
     quang.scale.setScalar(1 + 0.18 * Math.sin(t * 2.2));
     r.render(sc, cam);
     // nhãn quần đảo: ẩn khi điểm quay ra sau chân trời
@@ -349,6 +347,9 @@
       n.el.style.transform = 'translate(' + ((tmp.x + 1) / 2 * w0).toFixed(1) + 'px,' + ((1 - tmp.y) / 2 * h0).toFixed(1) + 'px) translate(-50%,-160%)';
       n.el.classList.toggle('hien', thay && Math.abs(tmp.x) < 1 && Math.abs(tmp.y) < 1 && (!hanhTrinh || cur < 0.5));
     });
+    viTrang.copy(trang.position).add(new THREE.Vector3(0, -18, 0)).project(cam);
+    nhanTrang.style.transform = 'translate(' + ((viTrang.x + 1) / 2 * w0).toFixed(1) + 'px,' + ((1 - viTrang.y) / 2 * h0).toFixed(1) + 'px) translate(-50%,6px)';
+    nhanTrang.classList.toggle('hien', trang.visible && cur > 0.6 && cur < 2.6 && viTrang.z < 1 && Math.abs(viTrang.x) < 0.95 && Math.abs(viTrang.y) < 0.95);
     if (!daVe) { daVe = true; khung.classList.add('vt-san-sang'); }
   }
   // Thời gian chỉ trôi khi đang vẽ: dừng rồi chạy tiếp thì cảnh nối liền, không nhảy
@@ -361,7 +362,7 @@
   }
   function batTat() {
     if (giam) return;
-    var nen = (hanhTrinh ? hienBay : hien) && khung.classList.contains('vu-tru') && !document.hidden && !tamDung && cau.material.map;
+    var nen = (hanhTrinh ? hienBay : hien) && khung.classList.contains('vu-tru') && !document.hidden && !tamDung && daTai;
     if (nen && !chay) { chay = true; t0 = 0; if (!raf) raf = requestAnimationFrame(khungHinh); }
     else if (!nen && chay) { chay = false; }
   }
@@ -381,7 +382,7 @@
   }
   r.domElement.addEventListener('webglcontextlost', function (e) {
     e.preventDefault(); chay = false; khung.classList.remove('vt-san-sang');
-    NHAN.forEach(function (n) { n.el.classList.remove('hien'); });
+    NHAN.forEach(function (n) { n.el.classList.remove('hien'); }); nhanTrang.classList.remove('hien');
     if (nutDung) nutDung.hidden = true;
   });
 
@@ -468,6 +469,9 @@
     P = [camGoc.clone(), dung(C.clone().add(V(0, 30, 0)), 44, 1.05), dung(C, 74, 0.95),
       dung(TAM_HE, 96, 0.34), dung(TAM_VE, 84, 0.2), dung(TAM_DOI, 60, 0.16)];
     L = [V(0, nhinGoc, -10), C.clone().add(V(0, 30, 0)), C.clone(), TAM_HE.clone(), TAM_VE.clone(), TAM_DOI.clone()];
+    // Mặt Trăng: nằm phía trên Trái Đất trong khung nhìn chặng 3 («50 nền kinh tế»), lùi ra sau một chút
+    var f3 = L[2].clone().sub(P[2]).normalize(), ph3 = new THREE.Vector3().crossVectors(f3, V(0, 1, 0)).normalize(), tr3 = new THREE.Vector3().crossVectors(ph3, f3);
+    trang.position.copy(L[2]).add(tr3.multiplyScalar(R * (hep ? 1.7 : 1.4))).add(ph3.multiplyScalar(hep ? 0 : -R * 0.05)).add(f3.multiplyScalar(R * 0.9));
     while (P.length < CHUONG.length) { P.push(P[P.length - 1].clone()); L.push(L[L.length - 1].clone()); }
     P.length = L.length = CHUONG.length;
     // máy tính: thẻ trái thì vật thể sang phải (lệch âm), thẻ phải thì vật thể sang trái; điện thoại: vật thể lên nửa trên
@@ -510,7 +514,7 @@
     if (!hanhTrinh) return;
     dinhTram();
     batTat();
-    if (!chay && cau.material.map) ve(performance.now()); // đang «Dừng chuyển động»: vẽ một khung theo vị trí mới
+    if (!chay && daTai) ve(performance.now()); // đang «Dừng chuyển động»: vẽ một khung theo vị trí mới
   }
   addEventListener('scroll', function () { if (!choCuon) { choCuon = true; requestAnimationFrame(khiCuon); } }, { passive: true });
 
@@ -583,20 +587,21 @@
       w0 = h0 = 0; doKhung();
     }
     batTat();
-    if (!chay && cau.material.map) ve(performance.now());
+    if (!chay && daTai) ve(performance.now());
   }
   window.__vtBay = { thongSo: function () { return { hanhTrinh: hanhTrinh, cur: cur, dich: dich0, chay: chay, hien: hienBay, tram: P.length }; } };
   new MutationObserver(apCheDo).observe(root, { attributes: true, attributeFilter: ['data-bang-mau', 'data-theme'] });
 
   doKhung();
-  fetch('assets/data/dia-cau-dat-lien.json').then(function (x) { if (!x.ok) throw new Error(x.status); return x.json(); }).then(function (d) {
-    veDat(d);
+  taiAnh.onLoad = function () {
+    daTai = true;
     apCheDo();
     doKhung();
     if (giam) ve(0); else { if (nutDung) nutDung.hidden = false; batTat(); }
-  }).catch(function () { r.domElement.remove(); NHAN.forEach(function (n) { n.el.remove(); }); });
+  };
+  taiAnh.onError = function () { if (daTai) return; daTai = false; taiAnh.onLoad = function () {}; r.domElement.remove(); NHAN.forEach(function (n) { n.el.remove(); }); };
 
-  var doi = function () { doKhung(); if (giam && cau.material.map) ve(0); };
+  var doi = function () { doKhung(); if (giam && daTai) ve(0); };
   if ('ResizeObserver' in window) new ResizeObserver(doi).observe(san); else window.addEventListener('resize', doi);
   window.addEventListener('resize', function () { if (hanhTrinh) { w0 = h0 = 0; doKhung(); dinhTram(); } });
   document.addEventListener('visibilitychange', batTat);
