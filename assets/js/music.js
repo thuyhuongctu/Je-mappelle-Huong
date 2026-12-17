@@ -28,7 +28,7 @@
     le_ciel:       { t: 'Le ciel que tu gardes',        f: A + 'le-ciel-que-tu-gardes.mp3' },
     mekong_sunfire:{ t: 'Mekong Sunfire',                 f: A + 'mekong-sunfire.mp3' },
     mekong_rise:   { t: 'Mekong Sunfire · Rise With The River', f: A + 'mekong-sunfire-rise-with-the-river.mp3', main: true },
-    // 13/12/2026: «Harbor Light» (ballad R&B lời Việt, 4:29) - bài mặc định khi khách mở nhạc ở giao diện Vũ trụ
+    // 13/12/2026: «Harbor Light» (ballad R&B lời Việt, 4:29) - bài mặc định khi khách mở nhạc ở giao diện Vũ trụ tới 17/12/2026 (từ đó là mekong_rise)
     harbor_light:  { t: 'Harbor Light',                   f: A + 'harbor-light.mp3' },
 
     // M-AIDA
@@ -284,7 +284,9 @@
   var choCham = false, luuLuc = 0, dangTat = false, tuaToi = null;   // tuaToi: vị trí sẽ tua tới khi tệp vừa nạp xong
   // Giao diện Vũ trụ (mặc định của trang) ghi data-bang-mau="vu-tru" lên <html>; Aqua không ghi thuộc tính này.
   function laVuTru() { return document.documentElement.getAttribute('data-bang-mau') === 'vu-tru'; }
-  function baiMacDinh() { return laVuTru() ? 'harbor_light' : 'mekong_rise'; }
+  // 17/12/2026 (chị: «Chọn bài hát cho trang vũ trụ là Mekong Sunfire · Rise With The River»): giao diện Vũ trụ cũng mở bằng
+  // «Mekong Sunfire · Rise With The River» như Aqua; «Harbor Light» (mặc định của Vũ trụ từ 13/12/2026) vẫn nằm trong danh sách.
+  function baiMacDinh() { return 'mekong_rise'; }
   function luuTiep() {
     if (nhacNenActive || !dangPhat || audio.paused || choCham || dangTat || tuaToi !== null) return;   // dangTat: nhạc đang nhỏ dần để tắt
     try { sessionStorage.setItem(KHOA_TIEP, JSON.stringify({ k: dangPhat, t: audio.currentTime || 0, m: dangMood, ts: Date.now() })); } catch (e) { }
@@ -361,7 +363,7 @@
       ds = MOODS[dangMood].bai;
     } else {
       // nếu không trong mood, lấy danh sách bài official/songbook làm mặc định
-      ds = ['harbor_light', 'mekong_rise', 'track04_v2', 'official', 'track05_v2', 'track01', 'track02', 'track03'];
+      ds = ['mekong_rise', 'harbor_light', 'track04_v2', 'official', 'track05_v2', 'track01', 'track02', 'track03'];
     }
 
     var idx = ds.indexOf(dangPhat);
@@ -441,7 +443,7 @@
       var dangDong = panel.classList.contains('hm-an');
       panel.classList.toggle('hm-an');
       /* 13/12/2026: ở giao diện Vũ trụ, khách bấm nút nhạc khi chưa có bài nào chạy thì phát luôn bài mặc định
-         («Harbor Light»); bảng vẫn mở để khách đổi bài hoặc tắt. Bài đang chờ lần chạm đầu thì phát tiếp bài ấy. */
+         (xem baiMacDinh(); từ 17/12/2026 là «Mekong Sunfire · Rise With The River»); bảng vẫn mở để khách đổi bài hoặc tắt. Bài đang chờ lần chạm đầu thì phát tiếp bài ấy. */
       if (!dangDong) return;
       if (choCham && dangPhat) { khiCham(); return; }
       if (laVuTru() && !nhacNenActive && !(dangPhat && !audio.paused)) { dangMood = ''; playSong(baiMacDinh(), { loop: false }); }
