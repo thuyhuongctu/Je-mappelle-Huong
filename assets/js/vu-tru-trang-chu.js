@@ -28,7 +28,9 @@
    qua sự kiện «vt-cuon»; PR 2, 12/12/2026). Ra khỏi màn hình hoặc ẩn tab thì dừng vẽ. Có nút «Dừng chuyển động» (WCAG 2.2.2, như nút dừng phim).
    Mất ngữ cảnh WebGL thì trả lại ảnh tĩnh. Cảnh chỉ để trang trí (aria-hidden).
    17/12/2026: Trái Đất ảnh vệ tinh NASA thay Trái Đất đất sét (chị chọn bản ghép A + B, PR #270); cung vàng phù sa mảnh,
-   viền Việt Nam, Mặt Trăng (bối cảnh thể chế, WGI) ở đúng tuần trăng âm lịch. Ảnh tĩnh lúc chờ: vu-tru-poster-v4.webp.
+   viền Việt Nam, Mặt Trăng (bối cảnh thể chế, WGI) ở đúng tuần trăng âm lịch. Ảnh tĩnh lúc chờ: vu-tru-poster-v5.webp.
+   Cùng ngày, bổ sung năm yếu tố còn thiếu: Mặt Trời ló trên đường cong Trái Đất, Trạm Hương + vệ tinh + tàu thăm dò tự dựng,
+   mây vệ tinh thật, dải Ngân Hà (NASA SVS), sao nhấp nháy, sao băng, Mặt Trăng trôi chậm.
    ============================================================ */
 (function () {
   'use strict';
@@ -173,29 +175,39 @@
      Ảnh NASA Blue Marble (ngày), Black Marble (đèn đêm), mặt nạ biển và địa hình (phạm vi công cộng, lấy qua gói
      three-globe, MIT), trong assets/img/vu-tru-that/. Ranh ngày đêm theo hướng Mặt Trời: bình minh vừa qua Mekong Delta,
      phía tây còn đêm với đèn thành phố. Mây sinh bằng nhiễu, không tải ảnh mây. Màn lớn tải ảnh 4K, còn lại 2K. */
-  var MAT_TROI = new THREE.Vector3(1, 0.32, -0.12).normalize();
+  // 17/12/2026 (bổ sung năm yếu tố còn thiếu): Mặt Trời hiện trong cảnh. Ở cảnh mở đầu Mặt Trời vừa ló khỏi đường cong
+  // Trái Đất (MT_BINH_MINH), ranh sáng tối đi qua Mekong Delta; bay lên các chặng sau thì trời sáng dần (MT_NGAY).
+  var MT_BINH_MINH = new THREE.Vector3(0.38, 0.16, -0.91).normalize(), MT_NGAY = new THREE.Vector3(1, 0.32, -0.12).normalize();
+  // chỗ vẽ đĩa Mặt Trời ở cảnh mở đầu: sát trên đường cong Trái Đất nhìn từ máy quay (thấp hơn hướng chiếu sáng, để vừa thấy
+  // Mặt Trời ló lên vừa thấy Mekong Delta lúc rạng sáng); các chặng sau trùng với hướng chiếu sáng
+  var MT_HINH = new THREE.Vector3(0.05, window.innerWidth < 720 ? -0.47 : -0.385, -0.92).normalize(), huongMT = new THREE.Vector3();   // điện thoại: thấp hơn, chỉ ló quầng sáng, khỏi chói vào hàng nút
+  var MAT_TROI = MT_BINH_MINH.clone();
   var ANH_TD = 'assets/img/vu-tru-that/', lonManh = Math.max(screen.width || 0, screen.height || 0) * (window.devicePixelRatio || 1) >= 1800;
   var taiAnh = new THREE.LoadingManager(), boTai = new THREE.TextureLoader(taiAnh), daTai = false;
   function anhTD(ten) { var t = boTai.load(ANH_TD + ten); t.wrapS = THREE.RepeatWrapping; t.anisotropy = Math.min(4, r.capabilities.getMaxAnisotropy()); return t; }
   var UNI = { ngay: { value: anhTD(lonManh ? 'trai-dat-ngay-4k.webp' : 'trai-dat-ngay-2k.webp') }, dem: { value: anhTD(lonManh ? 'trai-dat-dem-4k.webp' : 'trai-dat-dem-2k.webp') },
-    nuoc: { value: anhTD('trai-dat-nuoc-1k.webp') }, diaHinh: { value: anhTD('trai-dat-dia-hinh-1k.webp') }, matTroi: { value: MAT_TROI }, tg: { value: 0 } };
+    nuoc: { value: anhTD('trai-dat-nuoc-1k.webp') }, diaHinh: { value: anhTD('trai-dat-dia-hinh-1k.webp') }, matTroi: { value: MAT_TROI }, tg: { value: 0 }, may: { value: anhTD('may-2k.webp') } };
   var VS_TD = 'varying vec2 vUv; varying vec3 vN; varying vec3 vW;' +
     'void main(){ vUv=uv; vN=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }';
   // ảnh phẳng có kinh độ 0 ở giữa; SphereGeometry bắt đầu u=0 ở -x: lệch một phần tư vòng cho khớp vec() (như bản đất sét cũ)
-  var FS_TD = 'uniform sampler2D ngay, dem, nuoc, diaHinh; uniform vec3 matTroi; uniform float tg; varying vec2 vUv; varying vec3 vN; varying vec3 vW;' +
-    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
-    'float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}' +
-    'float fbm(vec2 p){float v=0.0,a=0.5;for(int k=0;k<5;k++){v+=a*n2(p);p*=2.03;a*=0.5;}return v;}' +
+  // Mây: ảnh mây vệ tinh (Natural Earth III của Tom Patterson, phạm vi công cộng; qua turban/webgl-earth và three-globe),
+  // trôi chậm theo thời gian, có bóng đổ lệch về phía khuất nắng. Gần ranh sáng tối mặt đất và mây ngả màu cam bình minh.
+  var FS_TD = 'uniform sampler2D ngay, dem, nuoc, diaHinh, may; uniform vec3 matTroi; uniform float tg; varying vec2 vUv; varying vec3 vN; varying vec3 vW;' +
     'void main(){ vec2 u=vec2(vUv.x+0.25,vUv.y); vec3 N=normalize(vN), L=normalize(matTroi), V=normalize(cameraPosition-vW);' +
     ' float d=dot(N,L), sang=smoothstep(-0.12,0.22,d); vec3 cN=texture2D(ngay,u).rgb, cD=texture2D(dem,u).rgb;' +
-    ' float bien=texture2D(nuoc,u).r, cao=texture2D(diaHinh,u).r; vec3 mau=cN*(0.06+1.05*max(d,0.0))*(0.92+0.16*cao);' +
-    ' vec3 H=normalize(L+V); mau+=vec3(1.0,0.93,0.8)*pow(max(dot(N,H),0.0),60.0)*bien*0.5*sang;' +
-    ' vec2 q=vec2(u.x*22.0+tg*0.01,u.y*11.0); float may=smoothstep(0.6,0.9,fbm(q+fbm(q*0.6)*1.4))*0.55;' +
-    ' mau=mix(mau,vec3(0.97)*(0.08+max(d,0.0)),may); vec3 den=cD*vec3(1.0,0.78,0.45)*1.7*(1.0-sang)*(1.0-may*0.8);' +
-    ' float fr=pow(1.0-max(dot(N,V),0.0),3.0); gl_FragColor=vec4(mau*sang+den+vec3(0.32,0.6,1.0)*fr*0.5*smoothstep(-0.3,0.5,d),1.0); }';
+    ' float bien=texture2D(nuoc,u).r, cao=texture2D(diaHinh,u).r; vec2 um=vec2(u.x+tg*0.00035,u.y);' +
+    ' float m=texture2D(may,um).r, bong=texture2D(may,um+vec2(0.0035,0.0018)).r;' +
+    ' vec3 mau=cN*(0.06+1.05*max(d,0.0))*(0.92+0.16*cao)*(1.0-0.38*bong);' +
+    ' vec3 H=normalize(L+V); mau+=vec3(1.0,0.93,0.8)*pow(max(dot(N,H),0.0),60.0)*bien*0.5*sang*(1.0-m);' +
+    ' float ranh=smoothstep(0.38,0.02,d)*smoothstep(-0.16,0.04,d); vec3 nang=mix(vec3(1.0),vec3(1.28,0.8,0.55),ranh);' +
+    ' mau=mix(mau,vec3(0.98)*(0.06+1.05*max(d,0.0)),smoothstep(0.08,0.75,m))*nang;' +
+    ' vec3 den=cD*vec3(1.0,0.78,0.45)*1.7*(1.0-sang)*(1.0-m*0.85); vec3 toi=cN*vec3(0.035,0.05,0.085)*(1.0-sang);' +
+    ' float fr=pow(1.0-max(dot(N,V),0.0),3.0); vec3 vien=mix(vec3(0.32,0.6,1.0),vec3(1.0,0.56,0.26),ranh*0.85);' +
+    ' gl_FragColor=vec4(mau*sang+den+toi+vien*fr*0.5*smoothstep(-0.3,0.5,d),1.0); }';
   var FS_KQ = 'uniform vec3 matTroi; varying vec2 vUv; varying vec3 vN; varying vec3 vW;' +
     'void main(){ vec3 N=normalize(vN), V=normalize(cameraPosition-vW); float fr=pow(1.0-abs(dot(N,V)),2.6);' +
-    ' gl_FragColor=vec4(0.35,0.62,1.0,fr*smoothstep(-0.45,0.35,dot(N,normalize(matTroi)))*0.85); }';
+    ' float d=dot(N,normalize(matTroi)); float ranh=smoothstep(0.5,0.0,abs(d));' +
+    ' gl_FragColor=vec4(mix(vec3(0.35,0.62,1.0),vec3(1.0,0.58,0.28),ranh*0.8),fr*smoothstep(-0.45,0.35,d)*(0.85+0.5*ranh)); }';
   var cau = new THREE.Mesh(new THREE.SphereGeometry(R, 128, 96), new THREE.ShaderMaterial({ uniforms: UNI, vertexShader: VS_TD, fragmentShader: FS_TD }));
   dia.add(cau);
   var khi = new THREE.Mesh(new THREE.SphereGeometry(R * 1.025, 96, 64), new THREE.ShaderMaterial({ uniforms: { matTroi: UNI.matTroi },
@@ -215,12 +227,114 @@
   var nhanTrang = document.createElement('span'); nhanTrang.className = 'vt-nhan vt-nhan-trang'; nhanTrang.setAttribute('aria-hidden', 'true');
   nhanTrang.innerHTML = '<span class="lang-vi">Bối cảnh thể chế (WGI)</span><span class="lang-en">Institutional context (WGI)</span><span class="lang-fr">Contexte institutionnel (WGI)</span>';
   san.appendChild(nhanTrang);
-  var trucDung = new THREE.Vector3(0, 1, 0), tuTrang = new THREE.Vector3(), viTrang = new THREE.Vector3();
+  var trucDung = new THREE.Vector3(0, 1, 0), tuTrang = new THREE.Vector3(), viTrang = new THREE.Vector3(), trangGoc = null;
   function chieuTrang() {
     // nhìn từ máy quay: trăng tròn khi Mặt Trời ở sau lưng người xem, trăng mới khi ở sau Mặt Trăng; trăng đầu tháng sáng bên phải
     tuTrang.copy(cam.position).sub(trang.position).normalize();
     UNI_MT.chieu.value.copy(tuTrang).applyAxisAngle(trucDung, Math.PI - PHA_TRANG * 2 * Math.PI);
   }
+  /* ---- 17/12/2026: năm yếu tố còn thiếu của một cảnh vũ trụ (chị duyệt «Ok làm») ----
+     1. Mặt Trời: đĩa sáng, quầng chói và vệt ngang, đặt ở vô cực theo MAT_TROI; Trái Đất che dần khi Mặt Trời xuống sau đường cong.
+     2. Vật thể nhân tạo, tự dựng bằng hình khối (không dùng tranh có bản quyền): Trạm Hương và một vệ tinh quay quanh Trái Đất,
+        một tàu thăm dò ở chặng cuối «Câu hỏi tiếp theo».
+     3. Mây thật: trong shader Trái Đất phía trên.  4. Dải Ngân Hà: ảnh NASA SVS Deep Star Maps 2020 (phạm vi công cộng).
+     5. Chuyển động: mây trôi, vệ tinh quay, sao nhấp nháy, sao băng thưa, Mặt Trăng trôi chậm. Giảm chuyển động: đứng yên. */
+  var denMT = new THREE.DirectionalLight(0xfff2dc, 1.05); sc.add(denMT);
+  var spMT = new THREE.Sprite(new THREE.SpriteMaterial({ map: chamMem('rgba(255,253,244,1)', 'rgba(255,224,170,.5)'), blending: CONG, depthWrite: false, transparent: true }));
+  spMT.scale.set(190, 190, 1); sc.add(spMT);
+  var spQuang = new THREE.Sprite(new THREE.SpriteMaterial({ map: chamMem('rgba(255,214,150,.55)', 'rgba(255,170,90,.16)'), blending: CONG, depthWrite: false, depthTest: false, transparent: true, opacity: 0.5 }));
+  spQuang.scale.set(760, 760, 1); sc.add(spQuang);
+  var spVet = new THREE.Sprite(new THREE.SpriteMaterial({ map: (function () {
+    var c = document.createElement('canvas'); c.width = 256; c.height = 16; var x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 256, 0);
+    g.addColorStop(0, 'rgba(255,230,190,0)'); g.addColorStop(0.5, 'rgba(255,244,220,.9)'); g.addColorStop(1, 'rgba(255,230,190,0)');
+    x.fillStyle = g; x.fillRect(0, 5, 256, 6); return new THREE.CanvasTexture(c); })(), blending: CONG, depthWrite: false, transparent: true, opacity: 0.55 }));
+  spVet.scale.set(540, 18, 1); sc.add(spVet);
+  var viMT = new THREE.Vector3(), chieuMT = new THREE.Vector3();
+  // Mặt Trời có bị Trái Đất che không (tia từ máy quay theo hướng Mặt Trời cắt quả cầu): quầng chói tắt dần theo
+  function doLoMT() {
+    var oc = chieuMT.copy(tdat.position).sub(cam.position), tca = oc.dot(huongMT);
+    if (tca < 0) return 1;
+    var kc = Math.sqrt(Math.max(0, oc.lengthSq() - tca * tca));
+    return Math.max(0, Math.min(1, (kc - R * 0.985) / (R * 0.09)));
+  }
+  // Dải Ngân Hà: quả cầu trời đi theo máy quay (chỉ theo vị trí), xoay để dải sáng vắt chéo phía sau chân trời
+  var nganHa = new THREE.Mesh(new THREE.SphereGeometry(1480, 48, 32), new THREE.MeshBasicMaterial({ map: anhTD('ngan-ha-1k.webp'), side: THREE.BackSide,
+    transparent: true, opacity: 0.6, depthWrite: false, blending: CONG }));
+  nganHa.renderOrder = -3; nganHa.rotation.set(0.55, 2.2, 0.5); sc.add(nganHa);
+  // Sao nhấp nháy: một lớp sao sáng riêng, mỗi sao một nhịp
+  var UNI_SAO = { tg: { value: 0 }, tl: { value: r.getPixelRatio() } };
+  (function () {
+    var n = HEP ? 70 : 150, p = new Float32Array(n * 3), ph = new Float32Array(n);
+    for (var i = 0; i < n; i++) { var D = 800 + Math.random() * 300, nc = D * 0.42; p.set([(Math.random() - 0.5) * nc * 5, (Math.random() * 1.6 - 0.8) * nc, -D], i * 3); ph[i] = Math.random() * 6.283; }
+    var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('pha', new THREE.BufferAttribute(ph, 1));
+    nenTroi.add(new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: UNI_SAO, transparent: true, depthWrite: false, blending: CONG,
+      vertexShader: 'attribute float pha; uniform float tg, tl; varying float vA; void main(){ vA=0.35+0.65*abs(sin(tg*(0.7+fract(pha)*1.3)+pha)); gl_PointSize=(2.2+fract(pha*3.7)*2.4)*tl; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+      fragmentShader: 'varying float vA; void main(){ float d=length(gl_PointCoord-0.5); gl_FragColor=vec4(vec3(1.0,0.96,0.88)*smoothstep(0.5,0.0,d)*vA,1.0); }' })));
+  })();
+  // Sao băng: một vệt sáng lướt qua trời, cách nhau 7–15 giây
+  var sbG = new THREE.BufferGeometry(); sbG.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+  var saoBang = new THREE.Line(sbG, new THREE.LineBasicMaterial({ color: 0xfff4dc, transparent: true, opacity: 0, blending: CONG, depthWrite: false }));
+  saoBang.frustumCulled = false; nenTroi.add(saoBang);
+  var sbLuc = 5, sbTu = new THREE.Vector3(), sbHuong = new THREE.Vector3();
+  function veSaoBang(t) {
+    if (t > sbLuc + 1.1) { sbLuc = t + 7 + Math.random() * 8; sbTu.set((Math.random() - 0.5) * 900, 120 + Math.random() * 230, -900); sbHuong.set(Math.random() < 0.5 ? -1 : 1, -0.35 - Math.random() * 0.3, 0).normalize(); }
+    var k = (t - sbLuc) / 1.1;
+    if (k < 0 || k > 1) { saoBang.material.opacity = 0; return; }
+    var a = sbG.attributes.position, dau = 260 * k, duoi = Math.max(0, dau - 70);
+    a.setXYZ(0, sbTu.x + sbHuong.x * dau, sbTu.y + sbHuong.y * dau, sbTu.z); a.setXYZ(1, sbTu.x + sbHuong.x * duoi, sbTu.y + sbHuong.y * duoi, sbTu.z);
+    a.needsUpdate = true; saoBang.material.opacity = Math.sin(Math.PI * k) * 0.9;
+  }
+  // Vật liệu tàu: vỏ trắng, lá vàng cách nhiệt, pin mặt trời xanh thẫm, khung tối
+  var VL = { vo: new THREE.MeshStandardMaterial({ color: 0xe9e6df, roughness: 0.5, metalness: 0.35, emissive: new THREE.Color(0x6f6a60), emissiveIntensity: 0.45 }),
+    vang: new THREE.MeshStandardMaterial({ color: 0xd9a63c, roughness: 0.38, metalness: 0.8, emissive: new THREE.Color(0x7a5a18), emissiveIntensity: 0.5 }),
+    pin: new THREE.MeshStandardMaterial({ color: 0x2a55b8, roughness: 0.32, metalness: 0.6, emissive: new THREE.Color(0x163a8a), emissiveIntensity: 0.8 }),
+    toi: new THREE.MeshStandardMaterial({ color: 0x2b2e35, roughness: 0.7, metalness: 0.4 }),
+    sen: new THREE.MeshStandardMaterial({ color: 0xff9dbb, roughness: 0.5, metalness: 0.2, emissive: new THREE.Color(0x7a2f4a), emissiveIntensity: 0.6 }) };
+  function hop(w, h, d, vl, x, y, z) { var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), vl); m.position.set(x || 0, y || 0, z || 0); return m; }
+  function tru(bk, dai, vl, truc) { var m = new THREE.Mesh(new THREE.CylinderGeometry(bk, bk, dai, 16), vl); if (truc === 'x') m.rotation.z = Math.PI / 2; else if (truc === 'z') m.rotation.x = Math.PI / 2; return m; }
+  // Trạm Hương: lõi hai mô-đun, giàn ngang tám tấm pin, hai tấm tản nhiệt, một vành sen hồng (nét riêng của trang)
+  var tram = new THREE.Group();
+  tram.add(tru(0.46, 3.6, VL.vo, 'z')); var md2 = tru(0.38, 2.4, VL.vo, 'y'); md2.position.z = 0.5; tram.add(md2);
+  var nut = new THREE.Mesh(new THREE.SphereGeometry(0.58, 20, 14), VL.vang); nut.position.z = 0.5; tram.add(nut);
+  tram.add(hop(10, 0.16, 0.16, VL.toi));
+  [-4.4, -3.2, 3.2, 4.4].forEach(function (x) { [-1.55, 1.55].forEach(function (y) { tram.add(hop(0.9, 2.7, 0.05, VL.pin, x, y, 0)); }); });
+  tram.add(hop(0.05, 1.3, 0.7, VL.vo, -1.3, 0, -0.9)); tram.add(hop(0.05, 1.3, 0.7, VL.vo, 1.3, 0, -0.9));
+  var vanhSen = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.06, 10, 40), VL.sen); vanhSen.position.z = -1.2; tram.add(vanhSen);
+  // Vệ tinh: thân lá vàng, hai cánh pin, chảo thu
+  var veTinh = new THREE.Group();
+  veTinh.add(hop(0.9, 0.9, 1.3, VL.vang)); veTinh.add(hop(3.0, 0.05, 1.0, VL.pin, -2.1, 0, 0)); veTinh.add(hop(3.0, 0.05, 1.0, VL.pin, 2.1, 0, 0));
+  var chao = new THREE.Mesh(new THREE.SphereGeometry(0.62, 20, 10, 0, Math.PI * 2, 0, 1.0), new THREE.MeshStandardMaterial({ color: 0xf1efe9, roughness: 0.45, metalness: 0.3, side: THREE.DoubleSide }));
+  chao.rotation.x = Math.PI; chao.position.y = -0.95; veTinh.add(chao);
+  // hai quỹ đạo: mặt phẳng đi qua Mekong Delta để tàu lướt ngang cảnh mở đầu; vệ tinh nghiêng hơn, xa hơn
+  function quyDao(vat, banKinh, nghieng, co) {
+    var truc = new THREE.Group(); truc.position.copy(tdat.position);
+    truc.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, -Math.sin(0.13), Math.cos(0.13)).applyAxisAngle(new THREE.Vector3(0, 1, 0), nghieng).normalize());
+    var quay = new THREE.Group(); truc.add(quay); vat.position.set(banKinh, 0, 0); vat.scale.setScalar(co); quay.add(vat); sc.add(truc); return quay;
+  }
+  var qdTram = quyDao(tram, R * 1.15, 0.0, HEP ? 1.2 : 1.5), qdVeTinh = quyDao(veTinh, R * 1.32, 0.9, 1.6);
+  tram.rotation.set(0.5, 0.4, 0.2); veTinh.rotation.set(0.3, 0, 0.6);
+  var nhanTram = document.createElement('span'); nhanTram.className = 'vt-nhan vt-nhan-tram'; nhanTram.setAttribute('aria-hidden', 'true');
+  nhanTram.innerHTML = '<span class="lang-vi">Trạm Hương</span><span class="lang-en">Hương Station</span><span class="lang-fr">Station Hương</span>';
+  san.appendChild(nhanTram);
+  var viTram = new THREE.Vector3(), tamTD = new THREE.Vector3();
+  function biTraiDatChe(p) {
+    var dv = tamTD.copy(p).sub(cam.position), dai = dv.length(); dv.multiplyScalar(1 / dai);
+    var oc = chieuMT.copy(tdat.position).sub(cam.position), tca = oc.dot(dv);
+    return tca > 0 && tca < dai && oc.lengthSq() - tca * tca < R * R;
+  }
+  // Tàu thăm dò ở chặng cuối: chảo lớn hướng về Trái Đất, cần dài, nguồn điện đồng vị; trôi rất chậm
+  var tauDo = new THREE.Group();
+  var chaoLon = new THREE.Mesh(new THREE.SphereGeometry(2.3, 36, 14, 0, Math.PI * 2, 0, 0.95), new THREE.MeshStandardMaterial({ color: 0xf3f1ea, roughness: 0.42, metalness: 0.25, side: THREE.DoubleSide }));
+  chaoLon.scale.set(1, 0.42, 1); chaoLon.position.y = -0.2; tauDo.add(chaoLon);
+  var than = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 0.6, 10), VL.vang); than.position.y = -1.1; tauDo.add(than);
+  var loa = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.5, 12), VL.toi); loa.position.y = 1.35; tauDo.add(loa);
+  [0, 2.094, 4.189].forEach(function (g) { var c = tru(0.03, 1.7, VL.toi, 'y'); c.position.set(Math.cos(g) * 0.75, 0.75, Math.sin(g) * 0.75); c.rotation.z = Math.cos(g) * 0.5; c.rotation.x = -Math.sin(g) * 0.5; tauDo.add(c); });
+  var can = tru(0.045, 10, VL.vo, 'x'); can.position.set(5.6, -1.4, 0); can.rotation.y = 0.25; tauDo.add(can);
+  for (var kc2 = 1; kc2 <= 6; kc2++) { var vg = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.02, 6, 12), VL.vo); vg.position.set(1.2 + kc2 * 1.5, -1.4, -kc2 * 0.38); vg.rotation.y = Math.PI / 2; tauDo.add(vg); }
+  var nguon = tru(0.2, 2.6, VL.toi, 'x'); nguon.position.set(-2.6, -1.5, 0.6); tauDo.add(nguon);
+  tauDo.add(hop(0.7, 0.5, 0.5, VL.toi, -1.3, -1.9, -1.1));
+  tauDo.scale.setScalar(HEP ? 2.2 : 2.8); tauDo.rotation.set(0.9, 0.3, -0.5); sc.add(tauDo);
+
   // Việt Nam: viền vàng phù sa mảnh trên ảnh vệ tinh; Hoàng Sa, Trường Sa: chấm vàng (nhãn HTML như cũ)
   dia.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(VN.map(function (p) { return vec(p[0], p[1]).multiplyScalar(R * 1.0015); })),
     new THREE.LineBasicMaterial({ color: 0xffc46b, transparent: true, opacity: 0.95 })));
@@ -332,7 +446,23 @@
     }
     buiG.attributes.position.needsUpdate = true;
     thienHa.rotation.y = 0.2 + t * 0.01;
-    UNI.tg.value = t; trang.visible = hanhTrinh && cur > 0.5; chieuTrang(); trang.rotation.y = t * 0.004;
+    UNI.tg.value = t; trang.visible = hanhTrinh && cur > 0.5; trang.rotation.y = t * 0.004;
+    // trời sáng dần theo chuyến bay; Mặt Trời, quầng chói và đèn cho tàu đi theo hướng ấy
+    var kS = hanhTrinh ? Math.min(1, Math.max(0, cur / 1.3)) : 0; kS = kS * kS * (3 - 2 * kS);
+    MAT_TROI.copy(MT_BINH_MINH).lerp(MT_NGAY, kS).normalize();
+    denMT.position.copy(MAT_TROI).multiplyScalar(100);
+    huongMT.copy(MT_HINH).lerp(MAT_TROI, kS).normalize();
+    viMT.copy(huongMT).multiplyScalar(1250).add(cam.position); spMT.position.copy(viMT); spQuang.position.copy(viMT); spVet.position.copy(viMT);
+    var lo = doLoMT(); spQuang.material.opacity = 0.5 * lo; spVet.material.opacity = 0.34 * lo;
+    nganHa.position.copy(cam.position);
+    if (!giam) {
+      UNI_SAO.tg.value = t; veSaoBang(t);
+      qdTram.rotation.y = 0.95 + t * 0.075; qdVeTinh.rotation.y = 4.1 - t * 0.05;   // một vòng khoảng 84 giây: trạm lướt qua cảnh mở đầu trong 15 giây đầu
+      tram.rotation.z = 0.2 + t * 0.05; vanhSen.rotation.z = t * 0.6; veTinh.rotation.y = t * 0.08;
+      tauDo.rotation.y = 0.3 + t * 0.03;
+      if (trangGoc) trang.position.copy(trangGoc).sub(tdat.position).applyAxisAngle(trucDung, 0.1 * Math.sin(t * 0.03)).add(tdat.position);
+    } else { qdTram.rotation.y = 1.32; qdVeTinh.rotation.y = 4.1; }
+    chieuTrang();
     quang.scale.setScalar(1 + 0.18 * Math.sin(t * 2.2));
     r.render(sc, cam);
     // nhãn quần đảo: ẩn khi điểm quay ra sau chân trời
@@ -350,6 +480,9 @@
     viTrang.copy(trang.position).add(new THREE.Vector3(0, -18, 0)).project(cam);
     nhanTrang.style.transform = 'translate(' + ((viTrang.x + 1) / 2 * w0).toFixed(1) + 'px,' + ((1 - viTrang.y) / 2 * h0).toFixed(1) + 'px) translate(-50%,6px)';
     nhanTrang.classList.toggle('hien', trang.visible && cur > 0.6 && cur < 2.6 && viTrang.z < 1 && Math.abs(viTrang.x) < 0.95 && Math.abs(viTrang.y) < 0.95);
+    tram.getWorldPosition(viTram); var cheTram = biTraiDatChe(viTram); viTram.project(cam);
+    nhanTram.style.transform = 'translate(' + ((viTram.x + 1) / 2 * w0).toFixed(1) + 'px,' + ((1 - viTram.y) / 2 * h0).toFixed(1) + 'px) translate(-50%,-46px)';
+    nhanTram.classList.toggle('hien', !cheTram && (!hanhTrinh || cur < 2.6) && viTram.z < 1 && Math.abs(viTram.x) < 0.95 && Math.abs(viTram.y) < 0.9);
     if (!daVe) { daVe = true; khung.classList.add('vt-san-sang'); }
   }
   // Thời gian chỉ trôi khi đang vẽ: dừng rồi chạy tiếp thì cảnh nối liền, không nhảy
@@ -382,7 +515,7 @@
   }
   r.domElement.addEventListener('webglcontextlost', function (e) {
     e.preventDefault(); chay = false; khung.classList.remove('vt-san-sang');
-    NHAN.forEach(function (n) { n.el.classList.remove('hien'); }); nhanTrang.classList.remove('hien');
+    NHAN.forEach(function (n) { n.el.classList.remove('hien'); }); nhanTrang.classList.remove('hien'); nhanTram.classList.remove('hien');
     if (nutDung) nutDung.hidden = true;
   });
 
@@ -472,6 +605,10 @@
     // Mặt Trăng: nằm phía trên Trái Đất trong khung nhìn chặng 3 («50 nền kinh tế»), lùi ra sau một chút
     var f3 = L[2].clone().sub(P[2]).normalize(), ph3 = new THREE.Vector3().crossVectors(f3, V(0, 1, 0)).normalize(), tr3 = new THREE.Vector3().crossVectors(ph3, f3);
     trang.position.copy(L[2]).add(tr3.multiplyScalar(R * (hep ? 1.7 : 1.4))).add(ph3.multiplyScalar(hep ? 0 : -R * 0.05)).add(f3.multiplyScalar(R * 0.9));
+    trangGoc = trang.position.clone();
+    // tàu thăm dò: phía trước cặp thiên thể của chặng cuối, lệch về bên không có thẻ chữ
+    var f6 = L[5].clone().sub(P[5]).normalize(), ph6 = new THREE.Vector3().crossVectors(f6, V(0, 1, 0)).normalize(), tr6 = new THREE.Vector3().crossVectors(ph6, f6);
+    tauDo.position.copy(P[5]).add(f6.multiplyScalar(190)).add(ph6.multiplyScalar(hep ? 0 : 14)).add(tr6.multiplyScalar(hep ? 30 : 30));
     while (P.length < CHUONG.length) { P.push(P[P.length - 1].clone()); L.push(L[L.length - 1].clone()); }
     P.length = L.length = CHUONG.length;
     // máy tính: thẻ trái thì vật thể sang phải (lệch âm), thẻ phải thì vật thể sang trái; điện thoại: vật thể lên nửa trên
