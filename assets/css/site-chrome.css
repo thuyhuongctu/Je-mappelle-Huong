@@ -443,6 +443,19 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
   .tr-hud{font-size:11px;letter-spacing:.08em;white-space:normal}
   .tr-thang{margin:0;flex:1 1 100%}}
 
+/* 17/12/2026 (chị: «kết cấu trang lại từ đầu để khách dễ vào trang, ví dụ Hương Station, tầng 01…»): dải trạm ở trang chủ.
+   Nằm đè lên mép trên của cảnh Bến phù sa (trong .bs-ghim, không đẩy bố cục, không đổi chỗ ghim của cảnh), nền mờ dần xuống
+   để vẫn thấy cảnh; tên từng tầng luôn hiện (ở trang con, màn hẹp chỉ hiện số tầng). Điện thoại: bỏ ô cửa kính cho gọn. */
+.bs-ghim > .sc-tram-ben{position:absolute;left:0;right:0;top:0;height:auto;z-index:6;border-bottom:0;box-shadow:none;
+  background:linear-gradient(180deg,rgba(5,7,13,.9),rgba(5,7,13,.72) 62%,rgba(5,7,13,0))}
+.sc-tram-ben .tr-in{padding-bottom:22px}
+.sc-tram-ben .tr-thang a span{display:block}
+.sc-tram-ben .tr-moi{color:#d6dde6}
+@media(max-width:720px){
+  .sc-tram-ben .tr-kinh,.sc-tram-ben .tr-phong{display:none}
+  .sc-tram-ben .tr-in{gap:6px 12px;padding:8px 12px 20px}
+  .sc-tram-ben .tr-thang a{padding:5px 10px}}
+
 /* Hương phi hành gia thay hình nhân vật ở đầu trang (header.page.co-anh) trong giao diện đêm */
 html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] .tram-cua .dau-anh > :not(.dia-cau-ve):not(.tram-hg){display:none!important}
 html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] header.page.co-anh.tram-cua .dau-anh > img.tram-hg{display:block;position:relative;

@@ -855,16 +855,24 @@
   function veTram() {
     if (tat('no-tram') || tat('no-menu') || document.getElementById('sc-tram')) return;   // trang không có menu chung (trang viên 3D toàn màn hình) thì không chen dải
     var tg = tangCuaTrang();
-    if (!tg) return;
-    root.classList.add('sc-co-tram');
+    /* 17/12/2026 (chi: «ket cau trang lai tu dau de khach de vao trang, vi du Huong Station, tang 01… vi khi moi vao trang
+       se hien thi anh Huong cheo xuong»): trang chu («Ben phu sa», loi vao) truoc day khong co dai tram, khach chi thay canh
+       Huong cheo xuong va phai cuon moi biet tram co gi. Nay trang chu cung co dai: nam de len mep tren cua canh Ben phu sa
+       (khong day bo cuc), «Ben phu sa» la o dang dung, ten tung tang luon hien de khach bam vao ngay. */
+    var khungBen = !tg && laTrang('index.html') ? document.querySelector('#ben-song .bs-ghim') : null;
+    if (!tg && !khungBen) return;
+    var laBen = !tg;
+    if (laBen) tg = { so: '', mau: '#ffbb4a', ten: ['Bến phù sa', 'Mekong landing', 'Quai du Mékong'], phong: [] };
+    else root.classList.add('sc-co-tram');
     var d = document.createElement('nav');
-    d.className = 'sc-tram'; d.id = 'sc-tram';
+    d.className = 'sc-tram' + (laBen ? ' sc-tram-ben' : ''); d.id = 'sc-tram';
     d.style.setProperty('--tram-mau', tg.mau);
     function noiDung() {
       var phong = tg.phong.map(function (p) {
         return '<a href="' + p[0] + '"' + (laTrang(p[0]) ? ' aria-current="page"' : '') + '>' + t(p[1], p[2], p[3]) + '</a>';
       }).join('<span aria-hidden="true">·</span>');
-      var thang = '<li><a class="tr-ben" href="index.html"><b>' + t('Bến phù sa', 'Mekong landing', 'Quai du Mékong') + '</b><span>' + t('Lối vào', 'Entrance', 'Entrée') + '</span></a></li>' +
+      if (laBen) phong = '<span class="tr-moi">' + t('Chọn một tầng để vào trạm', 'Pick a deck to enter the station', 'Choisissez un pont pour entrer dans la station') + '</span>';
+      var thang = '<li><a class="tr-ben" href="index.html"' + (laBen ? ' aria-current="page"' : '') + '><b>' + t('Bến phù sa', 'Mekong landing', 'Quai du Mékong') + '</b><span>' + t('Lối vào', 'Entrance', 'Entrée') + '</span></a></li>' +
         '<li><a class="tr-ben tr-sodo" href="tram.html"><b>' + t('Sơ đồ', 'Map', 'Plan') + '</b><span>' + t('Cả trạm', 'Whole station', 'Toute la station') + '</span></a></li>' +
         TANG.map(function (k) {
           var on = k === tg;
@@ -872,7 +880,8 @@
         }).join('');
       return '<div class="tr-in">' +
         '<span class="tr-kinh" aria-hidden="true"><canvas width="192" height="192"></canvas></span>' +
-        '<div class="tr-chu"><p class="tr-hud"><span class="tr-den" aria-hidden="true"></span>' + t('Hương Station', 'Hương Station', 'Station Hương') + ' · ' + t('Tầng', 'Deck', 'Pont') + ' ' + tg.so + ' · ' + t(tg.ten[0], tg.ten[1], tg.ten[2]) + '</p>' +
+        '<div class="tr-chu"><p class="tr-hud"><span class="tr-den" aria-hidden="true"></span>' + t('Hương Station', 'Hương Station', 'Station Hương') + ' · ' +
+          (laBen ? t(tg.ten[0], tg.ten[1], tg.ten[2]) + ' · ' + t('Lối vào', 'Entrance', 'Entrée') : t('Tầng', 'Deck', 'Pont') + ' ' + tg.so + ' · ' + t(tg.ten[0], tg.ten[1], tg.ten[2])) + '</p>' +
         '<p class="tr-phong">' + phong + '</p></div>' +
         '<ul class="tr-thang">' + thang + '</ul></div>';
     }
@@ -884,6 +893,7 @@
       var u = d.querySelector('.tr-thang');
       if (on && u.scrollWidth > u.clientWidth + 1) { u.scrollLeft = Math.max(0, on.getBoundingClientRect().left - u.getBoundingClientRect().left + u.scrollLeft - 16); }
     }
+    if (laBen) { khungBen.insertBefore(d, khungBen.firstChild); ve(); veLai.push(ve); return; }
     var menu = document.getElementById('sc-head');
     menu.parentNode.insertBefore(d, menu.nextSibling);
     ve();
