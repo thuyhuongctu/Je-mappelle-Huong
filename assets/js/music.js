@@ -271,7 +271,17 @@
     else { AVT.bat = false; if (AVT.dung) AVT.dung(); AVT.dung = null; AVT.bus = null; AVT.chinh = null; }
     avtVe();
   }
+  // Nút tắt một chạm (18/12/2026): hiện khi có tiếng, nhãn theo ngôn ngữ đang chọn
+  function veNutTat() {
+    var b = document.getElementById('hm-tat');
+    if (!b) return;
+    var coTieng = !!(dangPhat && (!audio.paused || choCham)) || AVT.bat;
+    b.hidden = !coTieng;
+    var NH = { vi: 'T\u1eaft \u00e2m thanh', en: 'Mute', fr: 'Couper le son' }, t = NH[NG] || NH.en;
+    b.setAttribute('aria-label', t); b.title = t;
+  }
   function avtVe() {
+    veNutTat();
     var hang = document.getElementById('hm-vu-tru'), n = document.getElementById('hm-avt'), tt = document.getElementById('hm-avt-tt');
     if (!hang || !n) return;
     hang.hidden = !laVuTru() || !(window.AudioContext || window.webkitAudioContext);
@@ -321,7 +331,11 @@
     });
   }
   // Lần chạm nào chưa được trình duyệt tính là «chạm thật» (ví dụ vuốt để cuộn) thì vẫn chờ lần sau.
-  function khiCham() { if (!choCham || !dangPhat) { goCham(); return; } phatTiep().catch(function () { }); }
+  // Lần chạm vào nút tắt âm thanh không được tính là «chạm để nghe tiếp» (sự kiện bắt ở pha capture chạy trước click)
+  function khiCham(e) {
+    if (e && e.target && e.target.closest && e.target.closest('#hm-tat')) return;
+    if (!choCham || !dangPhat) { goCham(); return; } phatTiep().catch(function () { });
+  }
   function goCham() { EV_CHAM.forEach(function (ev) { window.removeEventListener(ev, khiCham, true); }); }
   function tiepTuc() {
     var s = docTiep();
@@ -414,6 +428,9 @@
   function dungTaoWidget() {
     var html =
       '<div id="hm-widget" style="position:fixed;visibility:hidden">' +
+        /* 18/12/2026 (chị: «chưa có nút âm thanh tắt/mở?»): nút tắt một chạm, chỉ hiện khi đang có tiếng (bài hát,
+           âm thanh vũ trụ, hoặc bài đang chờ lần chạm đầu). Tắt hết rồi thì nút ẩn; bấm nút nhạc để bật lại. */
+        '<button type="button" id="hm-tat" hidden><span aria-hidden="true">\uD83D\uDD07</span></button>' +
         '<button id="hm-nut" title="Nh\u1ea1c \u00b7 Music \u00b7 Musique" aria-label="M\u1edf panel nh\u1ea1c">' +
           '<span class="hm-ico">\uD83C\uDFB5</span>' +
           '<span class="hm-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>' +
@@ -474,6 +491,12 @@
       if (laVuTru() && !nhacNenActive && !(dangPhat && !audio.paused)) { dangMood = ''; playSong(baiMacDinh(), { loop: false }); }
     });
     document.getElementById('hm-avt').addEventListener('click', function () { avtDat(!AVT.bat); });
+    document.getElementById('hm-tat').addEventListener('click', function () {
+      stopAll(); avtDat(false); capNhatUI();
+      nut.focus();   // nút tắt vừa ẩn: đưa tiêu điểm về nút nhạc để người dùng bàn phím không lạc
+    });
+    // bài dừng hay hết vì lý do khác (phim có tiếng chen vào, hết danh sách): nút tắt đi theo
+    ['play', 'pause', 'ended'].forEach(function (ev) { audio.addEventListener(ev, veNutTat); });
     avtVe();
     document.getElementById('hm-dong').addEventListener('click', function () {
       panel.classList.add('hm-an');
