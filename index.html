@@ -692,10 +692,12 @@ footer.wrap{position:relative;overflow:hidden}
 
 <main class="wrap" id="main">
 
-  <!-- 12/12/2026: thanh sáu chương của chuyến đi (PR 2, docs/vu-tru-3d/ke-hoach.md); assets/js/vu-tru-chuong.js bật lên và đánh dấu chương đang đọc. Chỉ hiện từ 1180 px. -->
+  <!-- 12/12/2026: thanh sáu chương của chuyến đi (PR 2, docs/vu-tru-3d/ke-hoach.md); assets/js/vu-tru-chuong.js bật lên và đánh dấu chương đang đọc. Chỉ hiện từ 1180 px.
+       18/12/2026: chương 01 trỏ về #ben-song (Bến phù sa thật ở đầu trang), không còn trỏ #vu-tru nằm dưới hồi 3–5; bố cục Cổ điển
+       (Bến phù sa ẩn) thì vu-tru-chuong.js tự lùi về #vu-tru. -->
   <nav class="vt-ray" id="vt-ray" aria-label="Chương · Chapters" hidden>
     <ol>
-      <li><a href="#vu-tru"><span class="vt-nhan-ch"><span class="vt-so" aria-hidden="true">01</span><span class="vt-ten"><span class="lang-vi">Bến Phù Sa</span><span class="lang-en">Phù Sa wharf</span><span class="lang-fr">Quai de Phù Sa</span></span></span></a></li>
+      <li><a href="#ben-song"><span class="vt-nhan-ch"><span class="vt-so" aria-hidden="true">01</span><span class="vt-ten"><span class="lang-vi">Bến Phù Sa</span><span class="lang-en">Phù Sa wharf</span><span class="lang-fr">Quai de Phù Sa</span></span></span></a></li>
       <li><a href="#research"><span class="vt-nhan-ch"><span class="vt-so" aria-hidden="true">02</span><span class="vt-ten"><span class="lang-vi">Nghiên cứu</span><span class="lang-en">Research</span><span class="lang-fr">Recherche</span></span></span></a></li>
       <li><a href="#ban-do-50"><span class="vt-nhan-ch"><span class="vt-so" aria-hidden="true">03</span><span class="vt-ten"><span class="lang-vi">50 nền kinh tế</span><span class="lang-en">50 economies</span><span class="lang-fr">50 économies</span></span></span></a></li>
       <li><a href="#teaching"><span class="vt-nhan-ch"><span class="vt-so" aria-hidden="true">04</span><span class="vt-ten"><span class="lang-vi">Tám học phần</span><span class="lang-en">Eight courses</span><span class="lang-fr">Huit cours</span></span></span></a></li>
@@ -1986,7 +1988,8 @@ footer.wrap{position:relative;overflow:hidden}
   }
   function batTat(){ if(chay()&&!raf) raf=requestAnimationFrame(ve); }
   function tai(){
-    if(daTai||!hero.classList.contains('vt-san-sang')) return; daTai=true;
+    /* 18/12/2026: Bến phù sa hiện ở mọi giao diện nên hình này ẩn ở mọi nơi trừ bố cục Cổ điển; ẩn thì đừng tải tờ tranh */
+    if(daTai||!hero.classList.contains('vt-san-sang')||!fig.getClientRects().length) return; daTai=true;
     var duong=sp.getAttribute('data-to');
     fetch(duong+'.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
       if(!(d.khung>0&&d.cot>0&&d.hang>0&&d.fps>0&&d.rong>0)) throw 0;

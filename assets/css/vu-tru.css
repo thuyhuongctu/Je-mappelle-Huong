@@ -286,7 +286,10 @@ html.vt-hanh-trinh.vt-dau .vt-cuon-goi{opacity:1}
    Chỉ hiện ở giao diện đêm khi đang tối và bố cục Vũ trụ; giao diện khác và bố cục Cổ điển: ẩn.
    ============================================================ */
 .ben-song{display:none}
-html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark]:not([data-bo-cuc=co-dien]) .ben-song{display:block}
+/* 18/12/2026 (chị: «Hiện bạn bỏ qua hẳn phần bến phù sa, mà vào luôn chặng 1»): trước chỉ hiện ở giao diện đêm, nên khách đang
+   ở giao diện sáng, bộ màu Aqua hay Đất sét mở trang là vào thẳng phần đầu trang có tên (chặng 1), không thấy Bến phù sa và hồi 3–5.
+   Nay hiện ở MỌI giao diện và bộ màu (khung tự có nền tối riêng, như một màn chiếu); chỉ bố cục Cổ điển là bỏ qua. */
+html:not([data-bo-cuc=co-dien]) .ben-song{display:block}
 .ben-song{--bs:0;--bs-dau:59px;position:relative;padding:0;border:0;margin-inline:calc(50% - 50vw);height:300vh;height:300svh;background:#05070d;color:#f6f7f9}
 @media (min-width:1321px){.ben-song{--bs-dau:57px}}
 .bs-ghim{position:sticky;top:var(--bs-dau);height:calc(100vh - var(--bs-dau));height:calc(100svh - var(--bs-dau));overflow:hidden;isolation:isolate}
@@ -319,6 +322,7 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
 .bs-nguon summary:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
 .bs-nguon ol{list-style:none;margin:6px 0 0;padding:0;max-height:min(34vh,260px);overflow:auto;line-height:1.45}
 .bs-nguon li{padding-left:2em;text-indent:-2em;margin:0 0 .45em}   /* thụt treo theo APA 7 */
+.bs-nguon a{color:#e3b46b;overflow-wrap:anywhere}   /* như .qd-nguon a: nền khung luôn tối, đừng lấy --river của giao diện sáng (3,0) */
 /* thẻ chữ ghim ở đáy cảnh: không cho cao quá khung (điện thoại nhỏ, mở «Tài liệu tham khảo»), chừa chỗ cho dải trạm ở trên */
 .bs-chu{max-height:calc(100% - 124px - var(--bs-day));overflow:auto;overscroll-behavior:contain}
 @media (max-width:720px){.bs-chu{max-height:calc(100% - 120px - var(--bs-day))}}
@@ -357,7 +361,7 @@ html.vt-hanh-trinh.vt-chua-toi .vt-ray{opacity:0;visibility:hidden}
    mềm), đường cong là ống đất sét do quy-dao.js vẽ. Chỉ hiện ở giao diện đêm, bố cục Vũ trụ, như Bến phù sa.
    ============================================================ */
 .quy-dao{display:none}
-html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark]:not([data-bo-cuc=co-dien]) .quy-dao{display:block}
+html:not([data-bo-cuc=co-dien]) .quy-dao{display:block}
 .quy-dao{position:relative;margin-inline:calc(50% - 50vw);padding:clamp(48px,9vh,96px) clamp(16px,4vw,56px) 48px;border:0;
   background:linear-gradient(180deg,#05070d,#120e14 30%,#120e14 80%,#05070d);color:#f6f1e7}
 .qd-khoi{max-width:1220px;margin:0 auto 40px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
@@ -398,7 +402,7 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
 @media (max-width:860px){.qd-khoi{grid-template-columns:1fr}}
 @media (max-width:720px){.qd-the{padding:18px 16px}.qd-ct{grid-template-columns:1fr;gap:0}.qd-ct dd{margin-bottom:6px}}
 /* ra khỏi Bến phù sa: cảnh vũ trụ bên dưới không cần con thuyền cũ nữa (Bến phù sa đã kể đoạn ấy) */
-html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark]:not([data-bo-cuc=co-dien]) .hero.vu-tru .vt-thuyen{display:none}
+html:not([data-bo-cuc=co-dien]) .hero.vu-tru .vt-thuyen{display:none}
 /* còn ở phần Bến phù sa: lớp cảnh 3D ghim chưa hiện (vu-tru-trang-chu.js đặt lớp vt-chua-toi) */
 html.vt-hanh-trinh.vt-chua-toi .vt-ghim{opacity:0!important}
 html.vt-hanh-trinh.vt-chua-toi .vt-cuon-goi{opacity:0!important}
