@@ -177,7 +177,7 @@ Hitt, M. A., Hoskisson, R. E., & Kim, H. (1997). International diversification: 
 performance in product-diversified firms. *Academy of Management Journal, 40*(4), 767–798.
 https://doi.org/10.5465/256948
 
-Hoàng Phê (Chủ biên). (2003). *Từ điển tiếng Việt*. Nhà xuất bản Đà Nẵng; Trung tâm Từ điển học.
+Hoàng Phê (Chủ biên). (2003). *Từ điển tiếng Việt*. NXB Đà Nẵng.
 
 Khanna, T., & Palepu, K. G. (2010). *Winning in emerging markets: A road map for strategy and execution*. Harvard
 Business Press.
@@ -196,7 +196,7 @@ focus on emerging economies. *Journal of International Business Studies, 39*(5),
 https://doi.org/10.1057/palgrave.jibs.8400377
 
 Phan, A. T., & Do, T. H. (2019). Tác động của khoảng cách, quy mô thị trường và dòng vốn FDI vào Việt Nam giai
-đoạn 2006–2015: Ứng dụng mô hình lực hấp dẫn. *Tạp chí Kinh tế đối ngoại*, (114), 14–26.
+đoạn 2006–2015: Ứng dụng mô hình lực hấp dẫn [The impact of distance, market size and FDI inflows into Vietnam, 2006–2015: Applying the gravity model]. *Tạp chí Kinh tế đối ngoại*, (114), 14–26.
 
 Ruigrok, W., & Wagner, H. (2003). Internationalization and performance: An organizational learning perspective.
 *Management International Review, 43*(1), 63–83.
