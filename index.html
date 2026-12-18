@@ -692,9 +692,7 @@ footer.wrap{position:relative;overflow:hidden}
 
 <main class="wrap" id="main">
 
-  <!-- 12/12/2026: thanh sáu chương của chuyến đi (PR 2, docs/vu-tru-3d/ke-hoach.md); assets/js/vu-tru-chuong.js bật lên và đánh dấu chương đang đọc. Chỉ hiện từ 1180 px.
-       18/12/2026: chương 01 trỏ về #ben-song (Bến phù sa thật ở đầu trang), không còn trỏ #vu-tru nằm dưới hồi 3–5; bố cục Cổ điển
-       (Bến phù sa ẩn) thì vu-tru-chuong.js tự lùi về #vu-tru. -->
+  <!-- 12/12/2026: thanh sáu chương của chuyến đi (PR 2, docs/vu-tru-3d/ke-hoach.md); assets/js/vu-tru-chuong.js bật lên và đánh dấu chương đang đọc. Chỉ hiện từ 1180 px. 01 trỏ #ben-song (18/12/2026). -->
   <nav class="vt-ray" id="vt-ray" aria-label="Chương · Chapters" hidden>
     <ol>
       <li><a href="#ben-song"><span class="vt-nhan-ch"><span class="vt-so" aria-hidden="true">01</span><span class="vt-ten"><span class="lang-vi">Bến Phù Sa</span><span class="lang-en">Phù Sa wharf</span><span class="lang-fr">Quai de Phù Sa</span></span></span></a></li>
@@ -746,7 +744,7 @@ footer.wrap{position:relative;overflow:hidden}
        Hai phần: nhiều quỹ đạo cho một câu hỏi (ba dạng đường cong ĐÃ CÔNG BỐ, vẽ minh hoạ, không phải ước lượng) và lá chắn số
        (vẽ từ hệ số đã công bố của Do & Phan, 2026). Không dùng chi tiết luận án chưa công bố. Canvas đất sét do quy-dao.js vẽ.
        Cũng như Bến phù sa: chỉ hiện ở giao diện đêm, bố cục Vũ trụ. -->
-  <section class="quy-dao" id="quy-dao" aria-labelledby="qd-td">
+  <section class="quy-dao" id="quy-dao" data-ray="research" aria-labelledby="qd-td">
     <div class="qd-khoi">
       <div class="qd-the">
         <p class="qd-k"><span class="lang-vi">Nhiều quỹ đạo cho một câu hỏi</span><span class="lang-en">Many orbits, one question</span><span class="lang-fr">Plusieurs orbites pour une question</span></p>
@@ -804,7 +802,7 @@ footer.wrap{position:relative;overflow:hidden}
   <!-- 18/12/2026: HỒI 4–5 của «Từ phù sa tới sông Ngân» (docs/vu-tru-3d/cau-chuyen-song-ngan.md). Dùng lại khung .quy-dao của hồi 3
        (chỉ hiện ở giao diện đêm, bố cục Vũ trụ); hai canvas đất sét do assets/js/chom-sao.js vẽ. Chỉ dùng số đã công bố. -->
   <section class="quy-dao chom-sao" id="chom-sao" aria-labelledby="cs-td">
-    <div class="qd-khoi">
+    <div class="qd-khoi" id="cs-khoi-chom" data-ray="ban-do-50">
       <div class="qd-the">
         <p class="qd-k"><span class="lang-vi">Chòm sao các nền kinh tế</span><span class="lang-en">A constellation of economies</span><span class="lang-fr">Une constellation d’économies</span></p>
         <h2 id="cs-td"><span class="lang-vi">Chồng nhiều lần phơi sáng, thiên hà mờ mới hiện ra</span><span class="lang-en">Stack enough exposures and a faint galaxy appears</span><span class="lang-fr">Empilez assez de poses et une galaxie pâle apparaît</span></h2>
@@ -819,7 +817,7 @@ footer.wrap{position:relative;overflow:hidden}
         <figcaption class="qd-mo-ta" id="cs-mo-ta" aria-live="polite"></figcaption>
       </figure>
     </div>
-    <div class="qd-khoi">
+    <div class="qd-khoi" id="cs-khoi-cau" data-ray="lien-he-nhanh">
       <div class="qd-the">
         <p class="qd-k"><span class="lang-vi">Cầu Ô Thước</span><span class="lang-en">The magpie bridge</span><span class="lang-fr">Le pont des pies</span></p>
         <h3><span class="lang-vi">Một cây cầu bắc qua sông Ngân</span><span class="lang-en">A bridge across the Silver River</span><span class="lang-fr">Un pont sur la Rivière d’argent</span></h3>
@@ -1988,7 +1986,6 @@ footer.wrap{position:relative;overflow:hidden}
   }
   function batTat(){ if(chay()&&!raf) raf=requestAnimationFrame(ve); }
   function tai(){
-    /* 18/12/2026: Bến phù sa hiện ở mọi giao diện nên hình này ẩn ở mọi nơi trừ bố cục Cổ điển; ẩn thì đừng tải tờ tranh */
     if(daTai||!hero.classList.contains('vt-san-sang')||!fig.getClientRects().length) return; daTai=true;
     var duong=sp.getAttribute('data-to');
     fetch(duong+'.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){

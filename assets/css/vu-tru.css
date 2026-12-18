@@ -129,7 +129,7 @@ html.vt-dang-keo,html.vt-dang-keo *{cursor:grabbing!important;-webkit-user-selec
 .vt-ray.tren-dem:hover .vt-nhan-ch,.vt-ray.tren-dem:focus-within .vt-nhan-ch{background:rgba(8,11,18,.82);color:#f6f7f9}
 .vt-dich:focus{outline:none}
 /* hai đích chương không phải section nên chưa có khoảng chừa dưới đầu trang dính (index.html: section[id]{scroll-margin-top:76px}) */
-#vu-tru,#ban-do-50{scroll-margin-top:76px}
+#vu-tru,#ban-do-50,.qd-khoi[id]{scroll-margin-top:76px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(prefers-reduced-motion:reduce){.vt-ray .vt-nhan-ch,.vt-ray a::after{transition:none}}
 
@@ -286,9 +286,7 @@ html.vt-hanh-trinh.vt-dau .vt-cuon-goi{opacity:1}
    Chỉ hiện ở giao diện đêm khi đang tối và bố cục Vũ trụ; giao diện khác và bố cục Cổ điển: ẩn.
    ============================================================ */
 .ben-song{display:none}
-/* 18/12/2026 (chị: «Hiện bạn bỏ qua hẳn phần bến phù sa, mà vào luôn chặng 1»): trước chỉ hiện ở giao diện đêm, nên khách đang
-   ở giao diện sáng, bộ màu Aqua hay Đất sét mở trang là vào thẳng phần đầu trang có tên (chặng 1), không thấy Bến phù sa và hồi 3–5.
-   Nay hiện ở MỌI giao diện và bộ màu (khung tự có nền tối riêng, như một màn chiếu); chỉ bố cục Cổ điển là bỏ qua. */
+/* 18/12/2026: hiện ở mọi giao diện (khung có nền tối riêng), trừ bố cục Cổ điển; trước chỉ ở giao diện đêm nên trang vào thẳng chặng 1 */
 html:not([data-bo-cuc=co-dien]) .ben-song{display:block}
 .ben-song{--bs:0;--bs-dau:59px;position:relative;padding:0;border:0;margin-inline:calc(50% - 50vw);height:300vh;height:300svh;background:#05070d;color:#f6f7f9}
 @media (min-width:1321px){.ben-song{--bs-dau:57px}}
@@ -322,7 +320,7 @@ html:not([data-bo-cuc=co-dien]) .ben-song{display:block}
 .bs-nguon summary:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
 .bs-nguon ol{list-style:none;margin:6px 0 0;padding:0;max-height:min(34vh,260px);overflow:auto;line-height:1.45}
 .bs-nguon li{padding-left:2em;text-indent:-2em;margin:0 0 .45em}   /* thụt treo theo APA 7 */
-.bs-nguon a{color:#e3b46b;overflow-wrap:anywhere}   /* như .qd-nguon a: nền khung luôn tối, đừng lấy --river của giao diện sáng (3,0) */
+.bs-nguon a{color:#e3b46b;overflow-wrap:anywhere}
 /* thẻ chữ ghim ở đáy cảnh: không cho cao quá khung (điện thoại nhỏ, mở «Tài liệu tham khảo»), chừa chỗ cho dải trạm ở trên */
 .bs-chu{max-height:calc(100% - 124px - var(--bs-day));overflow:auto;overscroll-behavior:contain}
 @media (max-width:720px){.bs-chu{max-height:calc(100% - 120px - var(--bs-day))}}

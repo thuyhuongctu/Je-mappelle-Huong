@@ -22,7 +22,9 @@
   var root = document.documentElement;
   var MUC = [].slice.call(ray.querySelectorAll('a[href^="#"]')).map(function (a) {
     var id = a.getAttribute('href').slice(1);
-    return { a: a, el: document.getElementById(id), canh: document.querySelector('.vt-canh[data-chuong="' + id + '"]') };
+    // hoi: hồi 3–5 kể cùng chuyện với chương 02, 03, 06 ([data-ray], 18/12/2026)
+    return { a: a, el: document.getElementById(id), canh: document.querySelector('.vt-canh[data-chuong="' + id + '"]'),
+      hoi: [].slice.call(document.querySelectorAll('[data-ray="' + id + '"]')) };
   }).filter(function (m) { return m.el; });
   function coHanhTrinh() { return root.classList.contains('vt-hanh-trinh'); }
   if (!MUC.length) return;
@@ -34,6 +36,16 @@
   function capNhat() {
     cho = false;
     var moc = innerHeight * 0.4, chon = MUC[0];
+    var hoiTren = null, hoiTop = -Infinity, hoiDay = -Infinity;
+    MUC.forEach(function (m) {
+      m.hoi.forEach(function (h) {
+        if (!dangHien(h)) return; var r = h.getBoundingClientRect();
+        hoiDay = Math.max(hoiDay, r.bottom);
+        if (r.top <= moc && r.top > hoiTop) { hoiTop = r.top; hoiTren = m; }
+      });
+    });
+    if (hoiTren && hoiDay > moc) chon = hoiTren;
+    else if (hoiTren) chon = null;   // qua hồi 5, chưa tới thẻ chặng: đừng tô lại 01 khi Bến phù sa đã ở xa phía trên
     if (coHanhTrinh()) MUC.forEach(function (m) {
       if (m.canh && dangHien(m.canh) && m.canh.getBoundingClientRect().top <= moc) chon = m;
     });
@@ -43,7 +55,7 @@
     });
     if (chon !== hienTai) {
       if (hienTai) hienTai.a.removeAttribute('aria-current');
-      chon.a.setAttribute('aria-current', 'step');
+      if (chon) chon.a.setAttribute('aria-current', 'step');
       hienTai = chon;
     }
     var r = dau.getBoundingClientRect();
@@ -65,7 +77,7 @@
     if (!a) return;
     var el = document.getElementById(a.getAttribute('href').slice(1));
     if (!el) return;
-    // 18/12/2026: chương 01 trỏ #ben-song; bố cục Cổ điển ẩn Bến phù sa thì lùi về phần đầu trang (#vu-tru)
+    // Cổ điển ẩn Bến phù sa: chương 01 lùi về #vu-tru
     if (!dangHien(el) && a === MUC[0].a) el = dau;
     e.preventDefault();
     // hành trình đang bật: bay tới thẻ chặng (đường mốc 15 % như máy quay dùng), không tới khu nội dung

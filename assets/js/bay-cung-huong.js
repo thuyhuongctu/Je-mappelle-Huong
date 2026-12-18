@@ -11,6 +11,8 @@
  * 17/12/2026 (chị: «Hương AI dẫn tour thì bạn cho tự động và thủ công»): hai chế độ, đổi ngay trên bảng, máy nhớ lựa chọn.
  *   · Tự động: như trước, kể xong một chặng thì tự bay sang chặng sau; khách tự cuộn thì dừng chuyến bay.
  *   · Thủ công: kể xong thì chờ; khách bấm «Chặng trước», «Chặng sau», hoặc tự cuộn tới chặng nào Hương kể chặng ấy.
+ * 18/12/2026 (Ghép): chặng 2, 3 bay tới hồi 3–4 («toi»); chặng 6 vẫn bay xuống phần liên hệ, chỉ nhận vùng hồi 5 («vung»)
+ *   khi khách tự cuộn. Hồi 3–5 ẩn thì theo thanh chương.
  * © 2026 Đỗ Thùy Hương. */
 (function () {
   'use strict';
@@ -19,15 +21,15 @@
   if (!nutMo || !bang || !ray) return;
 
   var LOI = [
-    { id: 'ben-song',   // 18/12/2026: chặng 1 là Bến phù sa ở đầu trang (trước trỏ #vu-tru, nằm dưới hồi 3–5)
+    { id: 'ben-song',
       vi: 'Xin chào, tôi là Đỗ Thùy Hương, giảng viên, nhà nghiên cứu và nhà phát triển phần mềm đến từ đồng bằng sông Cửu Long. Có những hạt phù sa ở bến sông này đã theo dòng Mekong xuôi hàng nghìn cây số, từ tận cao nguyên Tây Tạng về tới đồng bằng. Phù sa ấy nuôi tôi lớn lên, và mọi chuyến đi của tôi đều bắt đầu từ bến Phù Sa. Tôi nghiên cứu những doanh nghiệp cũng rời nước nhà (home country) như thế để ra với thị trường các nước sở tại (host country). Mời bạn cùng tôi bay từ phù sa tới sông Ngân, qua sáu chặng.',
       en: 'Hello, I am Do Thuy Huong, a lecturer, researcher and software developer from the Mekong Delta in Viet Nam. Some of the silt at this landing has travelled thousands of kilometres down the Mekong, all the way from the Tibetan Plateau to the delta. That silt raised me, and every journey of mine starts from the Phù Sa wharf. I study firms that leave their home country in the same way, for markets in host countries. Come and fly with me from the silt to the Milky Way, through six stops.',
       fr: 'Bonjour, je suis Do Thuy Huong, enseignante, chercheuse et développeuse, originaire du delta du Mékong au Viêt Nam. Certains grains d’alluvions de ce quai ont descendu le Mékong sur des milliers de kilomètres, depuis le plateau tibétain jusqu’au delta. Ce limon m’a vue grandir, et chacun de mes voyages part du quai de Phù Sa. J’étudie les entreprises qui quittent elles aussi leur pays d’origine pour les marchés des pays d’accueil. Envolons-nous ensemble, du limon jusqu’à la Voie lactée, en six étapes.' },
-    { id: 'research',
+    { id: 'research', toi: 'quy-dao',
       vi: 'Chặng hai: nghiên cứu. Tôi tìm hiểu quốc tế hóa ảnh hưởng thế nào đến hiệu quả kinh doanh của doanh nghiệp ở các nền kinh tế mới nổi châu Á. Gộp một trăm mười ba nghiên cứu đã công bố, tác động trung bình là dương nhưng nhỏ, và khác nhau nhiều theo bối cảnh, như mỗi ngôi sao đi một quỹ đạo riêng.',
       en: 'Stop two: research. I study how internationalization shapes firm performance in emerging Asian economies. Pooling one hundred and thirteen published studies, the average effect is positive but small, and it varies a great deal with context, just as each star keeps its own orbit.',
       fr: 'Deuxième étape : la recherche. J’étudie comment l’internationalisation influe sur la performance des entreprises dans les économies émergentes d’Asie. En réunissant cent treize études publiées, l’effet moyen est positif mais faible, et il varie beaucoup selon le contexte, comme chaque étoile suit sa propre orbite.' },
-    { id: 'ban-do-50',
+    { id: 'ban-do-50', toi: 'cs-khoi-chom',
       vi: 'Chặng ba: bản đồ năm mươi nền kinh tế châu Á – Thái Bình Dương trong khung khảo sát doanh nghiệp của Ngân hàng Thế giới. Mỗi nền kinh tế là một môi trường thể chế riêng, như những vì sao trong cùng một chòm.',
       en: 'Stop three: a map of the fifty Asia-Pacific economies in the World Bank Enterprise Surveys frame. Each economy is its own institutional setting, like the stars of a single constellation.',
       fr: 'Troisième étape : une carte des cinquante économies d’Asie-Pacifique du cadre des enquêtes de la Banque mondiale auprès des entreprises. Chacune est un cadre institutionnel propre, comme les étoiles d’une même constellation.' },
@@ -39,7 +41,7 @@
       vi: 'Chặng năm: phần mềm cho nghiên cứu và giảng dạy. Bốn ứng dụng của tôi đã có trên Google Play: BizOn, EnQuiz, Chansonia và ComDraft; Gravity Lab đang chờ xét duyệt. Mỗi ứng dụng là một cánh chim trên cầu Ô Thước.',
       en: 'Stop five: software for research and teaching. Four of my apps are on Google Play: BizOn, EnQuiz, Chansonia and ComDraft, and Gravity Lab is under review. Each app is one bird in the magpie bridge.',
       fr: 'Cinquième étape : des logiciels pour la recherche et l’enseignement. Quatre de mes applications sont sur Google Play : BizOn, EnQuiz, Chansonia et ComDraft, et Gravity Lab est en cours d’examen. Chaque application est un oiseau du pont des pies.' },
-    { id: 'lien-he-nhanh',
+    { id: 'lien-he-nhanh', vung: 'cs-khoi-cau',
       vi: 'Chặng cuối: cầu Ô Thước. Chuyện Ngưu Lang – Chức Nữ kể rằng đàn chim ô thước kết cánh thành cầu, để hai bờ sông Ngân gặp nhau. Nếu bạn muốn cùng nghiên cứu, mời tôi thỉnh giảng hay dùng BizOn cho lớp học, hãy viết cho tôi. Ta cùng bắc thêm một nhịp cầu. Cảm ơn bạn đã bay cùng Hương.',
       en: 'Final stop: the magpie bridge. In the tale of the Cowherd and the Weaver Girl, magpies join their wings into a bridge so that the two banks of the Milky Way can meet. If you would like to research together, invite me to teach, or use BizOn in your class, please write to me. Let us build one more span together. Thank you for flying with Huong.',
       fr: 'Dernière étape : le pont des pies. Dans le conte du Bouvier et de la Tisserande, les pies unissent leurs ailes en un pont pour que les deux rives de la Voie lactée se rejoignent. Si vous souhaitez chercher ensemble, m’inviter à enseigner ou utiliser BizOn en classe, écrivez-moi. Bâtissons ensemble une arche de plus. Merci d’avoir volé avec Huong.' }
@@ -141,6 +143,21 @@
       cau = tachCau(t); soCau = 0; docTiep(l);
     });
   }
+  function dichCua(i, vung) { var id = LOI[i] && (LOI[i].toi || (vung && LOI[i].vung)), el = id && document.getElementById(id); return el && el.getClientRects().length ? el : null; }
+  // thủ công: chặng ở chỗ khách đang xem (vùng hồi 3–5 theo «toi», ngoài ra theo thanh chương)
+  function chuongTaiCho() {
+    var moc = innerHeight * 0.4, k = -1, day = -Infinity, i, el, r;
+    for (i = 0; i < LOI.length; i++) {
+      el = dichCua(i, true); if (!el) continue;
+      r = el.getBoundingClientRect(); day = Math.max(day, r.bottom);
+      if (r.top <= moc && (k < 0 || r.top > dichCua(k, true).getBoundingClientRect().top)) k = i;
+    }
+    if (day > moc) return k < 0 ? 0 : k;
+    // qua hồi 5 mà chưa tới thẻ chặng nào: thanh chương không tô gì, giữ chặng đang kể
+    var a = ray.querySelector('a[aria-current]'), id = a ? (a.getAttribute('href') || '').slice(1) : '';
+    for (i = 0; i < LOI.length; i++) if (LOI[i].id === id) return i;
+    return -1;
+  }
   function sangChuong(i) {
     im(); ++luot;
     if (i >= LOI.length) { ketThuc(true); return; }
@@ -148,7 +165,10 @@
     chuong = i; tamDung = false; choBam = false;
     var a = ray.querySelector('a[href="#' + LOI[i].id + '"]');
     var taiCho = keTaiCho && i === 0; keTaiCho = false;   // vừa bấm ở đầu trang: chặng 1 kể tại chỗ, một lần
-    dangTuBay = true; if (a && !taiCho) a.click(); setTimeout(function () { dangTuBay = false; }, 200);
+    var dich = dichCua(i);
+    dangTuBay = true;
+    if (!taiCho) { if (dich) dich.scrollIntoView({ behavior: giam ? 'instant' : 'smooth', block: 'start' }); else if (a) a.click(); }
+    setTimeout(function () { dangTuBay = false; }, 200);
     var ma = luot; hen = setTimeout(function () { if (ma === luot && dangBay) docChuong(); }, giam ? 250 : 1300);
     eSo.textContent = NHAN[ngonNgu()].chuong + ' ' + (i + 1) + '/' + LOI.length; eLoi.textContent = '…'; veNut();
   }
@@ -184,9 +204,7 @@
   var henRay = 0;
   function theoRay() {
     if (!dangBay || !thuCong || dangTuBay) return;
-    var a = ray.querySelector('a[aria-current]'); if (!a) return;
-    var id = (a.getAttribute('href') || '').slice(1), i = -1;
-    for (var k = 0; k < LOI.length; k++) if (LOI[k].id === id) i = k;
+    var i = chuongTaiCho();
     clearTimeout(henRay);
     if (i < 0 || i === chuong) return;
     henRay = setTimeout(function () {
@@ -197,6 +215,7 @@
     }, 700);
   }
   if ('MutationObserver' in window) new MutationObserver(theoRay).observe(ray, { attributes: true, subtree: true, attributeFilter: ['aria-current'] });
+  addEventListener('scroll', function () { if (dangBay && thuCong) theoRay(); }, { passive: true });
   function datCheDo(tc) {
     if (tc === thuCong) return;
     thuCong = tc; try { localStorage.setItem(KHOA_CD, tc ? 'thu-cong' : 'tu-dong'); } catch (e) {}
