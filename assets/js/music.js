@@ -182,6 +182,14 @@
     }, dt);
   }
 
+  /* 18/12/2026 (chị: «trang cá nhân không phát âm thanh»): nhạc đi qua Web Audio (bộ phân tích nhịp ở trên), mà Safari
+     trên iPhone xếp Web Audio vào loại «ambient», nên nút im lặng của máy tắt tiếng nó, trong khi phim và lời dẫn vẫn
+     nghe được. Khai phiên âm thanh là «playback» (Safari 16.4+) thì nhạc nghe được như phim. Chỉ khai ngay trước lúc
+     thật sự phát (bài hát, âm thanh vũ trụ) và trả về «auto» khi trang đã im: phiên «playback» không trộn với ứng dụng
+     khác, nên để nó bật khi chỉ chạm hay cuộn trang thì nhạc Spotify, podcast của khách bị ngắt oan. */
+  function datPhien(phat) {
+    try { var p = navigator.audioSession; if (p) { var k = phat ? 'playback' : 'auto'; if (p.type !== k) p.type = k; } } catch (e) { }
+  }
   // Mobile: AudioContext tạo lúc load sẽ ở trạng thái 'suspended'; resume trước mỗi lần phát
   function resumeCtx() {
     try { if (actx && actx.state === 'suspended') actx.resume(); } catch (e) { }
@@ -267,7 +275,7 @@
   function avtCapNe() { var can = avtCanNe(); if (can === AVT.ne) return; AVT.ne = can; if (!document.hidden) avtDoc(avtMuc(), 2.5); }
   function avtDat(on) {
     on = !!on; if (on === AVT.bat) return;
-    if (on) { var c = avtCtx(); if (!c) return; AVT.bat = true; try { avtChay(c); } catch (e) { AVT.bat = false; AVT.bus = null; } }
+    if (on) { var c = avtCtx(); if (!c) return; datPhien(true); AVT.bat = true; try { avtChay(c); } catch (e) { AVT.bat = false; AVT.bus = null; } }
     else { AVT.bat = false; if (AVT.dung) AVT.dung(); AVT.dung = null; AVT.bus = null; AVT.chinh = null; }
     avtVe();
   }
@@ -276,6 +284,7 @@
     var b = document.getElementById('hm-tat');
     if (!b) return;
     var coTieng = !!(dangPhat && (!audio.paused || choCham)) || AVT.bat;
+    if (audio.paused && !AVT.bat) datPhien(false);   // trang đã im: trả phiên âm thanh về mặc định
     b.hidden = !coTieng;
     var NH = { vi: 'T\u1eaft \u00e2m thanh', en: 'Mute', fr: 'Couper le son' }, t = NH[NG] || NH.en;
     b.setAttribute('aria-label', t); b.title = t;
@@ -322,7 +331,7 @@
   }
   var EV_CHAM = ['pointerup', 'keydown', 'touchend'];
   function phatTiep() {
-    resumeCtx();
+    datPhien(true); resumeCtx();
     if (audio.volume <= 0.005) audio.volume = Math.max(0.001, vol * 0.4);
     return audio.play().then(function () {
       choCham = false; goCham();
@@ -365,6 +374,7 @@
     resumeCtx();
     var targetVol = typeof opts.vol !== 'undefined' ? opts.vol : vol;
     if (dangPhat === key && !audio.paused) return;
+    datPhien(true);
     audio.src = song.f;
     audio.loop = !!opts.loop;
     // giữ volume hiện tại rồi fade nhẹ tới mức mong muốn - tránh ngắt quãng trên mobile khi bấm liên tục
