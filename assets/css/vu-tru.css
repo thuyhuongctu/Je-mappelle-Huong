@@ -169,7 +169,6 @@ html[data-bo-cuc="co-dien"]{overflow-x:visible}
 
 /* ===== «Bay cùng Hương» (13/12/2026, PR 4): bảng phụ đề nổi ở đáy màn hình, nền trời pastel như cảnh mở đầu ===== */
 .vt-bay[hidden]{display:none}
-.vt-bay-ghi{position:relative;z-index:2;margin:10px auto 0;padding:6px 12px;border-radius:12px;background:rgba(5,7,13,.72);text-align:center;font-size:.8rem;line-height:1.5;color:var(--muted);max-width:60ch}.vt-bay-ghi[hidden]{display:none}
 .bch-bang{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;
   width:min(600px,calc(100vw - 32px));padding:14px 16px 12px;border-radius:22px;color:#f6f7f9;
   background:rgba(8,10,16,.92);border:1px solid rgba(255,255,255,.16);
