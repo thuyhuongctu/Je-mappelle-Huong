@@ -477,6 +477,9 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
    để vẫn thấy cảnh; tên từng tầng luôn hiện (ở trang con, màn hẹp chỉ hiện số tầng). Điện thoại: bỏ ô cửa kính cho gọn. */
 .bs-ghim > .sc-tram-ben{position:absolute;left:0;right:0;top:0;height:auto;z-index:6;border-bottom:0;box-shadow:none;
   background:linear-gradient(180deg,rgba(5,7,13,.9),rgba(5,7,13,.72) 62%,rgba(5,7,13,0))}
+/* 18/12/2026: Bến phù sa nay hiện ở mọi giao diện (vu-tru.css), nên dải trong khung của nó cũng hiện ở mọi giao diện,
+   không chỉ ba giao diện đêm như dải ở trang con; màu dải vốn cố định (đêm), hợp với nền tối riêng của khung. */
+.bs-ghim > .sc-tram-ben{display:block}
 .sc-tram-ben .tr-kinh{display:none}
 .sc-tram-ben .tr-in{flex-wrap:wrap;gap:7px 14px;padding:9px 22px 22px}
 .sc-tram-ben .tr-chu{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}

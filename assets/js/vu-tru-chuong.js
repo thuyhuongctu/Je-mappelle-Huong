@@ -65,6 +65,8 @@
     if (!a) return;
     var el = document.getElementById(a.getAttribute('href').slice(1));
     if (!el) return;
+    // 18/12/2026: chương 01 trỏ #ben-song; bố cục Cổ điển ẩn Bến phù sa thì lùi về phần đầu trang (#vu-tru)
+    if (!dangHien(el) && a === MUC[0].a) el = dau;
     e.preventDefault();
     // hành trình đang bật: bay tới thẻ chặng (đường mốc 15 % như máy quay dùng), không tới khu nội dung
     var muc = MUC.filter(function (m) { return m.a === a; })[0];

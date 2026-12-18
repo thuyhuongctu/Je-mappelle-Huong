@@ -19,7 +19,7 @@
   if (!nutMo || !bang || !ray) return;
 
   var LOI = [
-    { id: 'vu-tru',
+    { id: 'ben-song',   // 18/12/2026: chặng 1 là Bến phù sa ở đầu trang (trước trỏ #vu-tru, nằm dưới hồi 3–5)
       vi: 'Xin chào, tôi là Đỗ Thùy Hương, giảng viên, nhà nghiên cứu và nhà phát triển phần mềm đến từ đồng bằng sông Cửu Long. Có những hạt phù sa ở bến sông này đã theo dòng Mekong xuôi hàng nghìn cây số, từ tận cao nguyên Tây Tạng về tới đồng bằng. Phù sa ấy nuôi tôi lớn lên, và mọi chuyến đi của tôi đều bắt đầu từ bến Phù Sa. Tôi nghiên cứu những doanh nghiệp cũng rời nước nhà (home country) như thế để ra với thị trường các nước sở tại (host country). Mời bạn cùng tôi bay từ phù sa tới sông Ngân, qua sáu chặng.',
       en: 'Hello, I am Do Thuy Huong, a lecturer, researcher and software developer from the Mekong Delta in Viet Nam. Some of the silt at this landing has travelled thousands of kilometres down the Mekong, all the way from the Tibetan Plateau to the delta. That silt raised me, and every journey of mine starts from the Phù Sa wharf. I study firms that leave their home country in the same way, for markets in host countries. Come and fly with me from the silt to the Milky Way, through six stops.',
       fr: 'Bonjour, je suis Do Thuy Huong, enseignante, chercheuse et développeuse, originaire du delta du Mékong au Viêt Nam. Certains grains d’alluvions de ce quai ont descendu le Mékong sur des milliers de kilomètres, depuis le plateau tibétain jusqu’au delta. Ce limon m’a vue grandir, et chacun de mes voyages part du quai de Phù Sa. J’étudie les entreprises qui quittent elles aussi leur pays d’origine pour les marchés des pays d’accueil. Envolons-nous ensemble, du limon jusqu’à la Voie lactée, en six étapes.' },
@@ -216,7 +216,7 @@
   nutMo.addEventListener('click', function () { if (dangBay) return; nutVua = nutMo; batDau(); });
   // 18/12/2026: nút thứ hai ở đầu trang (#bs-nghe), cạnh «Cuộn tiếp». Nút cũ nằm sâu dưới phần Nghiên cứu nên khách ở
   // đầu trang chỉ nghe nhạc mà không biết có giọng kể. Bấm từ đây thì chặng 1 kể tại chỗ (đoạn phù sa đang hiện ngay
-  // trên màn), không bay xuống #vu-tru; từ chặng 2 mới bay như thường. Hạ cánh thì trả tiêu điểm về đúng nút đã bấm.
+  // trên màn), không cuộn lại; từ chặng 2 mới bay như thường. Hạ cánh thì trả tiêu điểm về đúng nút đã bấm.
   if (nutDau) { nutDau.hidden = false; nutDau.addEventListener('click', function () { if (dangBay) return; nutVua = nutDau; keTaiCho = true; batDau(); }); }
   nDung.addEventListener('click', function () {
     if (!dangBay) return;
