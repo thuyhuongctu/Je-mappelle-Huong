@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jemappellehuong.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://jemappellehuong.com/publications.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.9</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://jemappellehuong.com/tram.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.5</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -101,6 +101,13 @@
     <lastmod>2026-12-15</lastmod>
     <priority>0.3</priority>
     <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://jemappellehuong.com/blog.html#bizon-dang-ky-trung-bay-o-trien-lam-kh-amp-cn-doi-moi-sang-tao-va-chuyen-doi-so-tp-can-tho-2026</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+    <changefreq>yearly</changefreq>
+    <!-- BizOn đăng ký trưng bày ở Triển lãm KH&amp;CN, Đổi mới sáng tạo và Chuyển đổi số -->
   </url>
   <url>
     <loc>https://jemappellehuong.com/blog.html#enquiz-vao-lop-quoc-te-sinh-vien-um-kendari-indonesia-thi-hai-bai-trac-nghiem-khoi-nghiep</loc>
