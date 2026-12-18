@@ -78,3 +78,18 @@ Hai ảnh này không dùng đoạn chung ở trên (vì có cảnh nền). Ch�
 ```
 3D clay-style render, the same young Vietnamese woman as the reference image, tall and slender, standing on a wooden pier at twilight. A soft spiral of glowing teal and golden light swirls around her: the white áo dài dissolves into sparkles from the shoulders down and transforms into a slim deep indigo-purple astronaut suit with teal piping, coral collar ring and a cream chest plate with a golden map-of-Vietnam badge. Half of the outfit is still white silk, half is already the space suit. Calm magical mood, full body visible, wide 16:9, no text.
 ```
+
+---
+
+## 8. Cầu Ô Thước (18/12/2026): thay ảnh vẫy chào ở thẻ 06
+
+Hồi 5 của «Từ phù sa tới sông Ngân» kể chuyện cầu Ô Thước. Thẻ «06 · Hợp tác» của Hương Station sẽ đổi thành thẻ
+cầu Ô Thước, dùng ảnh này thay `huong-phi-hanh-gia-vay-chao-v2.webp`. Ảnh là tranh phẳng đặt cạnh thẻ, **không phải
+cảnh 3D**, nên không phải sửa `vu-tru-trang-chu.js`. Dán đoạn chung trước, rồi đoạn này:
+
+```
+Pose: she stands on a small arched bridge made of clay crows and magpies, wings spread and touching to form the deck, the bridge seen from a slight three-quarter angle and cropped just below her boots so only a short section of birds shows under her feet. One hand is stretched forward with the palm open, as if inviting the viewer to cross; the other hand holds a small glowing cream-white lotus at chest height. Warm, welcoming smile, looking at the viewer. Two or three clay magpies (black and white with a blue sheen on the wings) still flying in at her side, one landing near her outstretched hand. Keep the birds small so the figure stays the clear subject. No river, no stars, no sky in the image: the page draws the Silver River behind her.
+```
+
+Khổ dọc 2:3, nền kem phẳng như các ảnh khác. Em tách nền, cắt sát người lẫn đoạn cầu, đặt tên
+`huong-phi-hanh-gia-cau-o-thuoc-v1.webp`, rồi mới đổi thẻ 06.

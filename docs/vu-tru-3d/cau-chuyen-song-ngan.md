@@ -111,6 +111,21 @@ Bản đầu của bản thử có thanh kéo «chất lượng thể chế», n
 thoát ra. Đã bỏ: đó là một nhận định thực nghiệm không có nguồn đã công bố đứng sau. Khi luận án công bố, hồi 3
 có thể thay bằng kết quả thật kèm trích dẫn.
 
+## Hồi 4–5 trên trang chủ (18/12/2026)
+
+`section#chom-sao` đứng sau hồi 3 và trước Hương Station, dùng lại khung `.quy-dao`; hai canvas do
+`assets/js/chom-sao.js` vẽ bằng bộ đất sét của `quy-dao.js` (`window.datSet`).
+
+- **Hồi 4 · chồng phơi sáng.** Chỉ dùng số đã in của bài kỷ yếu (Do & Phan, 2025): 113 nghiên cứu, r = 0,07,
+  KTC 95% 0,04–0,09, I² = 87,92%, khoảng dự báo −0,13–0,26. Hạt là **mô phỏng**: τ suy từ khoảng dự báo, sai số
+  từng hạt chỉnh để sai số gộp khớp nửa KTC, cả bộ dời cho trung bình gộp đúng 0,07; trang ghi rõ hạt không phải
+  từng nghiên cứu. Thêm Borenstein et al. (2009) cho ý gộp theo trọng số, Higgins & Thompson (2002) cho I².
+  Không dùng gì của luận án; quả địa cầu 50 nền kinh tế chỉ được nhắc như đã có sẵn ở Hương Station.
+- **Hồi 5 · cầu Ô Thước.** Truyền thuyết dẫn Feeney Beaton (2020), *Culture and Cosmos, 24*(1–2), 55–72 — em mới
+  đối chiếu được tóm tắt trên Crossref (Altair, Vega, lễ theo lịch âm), chưa đọc toàn văn. Vòng học qua trải
+  nghiệm dẫn Kolb (1984). Bảy chim lớn là bảy phần mềm đã có trên trang. Cuối hồi là lời mời hợp tác và nút lên
+  Hương Station; thẻ «06 · Hợp tác» của Station vẫn giữ.
+
 ## Còn mở
 
 - Có giữ cảnh đổi áo dài sang đồ phi hành gia không? Bản thử bỏ hẳn cảnh ấy; câu chữ hồi 2 không còn nhắc tới.

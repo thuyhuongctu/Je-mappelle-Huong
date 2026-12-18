@@ -382,6 +382,11 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
 .qd-nguon ol{list-style:none;margin:6px 0 0;padding:0;line-height:1.5}
 .qd-nguon li{padding-left:2em;text-indent:-2em;margin:0 0 .5em}   /* thụt treo theo APA 7 */
 .qd-nguon a{color:#e3b46b;overflow-wrap:anywhere}
+/* hồi 4–5 (18/12/2026) dùng lại khung .quy-dao; nối liền nền với hồi 3, khỏi hai lần đệm trên */
+.quy-dao.chom-sao{padding-top:8px}
+.cs-nut{display:flex;flex-wrap:wrap;gap:8px}
+.cs-nut .qd-tiep{margin-top:4px}
+.qd-tiep.qd-phu{background:#2a2228;color:#f6f1e7;box-shadow:inset 0 0 0 1px rgba(246,241,231,.18)}
 @media (max-width:860px){.qd-khoi{grid-template-columns:1fr}}
 @media (max-width:720px){.qd-the{padding:18px 16px}.qd-ct{grid-template-columns:1fr;gap:0}.qd-ct dd{margin-bottom:6px}}
 /* ra khỏi Bến phù sa: cảnh vũ trụ bên dưới không cần con thuyền cũ nữa (Bến phù sa đã kể đoạn ấy) */

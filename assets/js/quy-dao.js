@@ -52,6 +52,8 @@
     if (w !== o.W || h !== o.H) { o.W = w; o.H = h; cv.width = Math.max(1, w * DPR); cv.height = Math.max(1, h * DPR); }
     o.g.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
+  // chom-sao.js (hồi 4–5) dùng lại đúng bộ đất sét này, khỏi chép hai bản; nạp sau tệp này (cùng defer, giữ thứ tự)
+  window.datSet = { NG: NG, T: T, rng: rng, toi: toi, veHat: veHat, veOng: veOng, coKhung: coKhung, MAU_SAO: MAU_SAO, FONT: FONT, giam: giam };
 
   /* ---------- Nhiều quỹ đạo cho một câu hỏi ---------- */
   var DANG = [
