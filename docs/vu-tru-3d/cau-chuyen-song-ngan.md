@@ -192,6 +192,10 @@ https://doi.org/10.1177/0149206315624963
 
 Mekong River Commission. (2010). *State of the basin report 2010*. https://www.mrcmekong.org/publications/state-of-the-basin-report-2010/
 
+Newton, I. (1687). *Philosophiæ naturalis principia mathematica*. Royal Society.
+https://cudl.lib.cam.ac.uk/view/PR-ADV-B-00039-00001 (bản in lần đầu có chú thích tay của Newton, Thư viện Đại học
+Cambridge; thêm 18/12/2026 cho dòng công thức F = G·m₁·m₂ / d² ở hồi 3)
+
 Peng, M. W., Wang, D. Y. L., & Jiang, Y. (2008). An institution-based view of international business strategy: A
 focus on emerging economies. *Journal of International Business Studies, 39*(5), 920–936.
 https://doi.org/10.1057/palgrave.jibs.8400377
