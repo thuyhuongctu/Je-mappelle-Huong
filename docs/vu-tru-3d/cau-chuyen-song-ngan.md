@@ -98,8 +98,9 @@ thang 0–4: trung bình theo vùng là 0,37–1,32, nên kéo tới 4 là ngo�
 - **Bài phân tích tổng hợp:** trang Công bố ghi năm 2024, tên hội thảo «The Sixth International Conference on
   Sustainable development in Economics, Business, and Finance». Bìa kỷ yếu in **2025**, tên sách «Proceedings of
   the Sixth International Conference in Business, Economics and Finance», Volume 2, Can Tho University Publishing
-  House, trang 469–489 (theo mục lục). Hội thảo họp ngày 12/12/2024. Theo APA 7 thì ghi năm xuất bản 2025. Bìa có tên
-  PGS.TS. Lê Khương Ninh nhưng không ghi rõ vai trò chủ biên; chị xác nhận rồi mới thêm «(Ed.)».
+  House, trang 469–489 (theo mục lục). Hội thảo họp ngày 12/12/2024. Theo APA 7 thì ghi năm xuất bản 2025. Bìa chỉ in
+  một tên, PGS.TS. Lê Khương Ninh, người đứng đầu ban biên tập; chị xác nhận ngày 18/12/2026 nên đã thêm
+  «In K. N. Le (Ed.),» (họ Lê, tên Khương Ninh).
 - **Bài mô hình lực hấp dẫn: đã xong (17/12/2026).** Chị gửi bản PDF: *Tạp chí Kinh tế đối ngoại*, số 114
   (2/2019), tr. 14–26; duyệt đăng 10/12/2018. Trang Công bố đã sửa từ 2020 sang 2019, và tên tạp chí từ «Quản lý
   và Kinh tế quốc tế» (tên sau này của tạp chí) về tên lúc đăng, đúng như APA 7 dặn.
@@ -166,8 +167,8 @@ Contractor, F. J., Kundu, S. K., & Hsu, C.-C. (2003). A three-stage theory of in
 between multinationality and performance in the service sector. *Journal of International Business Studies,
 34*(1), 5–18. https://doi.org/10.1057/palgrave.jibs.8400003
 
-Do, T. H., & Phan, A. T. (2025). Internationalization and firm performance: A meta-analysis review. In
-*Proceedings of the Sixth International Conference in Business, Economics and Finance* (Vol. 2, pp. 469–489).
+Do, T. H., & Phan, A. T. (2025). Internationalization and firm performance: A meta-analysis review. In K. N.
+Le (Ed.), *Proceedings of the Sixth International Conference in Business, Economics and Finance* (Vol. 2, pp. 469–489).
 Can Tho University Publishing House.
 
 Do, T. H., & Phan, A. T. (2026). Firm performance heterogeneity in emerging Asia. *Vietnam Economic & Financial
