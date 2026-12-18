@@ -304,6 +304,14 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
 .bs-cuon{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:10px;padding:0 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;
   background:linear-gradient(92deg,#ffbb4a,#ff9e7a 55%,#ff8fb3);color:#2a1206}
 .bs-cuon:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* 18/12/2026: «Nghe Hương kể» cạnh «Cuộn tiếp», mở chuyến bay có giọng chị (bay-cung-huong.js) */
+.bs-nut{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px}
+.bs-nut .bs-cuon{margin-top:0}
+.bs-nghe{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;
+  background:rgba(255,255,255,.1);color:#ffdca0;border:1.5px solid #ffbb4a}
+.bs-nghe:hover{background:rgba(255,187,74,.18)}
+.bs-nghe:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.bs-nghe[hidden]{display:none}
 .bs-loi cite{font-style:normal;color:#aeb8c4}
 /* tài liệu tham khảo APA 7 của mấy câu trên: gập sẵn, mở ra thì cuộn trong khung cho thẻ chữ khỏi cao quá màn hình */
 .bs-nguon{margin-top:10px;font-size:13px;color:#aeb8c4}

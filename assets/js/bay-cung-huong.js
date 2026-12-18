@@ -15,6 +15,7 @@
 (function () {
   'use strict';
   var nutMo = document.getElementById('vt-bay'), bang = document.getElementById('bch-bang'), ray = document.getElementById('vt-ray');
+  var nutDau = document.getElementById('bs-nghe'), nutVua = nutMo, keTaiCho = false;   // nút ở đầu trang (18/12/2026); nút vừa bấm
   if (!nutMo || !bang || !ray) return;
 
   var LOI = [
@@ -146,7 +147,8 @@
     if (i < 0) i = 0;
     chuong = i; tamDung = false; choBam = false;
     var a = ray.querySelector('a[href="#' + LOI[i].id + '"]');
-    dangTuBay = true; if (a) a.click(); setTimeout(function () { dangTuBay = false; }, 200);
+    var taiCho = keTaiCho && i === 0; keTaiCho = false;   // vừa bấm ở đầu trang: chặng 1 kể tại chỗ, một lần
+    dangTuBay = true; if (a && !taiCho) a.click(); setTimeout(function () { dangTuBay = false; }, 200);
     var ma = luot; hen = setTimeout(function () { if (ma === luot && dangBay) docChuong(); }, giam ? 250 : 1300);
     eSo.textContent = NHAN[ngonNgu()].chuong + ' ' + (i + 1) + '/' + LOI.length; eLoi.textContent = '…'; veNut();
   }
@@ -166,7 +168,7 @@
     if (xongHet) { eSo.textContent = ''; eLoi.textContent = NHAN[ngonNgu()].het; nDung.hidden = nSau.hidden = nTieng.hidden = true; if (nTruoc) nTruoc.hidden = true; if (eGoiY) eGoiY.hidden = true; hen = setTimeout(dong, 3500); }
     else dong();
   }
-  function dong() { bang.hidden = true; nDung.hidden = nTieng.hidden = false; try { nutMo.focus({ preventScroll: true }); } catch (e) {} }
+  function dong() { bang.hidden = true; nDung.hidden = nTieng.hidden = false; try { nutVua.focus({ preventScroll: true }); } catch (e) {} }
   // khách tự cuộn: dừng chuyến bay (phím trong bảng điều khiển thì không tính)
   var SU_KIEN = ['wheel', 'touchmove', 'keydown'], PHIM = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '];
   function tuCuon(e) {
@@ -211,7 +213,11 @@
     docTiep(l);
   }
   nutMo.hidden = false;
-  nutMo.addEventListener('click', batDau);
+  nutMo.addEventListener('click', function () { if (dangBay) return; nutVua = nutMo; batDau(); });
+  // 18/12/2026: nút thứ hai ở đầu trang (#bs-nghe), cạnh «Cuộn tiếp». Nút cũ nằm sâu dưới phần Nghiên cứu nên khách ở
+  // đầu trang chỉ nghe nhạc mà không biết có giọng kể. Bấm từ đây thì chặng 1 kể tại chỗ (đoạn phù sa đang hiện ngay
+  // trên màn), không bay xuống #vu-tru; từ chặng 2 mới bay như thường. Hạ cánh thì trả tiêu điểm về đúng nút đã bấm.
+  if (nutDau) { nutDau.hidden = false; nutDau.addEventListener('click', function () { if (dangBay) return; nutVua = nutDau; keTaiCho = true; batDau(); }); }
   nDung.addEventListener('click', function () {
     if (!dangBay) return;
     tamDung = !tamDung;
