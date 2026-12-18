@@ -57,8 +57,9 @@
     bizon_onreturn:    { t: 'BizOn · Hương on Return',     f: A + 'bizon/huong-on-return.mp3' },
 
     // Gravity Lab - bài chủ đề hai thứ tiếng (12/12/2026), chép nguyên vẹn từ kho Gravity-Lab (public/music/)
-    gravity_vi:     { t: 'Gravity Lab · Từ một quả táo rơi',            f: A + 'gravity/tu-mot-qua-tao-roi.mp3' },
-    gravity_en:     { t: 'Gravity Lab · From an Apple to the Stars',    f: A + 'gravity/from-an-apple-to-the-stars.mp3' },
+    // ng: giao diện nào thì bản này là bài mặc định (18/12/2026, xem baiMacDinh())
+    gravity_vi:     { t: 'Gravity Lab · Từ một quả táo rơi',            f: A + 'gravity/tu-mot-qua-tao-roi.mp3', ng: ['vi'] },
+    gravity_en:     { t: 'Gravity Lab · From an Apple to the Stars',    f: A + 'gravity/from-an-apple-to-the-stars.mp3', ng: ['en', 'fr'] },
 
     // Nhạc tần số thư giãn (solfeggio) - khuôn viên trang viên
     tranquien_528:   { t: 'Tần số 528 Hz · Trang viên',    f: A + 'solfeggio_528.mp3' },
@@ -89,7 +90,9 @@
       vi: { tieude: 'Một ngày bình yên', noi: 'Bài mặc định trang chủ chọn cho bạn - nghe thoải mái nhé.' },
       en: { tieude: 'A peaceful day', noi: 'The homepage’s default pick for you - enjoy.' },
       fr: { tieude: 'Une journée paisible', noi: 'Le choix par défaut de la page d’accueil pour vous - bonne écoute.' },
-      bai: ['harbor_light', 'mekong_rise', 'track04_v2', 'official', 'track05_v2', 'track01']
+      // 18/12/2026: mở đầu bằng bài Gravity Lab hợp ngôn ngữ (theoNg: bài có trường ng chỉ hiện ở đúng giao diện ấy)
+      theoNg: true,
+      bai: ['gravity_vi', 'gravity_en', 'harbor_light', 'mekong_rise', 'track04_v2', 'official', 'track05_v2', 'track01']
     },
     /* 12/12/2026: nhóm nhạc tần số, dùng hai bản nền 432 Hz và 528 Hz đã có của trang viên.
        Chỉ giới thiệu là âm nền để thư giãn, tập trung; không nêu tác dụng chữa bệnh. */
@@ -102,10 +105,17 @@
     }
   };
 
-  var NG = 'vi';
+  /* 18/12/2026: ngôn ngữ đọc từ <html lang> trước (trang đã đặt từ lựa chọn của khách), rồi mới tới bộ nhớ; bộ nhớ bị
+     chặn (tắt cookie) thì về tiếng Anh, không về tiếng Việt như trước. */
+  function docNg() {
+    var l = document.documentElement.lang;
+    if (l === 'vi' || l === 'en' || l === 'fr') return l;
+    try { return localStorage.getItem('huong_lang') || 'en'; } catch (e) { return 'en'; }
+  }
+  var NG = 'en';
   try {
-    NG = localStorage.getItem('huong_lang') || 'en';   /* mặc định tiếng Anh */
-  } catch (e) { NG = 'vi'; }
+    NG = docNg();   /* mặc định tiếng Anh */
+  } catch (e) { NG = 'en'; }
 
   /* ---------- ENGINE ---------- */
   var audio = new Audio();
@@ -286,7 +296,9 @@
   function laVuTru() { return document.documentElement.getAttribute('data-bang-mau') === 'vu-tru'; }
   // 17/12/2026 (chị: «Chọn bài hát cho trang vũ trụ là Mekong Sunfire · Rise With The River»): giao diện Vũ trụ cũng mở bằng
   // «Mekong Sunfire · Rise With The River» như Aqua; «Harbor Light» (mặc định của Vũ trụ từ 13/12/2026) vẫn nằm trong danh sách.
-  function baiMacDinh() { return 'mekong_rise'; }
+  // 18/12/2026 (chị: «Chọn nhạc của trang vũ trụ là 2 bản Gravity Lab tiếng Anh ở giao diện tiếng Anh, Pháp và tiếng Việt
+  // cho giao diện tiếng Việt»): bài mặc định đi theo ngôn ngữ đang chọn, đọc ngay lúc phát.
+  function baiMacDinh() { return NG === 'vi' ? 'gravity_vi' : 'gravity_en'; }
   function luuTiep() {
     if (nhacNenActive || !dangPhat || audio.paused || choCham || dangTat || tuaToi !== null) return;   // dangTat: nhạc đang nhỏ dần để tắt
     try { sessionStorage.setItem(KHOA_TIEP, JSON.stringify({ k: dangPhat, t: audio.currentTime || 0, m: dangMood, ts: Date.now() })); } catch (e) { }
@@ -354,13 +366,20 @@
     capNhatUI();
   }
 
+  // Danh sách bài của một nhóm, bỏ những bài dành cho ngôn ngữ khác (nhóm có theoNg)
+  function dsMood(mk) {
+    var m = MOODS[mk];
+    if (!m.theoNg) return m.bai;
+    return m.bai.filter(function (k) { return !SONGS[k].ng || SONGS[k].ng.indexOf(NG) > -1; });
+  }
+
   // Tự động chuyển bài khi kết thúc
   audio.addEventListener('ended', function () {
     if (audio.loop) return;
 
     var ds = [];
     if (dangMood && MOODS[dangMood]) {
-      ds = MOODS[dangMood].bai;
+      ds = dsMood(dangMood);
     } else {
       // nếu không trong mood, lấy danh sách bài official/songbook làm mặc định
       ds = ['mekong_rise', 'harbor_light', 'track04_v2', 'official', 'track05_v2', 'track01', 'track02', 'track03'];
@@ -428,22 +447,28 @@
     var panel = document.getElementById('hm-panel');
 
     function capNgonNgu() {
-      var l = localStorage.getItem('huong_lang') || NG;
+      var l = docNg();
       NG = l;
       document.querySelectorAll('#hm-widget .lang-vi,#hm-widget .lang-en,#hm-widget .lang-fr').forEach(function (el) {
         el.style.display = el.className.indexOf('lang-' + NG) > -1 ? '' : 'none';
+      });
+      document.querySelectorAll('#hm-widget .hm-bai[data-ng]').forEach(function (el) {
+        el.hidden = el.getAttribute('data-ng').split(' ').indexOf(NG) === -1;
       });
       capNhatUI();
     }
     window.addEventListener('storage', capNgonNgu);
     window.addEventListener('huong_ng_change', capNgonNgu);
+    // 18/12/2026: nút đổi ngôn ngữ chỉ đổi <html lang>, không phát sự kiện nào; theo dõi thuộc tính để danh sách
+    // «Một ngày bình yên» đổi đúng bản Gravity Lab ngay khi khách đổi ngôn ngữ
+    if (window.MutationObserver) new MutationObserver(capNgonNgu).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     setTimeout(capNgonNgu, 50);
 
     nut.addEventListener('click', function () {
       var dangDong = panel.classList.contains('hm-an');
       panel.classList.toggle('hm-an');
       /* 13/12/2026: ở giao diện Vũ trụ, khách bấm nút nhạc khi chưa có bài nào chạy thì phát luôn bài mặc định
-         (xem baiMacDinh(); từ 17/12/2026 là «Mekong Sunfire · Rise With The River»); bảng vẫn mở để khách đổi bài hoặc tắt. Bài đang chờ lần chạm đầu thì phát tiếp bài ấy. */
+         (xem baiMacDinh(); từ 18/12/2026 là bản Gravity Lab hợp ngôn ngữ); bảng vẫn mở để khách đổi bài hoặc tắt. Bài đang chờ lần chạm đầu thì phát tiếp bài ấy. */
       if (!dangDong) return;
       if (choCham && dangPhat) { khiCham(); return; }
       if (laVuTru() && !nhacNenActive && !(dangPhat && !audio.paused)) { dangMood = ''; playSong(baiMacDinh(), { loop: false }); }
@@ -475,7 +500,11 @@
         var ds = wrap.querySelector('.hm-ds');
         m.bai.forEach(function (bk, i) {
           var b = document.createElement('button');
-          b.className = 'hm-bai' + (i === 0 ? ' hm-dexuat' : '');
+          /* nhóm theoNg: bài có trường ng là bài đề xuất và chỉ hiện ở đúng giao diện ấy. Không dùng lớp .lang-*:
+             CSS chung ẩn .lang-fr ngoài giao diện Pháp, nên nút mang cả lang-en lẫn lang-fr bị ẩn ở cả hai. */
+          var ngs = m.theoNg && SONGS[bk].ng;
+          b.className = 'hm-bai' + ((ngs || (i === 0 && !m.theoNg)) ? ' hm-dexuat' : '');
+          if (ngs) { b.setAttribute('data-ng', ngs.join(' ')); b.hidden = ngs.indexOf(NG) === -1; }
           b.textContent = SONGS[bk].t;
           b.addEventListener('click', function () {
             dangMood = mk; // ghi nhớ mood khi chọn bài từ mood
