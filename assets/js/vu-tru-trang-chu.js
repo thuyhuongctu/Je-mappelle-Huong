@@ -451,7 +451,9 @@
     // tìm điểm tiếp tuyến xa nhất của mặt cầu trong mặt phẳng x = 0, rồi dò góc nhìn cho điểm ấy rơi đúng chỗ.
     var dem = parseFloat(getComputedStyle(khung).paddingBottom) || h * 0.3;
     // hành trình: canvas ghim cả màn hình, nên tính chỗ chân trời theo vị trí khung mở đầu khi trang ở đầu
-    var bsCao = (document.getElementById('ben-song') || {}).offsetHeight || 0;   // phần Bến phù sa phía trên (16/12/2026): tính như khi khung mở đầu nằm đầu màn hình
+    // phần mở đầu phía trên khung (Bến phù sa 16/12/2026, hồi 3 «quỹ đạo» 18/12/2026): tính như khi khung mở đầu nằm đầu
+    // màn hình. Phần nào bị ẩn (giao diện khác, bố cục Cổ điển) thì offsetHeight = 0.
+    var bsCao = ['ben-song', 'quy-dao'].reduce(function (s, id) { return s + ((document.getElementById(id) || {}).offsetHeight || 0); }, 0);
     var yPix = hanhTrinh ? khung.getBoundingClientRect().top + (window.scrollY || 0) - bsCao + khung.offsetHeight - dem + 36 : h - dem + 36;
     var muc = 1 - 2 * Math.min(0.92, Math.max(0.5, yPix / h));
     cam.clearViewOffset();
