@@ -14,7 +14,7 @@ Gravity Lab dẫn đường.
 | 03 | Xưởng phần mềm | `apps.html`, `hop-tac.html` | `#ff9e7a` |
 | 04 | Vườn sáng tạo | `garden.html`, `trangvien.html`, `vanphong.html`, `journey.html` | `#9be3a5` |
 | 05 | Phòng thu | `music.html`, `songbook.html`, `audio.html` | `#b9a6ff` |
-| 06 | Phòng liên lạc | `lien-he.html`, `so-luu-niem.html` | `#ff8fb3` |
+| 06 | Cầu Ô Thước (trước 18/12/2026: Phòng liên lạc) | `lien-he.html`, `so-luu-niem.html` | `#ff8fb3` |
 
 Bảng nằm một chỗ: `TANG` trong `assets/js/site-chrome.js` (mục 7). Trạm chỉ hiện ở ba giao diện đêm (Vũ trụ mặc
 định, Sen đêm, Mekong); Aqua và Đất sét giữ như cũ, theo quyết định 12/12/2026 «trời đêm chỉ ở giao diện vũ trụ».

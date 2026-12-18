@@ -821,7 +821,7 @@
       phong: [['garden.html', 'Vườn số', 'Digital garden', 'Jardin numérique'], ['trangvien.html', 'Trang viên 3D', '3D estate', 'Domaine 3D'], ['vanphong.html', 'Văn phòng', 'Office', 'Bureau'], ['journey.html', 'Hành trình', 'Journey', 'Parcours']] },
     { so: '05', mau: '#b9a6ff', hg: 'hat', hgW: 369, ten: ['Phòng thu', 'Recording studio', 'Studio'],
       phong: [['music.html', 'Âm nhạc', 'Music', 'Musique'], ['songbook.html', 'Sổ bài hát', 'Songbook', 'Recueil'], ['audio.html', 'Bản thu', 'Recordings', 'Enregistrements']] },
-    { so: '06', mau: '#ff8fb3', hg: 'vay-chao', hgW: 367, ten: ['Phòng liên lạc', 'Comms deck', 'Pont communications'],
+    { so: '06', mau: '#ff8fb3', hg: 'cau-o-thuoc', anh: 'assets/img/huong-phi-hanh-gia-cau-o-thuoc-v1.webp', hgW: 523, ten: ['Cầu Ô Thước', 'Magpie bridge', 'Pont des pies'],   // 18/12/2026: hồi 5 «Cầu Ô Thước» thay «Phòng liên lạc»
       phong: [['lien-he.html', 'Liên hệ', 'Contact', 'Contact'], ['so-luu-niem.html', 'Sổ lưu niệm', 'Guestbook', 'Livre d’or']] }
   ];
   /* Huong phi hanh gia: moi tang mot tu the. Ban -v2 (16/12/2026) do chi tao bang Google Stitch theo bo prompt
@@ -838,7 +838,7 @@
     '05': '<path d="M9 18V5l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="15" r="2.5"/>',
     '06': '<path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10.5h8"/>'
   };
-  function hgCua(tg) { return 'assets/img/huong-phi-hanh-gia-' + tg.hg + '-v2.webp'; }
+  function hgCua(tg) { return tg.anh || 'assets/img/huong-phi-hanh-gia-' + tg.hg + '-v2.webp'; }   // anh: tầng có ảnh riêng, không theo mẫu -v2
   function laDem() {   // trạm chỉ hiện ở ba giao diện đêm khi đang tối (CSS cùng điều kiện)
     return /^(vu-tru|sen-dem|mekong)$/.test(root.getAttribute('data-bang-mau') || '') && root.getAttribute('data-theme') === 'dark';
   }

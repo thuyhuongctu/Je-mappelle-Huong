@@ -494,7 +494,7 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
 /* Hương phi hành gia thay hình nhân vật ở đầu trang (header.page.co-anh) trong giao diện đêm */
 html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] .tram-cua .dau-anh > :not(.dia-cau-ve):not(.tram-hg){display:none!important}
 html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark] header.page.co-anh.tram-cua .dau-anh > img.tram-hg{display:block;position:relative;
-  width:auto;filter:drop-shadow(0 18px 22px rgba(0,0,0,.55))}
+  width:auto;max-width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 22px rgba(0,0,0,.55))}
 
 /* Bảng điều khiển trang Ứng dụng (dựng từ chính các mục li.app) */
 .sc-dieukhien{min-width:0;max-width:100%;margin:26px 0 8px;border:1px solid rgba(127,209,219,.28);border-radius:18px;background:rgba(9,14,26,.82);color:#b9c3cf;overflow:hidden}
