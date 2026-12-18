@@ -1,7 +1,7 @@
 /* ============================================================
    TUYẾT RƠI (16/12/2026, chị: «Làm tuyết rơi cho cả hai trang… Vẫn cho ẩn tuyết rơi như google»).
    Phỏng theo hiệu ứng mùa đông của Google Stitch: tuyết rơi nhẹ, đọng thành lớp mỏng ở đáy màn hình và trên đầu
-   các nút tròn nổi; có nút «Ẩn tuyết ×». Dùng chung cho jemappellehuong.com (assets/js/) và bizonland.com (js/):
+   các nút tròn nổi; có nút «Ẩn tuyết ×». Dùng chung cho jemappellehuong.com (assets/js/) và bizonland.com (js/, nạp qua js/site-vnmap.js):
    sửa một bên thì chép sang bên kia.
 
    - Chỉ chạy trong mùa: 1/12 đến hết 10/1 (giờ Việt Nam). Thử ngoài mùa: thêm ?tuyet=1; tắt hẳn: ?tuyet=0.
@@ -58,6 +58,7 @@
 
   function batDau() {
     var cv = document.createElement('canvas');
+    cv.className = 'tuyet-roi';   // js/capture-guard.js bỏ qua lớp này khi đoán trang có phải game không
     cv.setAttribute('aria-hidden', 'true');
     cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:65;transition:opacity .6s ease';
     document.body.appendChild(cv);
@@ -127,6 +128,13 @@
     function ve(now) {
       raf = 0;
       if (!chay) return;
+      // 17/12/2026: trang có thể tự ẩn tuyết bằng CSS (display:none cho canvas.tuyet-roi). Khi ấy đừng vẽ mỗi khung vào
+      // canvas vô hình cho tốn pin: mỗi giây xem lại một lần.
+      if (!cv.getClientRects().length) {
+        tTruoc = 0;
+        setTimeout(function () { if (chay && !raf && !document.hidden) raf = requestAnimationFrame(ve); }, 1000);
+        return;
+      }
       var dt = tTruoc ? Math.min(3, (now - tTruoc) / 16.7) : 1; tTruoc = now;
       if (demKhung % 60 === 0) doNen();
       if (demKhung++ % 15 === 0) doMuc();

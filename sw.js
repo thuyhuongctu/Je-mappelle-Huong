@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v415';
+const CACHE = 'jshuong-v420';
 /* 13/12/2026 – danh sách tải trước chỉ giữ thứ trang cần để mở được khi mất mạng: các trang HTML, CSS, JS,
    phông của trang chủ, dữ liệu nhỏ và ảnh từ 30 KB trở xuống (thêm ảnh tĩnh của cảnh mở đầu). Trước đây danh sách
    gồm cả tờ tranh động, bìa nhạc, biểu tượng 512 px, three.js và phông của trang con: khoảng 6,7 MB tải ngầm ở lần ghé
@@ -94,7 +94,6 @@ const CORE = [
   'assets/fonts/bevietnampro-700-vn.woff2',
   'manifest.webmanifest',
   'assets/img/maida-film-poster.webp',
-  'assets/img/bizon-gioi-thieu-v2.webp',
   'assets/img/chansonia-app-poster.webp',
   'assets/img/garden_hub-v3.webp',
   'assets/img/huong-nghe-nhac-dung.webp',
