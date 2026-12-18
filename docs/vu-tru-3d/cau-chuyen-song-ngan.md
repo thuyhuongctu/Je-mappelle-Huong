@@ -38,7 +38,7 @@ Chỗ mạnh, phải giữ: cảnh Hương đất sét chèo xuồng, và quả 
 
 | Hồi | Tên | Ý được gánh | Dựng từ |
 |---|---|---|---|
-| 1 | Phù sa | Có những hạt phù sa đã theo dòng Mekong xuôi từ tận cao nguyên Tây Tạng (MRC, 2010); doanh nghiệp cũng rời bến nhà | cảnh chèo xuồng có sẵn |
+| 1 | Phù sa | Có những hạt phù sa đã theo dòng Mekong xuôi từ tận cao nguyên Tây Tạng (MRC, 2010, pp. 6, 72); doanh nghiệp cũng rời bến nhà | cảnh chèo xuồng có sẵn |
 | 2 | Sông Ngân | Dòng Mekong soi bóng sông Ngân; máy quay ngửa từ mặt nước lên trời | canvas đất sét (bản thử) |
 | 3 | Nhiều quỹ đạo · Lá chắn số | Tài liệu đã vẽ nhiều dạng quan hệ quốc tế hóa – hiệu quả; trở ngại thể chế như mây, công nghệ như khiên (Do & Phan, 2026) | ống đất sét (bản thử) |
 | 4 | Chòm sao các nền kinh tế | Phân tích tổng hợp như chồng nhiều lần phơi sáng để thấy thiên hà mờ | quả địa cầu đang có |
@@ -116,7 +116,12 @@ có thể thay bằng kết quả thật kèm trích dẫn.
 - Có giữ cảnh đổi áo dài sang đồ phi hành gia không? Bản thử bỏ hẳn cảnh ấy; câu chữ hồi 2 không còn nhắc tới.
 - Phản chiếu sao trên mặt nước còn mờ. Bản thật nên dùng clip Hương đất sét chèo xuồng ban đêm (chị tạo), canvas
   chỉ vẽ phần trời.
-- Trích dẫn MRC (2010) cần thêm số trang cho câu về phù sa từ thượng nguồn; em chưa đọc được bản gốc.
+- **MRC (2010): đã tra (18/12/2026)** trên bản đầy đủ tải từ trang MRC (ISBN 978-993-2080-57-1, Vientiane).
+  Hai chỗ đỡ câu về phù sa: tr. 6, «Understanding the nature and timing of the elevation of Tibet … helps explain
+  the provenance of sediment reaching the delta and the Tonle Sap Great Lake today»; và tr. 72, «With perhaps 50–60
+  per cent of the regional sediment load originating in China, sediment budgets are a potential major
+  trans-boundary issue». Trích trong bài: (Mekong River Commission [MRC], 2010, pp. 6, 72). Danh mục bỏ tên nhà
+  xuất bản vì trùng tác giả, theo APA 7, và thay bằng đường dẫn trang báo cáo.
 - Bản thử mới có tiếng Việt. Bản thật cần đủ ba thứ tiếng theo nếp `.lang-*`, mặc định tiếng Anh.
 
 ## Đối chiếu bốn kho tham khảo chị gửi
@@ -169,7 +174,7 @@ Marano, V., Arregle, J.-L., Hitt, M. A., Spadafora, E., & van Essen, M. (2016). 
 internationalization-performance relationship: A meta-analytic review. *Journal of Management, 42*(5), 1075–1110.
 https://doi.org/10.1177/0149206315624963
 
-Mekong River Commission. (2010). *State of the basin report 2010*. Mekong River Commission.
+Mekong River Commission. (2010). *State of the basin report 2010*. https://www.mrcmekong.org/publications/state-of-the-basin-report-2010/
 
 Peng, M. W., Wang, D. Y. L., & Jiang, Y. (2008). An institution-based view of international business strategy: A
 focus on emerging economies. *Journal of International Business Studies, 39*(5), 920–936.
