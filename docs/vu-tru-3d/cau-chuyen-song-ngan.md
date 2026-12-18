@@ -71,8 +71,10 @@ Bộ dữ liệu này **khác** bảng mã hoá của luận án (236 nghiên c�
 25/10/2026 và đang kiểm toán lại. Trang chỉ dẫn số đã in, không dẫn gì từ bảng của luận án.
 
 **Chị xem lại giúp em:** số liệu lấy từ bản docx. Em chưa đối chiếu với trang 469 của bản in, vì công cụ đọc Drive
-chỉ trả về 80 trang đầu. Nếu bản in có sửa số thì báo em. Bài còn ghi «Hitt et al. (1977)» ở phần lý thuyết;
-có lẽ là 1997 (bài trong *Academy of Management Journal*).
+chỉ trả về 80 trang đầu. Nếu bản in có sửa số thì báo em. Bài ghi «Hitt et al. (1977)» ở phần lý thuyết, nhưng
+danh mục tài liệu của chính bài ghi Hitt, Hoskisson và Kim **(1997)**, *Academy of Management Journal, 40*(4),
+767–798; DOI 10.5465/256948 trong bản thử cũng là bài ấy. Vậy «1977» là lỗi đánh máy trong bản docx; bản thử dùng
+1997. (Chưa đối chiếu được với Crossref: cổng mạng của phiên chặn api.crossref.org.)
 
 Câu chốt của hồi, rằng
 câu hỏi chuyển sang bối cảnh thể chế, dựa trên quan điểm dựa trên thể chế (Peng et al., 2008) và câu hỏi
