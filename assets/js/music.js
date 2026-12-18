@@ -186,7 +186,10 @@
      trên iPhone xếp Web Audio vào loại «ambient», nên nút im lặng của máy tắt tiếng nó, trong khi phim và lời dẫn vẫn
      nghe được. Khai phiên âm thanh là «playback» (Safari 16.4+) thì nhạc nghe được như phim. Chỉ khai ngay trước lúc
      thật sự phát (bài hát, âm thanh vũ trụ) và trả về «auto» khi trang đã im: phiên «playback» không trộn với ứng dụng
-     khác, nên để nó bật khi chỉ chạm hay cuộn trang thì nhạc Spotify, podcast của khách bị ngắt oan. */
+     khác, nên để nó bật khi chỉ chạm hay cuộn trang thì nhạc Spotify, podcast của khách bị ngắt oan.
+     Chỉ trả về «auto» khi khách CHỦ ĐỘNG tắt (stopAll, nút tắt, tắt âm thanh vũ trụ), không trả khi bài tạm dừng hay
+     vừa hết: bài hết thì 1,5 giây sau sang bài kế, mà lúc khoá màn hình iOS không cho phiên «auto» phát tiếp; tạm dừng
+     từ màn khoá rồi bấm phát lại thì play() đi thẳng, không qua playSong, nên còn khai lại ở sự kiện 'play'. */
   function datPhien(phat) {
     try { var p = navigator.audioSession; if (p) { var k = phat ? 'playback' : 'auto'; if (p.type !== k) p.type = k; } } catch (e) { }
   }
@@ -276,7 +279,7 @@
   function avtDat(on) {
     on = !!on; if (on === AVT.bat) return;
     if (on) { var c = avtCtx(); if (!c) return; datPhien(true); AVT.bat = true; try { avtChay(c); } catch (e) { AVT.bat = false; AVT.bus = null; } }
-    else { AVT.bat = false; if (AVT.dung) AVT.dung(); AVT.dung = null; AVT.bus = null; AVT.chinh = null; }
+    else { AVT.bat = false; if (AVT.dung) AVT.dung(); AVT.dung = null; AVT.bus = null; AVT.chinh = null; if (!dangPhat || audio.paused) datPhien(false); }
     avtVe();
   }
   // Nút tắt một chạm (18/12/2026): hiện khi có tiếng, nhãn theo ngôn ngữ đang chọn
@@ -284,7 +287,6 @@
     var b = document.getElementById('hm-tat');
     if (!b) return;
     var coTieng = !!(dangPhat && (!audio.paused || choCham)) || AVT.bat;
-    if (audio.paused && !AVT.bat) datPhien(false);   // trang đã im: trả phiên âm thanh về mặc định
     b.hidden = !coTieng;
     var NH = { vi: 'T\u1eaft \u00e2m thanh', en: 'Mute', fr: 'Couper le son' }, t = NH[NG] || NH.en;
     b.setAttribute('aria-label', t); b.title = t;
@@ -422,6 +424,7 @@
 
   function stopAll() {
     xoaTiep(); choCham = false; dangTat = true;
+    if (!AVT.bat) datPhien(false);
     goCham();
     if (dangPhat && audio.paused) { try { audio.pause(); } catch (e) { } dangPhat = ''; capNhatUI(); return; }   // bài đang chờ lần chạm đầu (hoặc vừa gọi phát): bỏ luôn
     if (dangPhat) {
@@ -502,7 +505,7 @@
     });
     document.getElementById('hm-avt').addEventListener('click', function () { avtDat(!AVT.bat); });
     document.getElementById('hm-tat').addEventListener('click', function () {
-      stopAll(); avtDat(false); capNhatUI();
+      stopAll(); avtDat(false); datPhien(false); capNhatUI();
       nut.focus();   // nút tắt vừa ẩn: đưa tiêu điểm về nút nhạc để người dùng bàn phím không lạc
     });
     // bài dừng hay hết vì lý do khác (phim có tiếng chen vào, hết danh sách): nút tắt đi theo
@@ -701,6 +704,7 @@
      'huong-nhac' tren document de trang lam viec cua minh (vi du: trang chu tat
      tieng dai phim dau trang khi nhac nen bat len). */
   /* ghi nhớ bài và vị trí để trang kế tiếp phát tiếp (xem «PHÁT TIẾP KHI CHUYỂN TRANG» ở trên) */
+  audio.addEventListener('play', function () { datPhien(true); });   // kể cả phát lại từ màn khoá, tai nghe
   audio.addEventListener('timeupdate', function () {
     var n = Date.now(); if (n - luuLuc < 1000) return; luuLuc = n; luuTiep();
   });
