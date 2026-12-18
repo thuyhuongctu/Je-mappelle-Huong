@@ -211,6 +211,7 @@
     docTiep(l);
   }
   nutMo.hidden = false;
+  var ghiChu = document.getElementById('vt-bay-ghi'); if (ghiChu) ghiChu.hidden = false;   // dòng ghi chú: lời dẫn khác chữ trên trang
   nutMo.addEventListener('click', batDau);
   nDung.addEventListener('click', function () {
     if (!dangBay) return;
