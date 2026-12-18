@@ -24,6 +24,7 @@
   var a1 = s.querySelector('.bs-1'), cv = s.querySelector('canvas.bs-2'), ghim = s.querySelector('.bs-ghim');
   if (!cv || !cv.getContext) return;
   var ct = cv.getContext('2d');
+  s.classList.add('bs-chay');   // CSS chỉ ẩn dải trạm ở bước 1–2 khi tệp này đang chạy
   function ke(x, a, b) { return Math.max(0, Math.min(1, (x - a) / (b - a))); }
 
   /* ---------- Đất sét: hạt vẽ sẵn ra canvas phụ, mỗi màu một tờ, rồi drawImage ---------- */

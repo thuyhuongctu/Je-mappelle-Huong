@@ -294,7 +294,7 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
 .bs-1{object-position:62% 50%}
 /* 17/12/2026: clip ngang -v4 đã lên màu sẵn trong tệp (cùng thông số với bản dọc -v4), nên bỏ bộ lọc CSS cũ của .bs-1 */
 .bs-2{opacity:0;background:#120e1a;display:block}
-.bs-chu{position:absolute;left:max(20px,calc(50vw - 600px));bottom:clamp(22px,7vh,72px);width:min(480px,calc(100vw - 40px));z-index:2;
+.bs-chu{--bs-day:clamp(22px,7vh,72px);position:absolute;left:max(20px,calc(50vw - 600px));bottom:var(--bs-day);width:min(480px,calc(100vw - 40px));z-index:2;
   background:rgba(5,7,13,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);
   border-radius:20px;padding:18px 20px 16px}
 .bs-k{margin:0;font:800 12px/1.3 var(--sans,system-ui);letter-spacing:.16em;text-transform:uppercase;color:#ffbb4a}
@@ -312,14 +312,23 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
 .bs-nguon ol{list-style:none;margin:6px 0 0;padding:0;max-height:min(34vh,260px);overflow:auto;line-height:1.45}
 .bs-nguon li{padding-left:2em;text-indent:-2em;margin:0 0 .45em}   /* thụt treo theo APA 7 */
 /* thẻ chữ ghim ở đáy cảnh: không cho cao quá khung (điện thoại nhỏ, mở «Tài liệu tham khảo»), chừa chỗ cho dải trạm ở trên */
-.bs-chu{max-height:calc(100% - 124px - clamp(22px,7vh,72px));overflow:auto;overscroll-behavior:contain}
-@media (max-width:720px){.bs-chu{max-height:calc(100% - 136px)}}
+.bs-chu{max-height:calc(100% - 124px - var(--bs-day));overflow:auto;overscroll-behavior:contain}
+@media (max-width:720px){.bs-chu{max-height:calc(100% - 120px - var(--bs-day))}}
+/* mùa tuyết: chừa chỗ cho nút «Ẩn tuyết» (cố định ở góc trái dưới, cách đáy 14px + vùng an toàn, cao ~36px)
+   (chị: giữ tuyết, hết mùa Noel thì tự hết). Màn rộng mà thấp cũng cần, không chỉ điện thoại. */
+html:has(.tuyet-an,.tuyet-bat) .bs-chu{--bs-day:max(calc(62px + env(safe-area-inset-bottom,0px)),clamp(22px,7vh,72px))}
+@media (max-width:720px){html:has(.tuyet-an,.tuyet-bat) .bs-chu{--bs-day:calc(62px + env(safe-area-inset-bottom,0px))}
+  html:has(.tuyet-an,.tuyet-bat) .vt-cuon-goi{bottom:calc(62px + env(safe-area-inset-bottom,0px))}}
+/* dải trạm (site-chrome.css) chỉ hiện ở bước 3, lúc sắp tới Hương Station; bước 1–2 để cảnh chèo xuồng và sông Ngân
+   thoáng. Chỉ ẩn khi ben-song.js đang chạy (lớp .bs-chay), để tệp hỏng thì dải vẫn hiện. Ẩn bằng độ mờ, không bằng visibility, để khách dùng bàn phím vẫn Tab tới được: dải hiện ra khi có tiêu điểm. */
+.bs-ghim > .sc-tram-ben{transition:opacity .4s ease}
+@media (prefers-reduced-motion:no-preference){.ben-song.bs-chay:not([data-buoc="3"]) .bs-ghim > .sc-tram-ben:not(:focus-within){opacity:0;pointer-events:none}}   /* giảm chuyển động: không có bước, dải luôn hiện */
 .bs-buoc{position:absolute;right:max(16px,calc(50vw - 600px));top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;display:grid;gap:10px;z-index:2}
 .bs-buoc li{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35)}
 .ben-song[data-buoc="1"] .bs-buoc li:nth-child(1),.ben-song[data-buoc="2"] .bs-buoc li:nth-child(2),.ben-song[data-buoc="3"] .bs-buoc li:nth-child(3){background:#ffbb4a;box-shadow:0 0 0 4px rgba(255,187,74,.25)}
 @media (max-width:720px){
   .bs-1{object-position:44% 50%}
-  .bs-chu{left:12px;right:12px;width:auto;bottom:16px;padding:14px 16px}
+  .bs-chu{--bs-day:16px;left:12px;right:12px;width:auto;padding:14px 16px}
   .bs-buoc{right:10px}
   .bs-nguon ol{max-height:26vh}}
 /* giảm chuyển động hoặc không có JS: không ghim, chỉ cảnh đầu và đủ chữ */
@@ -333,8 +342,7 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
 @media (prefers-reduced-motion:reduce) and (max-width:720px){.ben-song .bs-chu{width:auto;margin:0 12px}}
 /* một cột chấm thôi: lúc còn ở Bến phù sa, ba chấm của cảnh (.bs-buoc) chỉ bước; thanh chương .vt-ray chờ tới khung vũ trụ */
 html.vt-hanh-trinh.vt-chua-toi .vt-ray{opacity:0;visibility:hidden}
-/* không có tuyết giữa vũ trụ và trên dòng Mekong ban đêm (bố cục Vũ trụ); giao diện sáng và bố cục Cổ điển vẫn có tuyết */
-html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark]:not([data-bo-cuc=co-dien]) :is(.tuyet-nen,.tuyet-an,.tuyet-bat){display:none!important}
+
 /* ra khỏi Bến phù sa: cảnh vũ trụ bên dưới không cần con thuyền cũ nữa (Bến phù sa đã kể đoạn ấy) */
 html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark]:not([data-bo-cuc=co-dien]) .hero.vu-tru .vt-thuyen{display:none}
 /* còn ở phần Bến phù sa: lớp cảnh 3D ghim chưa hiện (vu-tru-trang-chu.js đặt lớp vt-chua-toi) */

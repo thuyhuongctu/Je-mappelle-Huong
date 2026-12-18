@@ -869,7 +869,9 @@
     /* 17/12/2026 (chi: «ket cau trang lai tu dau de khach de vao trang, vi du Huong Station, tang 01… vi khi moi vao trang
        se hien thi anh Huong cheo xuong»): trang chu («Ben phu sa», loi vao) truoc day khong co dai tram, khach chi thay canh
        Huong cheo xuong va phai cuon moi biet tram co gi. Nay trang chu cung co dai: nam de len mep tren cua canh Ben phu sa
-       (khong day bo cuc), «Ben phu sa» la o dang dung, ten tung tang luon hien de khach bam vao ngay. */
+       (khong day bo cuc), «Ben phu sa» la o dang dung, ten tung tang luon hien de khach bam vao ngay.
+       17/12/2026 toi (chi duyet de xuat don kem «Tu phu sa toi song Ngan»): o trang chu dai chi hien o buoc 3 cua Ben phu sa,
+       buoc 1–2 mo di (van Tab toi duoc, co tieu diem thi hien). Xem vu-tru.css, muc BEN SONG. */
     var khungBen = !tg && laTrang('index.html') ? document.querySelector('#ben-song .bs-ghim') : null;
     if (!tg && !khungBen) return;
     var laBen = !tg;
