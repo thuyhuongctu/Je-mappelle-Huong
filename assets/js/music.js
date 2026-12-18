@@ -332,6 +332,21 @@
     return s;
   }
   var EV_CHAM = ['pointerup', 'keydown', 'touchend'];
+  /* 18/12/2026 (chị: «Phần này chẳng nghe âm thanh», điện thoại Android): nhạc đi qua Web Audio, mà Chrome có hai luật
+     tự phát riêng. Thẻ audio được phát nếu khách đã từng tương tác với tên miền (trang trước), còn AudioContext chỉ chạy
+     khi khách chạm vào CHÍNH trang này. Phát tiếp khi chuyển trang vì thế có thể «thành công» mà im lặng: bài chạy, nút
+     tắt hiện, nhưng âm thanh kẹt trong AudioContext đang treo; vuốt để cuộn không được tính là chạm nên nó treo mãi.
+     Nay tiepTuc() chờ AudioContext chạy (tối đa 0,4 giây) RỒI mới phát; vẫn treo thì chờ lần chạm đầu, và nếu nó tự chạy
+     muộn hơn (máy chậm, tai nghe Bluetooth) thì phát tiếp ngay lúc ấy. */
+  function choCtxChay(ms) {
+    if (!actx || actx.state === 'running') return Promise.resolve(true);
+    return new Promise(function (ok) {
+      var xong = false;
+      function het(kq) { if (!xong) { xong = true; ok(kq); } }
+      try { actx.resume().then(function () { if (actx.state === 'running') het(true); }, function () { }); } catch (e) { }
+      setTimeout(function () { het(actx.state === 'running'); }, ms);
+    });
+  }
   function phatTiep() {
     datPhien(true); resumeCtx();
     if (audio.volume <= 0.005) audio.volume = Math.max(0.001, vol * 0.4);
@@ -345,6 +360,8 @@
   // Lần chạm vào nút tắt âm thanh không được tính là «chạm để nghe tiếp» (sự kiện bắt ở pha capture chạy trước click)
   function khiCham(e) {
     if (e && e.target && e.target.closest && e.target.closest('#hm-tat')) return;
+    // vuốt để cuộn cũng bắn touchend nhưng không phải chạm thật: phát lúc ấy thì AudioContext vẫn treo, nhạc chạy im
+    if (e && navigator.userActivation && !navigator.userActivation.isActive) return;
     if (!choCham || !dangPhat) { goCham(); return; } phatTiep().catch(function () { });
   }
   function goCham() { EV_CHAM.forEach(function (ev) { window.removeEventListener(ev, khiCham, true); }); }
@@ -361,12 +378,23 @@
       try { if (vt > 0 && (!isFinite(audio.duration) || vt < audio.duration - 2)) audio.currentTime = vt; } catch (e) { }
       tuaToi = null;
     }, { once: true });
-    phatTiep().catch(function () {
+    function choChamDau() {
       // Trình duyệt chặn tự phát: chờ lần chạm đầu tiên vào trang.
       choCham = true; capNhatUI();
       EV_CHAM.forEach(function (ev) { window.addEventListener(ev, khiCham, true); });
+    }
+    var bai = s.k;
+    resumeCtx();
+    choCtxChay(400).then(function (chay) {
+      if (dangPhat !== bai || dangTat || !audio.paused) return;   // trong lúc chờ, khách đã đổi bài, tắt nhạc hay tự bấm phát
+      if (!chay) { choChamDau(); return; }
+      phatTiep().catch(choChamDau);
     });
   }
+  // AudioContext chạy muộn (sau 0,4 giây) trong lúc bài đang chờ chạm: phát tiếp luôn
+  if (actx) actx.addEventListener('statechange', function () {
+    if (actx.state === 'running' && choCham && dangPhat && audio.paused) phatTiep().catch(function () { });
+  });
 
   function playSong(key, opts) {
     opts = opts || {};
@@ -688,8 +716,14 @@
   document.head.appendChild(cssLink);
 
   /* tự động khôi phục AudioContext khi người dùng chạm trang (đặc biệt trên iOS/Android) */
-  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (ev) {
-    window.addEventListener(ev, function () { resumeCtx(); }, { passive: true, once: false });
+  /* pointerup, touchend: trên màn cảm ứng Chrome chỉ tính hai sự kiện này (và click) là chạm thật; pointerdown,
+     touchstart thì không, nên chỉ nghe hai cái ấy thì AudioContext không bao giờ chạy lại được (18/12/2026) */
+  ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'click', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, function (e) {
+      // chạm vào nút tắt thì đừng đánh thức AudioContext: statechange sẽ phát bài đang chờ chạm ngay trước khi nút kịp tắt
+      if (e && e.target && e.target.closest && e.target.closest('#hm-tat')) return;
+      resumeCtx();
+    }, { passive: true, once: false });
   });
   /* ---------- KHOI DONG ---------- */
   if (document.readyState === 'loading') {
