@@ -177,7 +177,7 @@ Hitt, M. A., Hoskisson, R. E., & Kim, H. (1997). International diversification: 
 performance in product-diversified firms. *Academy of Management Journal, 40*(4), 767–798.
 https://doi.org/10.5465/256948
 
-Hoàng Phê (Chủ biên). (2003). *Từ điển tiếng Việt*. Nhà xuất bản Đà Nẵng; Trung tâm Từ điển học.
+Hoàng Phê (Chủ biên). (2003). *Từ điển tiếng Việt*. NXB Đà Nẵng.
 
 Khanna, T., & Palepu, K. G. (2010). *Winning in emerging markets: A road map for strategy and execution*. Harvard
 Business Press.
