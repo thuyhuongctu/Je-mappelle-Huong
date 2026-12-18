@@ -106,3 +106,12 @@ enseigner ou utiliser BizOn en classe, écrivez-moi. Bâtissons ensemble une arc
 Huong.
 
 *Nguồn:* Feeney Beaton (2020), như hồi 5 trên trang chủ.
+
+## Đã thu (18/12/2026)
+
+Chị gửi ba tệp zip, mỗi thứ tiếng sáu tệp mp3 (một kênh, 44,1 kHz, 128 kb/s). Độ to gốc lệch nhau: tiếng Anh và tiếng
+Việt −15,5 đến −18,1 LUFS, tiếng Pháp −18,2 đến −20,9 LUFS (nhỏ hơn rõ), một tệp tiếng Anh có đỉnh +0,8 dBTP. Đưa
+cả 18 tệp về −16,5 LUFS, đỉnh −1,5 dBTP (loudnorm hai lượt, tuyến tính), mp3 một kênh 96 kb/s: đo lại −16,8 đến
+−17,2 LUFS, đỉnh ≤ −1,9 dBTP, ngang bản cũ (−16 đến −17). Đầu cuối tệp không có khoảng lặng thừa nên không cắt.
+Lưu thành `01-v3.mp3` … `06-v3.mp3`; bản cũ giữ nguyên. Phụ đề trong `LOI` đổi cùng lần, chữ tiếng Pháp có dấu cách
+không ngắt trước dấu hai chấm.
