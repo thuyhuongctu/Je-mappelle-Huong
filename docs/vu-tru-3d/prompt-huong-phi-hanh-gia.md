@@ -93,3 +93,10 @@ Pose: she stands on a small arched bridge made of clay crows and magpies, wings 
 
 Khổ dọc 2:3, nền kem phẳng như các ảnh khác. Em tách nền, cắt sát người lẫn đoạn cầu, đặt tên
 `huong-phi-hanh-gia-cau-o-thuoc-v1.webp`, rồi mới đổi thẻ 06.
+
+**Đã làm (18/12/2026).** Chị tạo bằng Google Stitch (848×1264, nền kem). Tách nền bằng nền trơn ước lượng từ phần
+không-thân (bắt cả vết tối góc ảnh), alpha dốc theo độ lệch màu, gỡ màu nền ở mép; khoảng giữa hai chân và kẽ tay
+là lỗ toàn nền nên để trong suốt. Đoạn cầu bị khung cắt ở hai bên và đáy nên làm mờ dần thay vì cắt thẳng. Ra
+`huong-phi-hanh-gia-cau-o-thuoc-v1.webp` 523×760, 52 KB. **Không** khai trong `CORE` của `sw.js` (CORE đã sát
+ngưỡng 3,5 MB; tiền lệ: ảnh ôm sen, hát, đọc sách cũng không có); ảnh vẫn được lưu đệm khi trang dùng tới.
+`site-chrome.js` đọc trường `anh` nếu tầng có ảnh riêng không theo mẫu `-v2`.

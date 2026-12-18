@@ -81,6 +81,8 @@ header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:
 .sd-mat ul a:hover{background:color-mix(in srgb,var(--m) 22%,rgba(9,14,26,.8))}
 .sd-mat ul a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .sd-mat img{position:absolute;right:-4px;bottom:0;height:86%;width:auto;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+/* tầng 06 · cầu Ô Thước: ảnh rộng (523×760, có chim hai bên) nên giữ trong 40% bề ngang mặt, khỏi đè chữ */
+.sd-mat[data-i="5"] img{max-width:38%;object-fit:contain;object-position:right bottom}
 /* khối 3D */
 .sd-3d .sd-san{position:relative;height:min(86vw,440px);perspective:1400px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .sd-3d .sd-san.dang-keo{cursor:grabbing}
@@ -227,9 +229,9 @@ html.nhung .wrap{margin:0 auto;padding:6px 10px 10px;max-width:none}html.nhung #
     </li>
     <li class="sd-mat" data-i="5" style="--m:#ff8fb3">
       <p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 06</p>
-      <h2><span class="lang-vi">Phòng liên lạc</span><span class="lang-en">Comms deck</span><span class="lang-fr">Pont communications</span></h2>
+      <h2><span class="lang-vi">Cầu Ô Thước</span><span class="lang-en">Magpie bridge</span><span class="lang-fr">Pont des pies</span></h2>
       <p class="mo"><span class="lang-vi">Liên hệ với Hương và để lại lời trong sổ lưu niệm.</span><span class="lang-en">Contact Hương and leave a note in the guest book.</span><span class="lang-fr">Contacter Hương et laisser un mot dans le livre d’or.</span></p>
-      <img src="assets/img/huong-phi-hanh-gia-vay-chao-v2.webp" width="367" height="760" alt="" loading="lazy" decoding="async">
+      <img src="assets/img/huong-phi-hanh-gia-cau-o-thuoc-v1.webp" width="523" height="760" alt="" loading="lazy" decoding="async">
       <ul><li><a href="lien-he.html"><span class="lang-vi">Liên hệ</span><span class="lang-en">Contact</span><span class="lang-fr">Contact</span></a></li><li><a href="so-luu-niem.html"><span class="lang-vi">Sổ lưu niệm</span><span class="lang-en">Guest book</span><span class="lang-fr">Livre d’or</span></a></li></ul>
     </li>
   </ul>
