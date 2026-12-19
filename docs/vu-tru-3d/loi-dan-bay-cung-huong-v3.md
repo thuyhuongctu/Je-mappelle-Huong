@@ -8,8 +8,7 @@ câu chuyện năm hồi «Từ phù sa tới sông Ngân», và bỏ hai chỗ 
 - chặng 3 cũ nói «năm mươi nền kinh tế **trong dữ liệu luận án**»; nay nói đúng điều tấm bản đồ ghi: khung khảo sát
   doanh nghiệp của Ngân hàng Thế giới.
 
-Chặng 5 giữ nguyên dữ kiện cũ (bốn ứng dụng trên Google Play, Gravity Lab chờ xét duyệt). **Gravity Lab đã được duyệt
-thì chị báo em, em sửa câu này trước khi chị thu.**
+Chặng 5: Gravity Lab đã lên Google Play ngày 19/12/2026, lời đã sửa thành «năm ứng dụng» (xem mục 05).
 
 ## Cách thu
 
@@ -80,15 +79,17 @@ ouvertes que j'ai créées : laboratoires web, jeux de simulation, scènes 3D et
 
 ## 05 · Phần mềm
 
-**VI.** Chặng năm: phần mềm cho nghiên cứu và giảng dạy. Bốn ứng dụng của tôi đã có trên Google Play: BizOn, EnQuiz,
-Chansonia và ComDraft; Gravity Lab đang chờ xét duyệt. Mỗi ứng dụng là một cánh chim trên cầu Ô Thước.
+*Sửa 19/12/2026: Gravity Lab đã lên Google Play (xuất bản sáng 19/12/2026). Bản thu cũ `05-v3.mp3` còn nói «đang chờ
+xét duyệt», nên chặng này cần thu lại theo lời dưới đây.*
 
-**EN.** Stop five: software for research and teaching. Four of my apps are on Google Play: BizOn, EnQuiz, Chansonia
-and ComDraft, and Gravity Lab is under review. Each app is one bird in the magpie bridge.
+**VI.** Chặng năm: phần mềm cho nghiên cứu và giảng dạy. Năm ứng dụng của tôi đã có trên Google Play: BizOn, EnQuiz,
+Chansonia, ComDraft và Gravity Lab. Mỗi ứng dụng là một cánh chim trên cầu Ô Thước.
 
-**FR.** Cinquième étape : des logiciels pour la recherche et l'enseignement. Quatre de mes applications sont sur
-Google Play : BizOn, EnQuiz, Chansonia et ComDraft, et Gravity Lab est en cours d'examen. Chaque application est un
-oiseau du pont des pies.
+**EN.** Stop five: software for research and teaching. Five of my apps are on Google Play: BizOn, EnQuiz, Chansonia,
+ComDraft and Gravity Lab. Each app is one bird in the magpie bridge.
+
+**FR.** Cinquième étape : des logiciels pour la recherche et l'enseignement. Cinq de mes applications sont sur
+Google Play : BizOn, EnQuiz, Chansonia, ComDraft et Gravity Lab. Chaque application est un oiseau du pont des pies.
 
 ## 06 · Cầu Ô Thước
 
