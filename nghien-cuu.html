@@ -675,7 +675,9 @@ footer.wrap{position:relative;overflow:hidden}
        Google Stitch. Chỉ hiện ở giao diện đêm, bố cục Vũ trụ; assets/js/ben-song.js điều khiển theo vị trí cuộn. -->
   <section class="ben-song" id="ben-song" data-buoc="1" aria-labelledby="bs-td">
     <div class="bs-ghim">
-      <!-- 17/12/2026: cảnh đầu là Hương 3D đất sét chèo xuồng trên sông Mekong, có chuyển động (video 834 KB, ảnh chờ 960×540);
+      <!-- 19/12/2026: bốn băng tranh .nc-tranh (quỹ đạo, lá chắn, phơi sáng, cầu Ô Thước) và nền sông Ngân của hồi 2 là ảnh đất sét
+           chị tạo bằng Google Stitch theo docs/vu-tru-3d/prompt-minh-hoa-vu-tru.md; biểu đồ vẫn do mã vẽ từ số liệu đã công bố.
+           17/12/2026: cảnh đầu là Hương 3D đất sét chèo xuồng trên sông Mekong, có chuyển động (video 834 KB, ảnh chờ 960×540);
            ben-song.js dừng video khi khách chọn giảm chuyển động, bật Tiết kiệm dữ liệu, hoặc khi cảnh đã cuộn qua. -->
       <video class="bs-canh bs-1" autoplay muted loop playsinline preload="auto" width="960" height="540" poster="assets/img/huong-cheo-xuong-v4-poster.webp" aria-label="Clay-style 3D Hương in a white áo dài rowing a small wooden boat on the Mekong"><source src="assets/video/huong-cheo-xuong-doc-v4.mp4" type="video/mp4" media="(max-width:720px) and (orientation:portrait)"><source src="assets/video/huong-cheo-xuong-v4.mp4" type="video/mp4"></video>
       <!-- 17/12/2026 (chị: «Bỏ cảnh áo dài, làm tiếp hồi 1–2 vào trang chủ»): hồi 2 «sông Ngân» là canvas đất sét do ben-song.js vẽ;
@@ -709,6 +711,7 @@ footer.wrap{position:relative;overflow:hidden}
        Cũng như Bến phù sa: chỉ hiện ở giao diện đêm, bố cục Vũ trụ. -->
   <section class="quy-dao" id="quy-dao" aria-labelledby="qd-td">
     <div class="qd-khoi" id="qd-khoi-quy-dao">
+      <figure class="nc-tranh" data-tranh="quy-dao"><img src="assets/img/minh-hoa/quy-dao-v1-1376.webp" srcset="assets/img/minh-hoa/quy-dao-v1-800.webp 800w, assets/img/minh-hoa/quy-dao-v1-1376.webp 1376w" sizes="(max-width:1260px) 100vw, 1220px" width="1376" height="768" loading="lazy" decoding="async" style="object-position:50% 55%" alt="A clay wooden boat with a cream sail lifts off a Mekong pier into the night sky, heading toward three distant clay planets along faint trails of stardust."></figure>
       <div class="qd-the">
         <p class="qd-k"><span class="lang-vi">Nhiều quỹ đạo cho một câu hỏi</span><span class="lang-en">Many orbits, one question</span><span class="lang-fr">Plusieurs orbites pour une question</span></p>
         <h2 id="qd-td"><span class="lang-vi">Ra biển lớn, doanh nghiệp bay theo quỹ đạo nào?</span><span class="lang-en">Leaving home waters, which orbit does a firm take?</span><span class="lang-fr">En quittant les eaux natales, quelle orbite suit l’entreprise ?</span></h2>
@@ -729,6 +732,7 @@ footer.wrap{position:relative;overflow:hidden}
       </figure>
     </div>
     <div class="qd-khoi" id="qd-khoi-khien">
+      <figure class="nc-tranh" data-tranh="la-chan"><img src="assets/img/minh-hoa/la-chan-v1-1376.webp" srcset="assets/img/minh-hoa/la-chan-v1-800.webp 800w, assets/img/minh-hoa/la-chan-v1-1376.webp 1376w" sizes="(max-width:1260px) 100vw, 1220px" width="1376" height="768" loading="lazy" decoding="async" style="object-position:50% 50%" alt="Two clay spaceships fly through grey clay storm clouds; the upper one is wrapped in a glowing teal hexagonal shield and flies smoothly, the lower one without a shield is held back by the clouds."></figure>
       <div class="qd-the">
         <p class="qd-k"><span class="lang-vi">Lá chắn số</span><span class="lang-en">The digital shield</span><span class="lang-fr">Le bouclier numérique</span></p>
         <h3><span class="lang-vi">Bầu trời nhiều mây, doanh nghiệp cần một tấm khiên</span><span class="lang-en">Under a cloudy sky, firms need a shield</span><span class="lang-fr">Sous un ciel nuageux, l’entreprise a besoin d’un bouclier</span></h3>
@@ -766,6 +770,7 @@ footer.wrap{position:relative;overflow:hidden}
        (chỉ hiện ở giao diện đêm, bố cục Vũ trụ); hai canvas đất sét do assets/js/chom-sao.js vẽ. Chỉ dùng số đã công bố. -->
   <section class="quy-dao chom-sao" id="chom-sao" aria-labelledby="cs-td">
     <div class="qd-khoi" id="cs-khoi-chom">
+      <figure class="nc-tranh" data-tranh="phoi-sang"><img src="assets/img/minh-hoa/phoi-sang-v1-1376.webp" srcset="assets/img/minh-hoa/phoi-sang-v1-800.webp 800w, assets/img/minh-hoa/phoi-sang-v1-1376.webp 1376w" sizes="(max-width:1260px) 100vw, 1220px" width="1376" height="768" loading="lazy" decoding="async" style="object-position:50% 32%" alt="Clay-style Hương in a white áo dài beside a brass telescope on a pier at night; a row of glass panels above her grows clearer until the last one reveals a faint spiral galaxy."></figure>
       <div class="qd-the">
         <p class="qd-k"><span class="lang-vi">Chòm sao các nền kinh tế</span><span class="lang-en">A constellation of economies</span><span class="lang-fr">Une constellation d’économies</span></p>
         <h2 id="cs-td"><span class="lang-vi">Chồng nhiều lần phơi sáng, thiên hà mờ mới hiện ra</span><span class="lang-en">Stack enough exposures and a faint galaxy appears</span><span class="lang-fr">Empilez assez de poses et une galaxie pâle apparaît</span></h2>
@@ -781,6 +786,7 @@ footer.wrap{position:relative;overflow:hidden}
       </figure>
     </div>
     <div class="qd-khoi" id="cs-khoi-cau">
+      <figure class="nc-tranh" data-tranh="cau-o-thuoc"><img src="assets/img/minh-hoa/cau-o-thuoc-v1-1376.webp" srcset="assets/img/minh-hoa/cau-o-thuoc-v1-800.webp 800w, assets/img/minh-hoa/cau-o-thuoc-v1-1376.webp 1376w" sizes="(max-width:1260px) 100vw, 1220px" width="1376" height="768" loading="lazy" decoding="async" style="object-position:50% 60%" alt="A bridge of clay crows and magpies arches across the Milky Way: a library-observatory under a golden star on the research bank, an open classroom pavilion with students under a teal star on the learners’ bank."></figure>
       <div class="qd-the">
         <p class="qd-k"><span class="lang-vi">Cầu Ô Thước</span><span class="lang-en">The magpie bridge</span><span class="lang-fr">Le pont des pies</span></p>
         <h3><span class="lang-vi">Một cây cầu bắc qua sông Ngân</span><span class="lang-en">A bridge across the Silver River</span><span class="lang-fr">Un pont sur la Rivière d’argent</span></h3>

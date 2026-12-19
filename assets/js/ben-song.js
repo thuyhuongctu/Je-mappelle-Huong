@@ -81,7 +81,27 @@
     }
     ct.fillStyle = '#1a2016'; ct.fillRect(0, chan - 4, W, 6);
   }
+  /* ---------- 19/12/2026: nền sông Ngân là ảnh đất sét (docs/vu-tru-3d/prompt-minh-hoa-vu-tru.md, ảnh 1) ----------
+     Ảnh phóng 1,22 lần so với vừa khung để có chỗ «ngửa máy»: nga = 0 thấy mặt sông và bến (đáy ảnh), nga = 1 thấy dải
+     Ngân Hà (đỉnh ảnh). Ảnh chưa tải xong hoặc lỗi thì vẽ cảnh hạt như cũ. Chỉ vẽ lại khi nga hoặc cỡ khung đổi. Chỉ tải ảnh
+     khi khối sắp cuộn tới (trang chủ cũng có #ben-song nhưng ẩn ở bố cục vũ trụ). */
+  var anh = new Image(), anhSan = false, veCuoi = '';
+  anh.decoding = 'async';
+  anh.onload = function () { anhSan = true; veCuoi = ''; hen(); };
+  function veAnh() {
+    var khoa = W + 'x' + H + ':' + nga.toFixed(4);
+    if (khoa === veCuoi) return;
+    veCuoi = khoa;
+    ct.setTransform(DPR, 0, 0, DPR, 0, 0);
+    // màn dọc: ảnh ngang chỉ hiện một dải hẹp, nên phóng ít hơn và cho khung trượt theo nội dung: bến thuyền (78% bề
+    // ngang ảnh) khi còn ở mặt sông, dải Ngân Hà (62%) khi đã ngửa lên
+    var doc = H > W, k = Math.max(W / anh.naturalWidth, H / anh.naturalHeight) * (doc ? 1.1 : 1.22), w = anh.naturalWidth * k, h = anh.naturalHeight * k;
+    var e = nga * nga * (3 - 2 * nga), fx = doc ? 0.78 - 0.16 * e : 0.5;
+    var x = Math.max(W - w, Math.min(0, W / 2 - fx * w)), y = (H - h) * (1 - e);
+    ct.drawImage(anh, x, y, w, h);
+  }
   function veTroi(t) {
+    if (anhSan) { veAnh(); return; }
     ct.setTransform(DPR, 0, 0, DPR, 0, 0);
     // máy quay ngửa: chân trời ở 58% khung, trôi xuống 135% (ra khỏi khung) khi cuộn hết hồi 2
     var e = nga * nga * (3 - 2 * nga), chan = H * (0.58 + e * 0.77), cao = H * 2, dinh = chan - cao;
@@ -133,6 +153,8 @@
     cho = false;
     if (!s.offsetHeight) { hienCanvas = false; return; }   // bị ẩn (giao diện sáng, bố cục Cổ điển)
     var r = s.getBoundingClientRect(), dai = s.offsetHeight - (ghim.offsetHeight || innerHeight);
+    if (!anh.getAttribute('src') && r.top < innerHeight * 2 && r.bottom > 0)
+      anh.src = 'assets/img/minh-hoa/song-ngan-v1-1376.webp';   // luôn bản lớn: vừa khung theo chiều cao nên bản 800 phóng quá 4 lần trên điện thoại
     var p = ke(-r.top, 0, Math.max(1, dai));
     var v2 = ke(p, 0.22, 0.38);
     nga = ke(p, 0.4, 1);
