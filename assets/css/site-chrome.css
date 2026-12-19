@@ -567,3 +567,9 @@ html.sc-san.sc-san-tram:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-
    ============================================================ */
 .sc-deu{text-align:justify;text-justify:inter-word;hyphens:manual}
 @media print{.sc-deu{text-align:justify}}
+/* 19/12/2026 (chị: «chỉnh hiển thị chữ các chỗ nào lỗi canh đều, canh giữa»). Sau khi canh đều, site-chrome.js đo khoảng trắng
+   giữa các chữ trên từng dòng; dòng nào giãn quá 0,75 lần cỡ chữ (cột hẹp, từ dài, đường dẫn) thì cả đoạn về canh trái:
+   .sc-trai thắng cả kiểu canh đều do trang tự đặt. Đoạn canh giữa nhiều dòng được chia dòng cân nhau (.sc-can),
+   tránh dòng cuối chỉ còn một hai chữ. */
+.sc-trai{text-align:start!important}
+.sc-can{text-wrap:balance}
