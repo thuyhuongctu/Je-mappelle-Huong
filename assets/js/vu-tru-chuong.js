@@ -82,9 +82,14 @@
     e.preventDefault();
     // hành trình đang bật: bay tới thẻ chặng (đường mốc 15 % như máy quay dùng), không tới khu nội dung
     var muc = MUC.filter(function (m) { return m.a === a; })[0];
+    // Chương 01 không có thẻ chặng. Từ #322 Bến phù sa nằm ngay sau màn đầu, nên bay tới chính nó theo cùng mốc 15 %
+    // (không qua denNoiDung: lối ấy đặt mép trên ở 76 px, màn cao thì thẻ chặng 02 vượt đường 40 % và thanh tô nhầm 02;
+    // lại dời tiêu điểm khỏi bảng «Bay cùng Hương» khi chuyến bay lùi về chặng 1). Bến phù sa bị ẩn (el đã lùi về
+    // #vu-tru) thì vẫn về đầu trang.
     if (coHanhTrinh() && muc && (muc.canh ? dangHien(muc.canh) : muc === MUC[0])) {
       if (dangChinh) dangChinh();
-      var dich = muc.canh ? muc.canh.getBoundingClientRect().top + scrollY - innerHeight * 0.15 + 2 : 0;
+      var dich = muc.canh ? muc.canh.getBoundingClientRect().top + scrollY - innerHeight * 0.15 + 2
+        : el === dau ? 0 : el.getBoundingClientRect().top + scrollY - innerHeight * 0.15;
       window.scrollTo({ top: Math.max(0, dich), behavior: giam ? 'instant' : 'smooth' });
       if (history.replaceState) history.replaceState(null, '', '#' + el.id);
       return;
