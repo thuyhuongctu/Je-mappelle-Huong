@@ -514,6 +514,7 @@
         '<div><a href="https://maida.jemappellehuong.com/" target="_blank" rel="noopener">M-AIDA</a></div>' +
         '<div><a href="https://bizonland.com/" target="_blank" rel="noopener">BizOn</a></div>' +
         '<div><a href="https://enquiz.bizonland.com/" target="_blank" rel="noopener">EnQuiz</a></div>' +
+        '<div><a href="https://gravity.bizonland.com/" target="_blank" rel="noopener">Gravity Lab</a></div>' +
         '<div><a href="https://comdraft.jemappellehuong.com/" target="_blank" rel="noopener">ComDraft</a></div>' +
         '<div><a href="https://wct.jemappellehuong.com/" target="_blank" rel="noopener">We Create Tomorrow</a></div>' +
         '<div><a href="https://chansonia.jemappellehuong.com/" target="_blank" rel="noopener">Chansonia</a></div>' +
