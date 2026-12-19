@@ -691,6 +691,7 @@ footer.wrap{position:relative;overflow:hidden}
         <p class="bs-loi" data-buoc="2"><span class="lang-vi">Đêm xuống, dòng Mekong soi bóng sông Ngân. Người Việt gọi Dải Ngân Hà là sông Ngân: dòng sông bạc vắt ngang trời <cite>(Hoàng Phê, 2003)</cite>.</span><span class="lang-en">At nightfall the Mekong mirrors the <i lang="vi">sông Ngân</i>. That is what Vietnamese call the Milky Way: a silver river across the sky <cite>(Hoàng Phê, 2003)</cite>.</span><span class="lang-fr">À la nuit tombée, le Mékong reflète la <i lang="vi">sông Ngân</i>. C’est ainsi que les Vietnamiens appellent la Voie lactée : une rivière d’argent qui traverse le ciel <cite>(Hoàng Phê, 2003)</cite>.</span></p>
         <p class="bs-loi" data-buoc="3"><span class="lang-vi">Trên dòng sông trời, các thiên thể hút nhau theo luật hấp dẫn. Trên dòng thương mại, các nền kinh tế cũng hút nhau theo một luật cùng dạng <cite>(Tinbergen, 1962)</cite>, và tôi đã dùng chính luật ấy để đọc dòng vốn FDI chảy vào Việt Nam <cite>(Phan &amp; Do, 2019)</cite>.</span><span class="lang-en">In the river of the sky, bodies attract one another by gravity. In the river of trade, economies attract one another by a law of the same form <cite>(Tinbergen, 1962)</cite>, and I have used that law to read the flow of FDI into Việt Nam <cite>(Phan &amp; Do, 2019)</cite>.</span><span class="lang-fr">Dans la rivière du ciel, les astres s’attirent selon la loi de la gravitation. Dans la rivière du commerce, les économies s’attirent selon une loi de même forme <cite>(Tinbergen, 1962)</cite>, et je me suis servie de cette loi pour lire les flux d’IDE vers le Việt Nam <cite>(Phan &amp; Do, 2019)</cite>.</span></p>
         <div class="bs-nut">
+          <button type="button" class="bs-nghe" id="bs-nghe" aria-pressed="false" hidden><span class="bs-nghe-bt" aria-hidden="true">🔊</span> <span class="bs-nghe-chu"><span class="lang-vi">Nghe Hương kể</span><span class="lang-en">Hear Hương tell it</span><span class="lang-fr">Écouter Hương</span></span></button>
           <a class="bs-cuon" href="#quy-dao"><span class="lang-vi">Cuộn tiếp</span><span class="lang-en">Keep scrolling</span><span class="lang-fr">Continuer</span> <span aria-hidden="true">↓</span></a>
         </div>
         <details class="bs-nguon">
@@ -1033,6 +1034,45 @@ footer.wrap{position:relative;overflow:hidden}
 </script>
 <script data-goatcounter="https://thuyhuongctu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="assets/js/site-chrome.js" defer></script>
+<script>
+/* «Nghe Hương kể» ở hồi 1 (19/12/2026, chị: «Phần này không phát âm thanh»). Đoạn phim chèo xuồng vốn không có rãnh tiếng,
+   nên nút này phát bản thu giọng chị cho chặng 1 của «Bay cùng Hương» (cùng lời mở đầu), theo thứ tiếng đang chọn:
+   assets/audio/bay-cung-huong/<vi|en|fr>/danh-sach.json, mục đầu tiên. Bấm lần nữa thì dừng; đổi thứ tiếng thì dừng.
+   Thẻ audio gắn vào trang để sự kiện 'play' của nó làm phim giới thiệu bên dưới tự tắt tiếng; nhạc nền tự nhỏ xuống
+   (HUONG_MUSIC.duck) như lúc bay cùng Hương. */
+(function(){
+  var nut=document.getElementById('bs-nghe'); if(!nut || !window.Audio) return;
+  var root=document.documentElement, am=null, NHAN={vi:['Nghe Hương kể','Dừng'],en:['Hear Hương tell it','Stop'],fr:['Écouter Hương','Arrêter']};
+  function ng(){ var l=root.lang; return l==='vi'||l==='fr'?l:'en'; }
+  var DS={};
+  function goc(l){ return 'assets/audio/bay-cung-huong/'+l+'/'; }
+  function lay(l){ return fetch(goc(l)+'danh-sach.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(ds){ if(ds&&ds[0]) DS[l]=ds; return ds; }).catch(function(){ return null; }); }
+  function ne(on){ try{ var M=window.HUONG_MUSIC; if(M&&M.duck) M.duck(on); }catch(e){} }
+  function ve(dang){
+    nut.setAttribute('aria-pressed',dang?'true':'false');
+    nut.querySelector('.bs-nghe-bt').textContent=dang?'■':'🔊';
+    var c=nut.querySelector('.bs-nghe-chu'), l=ng(); c.innerHTML='<span lang="'+l+'">'+NHAN[l][dang?1:0]+'</span>';
+  }
+  function dung(){ if(!am) return; var a=am; am=null; try{ a.pause(); }catch(e){} if(a.parentNode) a.parentNode.removeChild(a); ne(false); ve(false); }
+  nut.hidden=false; ve(false);
+  nut.addEventListener('click',function(){
+    if(am){ dung(); return; }
+    var l=ng(), a=new Audio(); a.hidden=true; a.preload='auto';
+    am=a; document.body.appendChild(a); ve(true); ne(true);
+    a.addEventListener('ended',function(){ if(am===a) dung(); });
+    a.addEventListener('error',function(){ if(am===a) dung(); });
+    // Safari trên iPad chỉ cho phát tiếng khi play() chạy ngay trong lượt bấm, nên danh sách đã tải sẵn lúc mở trang;
+    // chưa kịp tải thì mới chờ mạng (khi ấy có máy sẽ chặn, nút tự trở về như cũ).
+    function phat(ten){ if(am!==a) return; if(!ten){ dung(); return; } a.src=goc(l)+ten; var p=a.play(); if(p&&p.catch) p.catch(function(){ if(am===a) dung(); }); }
+    if(DS[l]) phat(DS[l][0]); else lay(l).then(function(ds){ phat(ds&&ds[0]); });
+  });
+  ['vi','en','fr'].forEach(lay);
+  new MutationObserver(function(){ if(am) dung(); else ve(false); }).observe(root,{attributes:true,attributeFilter:['lang']});
+  // Phim hay tiếng khác trong trang bắt đầu có tiếng (bật tiếng phim giới thiệu, phát một bài) thì lời kể nhường, khỏi hai giọng chồng nhau.
+  function nhuong(e){ var m=e.target; if(am && m!==am && m && (m.tagName==='VIDEO'||m.tagName==='AUDIO') && !m.muted && !m.paused) dung(); }
+  document.addEventListener('play',nhuong,true); document.addEventListener('volumechange',nhuong,true);
+})();
+</script>
 <script src="assets/js/ben-song.js" defer></script>
 <script src="assets/js/quy-dao.js" defer></script>
 <script src="assets/js/chom-sao.js" defer></script>
