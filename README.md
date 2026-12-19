@@ -57,13 +57,13 @@ each with an analysis plan registered on OSF.
 | | Evidence base | Registration on OSF |
 |---|---|---|
 | **I** | World Bank Enterprise Surveys across **50 Asia-Pacific economies**, **107 country-year waves (2006–2026)**, matched to the Worldwide Governance Indicators by country-year | Secondary-data preregistration, 6 September 2026 |
-| **II** | Three-level random-effects meta-analysis of the published literature; coding table under re-audit against the primary studies | Registered analysis plan, 18 May 2026 ([10.17605/OSF.IO/Z37KN](https://doi.org/10.17605/OSF.IO/Z37KN)); audit and re-analysis plan, 25 October 2026 ([10.17605/OSF.IO/K5CZT](https://doi.org/10.17605/OSF.IO/K5CZT)) |
+| **II** | Three-level random-effects meta-analysis of the published literature; coding table audited against the primary studies and locked on 29 October 2026 | Registered analysis plan, 18 May 2026 ([10.17605/OSF.IO/Z37KN](https://doi.org/10.17605/OSF.IO/Z37KN)); audit and re-analysis plan, 25 October 2026 ([10.17605/OSF.IO/K5CZT](https://doi.org/10.17605/OSF.IO/K5CZT)) |
 
 **Methods.** Firm-level econometrics with moderation tests; three-level
 random-effects meta-analysis. The current coding table of the synthesis was not
-extracted with [M-AIDA](https://maida.jemappellehuong.com/); it is being
-re-audited value by value against the primary studies, under the plan registered
-on OSF on 25 October 2026. M-AIDA, developed alongside the dissertation, provides
+extracted with [M-AIDA](https://maida.jemappellehuong.com/); it was
+audited value by value against the primary studies, under the plan registered
+on OSF on 25 October 2026, and locked on 29 October 2026. M-AIDA, developed alongside the dissertation, provides
 large-language-model assistance with human verification and immutable locking.
 
 **Open materials.** Projects, preregistrations and data documentation:
@@ -212,7 +212,7 @@ Luận án trả lời một câu hỏi từ **hai nguồn bằng chứng độc
 ký kế hoạch phân tích trên OSF: dữ liệu doanh nghiệp WBES trên 50 nền kinh tế châu Á –
 Thái Bình Dương (107 đợt khảo sát theo quốc gia-năm, 2006–2026, ghép với bộ chỉ
 số quản trị toàn cầu WGI), và phân tích tổng hợp ba cấp các nghiên cứu đã công bố
-(bảng mã hóa đang được kiểm toán lại với bài gốc).
+(bảng mã hóa đã kiểm toán với bài gốc, chốt 29/10/2026).
 
 Trang có **hai cửa tách bạch**. *Trang chủ là hồ sơ học thuật*: tên, đơn vị công
 tác, một câu nghiên cứu, CV, ORCID và email ngay màn hình đầu; rồi nghiên cứu,
