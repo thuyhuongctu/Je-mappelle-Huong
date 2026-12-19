@@ -712,7 +712,12 @@ footer.wrap{position:relative;overflow:hidden}
        cầu đất sét tương tác (assets/js/dia-cau-tuong-tac.js). Cảnh vũ trụ WebGL, tranh Hương chèo thuyền, thẻ hành trình
        02–06 và địa cầu three.js của giao diện cổ điển thôi dùng ở đây; các cảnh dài của câu chuyện (Bến phù sa ba bước,
        quỹ đạo, lá chắn số, chòm sao, cầu Ô Thước, phim bên sông) chuyển sang nghien-cuu.html. -->
-  <div class="hero vu-tru vt-a" id="vu-tru">
+  <!-- 19/12/2026 tối (chị: «Ý tôi khôi phục giao diện vũ trụ có hương phi hành gia và quả địa cầu, kết hợp với hiệu ứng của wb360»;
+       «Trước đó đã bỏ chỗ hóa thân từ áo dài thành phi hành gia»): trả lại cảnh vũ trụ WebGL (Trái Đất, Mặt Trăng, Hương Station,
+       assets/js/vu-tru-trang-chu.js) và thẻ hành trình 02–06 có Hương phi hành gia, như trước #314; giữ chữ mới của màn đầu.
+       Không đưa lại cảnh hoá thân áo dài → đồ phi hành gia, không đưa lại tranh Hương chèo thuyền trong cảnh (đã có ở Bến phù sa gọn).
+       Địa cầu đất sét canvas (dia-cau-tuong-tac.js) thôi nạp ở trang chủ. -->
+  <div class="hero vu-tru" id="vu-tru">
     <script>/* bố cục chị chọn lần trước (Vũ trụ mặc định / Cổ điển): đặt trước khi vẽ để khỏi nháy */try{if(localStorage.getItem('jshuong_bo_cuc')==='co-dien'){document.currentScript.parentNode.classList.remove('vu-tru');document.documentElement.setAttribute('data-bo-cuc','co-dien');}}catch(e){}</script>
     <div class="vt-a-chu">
       <div class="byline">
@@ -728,6 +733,7 @@ footer.wrap{position:relative;overflow:hidden}
         <a class="btn primary" href="publications.html">📚 <span class="lang-vi">Công bố</span><span class="lang-en">Publications</span><span class="lang-fr">Publications</span></a>
         <a class="btn" href="cv.html">📄 CV</a>
         <a class="btn" href="lien-he.html">✉ <span class="lang-vi">Liên hệ</span><span class="lang-en">Contact</span><span class="lang-fr">Contact</span></a>
+        <button type="button" class="btn vt-mo-tram" id="vt-mo-tram" hidden><span aria-hidden="true">🛰</span> <span class="lang-vi">Vào Hương Station</span><span class="lang-en">Enter Hương Station</span><span class="lang-fr">Entrer dans la station</span></button>
         <button type="button" class="btn vt-bay" id="vt-bay" hidden>✈ <span class="lang-vi">Bay cùng Hương</span><span class="lang-en">Fly with Huong</span><span class="lang-fr">Voler avec Huong</span></button>
       </div>
       <p class="affil sup">
@@ -737,17 +743,83 @@ footer.wrap{position:relative;overflow:hidden}
         · <a href="https://orcid.org/0000-0002-7711-2487" target="_blank" rel="noopener">ORCID</a> · <a href="https://www.scopus.com/authid/detail.uri?authorId=59893762500" target="_blank" rel="noopener">Scopus</a>
       </p>
     </div>
-    <div class="dctt" data-dia-cau-tt>
-      <div class="dctt-lop" role="group" aria-label="Globe layers · Lớp địa cầu">
-        <button type="button" data-lop="nha" aria-pressed="false"><span class="lang-vi">Bến nhà</span><span class="lang-en">Home port</span><span class="lang-fr">Port d’attache</span></button>
-        <button type="button" data-lop="song" aria-pressed="false"><span class="lang-vi">Dòng Mekong</span><span class="lang-en">The Mekong</span><span class="lang-fr">Le Mékong</span></button>
-        <button type="button" data-lop="kt" aria-pressed="false"><span class="lang-vi">50 nền kinh tế</span><span class="lang-en">50 economies</span><span class="lang-fr">50 économies</span></button>
-      </div>
-      <div class="dctt-san"></div>
-      <div class="dctt-the" aria-live="polite" hidden></div>
-      <p class="dctt-goi"><span class="lang-vi">Kéo để xoay · chạm vào chấm</span><span class="lang-en">Drag to rotate · tap a dot</span><span class="lang-fr">Glisser pour tourner · toucher un point</span></p>
-    </div>
+    <div class="vt-san" id="vt-san" aria-hidden="true"></div>
     <button type="button" class="vt-bo-cuc" id="vt-bo-cuc"><span class="vt-bc-vutru"><span aria-hidden="true">◱</span> <span class="lang-vi">Giao diện cổ điển</span><span class="lang-en">Classic layout</span><span class="lang-fr">Mise en page classique</span></span><span class="vt-bc-codien"><span aria-hidden="true">✦</span> <span class="lang-vi">Giao diện vũ trụ</span><span class="lang-en">Cosmos layout</span><span class="lang-fr">Mise en page cosmos</span></span></button>
+    <!-- Giao diện cổ điển (12/12/2026, chị: «vẫn giữ layout cũ của trang web như 1 sự lựa chọn giao diện»):
+         địa cầu dữ liệu cũ (assets/js/dia-cau-3d.js, hướng C 04/12/2026) chỉ hiện khi bỏ lớp .vu-tru. -->
+    <figure class="dia-cau" id="dia-cau" hidden>
+      <div class="dia-cau-san" id="dia-cau-san" role="img" aria-label="3D globe: the 50 Asia-Pacific economies in the dissertation’s WBES data, linked to Can Tho."></div>
+      <figcaption><span class="lang-vi">50 nền kinh tế trong dữ liệu luận án · kéo để xoay</span><span class="lang-en">50 economies in the dissertation data · drag to rotate</span><span class="lang-fr">50 économies des données de thèse · glisser pour tourner</span></figcaption>
+    </figure>
+  </div>
+
+  <!-- Hành trình vũ trụ (13/12/2026, chị: «Trang vẫn không phải dạng vũ trụ, xem kỹ Gravity Lab»). Theo cách của Gravity Lab
+       (SpaceJourney.tsx): cảnh 3D ghim phía sau là nhân vật chính, mỗi chặng chỉ có MỘT thẻ gọn bên cạnh một vật thể đất sét,
+       nội dung chi tiết nằm sau hành trình. Chỉ hiện ở giao diện Vũ trụ khi cảnh 3D chạy được (vu-tru-trang-chu.js bỏ hidden);
+       giao diện khác, không WebGL, giảm chuyển động: khối này ẩn, trang như cũ. Lời trên thẻ lấy nguyên từ các khu bên dưới. -->
+  <div class="vt-hanhtrinh" id="vt-hanhtrinh" hidden>
+    <section class="vt-canh vt-trai" id="canh-research" data-chuong="research" aria-labelledby="canh-research-td">
+      <div class="vt-cum">
+      <div class="vt-the">
+        <p class="vt-the-ai"><img src="assets/img/huong-ai-chan-dung-v2.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span><b>Hương AI</b><small><span class="lang-vi">Mở kết quả nghiên cứu</span><span class="lang-en">Unrolls the findings</span><span class="lang-fr">Déroule les résultats</span></small></span></p>
+        <p class="vt-the-k"><span aria-hidden="true">02 ·</span> <span class="lang-vi">Nghiên cứu</span><span class="lang-en">Research</span><span class="lang-fr">Recherche</span></p>
+        <h2 id="canh-research-td"><span class="lang-vi">Quốc tế hóa và hiệu quả hoạt động kinh doanh của doanh nghiệp ở châu Á</span><span class="lang-en">Internationalization and firm performance in Asia</span><span class="lang-fr">Internationalisation et performance des entreprises en Asie</span></h2>
+        <p><span class="lang-vi">Luận án tiến sĩ của tôi hỏi: quốc tế hóa có cải thiện hiệu quả hoạt động kinh doanh của doanh nghiệp ở châu Á hay không, và trong điều kiện thể chế nào thì quan hệ đó mạnh lên hay yếu đi.</span><span class="lang-en">My dissertation asks whether internationalization improves firm performance in Asia, and under which institutional conditions that relationship strengthens or breaks down.</span><span class="lang-fr">Ma thèse pose une question : l'internationalisation améliore-t-elle la performance des entreprises en Asie, et sous quelles conditions institutionnelles ?</span></p>
+        <p class="vt-the-nut"><a class="btn primary" href="#research" data-toi="research"><span class="lang-vi">Đọc phần nghiên cứu</span><span class="lang-en">Read the research</span><span class="lang-fr">Lire la recherche</span></a> <a class="btn" href="publications.html"><span class="lang-vi">Công bố</span><span class="lang-en">Publications</span><span class="lang-fr">Publications</span></a></p>
+      </div>
+      <img class="vt-nguoi" src="assets/img/huong-phi-hanh-gia-doc-sach-v2.webp" width="321" height="760" alt="" loading="lazy" decoding="async">
+      </div>
+    </section>
+    <section class="vt-canh vt-phai" id="canh-ban-do-50" data-chuong="ban-do-50" aria-labelledby="canh-ban-do-50-td">
+      <div class="vt-cum">
+      <div class="vt-the">
+        <p class="vt-the-ai"><img src="assets/img/huong-ai-chan-dung-v2.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span><b>Hương AI</b><small><span class="lang-vi">Chỉ vào năm mươi nền kinh tế</span><span class="lang-en">Points to the fifty economies</span><span class="lang-fr">Montre les cinquante économies</span></small></span></p>
+        <p class="vt-the-k"><span aria-hidden="true">03 ·</span> <span class="lang-vi">Dữ liệu</span><span class="lang-en">Data</span><span class="lang-fr">Données</span></p>
+        <h2 id="canh-ban-do-50-td"><span class="lang-vi">Năm mươi nền kinh tế, một khung dữ liệu</span><span class="lang-en">Fifty economies, one data frame</span><span class="lang-fr">Cinquante économies, un cadre de données</span></h2>
+        <p><span class="lang-vi">Khung dữ liệu của luận án: khảo sát doanh nghiệp của Ngân hàng Thế giới (WBES) trên 50 nền kinh tế châu Á và Thái Bình Dương, ghép với bộ chỉ số quản trị toàn cầu (WGI) theo cặp quốc gia-năm.</span><span class="lang-en">The dissertation’s data frame: World Bank Enterprise Surveys across 50 Asia-Pacific economies, matched to the Worldwide Governance Indicators by country-year.</span><span class="lang-fr">Le cadre de données de la thèse : enquêtes d’entreprises de la Banque mondiale sur 50 économies d’Asie-Pacifique, appariées aux Worldwide Governance Indicators par pays-année.</span></p>
+        <p class="vt-the-nut"><a class="btn primary" href="#ban-do-50" data-toi="ban-do-50"><span class="lang-vi">Xem bản đồ 50 nền kinh tế</span><span class="lang-en">See the map of 50 economies</span><span class="lang-fr">Voir la carte des 50 économies</span></a></p>
+      </div>
+      <img class="vt-nguoi" src="assets/img/huong-phi-hanh-gia-bay-v2.webp" width="390" height="760" alt="" loading="lazy" decoding="async">
+      </div>
+    </section>
+    <section class="vt-canh vt-trai" id="canh-teaching" data-chuong="teaching" aria-labelledby="canh-teaching-td">
+      <div class="vt-cum">
+      <div class="vt-the">
+        <p class="vt-the-ai"><img src="assets/img/huong-ai-chan-dung-v2.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span><b>Hương AI</b><small><span class="lang-vi">Mở giáo trình</span><span class="lang-en">Opens the course book</span><span class="lang-fr">Ouvre le manuel</span></small></span></p>
+        <p class="vt-the-k"><span aria-hidden="true">04 ·</span> <span class="lang-vi">Giảng dạy</span><span class="lang-en">Teaching</span><span class="lang-fr">Enseignement</span></p>
+        <h2 id="canh-teaching-td"><span class="lang-vi">Tám học phần, bốn mạch chương trình</span><span class="lang-en">Eight courses, four strands</span><span class="lang-fr">Huit cours, quatre axes</span></h2>
+        <p><span class="lang-vi">Bảy trên tám học phần đi kèm học liệu mở do tôi xây dựng: phòng lab trên web, trò chơi mô phỏng, cảnh 3D và ứng dụng di động.</span><span class="lang-en">Seven of the eight courses come with open materials I built: web labs, simulation games, 3D scenes and mobile apps.</span><span class="lang-fr">Sept cours sur huit s’accompagnent de ressources ouvertes que j’ai créées : labos web, jeux de simulation, scènes 3D et applications.</span></p>
+        <ul class="vt-the-so"><li><b>8</b> <span class="lang-vi">học phần</span><span class="lang-en">courses</span><span class="lang-fr">cours</span></li><li><b>17</b> <span class="lang-vi">học liệu mở</span><span class="lang-en">open materials</span><span class="lang-fr">ressources ouvertes</span></li><li><b>5</b> <span class="lang-vi">ứng dụng trên CH Play</span><span class="lang-en">apps on Google Play</span><span class="lang-fr">applications Google Play</span></li></ul>
+        <p class="vt-the-nut"><a class="btn primary" href="#teaching" data-toi="teaching"><span class="lang-vi">Xem tám học phần</span><span class="lang-en">See the eight courses</span><span class="lang-fr">Voir les huit cours</span></a></p>
+      </div>
+      <img class="vt-nguoi" src="assets/img/huong-phi-hanh-gia-ghi-so-v2.webp" width="358" height="760" alt="" loading="lazy" decoding="async">
+      </div>
+    </section>
+    <section class="vt-canh vt-phai" id="canh-projects" data-chuong="projects" aria-labelledby="canh-projects-td">
+      <div class="vt-cum">
+      <div class="vt-the">
+        <p class="vt-the-ai"><img src="assets/img/huong-ai-chan-dung-v2.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span><b>Hương AI</b><small><span class="lang-vi">Giới thiệu các phần mềm</span><span class="lang-en">Presents the software</span><span class="lang-fr">Présente les logiciels</span></small></span></p>
+        <p class="vt-the-k"><span aria-hidden="true">05 ·</span> <span class="lang-vi">Dự án</span><span class="lang-en">Projects</span><span class="lang-fr">Projets</span></p>
+        <h2 id="canh-projects-td"><span class="lang-vi">Phần mềm cho nghiên cứu và giảng dạy</span><span class="lang-en">Software for research and teaching</span><span class="lang-fr">Logiciels pour la recherche et l'enseignement</span></h2>
+        <p>M-AIDA · BizOn · EnQuiz · Chansonia · ComDraft · CHAM · Gravity Lab</p>
+        <p class="vt-the-nut"><a class="btn primary" href="#projects" data-toi="projects"><span class="lang-vi">Xem các phần mềm</span><span class="lang-en">See the software</span><span class="lang-fr">Voir les logiciels</span></a> <a class="btn" href="apps.html"><span class="lang-vi">Ứng dụng</span><span class="lang-en">Apps</span><span class="lang-fr">Applications</span></a></p>
+      </div>
+      <img class="vt-nguoi" src="assets/img/huong-phi-hanh-gia-bang-sang-v2.webp" width="346" height="760" alt="" loading="lazy" decoding="async">
+      </div>
+    </section>
+    <section class="vt-canh vt-trai" id="canh-lien-he" data-chuong="lien-he-nhanh" aria-labelledby="canh-lien-he-td">
+      <div class="vt-cum">
+      <div class="vt-the">
+        <p class="vt-the-ai"><img src="assets/img/huong-ai-chan-dung-v2.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span><b>Hương AI</b><small><span class="lang-vi">Tặng bạn một đóa sen</span><span class="lang-en">Offers you a lotus</span><span class="lang-fr">Vous offre un lotus</span></small></span></p>
+        <p class="vt-the-k"><span aria-hidden="true">06 ·</span> <span class="lang-vi">Cầu Ô Thước</span><span class="lang-en">The magpie bridge</span><span class="lang-fr">Le pont des pies</span></p>
+        <h2 id="canh-lien-he-td"><span class="lang-vi">Cùng nghiên cứu, cùng giảng dạy</span><span class="lang-en">Research and teach together</span><span class="lang-fr">Chercher et enseigner ensemble</span></h2>
+        <p><span class="lang-vi">Hợp tác nghiên cứu, thỉnh giảng, hay dùng BizOn cho lớp học: Hương sẵn lòng trao đổi.</span><span class="lang-en">Research collaboration, guest lectures, or using BizOn in class: I am happy to talk.</span><span class="lang-fr">Collaboration de recherche, conférences invitées, BizOn en classe : écrivez-moi.</span></p>
+        <p class="vt-the-nut"><a class="btn primary" href="lien-he.html"><span class="lang-vi">Liên hệ</span><span class="lang-en">Contact</span><span class="lang-fr">Contact</span></a> <a class="btn" href="mailto:thuyhuongctu@gmail.com">✉ <span class="lang-vi">Email</span><span class="lang-en">Email</span><span class="lang-fr">Courriel</span></a></p>
+      </div>
+      <img class="vt-nguoi" src="assets/img/huong-phi-hanh-gia-cau-o-thuoc-v1.webp" width="523" height="760" alt="" loading="lazy" decoding="async">
+      </div>
+    </section>
+    <p class="vt-cuon-goi" aria-hidden="true"><span class="lang-vi">Cuộn để bay</span><span class="lang-en">Scroll to fly</span><span class="lang-fr">Faites défiler pour voler</span> ↓</p>
   </div>
 
   <!-- 19/12/2026: Bến phù sa gọn (một cảnh thay cho ba bước ghim 300vh). Giữ id «ben-song» để chặng 1 của «Bay cùng Hương»,
@@ -816,8 +888,9 @@ footer.wrap{position:relative;overflow:hidden}
   <section class="sns" id="song-ngan-so" data-ray="research" aria-labelledby="sns-td">
     <div class="sns-san"><canvas class="sns-cv" aria-hidden="true"></canvas>
       <div class="sns-tam" aria-hidden="true"><div class="sns-so" data-buoc="1"><b>113</b><span><span class="lang-vi">nghiên cứu, 1977–2022</span><span class="lang-en">studies, 1977–2022</span><span class="lang-fr">études, 1977–2022</span></span></div><div class="sns-so" data-buoc="2"><b>17 / 50</b><span><span class="lang-vi">nền kinh tế</span><span class="lang-en">economies</span><span class="lang-fr">économies</span></span></div><div class="sns-so" data-buoc="3"><b>107</b><span><span class="lang-vi">đợt khảo sát quốc gia–năm</span><span class="lang-en">country-year survey waves</span><span class="lang-fr">vagues pays-année</span></span></div></div>
-      <!-- tượng Hương đất sét có sẵn trên trang, mỗi bến một dáng; song-ngan-so.js đặt chỗ và nạp ảnh (bản tĩnh không tải) -->
-      <div class="sns-tuong" aria-hidden="true"><img data-buoc="0" loading="lazy" src="assets/img/huong-ai-chao-v3.webp" width="307" height="820" alt="" decoding="async"><img data-buoc="1" loading="lazy" src="assets/img/huong-ai-doc-sach-v3.webp" width="633" height="820" alt="" decoding="async"><img data-buoc="2" loading="lazy" src="assets/img/huong-ai-cuon-thu-v3.webp" width="510" height="820" alt="" decoding="async"><img data-buoc="3" loading="lazy" src="assets/img/huong-ai-du-lieu-v1.webp" width="367" height="820" alt="" decoding="async"><img data-buoc="4" loading="lazy" src="assets/img/huong-ai-thuyen-v3-320.webp" width="320" height="308" alt="" decoding="async"></div>
+      <!-- tượng Hương đất sét có sẵn trên trang, mỗi bến một dáng: giao diện vũ trụ (nền tối) Hương mặc đồ phi hành gia;
+           bảng màu sáng đổi sang áo dài (data-sang = ảnh|rộng|cao). song-ngan-so.js đặt chỗ và đổi ảnh; bản tĩnh không hiện. -->
+      <div class="sns-tuong" aria-hidden="true"><img data-buoc="0" loading="lazy" src="assets/img/huong-phi-hanh-gia-vay-chao-v2.webp" width="367" height="760" data-sang="assets/img/huong-ai-chao-v3.webp|307|820" alt="" decoding="async"><img data-buoc="1" loading="lazy" src="assets/img/huong-phi-hanh-gia-doc-sach-v2.webp" width="321" height="760" data-sang="assets/img/huong-ai-doc-sach-v3.webp|633|820" alt="" decoding="async"><img data-buoc="2" loading="lazy" src="assets/img/huong-phi-hanh-gia-ghi-so-v2.webp" width="358" height="760" data-sang="assets/img/huong-ai-cuon-thu-v3.webp|510|820" alt="" decoding="async"><img data-buoc="3" loading="lazy" src="assets/img/huong-phi-hanh-gia-bang-sang-v2.webp" width="346" height="760" data-sang="assets/img/huong-ai-du-lieu-v1.webp|367|820" alt="" decoding="async"><img data-buoc="4" loading="lazy" src="assets/img/huong-phi-hanh-gia-bay-v2.webp" width="390" height="760" data-sang="assets/img/huong-ai-thuyen-v3-320.webp|320|308" alt="" decoding="async"></div>
     </div>
     <div class="sns-buoc" data-buoc="0" data-mau="song"><div class="sns-the">
       <span class="sns-k"><span class="lang-vi">Dòng sông Ngân của dữ liệu</span><span class="lang-en">A Milky Way of data</span><span class="lang-fr">Une Voie lactée de données</span></span>
@@ -1598,20 +1671,41 @@ footer.wrap{position:relative;overflow:hidden}
   });
 })();
 </script>
-<script>/* 04/12/2026: nạp 3D lười. three.js chỉ tải khi cần: đồ thị Giảng dạy (giangday-3d.js) khi khối ấy sắp vào màn hình.
-   19/12/2026 (hướng A): cảnh mở đầu vũ trụ (vu-tru-trang-chu.js) và địa cầu three.js của giao diện cổ điển (dia-cau-3d.js)
-   thôi nạp ở trang chủ; màn đầu dùng địa cầu đất sét vẽ bằng canvas (dia-cau-tuong-tac.js), không cần three.js.
+<script>/* 04/12/2026: nạp 3D lười. three.js chỉ tải khi cần (cảnh mở đầu: sau khi trang tải xong):
+   đồ thị Giảng dạy (giangday-3d.js) khi khối ấy sắp vào màn hình; cảnh mở đầu vũ trụ (vu-tru-trang-chu.js, từ 12/12/2026; trước đó là địa cầu dữ liệu dia-cau-3d.js) ở đầu trang, mọi cỡ màn
+   (trước 08/12/2026 chỉ từ 1024 px; điện thoại đợi lâu hơn một chút để phim đầu trang tải trước).
+   Cảnh bản đồ đất sét ở hero đã bỏ (chị yêu cầu, 04/12/2026).
+   19/12/2026 tối (chị: «khôi phục giao diện vũ trụ có Hương phi hành gia và quả địa cầu»): nạp lại vu-tru-trang-chu.js.
    Bật «Tiết kiệm dữ liệu» hoặc mạng 2G/3G thì giữ bảng tĩnh. */
 (function(){
   var c=navigator.connection; if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||''))) return;
   try{var t=document.createElement('canvas'); if(!(t.getContext('webgl')||t.getContext('experimental-webgl'))) return;}catch(e){return;}
   var cho={};
   function nap(src){ if(!cho[src]) cho[src]=new Promise(function(ok,loi){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=loi;document.body.appendChild(s);}); return cho[src]; }
+  function three(){ return nap('assets/vendor/three-r128.min.js'); }
+  /* cảnh mở đầu (12/12/2026): đợi trang tải xong rồi mới nạp three.js (khoảng 600 KB) để không giành băng thông
+     với chữ và ảnh tĩnh; trong lúc chờ, khung hiện ảnh tĩnh vu-tru-poster-v5.webp.
+     Giao diện vũ trụ (mặc định): vu-tru-trang-chu.js; bật «giảm chuyển động» thì giữ ảnh tĩnh.
+     Giao diện cổ điển (chị chọn bằng nút trên đầu trang): địa cầu dữ liệu cũ dia-cau-3d.js, như trước 12/12/2026.
+     Đổi giao diện giữa chừng (sự kiện «vt-bo-cuc») thì nạp cảnh của giao diện mới nếu chưa nạp. */
+  var vt=document.getElementById('vu-tru'), lon=matchMedia('(min-width:1024px)').matches, giamCD=matchMedia('(prefers-reduced-motion: reduce)').matches, daSan=false;
+  function napCanh(){
+    if(!vt) return;
+    if(vt.classList.contains('vu-tru')){ if(!giamCD) three().then(function(){return nap('assets/js/vu-tru-trang-chu.js');}).catch(function(){}); return; }
+    var dc=document.getElementById('dia-cau');
+    // điện thoại bật «giảm chuyển động»: quả cầu chỉ là một khung đứng yên, không đáng tải ~600 KB
+    if(!dc || !(lon || !giamCD)) return;
+    if(!lon) dc.classList.add('se-hien');
+    three().then(function(){return nap('assets/js/dia-cau-3d.js');}).catch(function(){ dc.classList.remove('se-hien'); });
+  }
+  var ranh=function(){ daSan=true; setTimeout(function(){ if('requestIdleCallback' in window) requestIdleCallback(napCanh,{timeout:1500}); else setTimeout(napCanh,300); }, lon?0:600); };
+  if(document.readyState==='complete') ranh(); else addEventListener('load',ranh,{once:true});
+  document.addEventListener('vt-bo-cuc',function(){ if(daSan) napCanh(); });
   var gd=document.getElementById('gd-3d');
   var khoiGd=document.getElementById('teaching')||gd;
   if(gd&&'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ io.disconnect();
-      nap('assets/vendor/three-r128.min.js').then(function(){return nap('assets/js/giangday-3d.js');}).catch(function(){}); } },{rootMargin:'400px 0px'});
+      three().then(function(){return nap('assets/js/giangday-3d.js');}).catch(function(){}); } },{rootMargin:'400px 0px'});
     io.observe(khoiGd);
   }
 })();
@@ -1731,7 +1825,6 @@ footer.wrap{position:relative;overflow:hidden}
 <script src="assets/js/huong-di-dao.js" defer></script>
 <script src="assets/js/music.js" defer></script>
 <script src="assets/js/atlas.js" defer></script>
-<script src="assets/js/dia-cau-tuong-tac.js" defer></script>
 <script>
 /* Luoi Du an thu gon tren dien thoai (xem CSS .thu-gon). Neo # tro vao the dang an
    thi tu mo ra, de lien ket tu trang khac khong roi vao khoang trong. */

@@ -7,7 +7,8 @@
    Học từ Atlas: nền trơn, nhiều khoảng thở; mỗi màn một con số lớn ở GIỮA một vòng đo; vòng tô dần khi cuộn
    tới, hạt bắn ra như bụi ở đầu cung; phần chưa tô là bụi xám. Thẻ chữ có vạch màu bên trái.
    Giữ của trang: hạt là hạt đất sét (tròn, điểm sáng, bóng đổ), và mỗi bến có một tượng Hương đất sét đã có
-   sẵn trên trang (chào, đọc sách, cuộn thư, tấm bảng, chèo xuồng) đứng cạnh vòng đo.
+   sẵn trên trang đứng cạnh vòng đo: giao diện vũ trụ thì Hương mặc đồ phi hành gia (vẫy chào, đọc sách, ghi sổ,
+   bảng sáng, bay về), bảng màu sáng thì áo dài (chào, đọc sách, cuộn thư, tấm bảng, chèo xuồng).
 
    Bến 0: hạt trôi thành dòng sông. Bến 1–3: vòng đo, mỗi hạt trên vòng là một đơn vị của con số đã công bố
    (113 nghiên cứu; 17 trên 50 nền kinh tế; 107 đợt khảo sát quốc gia–năm). Bến 4: bản đồ chấm lưới Việt Nam
@@ -78,6 +79,16 @@
     var c = document.createElement('canvas').getContext('2d'); c.fillStyle = M.paper; var hx = c.fillStyle;
     var rgb = /^#([0-9a-f]{6})$/i.test(hx) ? [1, 3, 5].map(function (i) { return parseInt(hx.substr(i, 2), 16); }) : [255, 255, 255];
     M.dem = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) < 70;
+    doiAnh();
+  }
+  /* giao diện vũ trụ (nền tối): Hương mặc đồ phi hành gia (src trong HTML); bảng màu sáng: áo dài (data-sang).
+     Đổi cả width/height vì choTuong() lấy tỉ lệ ảnh từ hai thuộc tính ấy. */
+  function doiAnh() {
+    tuong.forEach(function (im) {
+      if (!im.getAttribute('data-dem')) im.setAttribute('data-dem', im.getAttribute('src') + '|' + im.getAttribute('width') + '|' + im.getAttribute('height'));
+      var v = (M.dem ? im.getAttribute('data-dem') : im.getAttribute('data-sang') || im.getAttribute('data-dem')).split('|');
+      if (im.getAttribute('src') !== v[0]) { im.setAttribute('width', v[1]); im.setAttribute('height', v[2]); im.src = v[0]; }
+    });
   }
 
   /* bản đồ chấm lưới: điểm lưới so le trong hình Việt Nam, cộng chùm điểm hai quần đảo.
@@ -177,11 +188,11 @@
     if (j === S - 1) {
       var gx = k.ox + canTho[0] * k.mh, gy = k.oy + canTho[1] * k.mh;
       if (k.dt && quanDao[0] && quanDao[1]) {   // điện thoại: phía tây đồng bằng không còn chỗ, xuồng ra biển giữa hai quần đảo
-        h = k.mh * 0.16;
+        h = k.mh * (tl < 0.8 ? 0.26 : 0.16);   // dáng đứng/bay (cao) thì to hơn xuồng (dẹt)
         x = k.ox + (quanDao[0][0] + quanDao[1][0]) / 2 * k.mh - h * tl / 2; y = k.oy + (quanDao[0][1] + quanDao[1][1]) / 2 * k.mh + h / 2;
         x = Math.min(W - h * tl - 4, x);
       } else {   // máy tính: xuồng đậu phía tây Cần Thơ
-        h = k.mh * 0.19;
+        h = k.mh * (tl < 0.8 ? 0.3 : 0.19);
         x = Math.max(4, gx - h * tl - 34); y = gy + h * 0.6;
       }
     } else if (j === 0) {   // bến đầu: đứng ở phía phải, dưới dòng sông
