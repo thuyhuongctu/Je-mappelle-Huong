@@ -1,0 +1,65 @@
+/* ============================================================================
+   song-ngan-so.css — «Dòng sông Ngân của dữ liệu» trên trang chủ (19/12/2026)
+   Đi cùng assets/js/song-ngan-so.js. Ý từ Atlas of Global Development 2026
+   (World Bank): hạt tụ thành biểu đồ khi cuộn. Ở đây hạt là sao, chảy thành
+   sông Ngân, dừng ở từng «bến» thành vòng hạt mang một con số đã công bố,
+   cuối cùng đổ về bản đồ Việt Nam và sáng ở Cần Thơ.
+   Sân khấu luôn là trời đêm, ở mọi giao diện, nên chữ trong thẻ dùng màu cố định.
+   ========================================================================== */
+/* overflow:clip giữ sân khấu dính (sticky) trong khối: hết khối thì sân khấu không đè lên phần sau */
+.sns{position:relative;margin-inline:calc(50% - 50vw);color:#eef1f5;overflow:clip}
+.sns-san{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;overflow:hidden;
+  background:radial-gradient(120% 90% at 70% 40%,rgba(30,40,80,.55),rgba(5,8,18,.2) 60%,transparent)}
+:root:not([data-bang-mau="vu-tru"]) .sns-san,:root[data-theme="light"] .sns-san{background:radial-gradient(120% 90% at 70% 40%,#1a2246,#070a14 70%)}
+.sns-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sns-tam{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.sns-so{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:15em;text-align:center;opacity:0;transition:opacity .2s linear;
+  text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.sns-so b{display:block;font:600 clamp(2.6rem,7vw,4.6rem)/1 var(--serif,Georgia,serif);color:#fff;letter-spacing:.01em}
+.sns-so span{display:block;margin-top:.35em;font-size:clamp(.82rem,1.6vw,.98rem);line-height:1.35;color:#cfd6e0}
+.sns-buoc{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;
+  padding:12vh max(20px,calc(50vw - 560px));box-sizing:border-box}
+.sns-the{max-width:min(420px,38vw);padding:22px 24px;border-radius:18px;background:rgba(8,12,26,.74);
+  border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:.35;transition:opacity .35s ease}
+.sns-buoc.dang .sns-the{opacity:1}
+.sns-k{display:block;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e08055;margin-bottom:8px}
+.sns-buoc[data-mau="song"] .sns-k{color:#7fd1db}
+.sns-buoc[data-mau="ho"] .sns-k{color:#f0c478}
+.sns-the h2,.sns-the h3{margin:0 0 10px;font:600 clamp(1.35rem,2.6vw,1.8rem)/1.2 var(--serif,Georgia,serif);color:#fff}
+.sns-the p{margin:0;font-size:.98rem;line-height:1.6;color:#dde3ea}
+.sns-the p+p{margin-top:10px}
+.sns-the cite{font-style:normal;color:#aeb8c6}
+.sns-the a{color:#f0c478}
+.sns-di{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px;padding:0 18px;border-radius:999px;
+  background:#e08055;color:#17130f !important;font-weight:700;text-decoration:none}
+.sns-di:hover,.sns-di:focus-visible{background:#f0a074}
+.sns-nguon{position:relative;padding:0 max(20px,calc(50vw - 560px)) 48px;color:#cfd6e0}
+.sns-nguon summary{cursor:pointer;min-height:44px;line-height:44px;color:#eef1f5}
+.sns-nguon ol{margin:4px 0 0;padding-left:1.3em;font-size:.88rem;line-height:1.55}
+.sns-nguon a{color:#f0c478;word-break:break-all}
+/* điện thoại: vòng ở nửa trên, thẻ ở nửa dưới */
+@media (max-width:860px){
+  .sns-buoc{align-items:flex-end;padding:0 16px 7vh}
+  .sns-the{max-width:none;width:100%;padding:18px 18px}
+  .sns-the p{font-size:.94rem}
+}
+/* không vẽ được (tiết kiệm dữ liệu, không có canvas): bỏ sân khấu, thẻ đứng như đoạn văn thường */
+.sns.sns-tinh .sns-san{display:none}
+.sns.sns-tinh .sns-buoc{min-height:0;padding-top:18px;padding-bottom:18px}
+.sns.sns-tinh .sns-the{opacity:1;max-width:640px}
+/* không có sân khấu đêm thì phần tham khảo theo màu của giao diện */
+.sns.sns-tinh .sns-nguon{color:var(--muted)}
+.sns.sns-tinh .sns-nguon summary{color:var(--ink)}
+.sns.sns-tinh .sns-nguon a{color:var(--clay-ink,var(--accent,#a54d31))}
+@media (prefers-reduced-motion:reduce){.sns-so,.sns-the{transition:none}}
+/* tiêu đề thẻ đầu là h2 (đề mục của khối) nhưng nằm trong thẻ nhỏ: giữ chữ trắng như các thẻ h3, bỏ kiểu chữ đất sét noir */
+html[data-theme] #main .sns-the h2,html[data-theme] #main .sns-the h2 *{background:none;-webkit-text-fill-color:#fff;color:#fff;text-shadow:none}
+/* nút dừng chuyển động (WCAG 2.2.2), góc trên phải sân khấu, dưới thanh đầu trang */
+.sns-dung{position:absolute;right:16px;top:76px;z-index:2;min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.22);background:rgba(8,12,26,.7);color:#eef1f5;font:600 .82rem/1 inherit}
+.sns-dung:hover,.sns-dung:focus-visible{background:rgba(30,40,70,.9)}
+.sns-dung[aria-pressed="true"]{border-color:#7fd1db}
+/* các bến xếp chồng lên sân khấu: phần trống của bến cho bấm xuyên tới nút dừng, chỉ thẻ chữ nhận bấm */
+.sns-buoc{pointer-events:none}
+.sns-the,.sns-nguon{pointer-events:auto}
