@@ -453,7 +453,8 @@
     // hành trình: canvas ghim cả màn hình, nên tính chỗ chân trời theo vị trí khung mở đầu khi trang ở đầu
     // phần mở đầu phía trên khung (Bến phù sa 16/12/2026, hồi 3 «quỹ đạo», hồi 4–5 «chòm sao» 18/12/2026): tính như khi khung mở đầu nằm đầu
     // màn hình. Phần nào bị ẩn (giao diện khác, bố cục Cổ điển) thì offsetHeight = 0.
-    var bsCao = ['ben-song', 'quy-dao', 'chom-sao'].reduce(function (s, id) { return s + ((document.getElementById(id) || {}).offsetHeight || 0); }, 0);
+    // 19/12/2026: chỉ cộng phần nằm TRÊN khung mở đầu; Bến phù sa gọn nay nằm dưới khung, cộng vào thì chân trời lệch hẳn
+    var bsCao = ['ben-song', 'quy-dao', 'chom-sao'].reduce(function (s, id) { var e = document.getElementById(id); return s + (e && (e.compareDocumentPosition(khung) & Node.DOCUMENT_POSITION_FOLLOWING) ? e.offsetHeight : 0); }, 0);
     var yPix = hanhTrinh ? khung.getBoundingClientRect().top + (window.scrollY || 0) - bsCao + khung.offsetHeight - dem + 36 : h - dem + 36;
     var muc = 1 - 2 * Math.min(0.92, Math.max(0.5, yPix / h));
     cam.clearViewOffset();
