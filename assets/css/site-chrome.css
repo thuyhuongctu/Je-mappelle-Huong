@@ -15,6 +15,9 @@
    ============================================================ */
 
 /* ---------- 1. BAN DO VIET NAM CHIM ---------- */
+/* 19/12/2026 (chi: "lam dam ban do chim"): .07 -> .16 (dien thoai .055 -> .12), net 1.6 -> 2.4 va to nen dat
+   lien fill-opacity .25. Nen to that chi con .16 x .25 = 4%: chu --muted #6f6459 tren nen ay van 4,7 (nguong 4,5);
+   to dac ca khoi o .16 thi tut xuong 4,2, nen phan dam them nam o net vien chu khong o mang nen. */
 /* Ban do nam duoi noi dung. Trinh duyet chi ve duoc lop z-index am khi
    nen cua <body> trong suot, nen mau giay chuyen len <html>. */
 html{background:var(--paper,#f6f1e7)}
@@ -22,7 +25,7 @@ body{background:transparent}
 
 #vnmark{
   position:fixed;top:50%;right:1.5%;transform:translateY(-50%);
-  width:min(26vw,340px);color:var(--clay-ink,var(--accent,#c45c3a));opacity:.07;
+  width:min(26vw,340px);color:var(--clay-ink,var(--accent,#c45c3a));opacity:.16;
   pointer-events:none;z-index:-1;
 }
 #vnmark svg{width:100%;height:auto;display:block}
@@ -38,7 +41,15 @@ body{background:transparent}
 @keyframes vnm-blink{0%,100%{opacity:.35}50%{opacity:1}}
 @keyframes vnm-halo{0%,100%{opacity:0}50%{opacity:.7}}
 @media(max-width:1150px){
-  #vnmark{right:50%;top:56%;transform:translate(50%,-50%);width:min(74vw,320px);opacity:.055}
+  #vnmark{right:50%;top:56%;transform:translate(50%,-50%);width:min(74vw,320px);opacity:.12}
+}
+/* Nen dem (giao dien mac dinh): mau ban do la cam sang #e08055 tren nen gan den, .16 gan nhu khong thay.
+   Chu o day sang mau nen nen nen ngam chut cam khong lam tut tuong phan (chu --muted dem #a6998a van tren 6). */
+:root[data-theme=dark] #vnmark{opacity:.3}
+@media(max-width:1150px){:root[data-theme=dark] #vnmark{opacity:.24}}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) #vnmark{opacity:.3}
+  @media(max-width:1150px){:root:not([data-theme=light]) #vnmark{opacity:.24}}
 }
 @media print{#vnmark{display:none}}
 
