@@ -589,3 +589,9 @@ dialog.vt-cua-tram::backdrop{background:rgba(3,5,10,.62);backdrop-filter:blur(3p
 .ben-gon .bg-dung:hover{background:rgba(8,11,18,.8)}
 .ben-gon .bg-dung:focus-visible{outline:3px solid #f2a33a;outline-offset:2px}
 .ben-gon .bg-dung-ico{font-size:.8rem;line-height:1}
+
+/* 19/12/2026: Bến phù sa gọn nay nằm giữa màn đầu và thẻ chặng 02, trong lúc máy quay đang bay. Nền đặc sẽ che cảnh 3D,
+   nên khi hành trình bật thì dải trong suốt dần ở hai mép, chỉ khối chữ có nền riêng cho dễ đọc. */
+html.vt-hanh-trinh .ben-gon{background:linear-gradient(rgba(5,7,13,0),rgba(5,7,13,.42) 18%,rgba(5,7,13,.42) 82%,rgba(5,7,13,0))}
+html.vt-hanh-trinh .ben-gon .bg-chu{background:rgba(8,11,18,.78);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:clamp(16px,2.4vw,26px);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}

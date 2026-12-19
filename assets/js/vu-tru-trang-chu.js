@@ -852,7 +852,9 @@
     hanhTrinh = muon;
     // khối thẻ chặng chỉ hiện khi hành trình bật; giữ nguyên chỗ người xem đang đọc khi khối hiện / ẩn
     if (khoiHT) {
-      var yTruoc = window.scrollY || 0, day0 = khung.getBoundingClientRect().bottom + yTruoc, cao0 = khoiHT.offsetHeight;
+      // 19/12/2026: đo từ chính đầu khối thẻ chặng, không từ đáy khung mở đầu: Bến phù sa nay nằm giữa hai phần ấy
+      var yTruoc = window.scrollY || 0, truocHT = khoiHT.previousElementSibling, cao0 = khoiHT.offsetHeight;
+      var day0 = (cao0 ? khoiHT.getBoundingClientRect().top : (truocHT || khung).getBoundingClientRect().bottom) + yTruoc;
       khoiHT.hidden = !muon;
       var cao1 = khoiHT.offsetHeight;
       if (cao1 !== cao0) {

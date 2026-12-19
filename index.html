@@ -1817,7 +1817,7 @@ footer.wrap{position:relative;overflow:hidden}
   // WCAG 2.2.2: phim tự chạy lặp thì khách phải dừng được; đã dừng tay thì cuộn ra vào cũng không tự chạy lại
   if(nut){ nut.hidden=false; nut.addEventListener('click',function(){ dungTay=!dungTay; nut.setAttribute('aria-pressed',String(dungTay));
     nut.querySelector('.bg-dung-ico').textContent=dungTay?'▶':'❚❚'; chay(); }); }
-  new IntersectionObserver(function(es){ thay=es[es.length-1].isIntersecting; if(thay&&v.preload==='none'){ v.preload='auto'; } chay(); },{rootMargin:'120px 0px'}).observe(v);
+  new IntersectionObserver(function(es){ thay=es[es.length-1].intersectionRatio>=0.25; if(thay&&v.preload==='none'){ v.preload='auto'; } chay(); },{threshold:[0,0.25]}).observe(v);   /* 19/12/2026: mục nằm ngay dưới màn đầu, nên chỉ tải khi phim hiện ít nhất 1/4 */
   document.addEventListener('visibilitychange',chay);
 })();
 </script>
