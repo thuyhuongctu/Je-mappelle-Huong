@@ -757,6 +757,25 @@ footer.wrap{position:relative;overflow:hidden}
     </figure>
   </div>
 
+  <!-- 19/12/2026 tối: dời Bến phù sa lên ngay sau màn đầu, trước thẻ chặng 02–06, cho thứ tự trên trang khớp thanh chương
+       (01 Bến phù sa → 02 … 06) và chặng 1 của «Bay cùng Hương». Trước đó mục này nằm sau chặng 06: bấm 01 lại nhảy xuống dưới.
+       19/12/2026: Bến phù sa gọn (một cảnh thay cho ba bước ghim 300vh). Giữ id «ben-song» để chặng 1 của «Bay cùng Hương»,
+       thanh chương 01 và dải Hương Station (site-chrome.js, trong .ben-tram) vẫn tìm thấy. Cảnh đầy đủ ở nghien-cuu.html. -->
+  <section class="ben-gon" id="ben-song" aria-labelledby="bg-td">
+    <div class="ben-tram"></div>
+    <div class="bg-khung">
+      <div class="bg-phim-o"><video class="bg-phim" muted loop playsinline preload="none" width="960" height="540" poster="assets/img/huong-cheo-xuong-v4-poster.webp" aria-label="Clay-style 3D Hương in a white áo dài rowing a small wooden boat on the Mekong"><source src="assets/video/huong-cheo-xuong-v4.mp4" type="video/mp4"></video><button type="button" class="bg-dung" aria-pressed="false" hidden><span aria-hidden="true" class="bg-dung-ico">❚❚</span><span class="lang-vi">Dừng phim</span><span class="lang-en">Pause video</span><span class="lang-fr">Mettre en pause</span></button></div>
+      <div class="bg-chu">
+        <p class="bg-k"><span class="lang-vi">Từ phù sa tới sông Ngân</span><span class="lang-en">From river silt to the silver river</span><span class="lang-fr">Des alluvions à la rivière d’argent</span></p>
+        <h2 id="bg-td"><span class="lang-vi">Mọi chuyến đi bắt đầu từ bến phù sa</span><span class="lang-en">Every journey starts at the silt landing</span><span class="lang-fr">Chaque voyage part du quai des alluvions</span></h2>
+        <p><span class="lang-vi">Có những hạt phù sa ở bến sông này đã theo dòng Mekong xuôi hàng nghìn cây số, từ tận cao nguyên Tây Tạng về tới đồng bằng <cite>(Mekong River Commission [MRC], 2010, pp. 6, 72)</cite>. Tôi nghiên cứu những doanh nghiệp cũng rời nước nhà <i>(home country)</i> như thế để ra với thị trường các nước sở tại <i>(host country)</i>. Đêm xuống, dòng sông soi bóng sông Ngân, dòng sông bạc vắt ngang trời <cite>(Hoàng Phê, 2003)</cite>.</span><span class="lang-en">Some of the silt at this landing has travelled thousands of kilometres down the Mekong, all the way from the Tibetan Plateau to the delta <cite>(Mekong River Commission [MRC], 2010, pp. 6, 72)</cite>. I study firms that leave their home country in the same way, for markets in host countries. At nightfall the river mirrors the <i lang="vi">sông Ngân</i>, the silver river across the sky <cite>(Hoàng Phê, 2003)</cite>.</span><span class="lang-fr">Certains grains d’alluvions de ce quai ont descendu le Mékong sur des milliers de kilomètres, depuis le plateau tibétain jusqu’au delta <cite>(Mekong River Commission [MRC], 2010, pp. 6, 72)</cite>. J’étudie les entreprises qui quittent elles aussi leur pays d’origine pour les marchés des pays d’accueil. La nuit, le fleuve reflète la <i lang="vi">sông Ngân</i>, la rivière d’argent du ciel <cite>(Hoàng Phê, 2003)</cite>.</span></p>
+        <div class="bg-nut">
+          <button type="button" class="btn bs-nghe" id="bs-nghe" hidden><span aria-hidden="true">🔊</span> <span class="lang-vi">Nghe Hương kể</span><span class="lang-en">Hear Hương tell it</span><span class="lang-fr">Écouter Hương</span></button>
+          <a class="btn primary" href="nghien-cuu.html"><span class="lang-vi">Đọc trọn câu chuyện</span><span class="lang-en">Read the whole story</span><span class="lang-fr">Lire toute l’histoire</span> <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
   <!-- Hành trình vũ trụ (13/12/2026, chị: «Trang vẫn không phải dạng vũ trụ, xem kỹ Gravity Lab»). Theo cách của Gravity Lab
        (SpaceJourney.tsx): cảnh 3D ghim phía sau là nhân vật chính, mỗi chặng chỉ có MỘT thẻ gọn bên cạnh một vật thể đất sét,
        nội dung chi tiết nằm sau hành trình. Chỉ hiện ở giao diện Vũ trụ khi cảnh 3D chạy được (vu-tru-trang-chu.js bỏ hidden);
@@ -826,23 +845,6 @@ footer.wrap{position:relative;overflow:hidden}
     <p class="vt-cuon-goi" aria-hidden="true"><span class="lang-vi">Cuộn để bay</span><span class="lang-en">Scroll to fly</span><span class="lang-fr">Faites défiler pour voler</span> ↓</p>
   </div>
 
-  <!-- 19/12/2026: Bến phù sa gọn (một cảnh thay cho ba bước ghim 300vh). Giữ id «ben-song» để chặng 1 của «Bay cùng Hương»,
-       thanh chương 01 và dải Hương Station (site-chrome.js, trong .ben-tram) vẫn tìm thấy. Cảnh đầy đủ ở nghien-cuu.html. -->
-  <section class="ben-gon" id="ben-song" aria-labelledby="bg-td">
-    <div class="ben-tram"></div>
-    <div class="bg-khung">
-      <div class="bg-phim-o"><video class="bg-phim" muted loop playsinline preload="none" width="960" height="540" poster="assets/img/huong-cheo-xuong-v4-poster.webp" aria-label="Clay-style 3D Hương in a white áo dài rowing a small wooden boat on the Mekong"><source src="assets/video/huong-cheo-xuong-v4.mp4" type="video/mp4"></video><button type="button" class="bg-dung" aria-pressed="false" hidden><span aria-hidden="true" class="bg-dung-ico">❚❚</span><span class="lang-vi">Dừng phim</span><span class="lang-en">Pause video</span><span class="lang-fr">Mettre en pause</span></button></div>
-      <div class="bg-chu">
-        <p class="bg-k"><span class="lang-vi">Từ phù sa tới sông Ngân</span><span class="lang-en">From river silt to the silver river</span><span class="lang-fr">Des alluvions à la rivière d’argent</span></p>
-        <h2 id="bg-td"><span class="lang-vi">Mọi chuyến đi bắt đầu từ bến phù sa</span><span class="lang-en">Every journey starts at the silt landing</span><span class="lang-fr">Chaque voyage part du quai des alluvions</span></h2>
-        <p><span class="lang-vi">Có những hạt phù sa ở bến sông này đã theo dòng Mekong xuôi hàng nghìn cây số, từ tận cao nguyên Tây Tạng về tới đồng bằng <cite>(Mekong River Commission [MRC], 2010, pp. 6, 72)</cite>. Tôi nghiên cứu những doanh nghiệp cũng rời nước nhà <i>(home country)</i> như thế để ra với thị trường các nước sở tại <i>(host country)</i>. Đêm xuống, dòng sông soi bóng sông Ngân, dòng sông bạc vắt ngang trời <cite>(Hoàng Phê, 2003)</cite>.</span><span class="lang-en">Some of the silt at this landing has travelled thousands of kilometres down the Mekong, all the way from the Tibetan Plateau to the delta <cite>(Mekong River Commission [MRC], 2010, pp. 6, 72)</cite>. I study firms that leave their home country in the same way, for markets in host countries. At nightfall the river mirrors the <i lang="vi">sông Ngân</i>, the silver river across the sky <cite>(Hoàng Phê, 2003)</cite>.</span><span class="lang-fr">Certains grains d’alluvions de ce quai ont descendu le Mékong sur des milliers de kilomètres, depuis le plateau tibétain jusqu’au delta <cite>(Mekong River Commission [MRC], 2010, pp. 6, 72)</cite>. J’étudie les entreprises qui quittent elles aussi leur pays d’origine pour les marchés des pays d’accueil. La nuit, le fleuve reflète la <i lang="vi">sông Ngân</i>, la rivière d’argent du ciel <cite>(Hoàng Phê, 2003)</cite>.</span></p>
-        <div class="bg-nut">
-          <button type="button" class="btn bs-nghe" id="bs-nghe" hidden><span aria-hidden="true">🔊</span> <span class="lang-vi">Nghe Hương kể</span><span class="lang-en">Hear Hương tell it</span><span class="lang-fr">Écouter Hương</span></button>
-          <a class="btn primary" href="nghien-cuu.html"><span class="lang-vi">Đọc trọn câu chuyện</span><span class="lang-en">Read the whole story</span><span class="lang-fr">Lire toute l’histoire</span> <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- 19/12/2026: hồi 3–5 gộp thành ba thẻ, kể một lần: mỗi thẻ một câu hỏi, một con số, một lối sang cảnh đầy đủ ở
        nghien-cuu.html. Số liệu lấy nguyên từ các cảnh ấy (Do & Phan, 2025, 2026), không thêm chi tiết luận án. -->
@@ -1815,7 +1817,7 @@ footer.wrap{position:relative;overflow:hidden}
   // WCAG 2.2.2: phim tự chạy lặp thì khách phải dừng được; đã dừng tay thì cuộn ra vào cũng không tự chạy lại
   if(nut){ nut.hidden=false; nut.addEventListener('click',function(){ dungTay=!dungTay; nut.setAttribute('aria-pressed',String(dungTay));
     nut.querySelector('.bg-dung-ico').textContent=dungTay?'▶':'❚❚'; chay(); }); }
-  new IntersectionObserver(function(es){ thay=es[es.length-1].isIntersecting; if(thay&&v.preload==='none'){ v.preload='auto'; } chay(); },{rootMargin:'120px 0px'}).observe(v);
+  new IntersectionObserver(function(es){ thay=es[es.length-1].intersectionRatio>=0.25; if(thay&&v.preload==='none'){ v.preload='auto'; } chay(); },{threshold:[0,0.25]}).observe(v);   /* 19/12/2026: mục nằm ngay dưới màn đầu, nên chỉ tải khi phim hiện ít nhất 1/4 */
   document.addEventListener('visibilitychange',chay);
 })();
 </script>
