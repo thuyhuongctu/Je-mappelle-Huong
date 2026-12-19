@@ -703,282 +703,105 @@ footer.wrap{position:relative;overflow:hidden}
       <li><a href="#lien-he-nhanh"><span class="vt-nhan-ch"><span class="vt-so" aria-hidden="true">06</span><span class="vt-ten"><span class="lang-vi">Câu hỏi tiếp theo</span><span class="lang-en">The next question</span><span class="lang-fr">La question suivante</span></span></span></a></li>
     </ol>
   </nav>
-  <!-- 16/12/2026: «Bến phù sa» (trước gọi «Bến sông», đổi tên 16/12/2026 theo chị), lối vào Trạm du hành (docs/vu-tru-3d/tram-du-hanh.md). Cuộn để xem ba cảnh: Hương áo dài ở
-       Bến phù sa → áo dài hóa thành trang phục phi hành gia → cất cánh; sau đó là cảnh vũ trụ bên dưới. Ảnh do chị tạo bằng
-       Google Stitch. Chỉ hiện ở giao diện đêm, bố cục Vũ trụ; assets/js/ben-song.js điều khiển theo vị trí cuộn. -->
-  <section class="ben-song" id="ben-song" data-buoc="1" aria-labelledby="bs-td">
-    <div class="bs-ghim">
-      <!-- 17/12/2026: cảnh đầu là Hương 3D đất sét chèo xuồng trên sông Mekong, có chuyển động (video 834 KB, ảnh chờ 960×540);
-           ben-song.js dừng video khi khách chọn giảm chuyển động, bật Tiết kiệm dữ liệu, hoặc khi cảnh đã cuộn qua. -->
-      <video class="bs-canh bs-1" autoplay muted loop playsinline preload="auto" width="960" height="540" poster="assets/img/huong-cheo-xuong-v4-poster.webp" aria-label="Clay-style 3D Hương in a white áo dài rowing a small wooden boat on the Mekong"><source src="assets/video/huong-cheo-xuong-doc-v4.mp4" type="video/mp4" media="(max-width:720px) and (orientation:portrait)"><source src="assets/video/huong-cheo-xuong-v4.mp4" type="video/mp4"></video>
-      <!-- 17/12/2026 (chị: «Bỏ cảnh áo dài, làm tiếp hồi 1–2 vào trang chủ»): hồi 2 «sông Ngân» là canvas đất sét do ben-song.js vẽ;
-           cuộn xuống thì máy quay ngửa lên, bóng sao dưới dòng Mekong nối liền với Dải Ngân Hà. Bản thử: design-demos/vutru-song-ngan.html -->
-      <canvas class="bs-canh bs-2" aria-hidden="true"></canvas>
-      <div class="bs-chu">
-        <p class="bs-k"><span class="lang-vi">Từ phù sa tới sông Ngân</span><span class="lang-en">From river silt to the silver river</span><span class="lang-fr">Des alluvions à la rivière d’argent</span></p>
-        <h2 id="bs-td"><span class="lang-vi">Xin chào, tôi là Hương</span><span class="lang-en">Hello, I am Hương</span><span class="lang-fr">Bonjour, je suis Hương</span></h2>
-        <p class="bs-loi" data-buoc="1"><span class="lang-vi">Có những hạt phù sa ở bến sông này đã theo dòng Mekong xuôi hàng nghìn cây số, từ tận cao nguyên Tây Tạng về tới đồng bằng <cite>(Mekong River Commission [MRC], 2010, pp. 6, 72)</cite>. Tôi nghiên cứu những doanh nghiệp cũng rời nước nhà <i>(home country)</i> như thế để ra với thị trường các nước sở tại <i>(host country)</i>.</span><span class="lang-en">Some of the silt at this landing has travelled thousands of kilometres down the Mekong, all the way from the Tibetan Plateau to the delta <cite>(Mekong River Commission [MRC], 2010, pp. 6, 72)</cite>. I study firms that leave their home country in the same way, for markets in host countries.</span><span class="lang-fr">Certains grains d’alluvions de ce quai ont descendu le Mékong sur des milliers de kilomètres, depuis le plateau tibétain jusqu’au delta <cite>(Mekong River Commission [MRC], 2010, pp. 6, 72)</cite>. J’étudie les entreprises qui quittent elles aussi leur pays d’origine pour les marchés des pays d’accueil.</span></p>
-        <p class="bs-loi" data-buoc="2"><span class="lang-vi">Đêm xuống, dòng Mekong soi bóng sông Ngân. Người Việt gọi Dải Ngân Hà là sông Ngân: dòng sông bạc vắt ngang trời <cite>(Hoàng Phê, 2003)</cite>.</span><span class="lang-en">At nightfall the Mekong mirrors the <i lang="vi">sông Ngân</i>. That is what Vietnamese call the Milky Way: a silver river across the sky <cite>(Hoàng Phê, 2003)</cite>.</span><span class="lang-fr">À la nuit tombée, le Mékong reflète la <i lang="vi">sông Ngân</i>. C’est ainsi que les Vietnamiens appellent la Voie lactée : une rivière d’argent qui traverse le ciel <cite>(Hoàng Phê, 2003)</cite>.</span></p>
-        <p class="bs-loi" data-buoc="3"><span class="lang-vi">Trên dòng sông trời, các thiên thể hút nhau theo luật hấp dẫn. Trên dòng thương mại, các nền kinh tế cũng hút nhau theo một luật cùng dạng <cite>(Tinbergen, 1962)</cite>, và tôi đã dùng chính luật ấy để đọc dòng vốn FDI chảy vào Việt Nam <cite>(Phan &amp; Do, 2019)</cite>.</span><span class="lang-en">In the river of the sky, bodies attract one another by gravity. In the river of trade, economies attract one another by a law of the same form <cite>(Tinbergen, 1962)</cite>, and I have used that law to read the flow of FDI into Việt Nam <cite>(Phan &amp; Do, 2019)</cite>.</span><span class="lang-fr">Dans la rivière du ciel, les astres s’attirent selon la loi de la gravitation. Dans la rivière du commerce, les économies s’attirent selon une loi de même forme <cite>(Tinbergen, 1962)</cite>, et je me suis servie de cette loi pour lire les flux d’IDE vers le Việt Nam <cite>(Phan &amp; Do, 2019)</cite>.</span></p>
-        <!-- 18/12/2026 (chị: «Chỉ nghe nhạc chứ k nghe giọng»): giọng chị chỉ phát khi bấm «Bay cùng Hương», mà nút ấy nằm
-             cuối phần Nghiên cứu, cách đầu trang ~8 900 px. Nút «Nghe Hương kể» đặt ngay đây; bay-cung-huong.js bật nó và gắn
-             cùng hành động với #vt-bay. Không có JS thì nút giữ hidden. -->
-        <div class="bs-nut">
-          <a class="bs-cuon" href="#quy-dao"><span class="lang-vi">Cuộn tiếp</span><span class="lang-en">Keep scrolling</span><span class="lang-fr">Continuer</span> <span aria-hidden="true">↓</span></a>
-          <button type="button" class="bs-nghe" id="bs-nghe" hidden><span aria-hidden="true">🔊</span> <span class="lang-vi">Nghe Hương kể</span><span class="lang-en">Hear Hương tell it</span><span class="lang-fr">Écouter Hương</span></button>
-        </div>
-        <details class="bs-nguon">
-          <summary><span class="lang-vi">Tài liệu tham khảo (APA 7)</span><span class="lang-en">References (APA 7)</span><span class="lang-fr">Références (APA 7)</span></summary>
-          <ol>
-            <li>Hoàng Phê (Chủ biên). (2003). <i>Từ điển tiếng Việt</i>. NXB Đà Nẵng.</li>
-            <li>Mekong River Commission. (2010). <i>State of the basin report 2010</i>. <a href="https://www.mrcmekong.org/publications/state-of-the-basin-report-2010/">https://www.mrcmekong.org/publications/state-of-the-basin-report-2010/</a></li>
-            <li>Phan, A. T., &amp; Do, T. H. (2019). Tác động của khoảng cách, quy mô thị trường và dòng vốn FDI vào Việt Nam giai đoạn 2006–2015: Ứng dụng mô hình lực hấp dẫn [The impact of distance, market size and FDI inflows into Vietnam, 2006–2015: Applying the gravity model]. <i>Tạp chí Kinh tế đối ngoại</i>, (114), 14–26.</li>
-            <li>Tinbergen, J. (1962). <i>Shaping the world economy: Suggestions for an international economic policy</i>. Twentieth Century Fund. <a href="https://hdl.handle.net/1765/16826">https://hdl.handle.net/1765/16826</a></li>
-          </ol>
-        </details>
-      </div>
-      <ol class="bs-buoc" aria-hidden="true"><li></li><li></li><li></li></ol>
-    </div>
-  </section>
-  <!-- 18/12/2026 (chị: «Làm tiếp hồi 3 lên trang chủ»): hồi 3 «Từ phù sa tới sông Ngân» (docs/vu-tru-3d/cau-chuyen-song-ngan.md).
-       Hai phần: nhiều quỹ đạo cho một câu hỏi (ba dạng đường cong ĐÃ CÔNG BỐ, vẽ minh hoạ, không phải ước lượng) và lá chắn số
-       (vẽ từ hệ số đã công bố của Do & Phan, 2026). Không dùng chi tiết luận án chưa công bố. Canvas đất sét do quy-dao.js vẽ.
-       Cũng như Bến phù sa: chỉ hiện ở giao diện đêm, bố cục Vũ trụ. -->
-  <section class="quy-dao" id="quy-dao" data-ray="research" aria-labelledby="qd-td">
-    <div class="qd-khoi">
-      <div class="qd-the">
-        <p class="qd-k"><span class="lang-vi">Nhiều quỹ đạo cho một câu hỏi</span><span class="lang-en">Many orbits, one question</span><span class="lang-fr">Plusieurs orbites pour une question</span></p>
-        <h2 id="qd-td"><span class="lang-vi">Ra biển lớn, doanh nghiệp bay theo quỹ đạo nào?</span><span class="lang-en">Leaving home waters, which orbit does a firm take?</span><span class="lang-fr">En quittant les eaux natales, quelle orbite suit l’entreprise ?</span></h2>
-        <dl class="qd-ct">
-          <dt>F = G·m₁·m₂ / d²</dt><dd><span class="lang-vi">định luật vạn vật hấp dẫn: lực hút giữa hai vật thể <cite>(Newton, 1687)</cite></span><span class="lang-en">law of universal gravitation: the pull between two bodies <cite>(Newton, 1687)</cite></span><span class="lang-fr">loi de la gravitation universelle : l’attraction entre deux corps <cite>(Newton, 1687)</cite></span></dd>
-          <dt>T = G·Y₁·Y₂ / D</dt><dd><span class="lang-vi">mô hình trọng lực: dòng thương mại giữa hai nền kinh tế <cite>(Tinbergen, 1962)</cite></span><span class="lang-en">gravity model: trade between two economies <cite>(Tinbergen, 1962)</cite></span><span class="lang-fr">modèle de gravité : le commerce entre deux économies <cite>(Tinbergen, 1962)</cite></span></dd>
-        </dl>
-        <p class="qd-loi"><span class="lang-vi">Lực hút tăng theo quy mô và giảm theo khoảng cách, trên trời cũng như trong thương mại; khoảng cách và quy mô thị trường cũng là hai lực được xét trong nghiên cứu về dòng vốn FDI vào Việt Nam giai đoạn 2006–2015 <cite>(Phan &amp; Do, 2019)</cite>. Nhưng đường bay của doanh nghiệp từ nước nhà <i>(home country)</i> ra các nước sở tại <i>(host country)</i> thì chưa bao giờ chỉ có một.</span><span class="lang-en">Attraction grows with size and shrinks with distance, in the sky as in trade; distance and market size are also the two forces examined in the study of FDI into Việt Nam over 2006–2015 <cite>(Phan &amp; Do, 2019)</cite>. But a firm’s flight path from its home country into host countries has never been just one.</span><span class="lang-fr">L’attraction croît avec la taille et décroît avec la distance, dans le ciel comme dans le commerce ; distance et taille du marché sont aussi les deux forces étudiées dans l’analyse des IDE au Việt Nam sur 2006–2015 <cite>(Phan &amp; Do, 2019)</cite>. Mais la trajectoire d’une entreprise, de son pays d’origine vers les pays d’accueil, n’a jamais été unique.</span></p>
-        <p><span class="lang-vi">Cùng một câu hỏi, quốc tế hóa có giúp doanh nghiệp hoạt động hiệu quả hơn không, các nghiên cứu đã vẽ ra nhiều quỹ đạo khác nhau: chữ U ngược <cite>(Hitt et al., 1997)</cite>, chữ U <cite>(Ruigrok &amp; Wagner, 2003)</cite> và đường cong ba giai đoạn <cite>(Contractor et al., 2003; Lu &amp; Beamish, 2004)</cite>.</span><span class="lang-en">On the same question, whether internationalization helps firms perform better, studies have drawn different orbits: an inverted U <cite>(Hitt et al., 1997)</cite>, a U <cite>(Ruigrok &amp; Wagner, 2003)</cite> and a three-stage curve <cite>(Contractor et al., 2003; Lu &amp; Beamish, 2004)</cite>.</span><span class="lang-fr">Sur une même question, savoir si l’internationalisation améliore la performance des entreprises, les études ont tracé des orbites différentes : un U inversé <cite>(Hitt et al., 1997)</cite>, un U <cite>(Ruigrok &amp; Wagner, 2003)</cite> et une courbe en trois étapes <cite>(Contractor et al., 2003 ; Lu &amp; Beamish, 2004)</cite>.</span></p>
-        <p><span class="lang-vi">Khi gộp 200 hệ số từ 113 nghiên cứu công bố trong giai đoạn 1977–2022, chúng tôi thấy liên hệ dương nhưng nhỏ: r = 0,07, khoảng tin cậy 95% từ 0,04 đến 0,09. Các nghiên cứu cũng khác nhau rất nhiều: khoảng dự báo trải từ −0,13 tới 0,26, nghĩa là một nghiên cứu mới vẫn có thể ra kết quả âm <cite>(Do &amp; Phan, 2025)</cite>. Kết luận này cùng chiều với các phân tích tổng hợp quốc tế, vốn cũng chỉ ra vai trò của bối cảnh, trong đó có thể chế của nước nhà <cite>(Bausch &amp; Krist, 2007; Marano et al., 2016)</cite>. Phân tích tổng hợp chỉ cho thấy mối liên hệ, không chứng minh được quan hệ nhân quả.</span><span class="lang-en">Pooling 200 effect sizes from 113 studies published between 1977 and 2022, we found a positive but small association: r = 0.07, 95% CI [0.04, 0.09]. The studies also differ widely: the prediction interval runs from −0.13 to 0.26, so a new study could still find a negative effect <cite>(Do &amp; Phan, 2025)</cite>. This agrees with international meta-analyses, which also point to context, including home-country institutions <cite>(Bausch &amp; Krist, 2007; Marano et al., 2016)</cite>. A meta-analysis shows association, not causation.</span><span class="lang-fr">En regroupant 200 tailles d’effet issues de 113 études publiées entre 1977 et 2022, nous avons trouvé une association positive mais faible : r = 0,07, IC à 95 % [0,04 ; 0,09]. Les études diffèrent aussi fortement : l’intervalle de prédiction va de −0,13 à 0,26, si bien qu’une nouvelle étude pourrait encore trouver un effet négatif <cite>(Do &amp; Phan, 2025)</cite>. Ce résultat rejoint les méta-analyses internationales, qui soulignent aussi le rôle du contexte, dont les institutions du pays d’origine <cite>(Bausch &amp; Krist, 2007 ; Marano et al., 2016)</cite>. Une méta-analyse montre une association, pas une causalité.</span></p>
-        <p class="qd-loi"><span class="lang-vi">Vì thế câu hỏi của tôi không còn là quỹ đạo nào đúng, mà là bầu trời nào sinh ra quỹ đạo nào: bối cảnh thể chế của từng nền kinh tế <cite>(Peng et al., 2008)</cite>.</span><span class="lang-en">So my question is no longer which orbit is right, but which sky produces which orbit: the institutional context of each economy <cite>(Peng et al., 2008)</cite>.</span><span class="lang-fr">Ma question n’est donc plus de savoir quelle orbite est la bonne, mais quel ciel produit quelle orbite : le contexte institutionnel de chaque économie <cite>(Peng et al., 2008)</cite>.</span></p>
-        <p class="qd-chu-y"><span class="lang-vi">Ba đường cong chỉ minh hoạ hình dạng mà các nghiên cứu đã công bố mô tả, không phải số liệu ước lượng.</span><span class="lang-en">The three curves only illustrate the shapes described in published studies; they are not estimates.</span><span class="lang-fr">Les trois courbes illustrent seulement les formes décrites dans les études publiées ; ce ne sont pas des estimations.</span></p>
-      </div>
-      <figure class="qd-phong">
-        <canvas id="qd-hocong" role="img"></canvas>
-        <div class="qd-nhom" role="group"></div>
-        <figcaption class="qd-mo-ta" id="qd-mo-ta" aria-live="polite"></figcaption>
-      </figure>
-    </div>
-    <div class="qd-khoi">
-      <div class="qd-the">
-        <p class="qd-k"><span class="lang-vi">Lá chắn số</span><span class="lang-en">The digital shield</span><span class="lang-fr">Le bouclier numérique</span></p>
-        <h3><span class="lang-vi">Bầu trời nhiều mây, doanh nghiệp cần một tấm khiên</span><span class="lang-en">Under a cloudy sky, firms need a shield</span><span class="lang-fr">Sous un ciel nuageux, l’entreprise a besoin d’un bouclier</span></h3>
-        <p class="qd-loi"><span class="lang-vi">Trở ngại thể chế như những đám mây trên đường bay: điện chập chờn, viễn thông yếu, giao thông kém, thủ tục hải quan, toà án. Mây càng dày, năng suất càng giảm.</span><span class="lang-en">Institutional obstacles are like clouds on the flight path: unreliable power, weak telecoms, poor transport, customs procedures, the courts. The thicker the clouds, the lower the productivity.</span><span class="lang-fr">Les obstacles institutionnels sont comme des nuages sur la trajectoire : électricité instable, télécommunications faibles, transports médiocres, procédures douanières, tribunaux. Plus les nuages sont épais, plus la productivité baisse.</span></p>
-        <p><span class="lang-vi">Trên 40.633 doanh nghiệp ở 17 nền kinh tế châu Á mới nổi, giai đoạn 2009–2024, mỗi bậc trở ngại tăng thêm gắn với năng suất lao động thấp hơn khoảng 12,5% ở doanh nghiệp chưa ứng dụng công nghệ, nhưng chỉ khoảng 2,3% ở doanh nghiệp đã ứng dụng. Nói cách khác, công nghệ bù được khoảng 83% thiệt hại ấy <cite>(Do &amp; Phan, 2026)</cite>.</span><span class="lang-en">Across 40,633 firms in 17 emerging Asian economies, 2009–2024, each additional step of obstacles is associated with about 12.5% lower labour productivity for firms that have not adopted technology, but only about 2.3% for adopters. In other words, technology offsets roughly 83% of that loss <cite>(Do &amp; Phan, 2026)</cite>.</span><span class="lang-fr">Sur 40 633 entreprises de 17 économies émergentes d’Asie, 2009–2024, chaque palier d’obstacles supplémentaire est associé à une productivité du travail inférieure d’environ 12,5 % pour les entreprises sans adoption technologique, mais d’environ 2,3 % seulement pour celles qui l’ont adoptée. Autrement dit, la technologie compense environ 83 % de cette perte <cite>(Do &amp; Phan, 2026)</cite>.</span></p>
-        <p class="qd-loi"><span class="lang-vi">Đó là «lá chắn số»: năng lực bên trong bù đắp một phần cho thể chế còn thiếu <cite>(Khanna &amp; Palepu, 2010)</cite>.</span><span class="lang-en">That is the “digital shield”: internal capabilities partly make up for missing institutions <cite>(Khanna &amp; Palepu, 2010)</cite>.</span><span class="lang-fr">C’est le « bouclier numérique » : les capacités internes compensent en partie les institutions manquantes <cite>(Khanna &amp; Palepu, 2010)</cite>.</span></p>
-        <p class="qd-chu-y"><span class="lang-vi">Ứng dụng công nghệ được đo bằng việc doanh nghiệp dùng thư điện tử với khách hàng và nhà cung cấp; kết quả là liên hệ, chưa phải nhân quả <cite>(Do &amp; Phan, 2026)</cite>. Hai ống đất sét vẽ từ hệ số đã công bố (−0,133 và −0,133 + 0,110), trong khoảng 0–2 của thang trở ngại 0–4.</span><span class="lang-en">Technology adoption is measured by whether the firm uses email with clients and suppliers; the result is an association, not causation <cite>(Do &amp; Phan, 2026)</cite>. The two clay tubes are drawn from the published coefficients (−0.133 and −0.133 + 0.110), over 0–2 of the 0–4 obstacle scale.</span><span class="lang-fr">L’adoption technologique est mesurée par l’usage du courriel avec les clients et fournisseurs ; le résultat est une association, pas une causalité <cite>(Do &amp; Phan, 2026)</cite>. Les deux tubes d’argile sont tracés à partir des coefficients publiés (−0,133 et −0,133 + 0,110), sur 0–2 de l’échelle d’obstacles 0–4.</span></p>
-        <a class="qd-tiep" href="#chom-sao"><span class="lang-vi">Cuộn tiếp</span><span class="lang-en">Keep scrolling</span><span class="lang-fr">Continuer</span> <span aria-hidden="true">↓</span></a>
-      </div>
-      <figure class="qd-phong">
-        <canvas id="qd-khien" role="img"></canvas>
-        <figcaption class="qd-mo-ta"><span class="lang-vi"><b>Ống đất sét xám:</b> chưa ứng dụng công nghệ. <b>Ống xanh có khiên:</b> đã ứng dụng công nghệ. Trục ngang là mức trở ngại thể chế, trục dọc là năng suất so với lúc không có trở ngại.</span><span class="lang-en"><b>Grey clay tube:</b> no technology adoption. <b>Blue tube with a shield:</b> technology adopters. Horizontal axis: institutional obstacles; vertical axis: productivity relative to no obstacles.</span><span class="lang-fr"><b>Tube d’argile gris :</b> sans adoption technologique. <b>Tube bleu avec bouclier :</b> entreprises ayant adopté la technologie. Axe horizontal : obstacles institutionnels ; axe vertical : productivité par rapport à l’absence d’obstacles.</span></figcaption>
-      </figure>
-    </div>
-    <details class="qd-nguon">
-      <summary><span class="lang-vi">Tài liệu tham khảo (APA 7)</span><span class="lang-en">References (APA 7)</span><span class="lang-fr">Références (APA 7)</span></summary>
-      <ol>
-        <li>Bausch, A., &amp; Krist, M. (2007). The effect of context-related moderators on the internationalization-performance relationship: Evidence from meta-analysis. <i>Management International Review, 47</i>(3), 319–347. <a href="https://doi.org/10.1007/s11575-007-0019-1">https://doi.org/10.1007/s11575-007-0019-1</a></li>
-        <li>Contractor, F. J., Kundu, S. K., &amp; Hsu, C.-C. (2003). A three-stage theory of international expansion: The link between multinationality and performance in the service sector. <i>Journal of International Business Studies, 34</i>(1), 5–18. <a href="https://doi.org/10.1057/palgrave.jibs.8400003">https://doi.org/10.1057/palgrave.jibs.8400003</a></li>
-        <li>Do, T. H., &amp; Phan, A. T. (2025). Internationalization and firm performance: A meta-analysis review. In K. N. Le (Ed.), <i>Proceedings of the Sixth International Conference in Business, Economics and Finance</i> (Vol. 2, pp. 469–489). Can Tho University Publishing House.</li>
-        <li>Do, T. H., &amp; Phan, A. T. (2026). Firm performance heterogeneity in emerging Asia. <i>Vietnam Economic &amp; Financial Review, 2</i>(1), 111–115.</li>
-        <li>Hitt, M. A., Hoskisson, R. E., &amp; Kim, H. (1997). International diversification: Effects on innovation and firm performance in product-diversified firms. <i>Academy of Management Journal, 40</i>(4), 767–798. <a href="https://doi.org/10.5465/256948">https://doi.org/10.5465/256948</a></li>
-        <li>Khanna, T., &amp; Palepu, K. G. (2010). <i>Winning in emerging markets: A road map for strategy and execution</i>. Harvard Business Press. <a href="https://www.hks.harvard.edu/centers/cid/publications/winning-emerging-markets-road-map-strategy-and-execution">https://www.hks.harvard.edu/centers/cid/publications/winning-emerging-markets-road-map-strategy-and-execution</a></li>
-        <li>Lu, J. W., &amp; Beamish, P. W. (2004). International diversification and firm performance: The S-curve hypothesis. <i>Academy of Management Journal, 47</i>(4), 598–609. <a href="https://doi.org/10.5465/20159604">https://doi.org/10.5465/20159604</a></li>
-        <li>Marano, V., Arregle, J.-L., Hitt, M. A., Spadafora, E., &amp; van Essen, M. (2016). Home country institutions and the internationalization-performance relationship: A meta-analytic review. <i>Journal of Management, 42</i>(5), 1075–1110. <a href="https://doi.org/10.1177/0149206315624963">https://doi.org/10.1177/0149206315624963</a></li>
-        <li>Newton, I. (1687). <i>Philosophiæ naturalis principia mathematica</i>. Royal Society. <a href="https://cudl.lib.cam.ac.uk/view/PR-ADV-B-00039-00001">https://cudl.lib.cam.ac.uk/view/PR-ADV-B-00039-00001</a></li>
-        <li>Peng, M. W., Wang, D. Y. L., &amp; Jiang, Y. (2008). An institution-based view of international business strategy: A focus on emerging economies. <i>Journal of International Business Studies, 39</i>(5), 920–936. <a href="https://doi.org/10.1057/palgrave.jibs.8400377">https://doi.org/10.1057/palgrave.jibs.8400377</a></li>
-        <li>Phan, A. T., &amp; Do, T. H. (2019). Tác động của khoảng cách, quy mô thị trường và dòng vốn FDI vào Việt Nam giai đoạn 2006–2015: Ứng dụng mô hình lực hấp dẫn [The impact of distance, market size and FDI inflows into Vietnam, 2006–2015: Applying the gravity model]. <i>Tạp chí Kinh tế đối ngoại</i>, (114), 14–26.</li>
-        <li>Ruigrok, W., &amp; Wagner, H. (2003). Internationalization and performance: An organizational learning perspective. <i>Management International Review, 43</i>(1), 63–83. <a href="https://www.econbiz.de/Record/internationalization-and-performance-an-organizational-learning-perspective-ruigrok-winfried/10001737002">https://www.econbiz.de/Record/internationalization-and-performance-an-organizational-learning-perspective-ruigrok-winfried/10001737002</a></li>
-        <li>Tinbergen, J. (1962). <i>Shaping the world economy: Suggestions for an international economic policy</i>. Twentieth Century Fund. <a href="https://hdl.handle.net/1765/16826">https://hdl.handle.net/1765/16826</a></li>
-      </ol>
-    </details>
-  </section>
-  <!-- 18/12/2026: HỒI 4–5 của «Từ phù sa tới sông Ngân» (docs/vu-tru-3d/cau-chuyen-song-ngan.md). Dùng lại khung .quy-dao của hồi 3
-       (chỉ hiện ở giao diện đêm, bố cục Vũ trụ); hai canvas đất sét do assets/js/chom-sao.js vẽ. Chỉ dùng số đã công bố. -->
-  <section class="quy-dao chom-sao" id="chom-sao" aria-labelledby="cs-td">
-    <div class="qd-khoi" id="cs-khoi-chom" data-ray="ban-do-50">
-      <div class="qd-the">
-        <p class="qd-k"><span class="lang-vi">Chòm sao các nền kinh tế</span><span class="lang-en">A constellation of economies</span><span class="lang-fr">Une constellation d’économies</span></p>
-        <h2 id="cs-td"><span class="lang-vi">Chồng nhiều lần phơi sáng, thiên hà mờ mới hiện ra</span><span class="lang-en">Stack enough exposures and a faint galaxy appears</span><span class="lang-fr">Empilez assez de poses et une galaxie pâle apparaît</span></h2>
-        <p class="qd-loi"><span class="lang-vi">Chụp trời đêm, một lần phơi sáng chỉ cho vài đốm sáng lẫn trong nhiễu. Chồng nhiều lần lên nhau thì nhiễu bù trừ, còn tín hiệu cộng dồn. Phân tích tổng hợp làm việc tương tự với các nghiên cứu: mỗi nghiên cứu là một lần phơi sáng, gộp theo trọng số thì ước lượng chung chính xác hơn bất kỳ nghiên cứu riêng lẻ nào <cite>(Borenstein et al., 2009)</cite>.</span><span class="lang-en">Photograph the night sky and a single exposure shows a few points lost in noise. Stack many and the noise cancels out while the signal adds up. Meta-analysis does the same with studies: each study is one exposure, and pooling them by weight gives a more precise estimate than any single study <cite>(Borenstein et al., 2009)</cite>.</span><span class="lang-fr">Photographiez le ciel nocturne : une seule pose ne montre que quelques points noyés dans le bruit. Empilez-en beaucoup : le bruit se compense, le signal s’additionne. La méta-analyse fait de même avec les études : chacune est une pose, et leur regroupement pondéré donne une estimation plus précise que n’importe quelle étude isolée <cite>(Borenstein et al., 2009)</cite>.</span></p>
-        <p><span class="lang-vi">Chồng 113 nghiên cứu, tín hiệu hiện ra dương nhưng mờ: r = 0,07 <cite>(Do &amp; Phan, 2025)</cite>. Đáng chú ý hơn là độ tản mát: I² = 87,92%, tức phần lớn khác biệt giữa các nghiên cứu là khác biệt thật, không phải nhiễu do chọn mẫu <cite>(Higgins &amp; Thompson, 2002; Do &amp; Phan, 2025)</cite>.</span><span class="lang-en">Stack 113 studies and the signal comes out positive but faint: r = 0.07 <cite>(Do &amp; Phan, 2025)</cite>. The spread tells more: I² = 87.92%, so most of the variation between studies is real difference, not sampling noise <cite>(Higgins &amp; Thompson, 2002; Do &amp; Phan, 2025)</cite>.</span><span class="lang-fr">Empilez 113 études : le signal est positif mais pâle, r = 0,07 <cite>(Do &amp; Phan, 2025)</cite>. La dispersion en dit plus : I² = 87,92 %, la plupart des écarts entre études sont réels et ne viennent pas du bruit d’échantillonnage <cite>(Higgins &amp; Thompson, 2002 ; Do &amp; Phan, 2025)</cite>.</span></p>
-        <p class="qd-loi"><span class="lang-vi">Vì vậy bức ảnh không phải một ngôi sao mà là cả một chòm sao: mỗi nền kinh tế, mỗi bối cảnh thể chế là một điểm sáng riêng. Ở Hương Station, quả địa cầu đánh dấu 50 nền kinh tế châu Á – Thái Bình Dương để soi từng điểm một.</span><span class="lang-en">So the picture is not one star but a constellation: each economy, each institutional setting, is a light of its own. At Hương Station, the globe marks 50 Asia-Pacific economies so each light can be examined in turn.</span><span class="lang-fr">L’image n’est donc pas une étoile mais une constellation : chaque économie, chaque contexte institutionnel est une lumière à part. À la station Hương, le globe marque 50 économies d’Asie-Pacifique pour les observer une à une.</span></p>
-        <p class="qd-chu-y"><span class="lang-vi">Các hạt trên hình là mô phỏng minh hoạ, rút ngẫu nhiên quanh các số đã công bố (r = 0,07; khoảng tin cậy 95% từ 0,04 đến 0,09; khoảng dự báo từ −0,13 đến 0,26), không phải từng nghiên cứu trong bài.</span><span class="lang-en">The beads are a simulated illustration, drawn at random around the published figures (r = 0.07; 95% CI 0.04 to 0.09; prediction interval −0.13 to 0.26); they are not the individual studies in the paper.</span><span class="lang-fr">Les perles sont une illustration simulée, tirées au hasard autour des chiffres publiés (r = 0,07 ; IC à 95 % de 0,04 à 0,09 ; intervalle de prédiction de −0,13 à 0,26) ; ce ne sont pas les études de l’article.</span></p>
-      </div>
-      <figure class="qd-phong">
-        <canvas id="cs-phoi" role="img"></canvas>
-        <div class="qd-nhom" id="cs-nhom" role="group"></div>
-        <figcaption class="qd-mo-ta" id="cs-mo-ta" aria-live="polite"></figcaption>
-      </figure>
-    </div>
-    <div class="qd-khoi" id="cs-khoi-cau" data-ray="lien-he-nhanh">
-      <div class="qd-the">
-        <p class="qd-k"><span class="lang-vi">Cầu Ô Thước</span><span class="lang-en">The magpie bridge</span><span class="lang-fr">Le pont des pies</span></p>
-        <h3><span class="lang-vi">Một cây cầu bắc qua sông Ngân</span><span class="lang-en">A bridge across the Silver River</span><span class="lang-fr">Un pont sur la Rivière d’argent</span></h3>
-        <p class="qd-loi"><span class="lang-vi">Trong truyện Ngưu Lang – Chức Nữ, hai sao Ngưu Lang (Altair) và Chức Nữ (Vega) nằm ở hai bờ sông Ngân. Mỗi năm một lần, vào đêm mùng bảy tháng bảy âm lịch, quạ và chim khách bắc thành cầu Ô Thước cho hai người gặp nhau <cite>(Feeney Beaton, 2020)</cite>.</span><span class="lang-en">In the tale of the Cowherd and the Weaver Girl, the stars Altair and Vega sit on either bank of the Silver River, the Milky Way. Once a year, on the seventh night of the seventh lunar month, crows and magpies form a bridge so the two can meet <cite>(Feeney Beaton, 2020)</cite>.</span><span class="lang-fr">Dans le conte du Bouvier et de la Tisserande, les étoiles Altaïr et Véga se tiennent sur les deux rives de la Rivière d’argent, la Voie lactée. Une fois par an, la septième nuit du septième mois lunaire, corbeaux et pies forment un pont pour qu’ils se retrouvent <cite>(Feeney Beaton, 2020)</cite>.</span></p>
-        <p><span class="lang-vi">Nghiên cứu nằm ở một bờ, người học ở bờ bên kia. Cây cầu của tôi là tám học phần và những học liệu mở đi kèm: phòng lab trên web, trò chơi mô phỏng như BizOn, cảnh 3D và ứng dụng di động. Người học được ra quyết định, thấy kết quả rồi rút kinh nghiệm, đúng vòng học qua trải nghiệm <cite>(Kolb, 1984)</cite>.</span><span class="lang-en">Research sits on one bank, learners on the other. My bridge is eight courses and the open materials that come with them: web labs, simulation games such as BizOn, 3D scenes and mobile apps. Learners make decisions, see the results and draw lessons, the cycle of experiential learning <cite>(Kolb, 1984)</cite>.</span><span class="lang-fr">La recherche est sur une rive, les apprenants sur l’autre. Mon pont, ce sont huit cours et leurs ressources ouvertes : labos web, jeux de simulation comme BizOn, scènes 3D et applications mobiles. Les apprenants décident, voient les résultats et en tirent des leçons : le cycle de l’apprentissage expérientiel <cite>(Kolb, 1984)</cite>.</span></p>
-        <p class="qd-loi"><span class="lang-vi">Cây cầu dài thêm khi có thêm người cùng bắc. Hợp tác nghiên cứu, thỉnh giảng, hay dùng BizOn cho lớp học: tôi luôn sẵn lòng trao đổi.</span><span class="lang-en">The bridge grows longer with every new pair of hands. Research collaboration, guest lectures, or BizOn for your class: I am always happy to talk.</span><span class="lang-fr">Le pont s’allonge avec chaque nouvelle main. Collaboration de recherche, conférences invitées, BizOn pour vos cours : je serai heureuse d’en parler.</span></p>
-        <p class="cs-nut"><a class="qd-tiep" href="lien-he.html"><span class="lang-vi">Liên hệ</span><span class="lang-en">Contact</span><span class="lang-fr">Contact</span></a> <a class="qd-tiep qd-phu" href="mailto:thuyhuongctu@gmail.com"><span aria-hidden="true">✉</span> <span class="lang-vi">Email</span><span class="lang-en">Email</span><span class="lang-fr">Courriel</span></a> <a class="qd-tiep qd-phu" href="#vu-tru"><span class="lang-vi">Lên Hương Station</span><span class="lang-en">On to Hương Station</span><span class="lang-fr">Vers la station Hương</span> <span aria-hidden="true">↓</span></a></p>
-      </div>
-      <figure class="qd-phong">
-        <canvas id="cs-cau" role="img"></canvas>
-        <figcaption class="qd-mo-ta"><span class="lang-vi"><b>Bờ trái:</b> nghiên cứu. <b>Bờ phải:</b> người học. Bảy con chim lớn là bảy phần mềm: BizOn, Gravity Lab, EnQuiz, Chansonia, M-AIDA, ComDraft, CHAM. Hạt sáng đi qua cầu là ý tưởng từ nghiên cứu tới lớp học.</span><span class="lang-en"><b>Left bank:</b> research. <b>Right bank:</b> learners. The seven large birds are seven pieces of software: BizOn, Gravity Lab, EnQuiz, Chansonia, M-AIDA, ComDraft, CHAM. The light crossing the bridge is an idea travelling from research to the classroom.</span><span class="lang-fr"><b>Rive gauche :</b> la recherche. <b>Rive droite :</b> les apprenants. Les sept grands oiseaux sont sept logiciels : BizOn, Gravity Lab, EnQuiz, Chansonia, M-AIDA, ComDraft, CHAM. La lumière qui traverse le pont est une idée qui va de la recherche à la salle de classe.</span></figcaption>
-      </figure>
-    </div>
-    <details class="qd-nguon">
-      <summary><span class="lang-vi">Tài liệu tham khảo (APA 7)</span><span class="lang-en">References (APA 7)</span><span class="lang-fr">Références (APA 7)</span></summary>
-      <ol>
-        <li>Borenstein, M., Hedges, L. V., Higgins, J. P. T., &amp; Rothstein, H. R. (2009). <i>Introduction to meta-analysis</i>. Wiley. <a href="https://doi.org/10.1002/9780470743386">https://doi.org/10.1002/9780470743386</a></li>
-        <li>Do, T. H., &amp; Phan, A. T. (2025). Internationalization and firm performance: A meta-analysis review. In K. N. Le (Ed.), <i>Proceedings of the Sixth International Conference in Business, Economics and Finance</i> (Vol. 2, pp. 469–489). Can Tho University Publishing House.</li>
-        <li>Feeney Beaton, M. (2020). Altair and Vega, the Cowherd and the Weaver Girl: An analysis of a living sky-myth. <i>Culture and Cosmos, 24</i>(1–2), 55–72. <a href="https://doi.org/10.46472/cc.1224.0209">https://doi.org/10.46472/cc.1224.0209</a></li>
-        <li>Higgins, J. P. T., &amp; Thompson, S. G. (2002). Quantifying heterogeneity in a meta-analysis. <i>Statistics in Medicine, 21</i>(11), 1539–1558. <a href="https://doi.org/10.1002/sim.1186">https://doi.org/10.1002/sim.1186</a></li>
-        <li>Kolb, D. A. (1984). <i>Experiential learning: Experience as the source of learning and development</i>. Prentice-Hall. <a href="https://search.worldcat.org/title/9555621">https://search.worldcat.org/title/9555621</a></li>
-      </ol>
-    </details>
-  </section>
-  <!-- 12/12/2026: cảnh mở đầu «Hành trình từ bến Phù Sa» (hướng B, docs/vu-tru-3d/ke-hoach.md); cảnh 3D ở assets/js/vu-tru-trang-chu.js -->
-  <div class="hero vu-tru" id="vu-tru">
+  <!-- 19/12/2026 (chị chọn hướng A: «Chọn A và tôi muốn tương tác được trên trái đất ở trang chủ»; bản phác
+       design-demos/trangchu-a-dia-cau.html). Màn đầu: ai, làm gì, mở cửa nào, ngay trong màn hình đầu tiên, cạnh quả địa
+       cầu đất sét tương tác (assets/js/dia-cau-tuong-tac.js). Cảnh vũ trụ WebGL, tranh Hương chèo thuyền, thẻ hành trình
+       02–06 và địa cầu three.js của giao diện cổ điển thôi dùng ở đây; các cảnh dài của câu chuyện (Bến phù sa ba bước,
+       quỹ đạo, lá chắn số, chòm sao, cầu Ô Thước, phim bên sông) chuyển sang nghien-cuu.html. -->
+  <div class="hero vu-tru vt-a" id="vu-tru">
     <script>/* bố cục chị chọn lần trước (Vũ trụ mặc định / Cổ điển): đặt trước khi vẽ để khỏi nháy */try{if(localStorage.getItem('jshuong_bo_cuc')==='co-dien'){document.currentScript.parentNode.classList.remove('vu-tru');document.documentElement.setAttribute('data-bo-cuc','co-dien');}}catch(e){}</script>
-    <div>
+    <div class="vt-a-chu">
       <div class="byline">
         <img class="avatar" src="assets/img/huong_clay_portrait-216.webp" width="216" height="216"
-             alt="Clay-modelled portrait of Do Thuy Huong in a white ao dai with a lotus in her hair" loading="lazy" decoding="async">
+             alt="Clay-modelled portrait of Do Thuy Huong in a white ao dai with a lotus in her hair" decoding="async">
         <p class="eyebrow"><svg class="co-vn" viewBox="0 0 30 20" width="18" height="12" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#da251d"/><path fill="#ffcd00" d="M15 4.2l1.6 4.9h5.1l-4.1 3 1.6 4.9-4.2-3-4.2 3 1.6-4.9-4.1-3h5.1z"/></svg> <span class="lang-vi">Từ đồng bằng sông Cửu Long, Việt Nam</span><span class="lang-en">From the Mekong Delta, Viet Nam</span><span class="lang-fr">Du delta du Mékong, Viêt Nam</span></p>
       </div>
       <h1><span class="lang-vi">Đỗ Thùy Hương</span><span class="lang-en">Do Thuy Huong</span><span class="lang-fr">Do Thuy Huong</span></h1>
       <p class="vt-vai"><span class="lang-vi">Giảng viên · Nhà nghiên cứu · Nhà phát triển phần mềm</span><span class="lang-en">Lecturer · Researcher · Developer</span><span class="lang-fr">Enseignante · Chercheuse · Développeuse</span></p>
       <p class="vt-cau"><span class="lang-vi">Từ bến Phù Sa tới <em>năm mươi nền kinh tế</em></span><span class="lang-en">From the Phù Sa wharf to <em>fifty economies</em></span><span class="lang-fr">Du quai de Phù Sa à <em>cinquante économies</em></span></p>
+      <p class="statement"><span class="lang-vi">Tôi nghiên cứu khi nào quốc tế hóa giúp doanh nghiệp châu Á làm ăn tốt hơn, và trong điều kiện thể chế nào. Rồi tôi biến kết quả ấy thành trò chơi và phòng lab cho sinh viên.</span><span class="lang-en">I study when going international helps firms in Asia, and under which institutions. Then I turn the findings into games and labs for my students.</span><span class="lang-fr">J’étudie quand l’internationalisation aide les entreprises d’Asie, et sous quelles institutions. Puis je transforme ces résultats en jeux et en labos pour mes étudiants.</span></p>
+      <div class="acts">
+        <a class="btn primary" href="publications.html">📚 <span class="lang-vi">Công bố</span><span class="lang-en">Publications</span><span class="lang-fr">Publications</span></a>
+        <a class="btn" href="cv.html">📄 CV</a>
+        <a class="btn" href="lien-he.html">✉ <span class="lang-vi">Liên hệ</span><span class="lang-en">Contact</span><span class="lang-fr">Contact</span></a>
+        <button type="button" class="btn vt-bay" id="vt-bay" hidden>✈ <span class="lang-vi">Bay cùng Hương</span><span class="lang-en">Fly with Huong</span><span class="lang-fr">Voler avec Huong</span></button>
+      </div>
       <p class="affil sup">
         <span class="lang-vi">Nghiên cứu sinh, Trường Kinh tế, Đại học Cần Thơ · Hướng dẫn: <a href="https://patueconomics.com/" target="_blank" rel="noopener">PGS.TS. Phan Anh Tú</a></span>
         <span class="lang-en">PhD candidate, School of Economics, Can Tho University · Supervisor: <a href="https://patueconomics.com/" target="_blank" rel="noopener">Assoc. Prof. Dr. Phan Anh Tu</a></span>
         <span class="lang-fr">Doctorante, École d’économie, Université de Cần Thơ · Direction : <a href="https://patueconomics.com/" target="_blank" rel="noopener">Pr. Phan Anh Tú</a></span>
+        · <a href="https://orcid.org/0000-0002-7711-2487" target="_blank" rel="noopener">ORCID</a> · <a href="https://www.scopus.com/authid/detail.uri?authorId=59893762500" target="_blank" rel="noopener">Scopus</a>
       </p>
-      <p class="statement">
-        <span class="lang-vi">Tôi nghiên cứu quan hệ giữa quốc tế hóa và hiệu quả hoạt động kinh doanh của doanh nghiệp ở các nền kinh tế mới nổi châu Á, theo quan điểm dựa trên thể chế (institution-based view), bằng dữ liệu doanh nghiệp WBES trên 50 nền kinh tế và phân tích tổng hợp.</span>
-        <span class="lang-en">I study the internationalization–performance relationship of emerging-market firms in Asia through an institution-based view, using WBES firm-level data across 50 economies and meta-analysis.</span>
-        <span class="lang-fr">J'étudie la relation entre internationalisation et performance des entreprises des économies émergentes d'Asie, selon une approche institutionnelle (institution-based view), à partir des données d'entreprises WBES (50 économies) et de la méta-analyse.</span>
-      </p>
-      <ul class="chips">
-        <li><span class="lang-vi">Quốc tế hóa – hiệu quả</span><span class="lang-en">Internationalization–performance</span><span class="lang-fr">Internationalisation–performance</span></li>
-        <li><span class="lang-vi">Quan điểm thể chế</span><span class="lang-en">Institution-based view</span><span class="lang-fr">Approche institutionnelle</span></li>
-        <li>WBES</li>
-        <li><span class="lang-vi">Phân tích tổng hợp</span><span class="lang-en">Meta-analysis</span><span class="lang-fr">Méta-analyse</span></li>
-      </ul>
-      <div class="acts">
-        <a class="btn primary" href="publications.html">📚 <span class="lang-vi">Công bố</span><span class="lang-en">Publications</span><span class="lang-fr">Publications</span></a>
-        <a class="btn" href="cv.html">📄 CV</a>
-        <a class="btn" href="https://orcid.org/0000-0002-7711-2487" target="_blank" rel="noopener">ORCID</a>
-        <a class="btn" href="https://www.scopus.com/authid/detail.uri?authorId=59893762500" target="_blank" rel="noopener">Scopus</a>
-        <a class="btn" href="mailto:thuyhuongctu@gmail.com">✉ <span class="lang-vi">Email</span><span class="lang-en">Email</span><span class="lang-fr">Courriel</span></a>
-        <button type="button" class="btn vt-mo-tram" id="vt-mo-tram" hidden><span aria-hidden="true">🛰</span> <span class="lang-vi">Vào Hương Station</span><span class="lang-en">Enter Hương Station</span><span class="lang-fr">Entrer dans la station</span></button>
-        <button type="button" class="btn vt-bay" id="vt-bay" hidden>✈ <span class="lang-vi">Bay cùng Hương</span><span class="lang-en">Fly with Huong</span><span class="lang-fr">Voler avec Huong</span></button>
-      </div>
     </div>
-    <div class="vt-san" id="vt-san" aria-hidden="true"></div>
-    <figure class="vt-thuyen">
-      <img src="assets/img/huong-ai-thuyen-v3-320.webp" width="320" height="308" alt="" loading="lazy" decoding="async">
-      <span class="vt-thuyen-dong" aria-hidden="true" data-to="assets/img/tranh-dong/huong-cheo-thuyen-v3"></span>
-      <figcaption><b><span class="lang-vi">Bến Phù Sa · Mekong Delta</span><span class="lang-en">Bến Phù Sa · Mekong Delta</span><span class="lang-fr">Bến Phù Sa · Delta du Mékong</span></b><span class="lang-vi">Mọi chuyến đi của tôi bắt đầu từ bến Phù Sa.</span><span class="lang-en">Every journey of mine starts from the Phù Sa wharf.</span><span class="lang-fr">Chacun de mes voyages part du quai de Phù Sa.</span></figcaption>
-    </figure>
+    <div class="dctt" data-dia-cau-tt>
+      <div class="dctt-lop" role="group" aria-label="Globe layers · Lớp địa cầu">
+        <button type="button" data-lop="nha" aria-pressed="false"><span class="lang-vi">Bến nhà</span><span class="lang-en">Home port</span><span class="lang-fr">Port d’attache</span></button>
+        <button type="button" data-lop="song" aria-pressed="false"><span class="lang-vi">Dòng Mekong</span><span class="lang-en">The Mekong</span><span class="lang-fr">Le Mékong</span></button>
+        <button type="button" data-lop="kt" aria-pressed="false"><span class="lang-vi">50 nền kinh tế</span><span class="lang-en">50 economies</span><span class="lang-fr">50 économies</span></button>
+      </div>
+      <div class="dctt-san"></div>
+      <div class="dctt-the" aria-live="polite" hidden></div>
+      <p class="dctt-goi"><span class="lang-vi">Kéo để xoay · chạm vào chấm</span><span class="lang-en">Drag to rotate · tap a dot</span><span class="lang-fr">Glisser pour tourner · toucher un point</span></p>
+    </div>
     <button type="button" class="vt-bo-cuc" id="vt-bo-cuc"><span class="vt-bc-vutru"><span aria-hidden="true">◱</span> <span class="lang-vi">Giao diện cổ điển</span><span class="lang-en">Classic layout</span><span class="lang-fr">Mise en page classique</span></span><span class="vt-bc-codien"><span aria-hidden="true">✦</span> <span class="lang-vi">Giao diện vũ trụ</span><span class="lang-en">Cosmos layout</span><span class="lang-fr">Mise en page cosmos</span></span></button>
-    <!-- Giao diện cổ điển (12/12/2026, chị: «vẫn giữ layout cũ của trang web như 1 sự lựa chọn giao diện»):
-         địa cầu dữ liệu cũ (assets/js/dia-cau-3d.js, hướng C 04/12/2026) chỉ hiện khi bỏ lớp .vu-tru. -->
-    <figure class="dia-cau" id="dia-cau" hidden>
-      <div class="dia-cau-san" id="dia-cau-san" role="img" aria-label="3D globe: the 50 Asia-Pacific economies in the dissertation’s WBES data, linked to Can Tho."></div>
-      <figcaption><span class="lang-vi">50 nền kinh tế trong dữ liệu luận án · kéo để xoay</span><span class="lang-en">50 economies in the dissertation data · drag to rotate</span><span class="lang-fr">50 économies des données de thèse · glisser pour tourner</span></figcaption>
-    </figure>
-</div>
-
-  <!-- Hành trình vũ trụ (13/12/2026, chị: «Trang vẫn không phải dạng vũ trụ, xem kỹ Gravity Lab»). Theo cách của Gravity Lab
-       (SpaceJourney.tsx): cảnh 3D ghim phía sau là nhân vật chính, mỗi chặng chỉ có MỘT thẻ gọn bên cạnh một vật thể đất sét,
-       nội dung chi tiết nằm sau hành trình. Chỉ hiện ở giao diện Vũ trụ khi cảnh 3D chạy được (vu-tru-trang-chu.js bỏ hidden);
-       giao diện khác, không WebGL, giảm chuyển động: khối này ẩn, trang như cũ. Lời trên thẻ lấy nguyên từ các khu bên dưới. -->
-  <div class="vt-hanhtrinh" id="vt-hanhtrinh" hidden>
-    <section class="vt-canh vt-trai" id="canh-research" data-chuong="research" aria-labelledby="canh-research-td">
-      <div class="vt-cum">
-      <div class="vt-the">
-        <p class="vt-the-ai"><img src="assets/img/huong-ai-chan-dung-v2.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span><b>Hương AI</b><small><span class="lang-vi">Mở kết quả nghiên cứu</span><span class="lang-en">Unrolls the findings</span><span class="lang-fr">Déroule les résultats</span></small></span></p>
-        <p class="vt-the-k"><span aria-hidden="true">02 ·</span> <span class="lang-vi">Nghiên cứu</span><span class="lang-en">Research</span><span class="lang-fr">Recherche</span></p>
-        <h2 id="canh-research-td"><span class="lang-vi">Quốc tế hóa và hiệu quả hoạt động kinh doanh của doanh nghiệp ở châu Á</span><span class="lang-en">Internationalization and firm performance in Asia</span><span class="lang-fr">Internationalisation et performance des entreprises en Asie</span></h2>
-        <p><span class="lang-vi">Luận án tiến sĩ của tôi hỏi: quốc tế hóa có cải thiện hiệu quả hoạt động kinh doanh của doanh nghiệp ở châu Á hay không, và trong điều kiện thể chế nào thì quan hệ đó mạnh lên hay yếu đi.</span><span class="lang-en">My dissertation asks whether internationalization improves firm performance in Asia, and under which institutional conditions that relationship strengthens or breaks down.</span><span class="lang-fr">Ma thèse pose une question : l'internationalisation améliore-t-elle la performance des entreprises en Asie, et sous quelles conditions institutionnelles ?</span></p>
-        <p class="vt-the-nut"><a class="btn primary" href="#research" data-toi="research"><span class="lang-vi">Đọc phần nghiên cứu</span><span class="lang-en">Read the research</span><span class="lang-fr">Lire la recherche</span></a> <a class="btn" href="publications.html"><span class="lang-vi">Công bố</span><span class="lang-en">Publications</span><span class="lang-fr">Publications</span></a></p>
-      </div>
-      <img class="vt-nguoi" src="assets/img/huong-phi-hanh-gia-doc-sach-v2.webp" width="321" height="760" alt="" loading="lazy" decoding="async">
-      </div>
-    </section>
-    <section class="vt-canh vt-phai" id="canh-ban-do-50" data-chuong="ban-do-50" aria-labelledby="canh-ban-do-50-td">
-      <div class="vt-cum">
-      <div class="vt-the">
-        <p class="vt-the-ai"><img src="assets/img/huong-ai-chan-dung-v2.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span><b>Hương AI</b><small><span class="lang-vi">Chỉ vào năm mươi nền kinh tế</span><span class="lang-en">Points to the fifty economies</span><span class="lang-fr">Montre les cinquante économies</span></small></span></p>
-        <p class="vt-the-k"><span aria-hidden="true">03 ·</span> <span class="lang-vi">Dữ liệu</span><span class="lang-en">Data</span><span class="lang-fr">Données</span></p>
-        <h2 id="canh-ban-do-50-td"><span class="lang-vi">Năm mươi nền kinh tế, một khung dữ liệu</span><span class="lang-en">Fifty economies, one data frame</span><span class="lang-fr">Cinquante économies, un cadre de données</span></h2>
-        <p><span class="lang-vi">Khung dữ liệu của luận án: khảo sát doanh nghiệp của Ngân hàng Thế giới (WBES) trên 50 nền kinh tế châu Á và Thái Bình Dương, ghép với bộ chỉ số quản trị toàn cầu (WGI) theo cặp quốc gia-năm.</span><span class="lang-en">The dissertation’s data frame: World Bank Enterprise Surveys across 50 Asia-Pacific economies, matched to the Worldwide Governance Indicators by country-year.</span><span class="lang-fr">Le cadre de données de la thèse : enquêtes d’entreprises de la Banque mondiale sur 50 économies d’Asie-Pacifique, appariées aux Worldwide Governance Indicators par pays-année.</span></p>
-        <p class="vt-the-nut"><a class="btn primary" href="#ban-do-50" data-toi="ban-do-50"><span class="lang-vi">Xem bản đồ 50 nền kinh tế</span><span class="lang-en">See the map of 50 economies</span><span class="lang-fr">Voir la carte des 50 économies</span></a></p>
-      </div>
-      <img class="vt-nguoi" src="assets/img/huong-phi-hanh-gia-bay-v2.webp" width="390" height="760" alt="" loading="lazy" decoding="async">
-      </div>
-    </section>
-    <section class="vt-canh vt-trai" id="canh-teaching" data-chuong="teaching" aria-labelledby="canh-teaching-td">
-      <div class="vt-cum">
-      <div class="vt-the">
-        <p class="vt-the-ai"><img src="assets/img/huong-ai-chan-dung-v2.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span><b>Hương AI</b><small><span class="lang-vi">Mở giáo trình</span><span class="lang-en">Opens the course book</span><span class="lang-fr">Ouvre le manuel</span></small></span></p>
-        <p class="vt-the-k"><span aria-hidden="true">04 ·</span> <span class="lang-vi">Giảng dạy</span><span class="lang-en">Teaching</span><span class="lang-fr">Enseignement</span></p>
-        <h2 id="canh-teaching-td"><span class="lang-vi">Tám học phần, bốn mạch chương trình</span><span class="lang-en">Eight courses, four strands</span><span class="lang-fr">Huit cours, quatre axes</span></h2>
-        <p><span class="lang-vi">Bảy trên tám học phần đi kèm học liệu mở do tôi xây dựng: phòng lab trên web, trò chơi mô phỏng, cảnh 3D và ứng dụng di động.</span><span class="lang-en">Seven of the eight courses come with open materials I built: web labs, simulation games, 3D scenes and mobile apps.</span><span class="lang-fr">Sept cours sur huit s’accompagnent de ressources ouvertes que j’ai créées : labos web, jeux de simulation, scènes 3D et applications.</span></p>
-        <ul class="vt-the-so"><li><b>8</b> <span class="lang-vi">học phần</span><span class="lang-en">courses</span><span class="lang-fr">cours</span></li><li><b>16</b> <span class="lang-vi">học liệu mở</span><span class="lang-en">open materials</span><span class="lang-fr">ressources ouvertes</span></li><li><b>4</b> <span class="lang-vi">ứng dụng trên CH Play</span><span class="lang-en">apps on Google Play</span><span class="lang-fr">applications Google Play</span></li></ul>
-        <p class="vt-the-nut"><a class="btn primary" href="#teaching" data-toi="teaching"><span class="lang-vi">Xem tám học phần</span><span class="lang-en">See the eight courses</span><span class="lang-fr">Voir les huit cours</span></a></p>
-      </div>
-      <img class="vt-nguoi" src="assets/img/huong-phi-hanh-gia-ghi-so-v2.webp" width="358" height="760" alt="" loading="lazy" decoding="async">
-      </div>
-    </section>
-    <section class="vt-canh vt-phai" id="canh-projects" data-chuong="projects" aria-labelledby="canh-projects-td">
-      <div class="vt-cum">
-      <div class="vt-the">
-        <p class="vt-the-ai"><img src="assets/img/huong-ai-chan-dung-v2.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span><b>Hương AI</b><small><span class="lang-vi">Giới thiệu các phần mềm</span><span class="lang-en">Presents the software</span><span class="lang-fr">Présente les logiciels</span></small></span></p>
-        <p class="vt-the-k"><span aria-hidden="true">05 ·</span> <span class="lang-vi">Dự án</span><span class="lang-en">Projects</span><span class="lang-fr">Projets</span></p>
-        <h2 id="canh-projects-td"><span class="lang-vi">Phần mềm cho nghiên cứu và giảng dạy</span><span class="lang-en">Software for research and teaching</span><span class="lang-fr">Logiciels pour la recherche et l'enseignement</span></h2>
-        <p>M-AIDA · BizOn · EnQuiz · Chansonia · ComDraft · CHAM · Gravity Lab</p>
-        <p class="vt-the-nut"><a class="btn primary" href="#projects" data-toi="projects"><span class="lang-vi">Xem các phần mềm</span><span class="lang-en">See the software</span><span class="lang-fr">Voir les logiciels</span></a> <a class="btn" href="apps.html"><span class="lang-vi">Ứng dụng</span><span class="lang-en">Apps</span><span class="lang-fr">Applications</span></a></p>
-      </div>
-      <img class="vt-nguoi" src="assets/img/huong-phi-hanh-gia-bang-sang-v2.webp" width="346" height="760" alt="" loading="lazy" decoding="async">
-      </div>
-    </section>
-    <section class="vt-canh vt-trai" id="canh-lien-he" data-chuong="lien-he-nhanh" aria-labelledby="canh-lien-he-td">
-      <div class="vt-cum">
-      <div class="vt-the">
-        <p class="vt-the-ai"><img src="assets/img/huong-ai-chan-dung-v2.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span><b>Hương AI</b><small><span class="lang-vi">Tặng bạn một đóa sen</span><span class="lang-en">Offers you a lotus</span><span class="lang-fr">Vous offre un lotus</span></small></span></p>
-        <p class="vt-the-k"><span aria-hidden="true">06 ·</span> <span class="lang-vi">Cầu Ô Thước</span><span class="lang-en">The magpie bridge</span><span class="lang-fr">Le pont des pies</span></p>
-        <h2 id="canh-lien-he-td"><span class="lang-vi">Cùng nghiên cứu, cùng giảng dạy</span><span class="lang-en">Research and teach together</span><span class="lang-fr">Chercher et enseigner ensemble</span></h2>
-        <p><span class="lang-vi">Hợp tác nghiên cứu, thỉnh giảng, hay dùng BizOn cho lớp học: Hương sẵn lòng trao đổi.</span><span class="lang-en">Research collaboration, guest lectures, or using BizOn in class: I am happy to talk.</span><span class="lang-fr">Collaboration de recherche, conférences invitées, BizOn en classe : écrivez-moi.</span></p>
-        <p class="vt-the-nut"><a class="btn primary" href="lien-he.html"><span class="lang-vi">Liên hệ</span><span class="lang-en">Contact</span><span class="lang-fr">Contact</span></a> <a class="btn" href="mailto:thuyhuongctu@gmail.com">✉ <span class="lang-vi">Email</span><span class="lang-en">Email</span><span class="lang-fr">Courriel</span></a></p>
-      </div>
-      <img class="vt-nguoi" src="assets/img/huong-phi-hanh-gia-cau-o-thuoc-v1.webp" width="523" height="760" alt="" loading="lazy" decoding="async">
-      </div>
-    </section>
-    <p class="vt-cuon-goi" aria-hidden="true"><span class="lang-vi">Cuộn để bay</span><span class="lang-en">Scroll to fly</span><span class="lang-fr">Faites défiler pour voler</span> ↓</p>
   </div>
 
-  <figure class="herofilm">
-    <img src="assets/img/hero-co-poster.webp" width="854" height="480"
-         alt="Do Thuy Huong in a white ao dai holding the Vietnamese flag on a riverbank lined with clay pots at sunset">
-    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-    <div class="filmnut">
-    <button class="filmpause" id="filmpause" type="button" hidden>
-      <span class="fpico" aria-hidden="true">⏸</span>
-      <span class="fplabel"><span class="lang-vi">Tạm dừng phim</span><span class="lang-en">Pause video</span><span class="lang-fr">Mettre la vidéo en pause</span></span>
-    </button>
-    <button class="filmsound" id="filmsound" type="button" hidden>
-      <span class="fsico" aria-hidden="true">🔇</span>
-      <span class="fslabel"><span class="lang-vi">Bật tiếng</span><span class="lang-en">Sound on</span><span class="lang-fr">Activer le son</span></span>
-    </button>
+  <!-- 19/12/2026: Bến phù sa gọn (một cảnh thay cho ba bước ghim 300vh). Giữ id «ben-song» để chặng 1 của «Bay cùng Hương»,
+       thanh chương 01 và dải Hương Station (site-chrome.js, trong .ben-tram) vẫn tìm thấy. Cảnh đầy đủ ở nghien-cuu.html. -->
+  <section class="ben-gon" id="ben-song" aria-labelledby="bg-td">
+    <div class="ben-tram"></div>
+    <div class="bg-khung">
+      <div class="bg-phim-o"><video class="bg-phim" muted loop playsinline preload="none" width="960" height="540" poster="assets/img/huong-cheo-xuong-v4-poster.webp" aria-label="Clay-style 3D Hương in a white áo dài rowing a small wooden boat on the Mekong"><source src="assets/video/huong-cheo-xuong-v4.mp4" type="video/mp4"></video><button type="button" class="bg-dung" aria-pressed="false" hidden><span aria-hidden="true" class="bg-dung-ico">❚❚</span><span class="lang-vi">Dừng phim</span><span class="lang-en">Pause video</span><span class="lang-fr">Mettre en pause</span></button></div>
+      <div class="bg-chu">
+        <p class="bg-k"><span class="lang-vi">Từ phù sa tới sông Ngân</span><span class="lang-en">From river silt to the silver river</span><span class="lang-fr">Des alluvions à la rivière d’argent</span></p>
+        <h2 id="bg-td"><span class="lang-vi">Mọi chuyến đi bắt đầu từ bến phù sa</span><span class="lang-en">Every journey starts at the silt landing</span><span class="lang-fr">Chaque voyage part du quai des alluvions</span></h2>
+        <p><span class="lang-vi">Có những hạt phù sa ở bến sông này đã theo dòng Mekong xuôi hàng nghìn cây số, từ tận cao nguyên Tây Tạng về tới đồng bằng <cite>(Mekong River Commission [MRC], 2010, pp. 6, 72)</cite>. Tôi nghiên cứu những doanh nghiệp cũng rời nước nhà <i>(home country)</i> như thế để ra với thị trường các nước sở tại <i>(host country)</i>. Đêm xuống, dòng sông soi bóng sông Ngân, dòng sông bạc vắt ngang trời <cite>(Hoàng Phê, 2003)</cite>.</span><span class="lang-en">Some of the silt at this landing has travelled thousands of kilometres down the Mekong, all the way from the Tibetan Plateau to the delta <cite>(Mekong River Commission [MRC], 2010, pp. 6, 72)</cite>. I study firms that leave their home country in the same way, for markets in host countries. At nightfall the river mirrors the <i lang="vi">sông Ngân</i>, the silver river across the sky <cite>(Hoàng Phê, 2003)</cite>.</span><span class="lang-fr">Certains grains d’alluvions de ce quai ont descendu le Mékong sur des milliers de kilomètres, depuis le plateau tibétain jusqu’au delta <cite>(Mekong River Commission [MRC], 2010, pp. 6, 72)</cite>. J’étudie les entreprises qui quittent elles aussi leur pays d’origine pour les marchés des pays d’accueil. La nuit, le fleuve reflète la <i lang="vi">sông Ngân</i>, la rivière d’argent du ciel <cite>(Hoàng Phê, 2003)</cite>.</span></p>
+        <div class="bg-nut">
+          <button type="button" class="btn bs-nghe" id="bs-nghe" hidden><span aria-hidden="true">🔊</span> <span class="lang-vi">Nghe Hương kể</span><span class="lang-en">Hear Hương tell it</span><span class="lang-fr">Écouter Hương</span></button>
+          <a class="btn primary" href="nghien-cuu.html"><span class="lang-vi">Đọc trọn câu chuyện</span><span class="lang-en">Read the whole story</span><span class="lang-fr">Lire toute l’histoire</span> <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
     </div>
-  </figure>
+  </section>
+
+  <!-- 19/12/2026: hồi 3–5 gộp thành ba thẻ, kể một lần: mỗi thẻ một câu hỏi, một con số, một lối sang cảnh đầy đủ ở
+       nghien-cuu.html. Số liệu lấy nguyên từ các cảnh ấy (Do & Phan, 2025, 2026), không thêm chi tiết luận án. -->
+  <section class="ba-cau-hoi" id="ba-cau-hoi" data-ray="research" aria-labelledby="bch3-td">
+    <div class="shead">
+      <span class="k"><span class="lang-vi">Ba câu hỏi</span><span class="lang-en">Three questions</span><span class="lang-fr">Trois questions</span></span>
+      <h2 id="bch3-td"><span class="lang-vi">Nghiên cứu của tôi đã tìm thấy gì</span><span class="lang-en">What my research has found so far</span><span class="lang-fr">Ce que ma recherche a trouvé</span></h2>
+    </div>
+    <div class="bch3-luoi">
+      <a class="bch3-the" href="nghien-cuu.html#qd-khoi-quy-dao">
+        <span class="bch3-hoi"><span class="lang-vi">Quốc tế hóa có giúp doanh nghiệp không?</span><span class="lang-en">Does going international pay?</span><span class="lang-fr">L’internationalisation paie-t-elle ?</span></span>
+        <b class="bch3-so">r = 0.07</b>
+        <span class="bch3-loi"><span class="lang-vi">Gộp 200 hệ số từ 113 nghiên cứu: liên hệ dương nhưng nhỏ, và các nghiên cứu khác nhau rất nhiều <cite>(Do &amp; Phan, 2025)</cite>.</span><span class="lang-en">Pooling 200 effect sizes from 113 studies: a positive but small link, and the studies differ widely <cite>(Do &amp; Phan, 2025)</cite>.</span><span class="lang-fr">200 tailles d’effet issues de 113 études : un lien positif mais faible, et des études très différentes <cite>(Do &amp; Phan, 2025)</cite>.</span></span>
+        <span class="bch3-di"><span class="lang-vi">Xem các quỹ đạo</span><span class="lang-en">See the orbits</span><span class="lang-fr">Voir les orbites</span> →</span>
+      </a>
+      <a class="bch3-the" href="nghien-cuu.html#qd-khoi-khien">
+        <span class="bch3-hoi"><span class="lang-vi">Công nghệ có che chắn doanh nghiệp khỏi thể chế yếu?</span><span class="lang-en">Can technology shield firms from weak institutions?</span><span class="lang-fr">La technologie protège-t-elle des institutions faibles ?</span></span>
+        <b class="bch3-so">~83%</b>
+        <span class="bch3-loi"><span class="lang-vi">thiệt hại năng suất do trở ngại thể chế được bù ở doanh nghiệp đã ứng dụng công nghệ, trên 40.633 doanh nghiệp ở 17 nền kinh tế châu Á mới nổi <cite>(Do &amp; Phan, 2026)</cite>.</span><span class="lang-en">of the productivity loss from institutional obstacles is offset among firms that adopt technology, across 40,633 firms in 17 emerging Asian economies <cite>(Do &amp; Phan, 2026)</cite>.</span><span class="lang-fr">de la perte de productivité due aux obstacles institutionnels est compensée chez les entreprises qui adoptent la technologie, sur 40 633 entreprises de 17 économies émergentes d’Asie <cite>(Do &amp; Phan, 2026)</cite>.</span></span>
+        <span class="bch3-di"><span class="lang-vi">Xem lá chắn số</span><span class="lang-en">See the digital shield</span><span class="lang-fr">Voir le bouclier numérique</span> →</span>
+      </a>
+      <a class="bch3-the" href="nghien-cuu.html#cs-khoi-cau">
+        <span class="bch3-hoi"><span class="lang-vi">Nghiên cứu tới lớp học bằng cách nào?</span><span class="lang-en">How does research reach the classroom?</span><span class="lang-fr">Comment la recherche arrive-t-elle en classe ?</span></span>
+        <b class="bch3-so">7</b>
+        <span class="bch3-loi"><span class="lang-vi">phần mềm, từ BizOn tới Gravity Lab, để người học ra quyết định, thấy kết quả rồi rút kinh nghiệm <cite>(Kolb, 1984)</cite>.</span><span class="lang-en">pieces of software, from BizOn to Gravity Lab, so learners decide, see the results and reflect <cite>(Kolb, 1984)</cite>.</span><span class="lang-fr">logiciels, de BizOn à Gravity Lab, pour que les étudiants décident, voient les résultats et en tirent des leçons <cite>(Kolb, 1984)</cite>.</span></span>
+        <span class="bch3-di"><span class="lang-vi">Xem cầu Ô Thước</span><span class="lang-en">See the magpie bridge</span><span class="lang-fr">Voir le pont des pies</span> →</span>
+      </a>
+    </div>
+    <details class="bch3-nguon">
+      <summary><span class="lang-vi">Tài liệu tham khảo (APA 7)</span><span class="lang-en">References (APA 7)</span><span class="lang-fr">Références (APA 7)</span></summary>
+      <ol>
+        <li>Do, T. H., &amp; Phan, A. T. (2025). Internationalization and firm performance: A meta-analysis review. In K. N. Le (Ed.), <i>Proceedings of the Sixth International Conference in Business, Economics and Finance</i> (Vol. 2, pp. 469–489). Can Tho University Publishing House.</li>
+        <li>Do, T. H., &amp; Phan, A. T. (2026). Firm performance heterogeneity in emerging Asia. <i>Vietnam Economic &amp; Financial Review, 2</i>(1), 111–115.</li>
+        <li>Hoàng Phê (Chủ biên). (2003). <i>Từ điển tiếng Việt</i>. NXB Đà Nẵng.</li>
+        <li>Kolb, D. A. (1984). <i>Experiential learning: Experience as the source of learning and development</i>. Prentice-Hall. <a href="https://search.worldcat.org/title/9555621">https://search.worldcat.org/title/9555621</a></li>
+        <li>Mekong River Commission. (2010). <i>State of the basin report 2010</i>. <a href="https://www.mrcmekong.org/publications/state-of-the-basin-report-2010/">https://www.mrcmekong.org/publications/state-of-the-basin-report-2010/</a></li>
+      </ol>
+    </details>
+  </section>
 
   <section id="research" class="rv">
     <span id="about"></span>
@@ -1690,129 +1513,6 @@ footer.wrap{position:relative;overflow:hidden}
   });
 })();
 </script>
-<script>
-/* ---- dai phim dau trang ----
-   Anh tinh hien ngay; tep mp4 chi tai khi dai phim vao khung nhin, va bo han
-   khi nguoi dung tat hieu ung hoac may dang tiet kiem du lieu.
-   Clip co mot doan nhac cua chinh tac gia («Le ciel que tu n'as jamais quitte»,
-   cat tu 2:00). Doan tieng noi lien mach: 15,2 giay cat ra roi cheo 1,2 giay
-   duoi len 1,2 giay dau, nen vong lap 14 giay khong hut xuong o cho noi nhu
-   ban truoc (giua clip -14,4 dB ma cuoi con -25,3 dB). Trinh duyet
-   chi cho tu chay khi khong co tieng, nen clip mo ra van tat tieng va chi bat
-   khi nguoi xem bam nut - cu chi cua ho la thu cho phep tieng. Bat tieng clip
-   thi dung nhac nen, va nguoc lai, de khong bao gio co hai nguon tieng. */
-(function(){
-  var box=document.querySelector('.herofilm');
-  if(!box) return;
-  var v=box.querySelector('video');
-  if(!v) return;
-  var nut=document.getElementById('filmsound');
-  var ico=nut&&nut.querySelector('.fsico');
-  /* nut tam dung: ve theo trang thai that cua video (v.paused), khong theo co rieng, nen khi trinh duyet chan
-     tu chay thi nut hien ▶ «Phat» ngay tu dau. dungTay chi de chay() (cuon toi, doi tab) khong tu phat lai
-     sau khi nguoi xem da dung. Nhan doi theo trang thai, khong dung aria-pressed (tranh doc «Phat, da nhan»). */
-  var nutDung=document.getElementById('filmpause');
-  var dungTay=false;
-  function veNutDung(){
-    if(!nutDung) return;
-    var dung=v.paused;
-    var icd=nutDung.querySelector('.fpico'); if(icd) icd.textContent = dung?'▶':'⏸';
-    nutDung.querySelectorAll('.fplabel span').forEach(function(sp,i){
-      sp.textContent = dung ? ['Phát phim','Play video','Lire la vidéo'][i]
-                            : ['Tạm dừng phim','Pause video','Mettre la vidéo en pause'][i];
-    });
-  }
-  /* video chi hien (opacity) khi that su dang chay, du play() goi tu dau */
-  v.addEventListener('playing',function(){ box.classList.add('dangchay'); veNutDung(); });
-  v.addEventListener('pause',veNutDung);
-  function hienNut(){
-    if(nut){ nut.hidden=false; veNut(); }
-    if(nutDung){ nutDung.hidden=false; veNutDung(); }
-  }
-  function nhac(){ return window.HUONG_MUSIC; }
-  function veNut(){
-    if(!nut) return;
-    var tat=v.muted;
-    if(ico) ico.textContent = tat?'🔇':'🔊';
-    nut.querySelectorAll('.fslabel span').forEach(function(sp,i){
-      sp.textContent = tat ? ['Bật tiếng','Sound on','Activer le son'][i]
-                           : ['Tắt tiếng','Sound off','Couper le son'][i];
-    });
-  }
-  if(nut){
-    nut.addEventListener('click',function(){
-      v.muted = !v.muted;
-      if(!v.muted){
-        /* mot nguon tieng mot luc: tat nhac nen truoc khi clip len tieng */
-        try{ var M=nhac(); if(M&&M.dungNhacNen) M.dungNhacNen(); if(M&&M.stopAll) M.stopAll(); }catch(e){}
-        /* bat tieng nghia la muon xem: bo trang thai dung tay */
-        dungTay=false;
-        if(!v.currentSrc && typeof chay==='function'){ chay(); } else { v.play().catch(function(){}); }
-      }
-      veNut();
-    });
-  }
-  if(nutDung){
-    nutDung.addEventListener('click',function(){
-      if(v.paused){
-        dungTay=false;
-        if(!v.currentSrc){ chay(); } else { v.play().catch(function(){}); }
-      }else{
-        dungTay=true;
-        try{ v.pause(); }catch(e){}
-      }
-      veNutDung();
-    });
-  }
-  /* Nhac nen bat len thi clip tro lai im lang. music.js phat nhac bang mot the
-     Audio roi ngoai DOM nen su kien 'play' cua no khong noi len document; no bao
-     bang su kien rieng 'huong-nhac'. Van nghe ca 'play' cho cac the trong trang. */
-  function imLang(){ if(!v.muted){ v.muted=true; veNut(); } }
-  document.addEventListener('huong-nhac',function(e){
-    if(e.detail && e.detail.trangthai==='play') imLang();
-  });
-  document.addEventListener('play',function(e){
-    var m=e.target;
-    if(m===v || !m || !(m.tagName==='AUDIO'||m.tagName==='VIDEO')) return;
-    imLang();
-  },true);
-
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  try{
-    var m=navigator.connection||{};
-    if(m.saveData) return;
-    if(/(^|-)(2g|slow-2g|3g)$/.test(m.effectiveType||'')) return;
-  }catch(e){}
-  var daNap=false;
-  /* Hien nut tieng ngay khi clip nap duoc du de phat - khong doi play() thanh cong,
-     vi neu trinh duyet chan ca video tat tieng thi nguoi xem van can mot cach bat. */
-  v.addEventListener('loadeddata',hienNut);
-  function chay(){
-    if(dungTay) return;
-    if(!daNap){ daNap=true; v.src='assets/video/hero-co.mp4'; }
-    var p=v.play();
-    if(p && p.then) p.then(function(){
-      box.classList.add('dangchay');
-      hienNut();
-    }).catch(function(e){
-      /* trinh duyet chan tu chay (vd. iPhone tiet kiem pin): van hien nut, nut dung luc nay la ▶ «Phat phim»
-         de nguoi xem tu bam. Loi AbortError (bi pause() cat ngang) thi khong can. */
-      if(!e || e.name!=='AbortError') hienNut();
-    });
-  }
-  function dung(){ try{ v.pause(); }catch(e2){} }
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){
-      es[0].isIntersecting ? chay() : dung();
-    },{rootMargin:'80px'}).observe(box);
-  }else{
-    addEventListener('load',chay);
-  }
-  document.addEventListener('visibilitychange',function(){
-    document.hidden ? dung() : (daNap && chay());
-  });
-})();
-</script>
 <script>/* 03/12/2026: khối Nghiên cứu thu gọn sau nút «Xem thêm» (CSS theo html.js). Neo # trỏ vào phần đang ẩn (vd. #atlas-chiso) thì tự mở. */
 (function(){
   var sec=document.getElementById('research'), b=sec&&sec.querySelector('.xem-them-nc'), khung=document.getElementById('nc-them');
@@ -1839,40 +1539,20 @@ footer.wrap{position:relative;overflow:hidden}
   });
 })();
 </script>
-<script>/* 04/12/2026: nạp 3D lười. three.js chỉ tải khi cần (cảnh mở đầu: sau khi trang tải xong):
-   đồ thị Giảng dạy (giangday-3d.js) khi khối ấy sắp vào màn hình; cảnh mở đầu vũ trụ (vu-tru-trang-chu.js, từ 12/12/2026; trước đó là địa cầu dữ liệu dia-cau-3d.js) ở đầu trang, mọi cỡ màn
-   (trước 08/12/2026 chỉ từ 1024 px; điện thoại đợi lâu hơn một chút để phim đầu trang tải trước).
-   Cảnh bản đồ đất sét ở hero đã bỏ (chị yêu cầu, 04/12/2026).
+<script>/* 04/12/2026: nạp 3D lười. three.js chỉ tải khi cần: đồ thị Giảng dạy (giangday-3d.js) khi khối ấy sắp vào màn hình.
+   19/12/2026 (hướng A): cảnh mở đầu vũ trụ (vu-tru-trang-chu.js) và địa cầu three.js của giao diện cổ điển (dia-cau-3d.js)
+   thôi nạp ở trang chủ; màn đầu dùng địa cầu đất sét vẽ bằng canvas (dia-cau-tuong-tac.js), không cần three.js.
    Bật «Tiết kiệm dữ liệu» hoặc mạng 2G/3G thì giữ bảng tĩnh. */
 (function(){
   var c=navigator.connection; if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||''))) return;
   try{var t=document.createElement('canvas'); if(!(t.getContext('webgl')||t.getContext('experimental-webgl'))) return;}catch(e){return;}
   var cho={};
   function nap(src){ if(!cho[src]) cho[src]=new Promise(function(ok,loi){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=loi;document.body.appendChild(s);}); return cho[src]; }
-  function three(){ return nap('assets/vendor/three-r128.min.js'); }
-  /* cảnh mở đầu (12/12/2026): đợi trang tải xong rồi mới nạp three.js (khoảng 600 KB) để không giành băng thông
-     với chữ và ảnh tĩnh; trong lúc chờ, khung hiện ảnh tĩnh vu-tru-poster-v5.webp.
-     Giao diện vũ trụ (mặc định): vu-tru-trang-chu.js; bật «giảm chuyển động» thì giữ ảnh tĩnh.
-     Giao diện cổ điển (chị chọn bằng nút trên đầu trang): địa cầu dữ liệu cũ dia-cau-3d.js, như trước 12/12/2026.
-     Đổi giao diện giữa chừng (sự kiện «vt-bo-cuc») thì nạp cảnh của giao diện mới nếu chưa nạp. */
-  var vt=document.getElementById('vu-tru'), lon=matchMedia('(min-width:1024px)').matches, giamCD=matchMedia('(prefers-reduced-motion: reduce)').matches, daSan=false;
-  function napCanh(){
-    if(!vt) return;
-    if(vt.classList.contains('vu-tru')){ if(!giamCD) three().then(function(){return nap('assets/js/vu-tru-trang-chu.js');}).catch(function(){}); return; }
-    var dc=document.getElementById('dia-cau');
-    // điện thoại bật «giảm chuyển động»: quả cầu chỉ là một khung đứng yên, không đáng tải ~600 KB
-    if(!dc || !(lon || !giamCD)) return;
-    if(!lon) dc.classList.add('se-hien');
-    three().then(function(){return nap('assets/js/dia-cau-3d.js');}).catch(function(){ dc.classList.remove('se-hien'); });
-  }
-  var ranh=function(){ daSan=true; setTimeout(function(){ if('requestIdleCallback' in window) requestIdleCallback(napCanh,{timeout:1500}); else setTimeout(napCanh,300); }, lon?0:600); };
-  if(document.readyState==='complete') ranh(); else addEventListener('load',ranh,{once:true});
-  document.addEventListener('vt-bo-cuc',function(){ if(daSan) napCanh(); });
   var gd=document.getElementById('gd-3d');
   var khoiGd=document.getElementById('teaching')||gd;
   if(gd&&'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ io.disconnect();
-      three().then(function(){return nap('assets/js/giangday-3d.js');}).catch(function(){}); } },{rootMargin:'400px 0px'});
+      nap('assets/vendor/three-r128.min.js').then(function(){return nap('assets/js/giangday-3d.js');}).catch(function(){}); } },{rootMargin:'400px 0px'});
     io.observe(khoiGd);
   }
 })();
@@ -1880,9 +1560,6 @@ footer.wrap{position:relative;overflow:hidden}
 <script data-goatcounter="https://thuyhuongctu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="assets/js/site-chrome.js" defer></script>
 <script src="assets/js/vu-tru-chuong.js" defer></script>
-<script src="assets/js/ben-song.js" defer></script>
-<script src="assets/js/quy-dao.js" defer></script>
-<script src="assets/js/chom-sao.js" defer></script>
 <!-- Nhac nen cua trang chu: nut «Mo bang nhac» trong menu chung (site-chrome.js) bam ho nut #hm-nut do
      music.js dung. Commit 0c12122 (14/09) bo dai phim co tieng va bo luon music.js, nen tu do nut ay bam khong ra gi.
      Nhac van chi phat khi nguoi xem bam. -->
@@ -1966,41 +1643,19 @@ footer.wrap{position:relative;overflow:hidden}
   if(document.readyState==='complete') san(); else window.addEventListener('load',san);
 })();
 </script>
-<script>/* 13/12/2026: Hương chèo xuồng ở cảnh mở đầu. Tờ tranh động chỉ tải sau khi trang tải xong và cảnh vũ trụ đã
-   vẽ (.vt-san-sang); chạy theo đúng trạng thái của cảnh: dừng khi bấm «Dừng chuyển động» (.vt-tam-dung), khi đổi sang
-   giao diện cổ điển, khi cảnh ra khỏi màn hình hoặc ẩn thẻ. Giảm chuyển động: không tải, giữ ảnh tĩnh. */
+<script>/* 19/12/2026: phim Hương chèo xuồng ở Bến phù sa gọn. Chỉ tải và chạy khi khung vào màn hình, dừng khi ra khỏi hoặc ẩn
+   thẻ. Giảm chuyển động hoặc Tiết kiệm dữ liệu: giữ ảnh chờ, không tải phim (như ben-song.js ở trang câu chuyện). */
 (function(){
-  var hero=document.getElementById('vu-tru'), sp=hero&&hero.querySelector('.vt-thuyen-dong'), fig=sp&&sp.parentNode;
-  if(!sp||!window.fetch||!window.requestAnimationFrame) return;
+  var v=document.querySelector('#ben-song .bg-phim');
+  if(!v||!('IntersectionObserver' in window)) return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)) return;
-  var j=null, raf=0, t0=0, thay=true, daTai=false;
-  function chay(){ return j&&thay&&!document.hidden&&hero.classList.contains('vu-tru')&&hero.classList.contains('vt-san-sang')&&!hero.classList.contains('vt-tam-dung'); }
-  function ve(now){
-    raf=0; if(!chay()){ t0=0; return; }
-    if(!t0) t0=now;
-    /* quaLai: phát xuôi rồi ngược (mái chèo đưa tới rồi về), nên chỗ nối vòng không giật */
-    var n=j.quaLai&&j.khung>2?2*j.khung-2:j.khung, k=Math.floor((now-t0)/1000*j.fps)%n; if(k>=j.khung) k=n-k;
-    var c=k%j.cot, h=Math.floor(k/j.cot);
-    sp.style.backgroundPosition=(j.cot>1?c/(j.cot-1)*100:0)+'% '+(j.hang>1?h/(j.hang-1)*100:0)+'%';
-    raf=requestAnimationFrame(ve);
-  }
-  function batTat(){ if(chay()&&!raf) raf=requestAnimationFrame(ve); }
-  function tai(){
-    if(daTai||!hero.classList.contains('vt-san-sang')||!fig.getClientRects().length) return; daTai=true;
-    var duong=sp.getAttribute('data-to');
-    fetch(duong+'.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
-      if(!(d.khung>0&&d.cot>0&&d.hang>0&&d.fps>0&&d.rong>0)) throw 0;
-      var im=new Image(); im.onload=function(){
-        j=d; sp.style.aspectRatio=d.rong+'/'+d.cao;
-        sp.style.backgroundImage='url("'+duong+'.webp")'; sp.style.backgroundSize=(d.cot*100)+'% '+(d.hang*100)+'%';
-        fig.classList.add('vt-dong'); batTat();
-      }; im.src=duong+'.webp';
-    }).catch(function(){});
-  }
-  new MutationObserver(function(){ tai(); batTat(); }).observe(hero,{attributes:true,attributeFilter:['class']});
-  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ thay=es[es.length-1].isIntersecting; batTat(); }).observe(hero);
-  document.addEventListener('visibilitychange',batTat);
-  if(document.readyState==='complete') tai(); else window.addEventListener('load',tai);
+  var thay=false, dungTay=false, nut=document.querySelector('#ben-song .bg-dung');
+  function chay(){ if(thay&&!dungTay&&!document.hidden){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause(); }
+  // WCAG 2.2.2: phim tự chạy lặp thì khách phải dừng được; đã dừng tay thì cuộn ra vào cũng không tự chạy lại
+  if(nut){ nut.hidden=false; nut.addEventListener('click',function(){ dungTay=!dungTay; nut.setAttribute('aria-pressed',String(dungTay));
+    nut.querySelector('.bg-dung-ico').textContent=dungTay?'▶':'❚❚'; chay(); }); }
+  new IntersectionObserver(function(es){ thay=es[es.length-1].isIntersecting; if(thay&&v.preload==='none'){ v.preload='auto'; } chay(); },{rootMargin:'120px 0px'}).observe(v);
+  document.addEventListener('visibilitychange',chay);
 })();
 </script>
 <!-- 13/12/2026: «Bay cùng Hương» (kế hoạch Vũ trụ 3D, PR 4): bảng phụ đề và nút điều khiển của chuyến bay có lời kể.
@@ -2015,6 +1670,7 @@ footer.wrap{position:relative;overflow:hidden}
 <script src="assets/js/huong-di-dao.js" defer></script>
 <script src="assets/js/music.js" defer></script>
 <script src="assets/js/atlas.js" defer></script>
+<script src="assets/js/dia-cau-tuong-tac.js" defer></script>
 <script>
 /* Luoi Du an thu gon tren dien thoai (xem CSS .thu-gon). Neo # tro vao the dang an
    thi tu mo ra, de lien ket tu trang khac khong roi vao khoang trong. */

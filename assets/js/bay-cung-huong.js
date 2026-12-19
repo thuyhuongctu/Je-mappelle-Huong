@@ -13,6 +13,9 @@
  *   · Thủ công: kể xong thì chờ; khách bấm «Chặng trước», «Chặng sau», hoặc tự cuộn tới chặng nào Hương kể chặng ấy.
  * 18/12/2026 (Ghép): chặng 2, 3 bay tới hồi 3–4 («toi»); chặng 6 vẫn bay xuống phần liên hệ, chỉ nhận vùng hồi 5 («vung»)
  *   khi khách tự cuộn. Hồi 3–5 ẩn thì theo thanh chương.
+ * 19/12/2026 (hướng A): hồi 3–5 chuyển sang nghien-cuu.html; chặng 2 bay tới ba thẻ «Ba câu hỏi» (#ba-cau-hoi), chặng 3 và 6
+ *   theo thanh chương như các chặng khác. Mỗi lần sang chặng phát sự kiện «bch-chang» (số chặng, từ 0) để quả địa cầu ở
+ *   đầu trang (dia-cau-tuong-tac.js) bật lớp hợp lời kể.
  * © 2026 Đỗ Thùy Hương. */
 (function () {
   'use strict';
@@ -25,11 +28,11 @@
       vi: 'Xin chào, tôi là Đỗ Thùy Hương, giảng viên, nhà nghiên cứu và nhà phát triển phần mềm đến từ đồng bằng sông Cửu Long. Có những hạt phù sa ở bến sông này đã theo dòng Mekong xuôi hàng nghìn cây số, từ tận cao nguyên Tây Tạng về tới đồng bằng. Phù sa ấy nuôi tôi lớn lên, và mọi chuyến đi của tôi đều bắt đầu từ bến Phù Sa. Tôi nghiên cứu những doanh nghiệp cũng rời nước nhà (home country) như thế để ra với thị trường các nước sở tại (host country). Mời bạn cùng tôi bay từ phù sa tới sông Ngân, qua sáu chặng.',
       en: 'Hello, I am Do Thuy Huong, a lecturer, researcher and software developer from the Mekong Delta in Viet Nam. Some of the silt at this landing has travelled thousands of kilometres down the Mekong, all the way from the Tibetan Plateau to the delta. That silt raised me, and every journey of mine starts from the Phù Sa wharf. I study firms that leave their home country in the same way, for markets in host countries. Come and fly with me from the silt to the Milky Way, through six stops.',
       fr: 'Bonjour, je suis Do Thuy Huong, enseignante, chercheuse et développeuse, originaire du delta du Mékong au Viêt Nam. Certains grains d’alluvions de ce quai ont descendu le Mékong sur des milliers de kilomètres, depuis le plateau tibétain jusqu’au delta. Ce limon m’a vue grandir, et chacun de mes voyages part du quai de Phù Sa. J’étudie les entreprises qui quittent elles aussi leur pays d’origine pour les marchés des pays d’accueil. Envolons-nous ensemble, du limon jusqu’à la Voie lactée, en six étapes.' },
-    { id: 'research', toi: 'quy-dao',
+    { id: 'research', toi: 'ba-cau-hoi',
       vi: 'Chặng hai: nghiên cứu. Tôi tìm hiểu quốc tế hóa ảnh hưởng thế nào đến hiệu quả kinh doanh của doanh nghiệp ở các nền kinh tế mới nổi châu Á. Gộp một trăm mười ba nghiên cứu đã công bố, tác động trung bình là dương nhưng nhỏ, và khác nhau nhiều theo bối cảnh, như mỗi ngôi sao đi một quỹ đạo riêng.',
       en: 'Stop two: research. I study how internationalization shapes firm performance in emerging Asian economies. Pooling one hundred and thirteen published studies, the average effect is positive but small, and it varies a great deal with context, just as each star keeps its own orbit.',
       fr: 'Deuxième étape : la recherche. J’étudie comment l’internationalisation influe sur la performance des entreprises dans les économies émergentes d’Asie. En réunissant cent treize études publiées, l’effet moyen est positif mais faible, et il varie beaucoup selon le contexte, comme chaque étoile suit sa propre orbite.' },
-    { id: 'ban-do-50', toi: 'cs-khoi-chom',
+    { id: 'ban-do-50',
       vi: 'Chặng ba: bản đồ năm mươi nền kinh tế châu Á – Thái Bình Dương trong khung khảo sát doanh nghiệp của Ngân hàng Thế giới. Mỗi nền kinh tế là một môi trường thể chế riêng, như những vì sao trong cùng một chòm.',
       en: 'Stop three: a map of the fifty Asia-Pacific economies in the World Bank Enterprise Surveys frame. Each economy is its own institutional setting, like the stars of a single constellation.',
       fr: 'Troisième étape : une carte des cinquante économies d’Asie-Pacifique du cadre des enquêtes de la Banque mondiale auprès des entreprises. Chacune est un cadre institutionnel propre, comme les étoiles d’une même constellation.' },
@@ -41,7 +44,7 @@
       vi: 'Chặng năm: phần mềm cho nghiên cứu và giảng dạy. Bốn ứng dụng của tôi đã có trên Google Play: BizOn, EnQuiz, Chansonia và ComDraft; Gravity Lab đang chờ xét duyệt. Mỗi ứng dụng là một cánh chim trên cầu Ô Thước.',
       en: 'Stop five: software for research and teaching. Four of my apps are on Google Play: BizOn, EnQuiz, Chansonia and ComDraft, and Gravity Lab is under review. Each app is one bird in the magpie bridge.',
       fr: 'Cinquième étape : des logiciels pour la recherche et l’enseignement. Quatre de mes applications sont sur Google Play : BizOn, EnQuiz, Chansonia et ComDraft, et Gravity Lab est en cours d’examen. Chaque application est un oiseau du pont des pies.' },
-    { id: 'lien-he-nhanh', vung: 'cs-khoi-cau',
+    { id: 'lien-he-nhanh',
       vi: 'Chặng cuối: cầu Ô Thước. Chuyện Ngưu Lang – Chức Nữ kể rằng đàn chim ô thước kết cánh thành cầu, để hai bờ sông Ngân gặp nhau. Nếu bạn muốn cùng nghiên cứu, mời tôi thỉnh giảng hay dùng BizOn cho lớp học, hãy viết cho tôi. Ta cùng bắc thêm một nhịp cầu. Cảm ơn bạn đã bay cùng Hương.',
       en: 'Final stop: the magpie bridge. In the tale of the Cowherd and the Weaver Girl, magpies join their wings into a bridge so that the two banks of the Milky Way can meet. If you would like to research together, invite me to teach, or use BizOn in your class, please write to me. Let us build one more span together. Thank you for flying with Huong.',
       fr: 'Dernière étape : le pont des pies. Dans le conte du Bouvier et de la Tisserande, les pies unissent leurs ailes en un pont pour que les deux rives de la Voie lactée se rejoignent. Si vous souhaitez chercher ensemble, m’inviter à enseigner ou utiliser BizOn en classe, écrivez-moi. Bâtissons ensemble une arche de plus. Merci d’avoir volé avec Huong.' }
@@ -158,11 +161,12 @@
     for (i = 0; i < LOI.length; i++) if (LOI[i].id === id) return i;
     return -1;
   }
+  function baoChang(i) { try { document.dispatchEvent(new CustomEvent('bch-chang', { detail: i })); } catch (e) {} }
   function sangChuong(i) {
     im(); ++luot;
     if (i >= LOI.length) { ketThuc(true); return; }
     if (i < 0) i = 0;
-    chuong = i; tamDung = false; choBam = false;
+    chuong = i; tamDung = false; choBam = false; baoChang(i);
     var a = ray.querySelector('a[href="#' + LOI[i].id + '"]');
     var taiCho = keTaiCho && i === 0; keTaiCho = false;   // vừa bấm ở đầu trang: chặng 1 kể tại chỗ, một lần
     var dich = dichCua(i);
@@ -176,6 +180,9 @@
   function batDau() {
     if (dangBay) return;
     dangBay = true; tamDung = false; bang.hidden = false; document.documentElement.classList.add('bch-dang-bay');
+    // chặng 3 (bản đồ 50 nền kinh tế) nằm trong khối Nghiên cứu thu gọn: mở sẵn để thanh chương và chế độ thủ công thấy được
+    var nc = document.getElementById('research'), ncNut = nc && nc.querySelector('.xem-them-nc');
+    if (nc) nc.classList.add('mo-nc'); if (ncNut) ncNut.setAttribute('aria-expanded', 'true');
     SU_KIEN.forEach(function (ev) { addEventListener(ev, tuCuon, { capture: true, passive: true }); });
     if (coGiong) try { speechSynthesis.getVoices(); } catch (e) {}
     sangChuong(0);
@@ -197,6 +204,8 @@
     if (e.type === 'touchmove' && e.target instanceof Node && bang.contains(e.target)) return;
     // đang chạm để xoay quả địa cầu (vu-tru-trang-chu.js): không phải tự cuộn
     if (e.type === 'touchmove' && document.documentElement.classList.contains('vt-cham-cau')) return;
+    // quả địa cầu tương tác ở đầu trang (dia-cau-tuong-tac.js): vuốt hay bấm mũi tên trên nó là xoay địa cầu, không phải cuộn
+    if (e.target instanceof Element && e.target.closest('[data-dia-cau-tt]')) return;
     if (thuCong) return;   // thủ công: khách cứ cuộn, Hương kể theo chặng khách tới (xem theoRay)
     ketThuc(false);
   }
@@ -209,7 +218,7 @@
     if (i < 0 || i === chuong) return;
     henRay = setTimeout(function () {
       if (!dangBay || !thuCong || i === chuong) return;
-      im(); ++luot; chuong = i; tamDung = false; choBam = false;
+      im(); ++luot; chuong = i; tamDung = false; choBam = false; baoChang(i);
       eSo.textContent = NHAN[ngonNgu()].chuong + ' ' + (i + 1) + '/' + LOI.length; veNut();
       docChuong();
     }, 700);

@@ -9,6 +9,10 @@
      → thẻ thông tin bên cạnh (aria-live);
    - ba nút «lớp» quay quả cầu tới đúng chỗ và mở thẻ: Bến nhà, Dòng Mekong, 50 nền kinh tế;
    - phím mũi tên xoay khi quả cầu đang được chọn.
+   Cảnh mở đầu (khoảng 4 giây, lần đầu quả cầu vào màn hình): quay từ cao nguyên Tây Tạng, hạt phù sa chạy dọc dòng
+   Mekong về Cần Thơ, rồi 50 cung sáng lần lượt bật ra từ Cần Thơ tới 50 nền kinh tế — đúng câu chuyện từ nước nhà
+   (home country) ra các nước sở tại (host country). Khách kéo, chạm, bấm nút hay phím là cảnh dừng ngay.
+   «Bay cùng Hương» (bay-cung-huong.js) phát sự kiện «bch-chang»: chặng 1 bật lớp Dòng Mekong, chặng 3 bật 50 nền kinh tế.
    Đứng yên 6 giây thì quả cầu tự lắc nhẹ quanh châu Á. Giảm chuyển động: không tự quay, không
    hạt chạy, chuyển cảnh tức thì. Ra khỏi màn hình hoặc ẩn tab thì dừng vẽ.
 
@@ -125,6 +129,9 @@
   })();
 
   var lop = null, chon = null, ro = null; // lớp đang bật, vật đang chọn, vật đang rê chuột
+  var moDau = null, MD_DAI = 4200;        // cảnh mở đầu: {t0}; t0 = 0 nghĩa là chưa vẽ khung đầu
+  function kep(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function xongMoDau() { if (moDau) { moDau = null; tuQuay = false; nghi = 0; } }
   function ngonNgu() {
     var l = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2);
     return l === 'vi' || l === 'fr' ? l : 'en';
@@ -165,6 +172,9 @@
   var dich = []; // vật bấm được trên màn hình ở khung vừa vẽ: {x, y, r, vat}
   function ve(now) {
     var i, nn = ngonNgu();
+    /* tiến độ cảnh mở đầu: sông vẽ dần từ 0,3 tới 2,2 giây, cung bật dần từ 2,3 tới 4,0 giây */
+    var mdT = moDau ? (moDau.t0 ? now - moDau.t0 : 0) : MD_DAI, fs = kep((mdT - 300) / 1900), fc = kep((mdT - 2300) / 1700);
+    function phanCung(c) { return fc >= 1 ? 1 : kep((fc - c.k * 0.55) / 0.45); }
     dich = [];
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, W);
@@ -187,9 +197,14 @@
     /* Dòng Mekong: bóng tối rồi dải vàng phù sa; sáng hơn khi lớp «Dòng Mekong» bật. */
     var songSang = lop === 'song' || (ro && ro.loai === 'song');
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.lineWidth = songSang ? 5 : 3.4; ctx.strokeStyle = 'rgba(40,24,10,0.45)'; net(SONG);
-    ctx.lineWidth = songSang ? 3 : 1.8; ctx.strokeStyle = MAU.song; net(SONG);
-    if (!giam) {
+    var songVe = fs >= 1 ? SONG : SONG.slice(0, Math.max(2, Math.round(fs * SONG.length)));
+    ctx.lineWidth = songSang ? 5 : 3.4; ctx.strokeStyle = 'rgba(40,24,10,0.45)'; net(songVe);
+    ctx.lineWidth = songSang ? 3 : 1.8; ctx.strokeStyle = MAU.song; net(songVe);
+    if (fs < 1 && fs > 0) { // hạt phù sa dẫn đầu dòng chảy
+      var dauS = chieu(songVe[songVe.length - 1]);
+      if (dauS.z >= 0) { ctx.fillStyle = '#fff1cf'; tron(cx + dauS.x * R, cy + dauS.y * R, 3.2); ctx.fill(); }
+    }
+    if (!giam && fs >= 1) {
       for (var h = 0; h < 6; h++) {
         var t = (now * 0.00006 + h / 6) % 1, q = chieu(SONG[Math.round(t * (SONG.length - 1))]);
         if (q.z >= 0) { ctx.fillStyle = '#fff1cf'; tron(cx + q.x * R, cy + q.y * R, songSang ? 2.2 : 1.5); ctx.fill(); }
@@ -213,17 +228,20 @@
     for (i = 0; i < CUNG.length; i++) {
       var c = CUNG[i];
       if (!c) continue;
-      var noi = c.i === nuocChon || (ro && ro.loai === 'nuoc' && ro.i === c.i);
-      ctx.lineWidth = noi ? 5 : 3; ctx.strokeStyle = 'rgba(79,209,197,' + (0.10 * mo) + ')'; net(c.pts);
-      ctx.lineWidth = noi ? 2 : 1; ctx.strokeStyle = noi ? '#fff1cf' : 'rgba(159,245,230,' + ((lop === 'kt' ? 0.75 : 0.5) * mo) + ')'; net(c.pts);
-      if (!giam) {
+      var noi = c.i === nuocChon || (ro && ro.loai === 'nuoc' && ro.i === c.i), fi = phanCung(c);
+      if (fi <= 0) continue;
+      // cung bật ra từ Cần Thơ: vẽ khúc cuối (đầu Cần Thơ) dài dần về phía nước kia
+      var ptsVe = fi >= 1 ? c.pts : c.pts.slice(Math.floor((1 - fi) * (c.pts.length - 1)));
+      ctx.lineWidth = noi ? 5 : 3; ctx.strokeStyle = 'rgba(79,209,197,' + (0.10 * mo) + ')'; net(ptsVe);
+      ctx.lineWidth = noi ? 2 : 1; ctx.strokeStyle = noi ? '#fff1cf' : 'rgba(159,245,230,' + ((lop === 'kt' ? 0.75 : 0.5) * mo) + ')'; net(ptsVe);
+      if (!giam && fi >= 1) {
         var u = (now * 0.00012 + c.k) % 1, pc = chieu(c.pts[Math.round(u * (c.pts.length - 1))]);
         if (pc.truoc) { ctx.fillStyle = 'rgba(214,255,248,' + mo + ')'; tron(cx + pc.x * R, cy + pc.y * R, 1.6); ctx.fill(); }
       }
     }
     var to = lop === 'kt' ? 3.2 : 2.4;
     for (i = 0; i < DIEM.length; i++) {
-      if (!CUNG[i]) continue;
+      if (!CUNG[i] || phanCung(CUNG[i]) < 1) continue;
       var qd = chieu(DIEM[i]);
       if (qd.z < 0) continue;
       var x = cx + qd.x * R, y = cy + qd.y * R, la = i === nuocChon || (ro && ro.loai === 'nuoc' && ro.i === i), rr = la ? 4.2 : to;
@@ -301,12 +319,13 @@
     batTat(true);
   }
   function chonVat(v, quay) {
+    xongMoDau();
     chon = v;
     if (v && quay) {
       var p = v.loai === 'nuoc' ? NUOC[v.i] : v.loai === 'dao' ? DAO[v.i].at : TAM[v.loai];
       /* Trên màn rộng thẻ nằm đè nửa phải quả cầu: đẩy vật sang trái tâm để thẻ không che nó. */
-      var lech = getComputedStyle(the).position === 'absolute' ? 24 : 0;
-      quayToi(p[0] + lech, Math.max(-35, Math.min(45, p[1])));
+      var dayLech = getComputedStyle(the).position === 'absolute' ? 24 : 0;
+      quayToi(p[0] + dayLech, Math.max(-35, Math.min(45, p[1])));
     }
     veThe();
     if (giam || !chay) ve(performance.now());
@@ -328,7 +347,13 @@
     if (!chay) return;
     var dt = truoc ? Math.min(now - truoc, 100) : 16;
     truoc = now;
-    if (dich0) {
+    if (moDau) {
+      if (!moDau.t0) moDau.t0 = now;
+      var tm = now - moDau.t0, e = kep(tm / 3000); e = e * e * (3 - 2 * e);
+      // từ cao nguyên Tây Tạng (đầu nguồn) xuôi về đồng bằng
+      nhin.lon = 96 + (108 - 96) * e; nhin.lat = 30 + (16 - 30) * e;
+      if (tm >= MD_DAI) { moDau = null; tuQuay = true; pha = 0; }
+    } else if (dich0) {
       var dl = lech(dich0.lon, nhin.lon), db = dich0.lat - nhin.lat, k = 1 - Math.pow(0.0025, dt / 1000);
       nhin.lon += dl * k; nhin.lat += db * k;
       if (Math.abs(dl) < 0.05 && Math.abs(db) < 0.05) dich0 = null;
@@ -371,6 +396,7 @@
   cv.addEventListener('pointerdown', function (e) {
     if (e.button !== undefined && e.button !== 0) return;
     var p = viTri(e);
+    xongMoDau();
     keo = { x0: p.x, y0: p.y, x: p.x, y: p.y, lon: nhin.lon, lat: nhin.lat, t: performance.now(), di: 0, cam: e.pointerType === 'touch' };
     tuQuay = false; dich0 = null; nghi = 0; vLon = 0;
     try { cv.setPointerCapture(e.pointerId); } catch (er) { /* trình duyệt cũ */ }
@@ -416,8 +442,18 @@
   cv.addEventListener('pointerleave', function () { if (ro) { ro = null; if (giam || !chay) ve(performance.now()); } });
   cv.addEventListener('keydown', function (e) {
     var b = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, 8], ArrowDown: [0, -8] }[e.key];
-    if (b) { e.preventDefault(); quayToi(nhin.lon + b[0], Math.max(-60, Math.min(70, nhin.lat + b[1]))); }
+    if (b) { e.preventDefault(); xongMoDau(); quayToi(nhin.lon + b[0], Math.max(-60, Math.min(70, nhin.lat + b[1]))); }
     else if (e.key === 'Escape' && chon) { datLop(null); chonVat(null, false); }
+  });
+
+  /* «Bay cùng Hương»: chặng 1 kể về dòng Mekong, chặng 3 về 50 nền kinh tế. Chỉ đổi lớp và quay quả cầu, không mở thẻ,
+     để phụ đề của chuyến bay (aria-live) không bị thẻ đọc chồng lên. */
+  document.addEventListener('bch-chang', function (e) {
+    var l = e.detail === 0 ? 'song' : e.detail === 2 ? 'kt' : null;
+    if (!l) return;
+    xongMoDau(); datLop(l);
+    if (chon) { chon = null; veThe(); }
+    quayToi(TAM[l][0], TAM[l][1]);
   });
 
   /* ---------- Nạp ---------- */
@@ -435,7 +471,7 @@
       DAT = d.rings.map(function (ring) { return giaiNen(ring, sc); });
       goc.classList.add('dctt-san-sang');
       doKhung(); veThe();
-      if (giam) ve(0); else batTat();
+      if (giam) ve(0); else { moDau = { t0: 0 }; tuQuay = false; batTat(); }
     }).catch(function () { goc.classList.add('dctt-loi'); });
   }
   window.addEventListener('resize', function () { doKhung(); if (DAT.length) ve(performance.now()); });
