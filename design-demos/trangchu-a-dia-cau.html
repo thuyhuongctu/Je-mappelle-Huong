@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bản phác A · Trang chủ gọn với địa cầu tương tác</title>
+<!-- 19/12/2026, chị: «Chọn A và tôi muốn tương tác được trên trái đất ở trang chủ».
+     Bản phác hướng A (đánh giá 19/12): trang chủ còn khoảng 10–12 màn điện thoại thay vì 28.
+     1. Màn đầu: tên, vai trò, một câu, nút Công bố/CV/Liên hệ, cạnh quả địa cầu đất sét tương tác.
+     2. Bến phù sa: một cảnh ngắn thay vì ba bước ghim 300vh.
+     3. Ba câu hỏi: hồi 3–5 gộp thành ba thẻ, mỗi thẻ một câu, một con số, bằng chứng gập lại.
+     4. Ba cửa: Nghiên cứu, Giảng dạy, Phần mềm.  5. Tin mới và liên hệ.
+     Bỏ: các thẻ hành trình 02–06 (vt-hanhtrinh) và những màn sao trống; câu chuyện chỉ kể một lần.
+     Chữ lấy nguyên từ index.html (đã kiểm trích dẫn). Chưa nối vào trang chủ thật: chờ chị duyệt. -->
+<style>
+:root{--paper:#14111c;--surface:#1e1a27;--ink:#f3ece0;--muted:#b9ad9c;--line:#3a3245;
+--clay:#c45c3a;--clay-ink:#e08055;--on-clay:#17130f;--river:#3f6f68;--amber:#e3b46b;--teal:#4fd1c5;
+--sans:'Be Vietnam Pro',system-ui,sans-serif;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:radial-gradient(1200px 700px at 75% -10%,#2a2240 0%,var(--paper) 60%) fixed,var(--paper);
+  color:var(--ink);font:400 1rem/1.65 var(--sans)}
+a{color:var(--amber)}
+.lang-vi,.lang-fr{display:none}
+html[lang=vi] .lang-vi{display:inline}html[lang=vi] .lang-en{display:none}
+html[lang=fr] .lang-fr{display:inline}html[lang=fr] .lang-en{display:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* đầu trang tối giản: 5 mục thay vì 13 */
+.dau{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.dau b{font-family:var(--serif);font-size:1.05rem}
+.dau nav{display:flex;gap:16px;font-size:.9rem}
+.dau nav a{color:var(--ink);text-decoration:none;opacity:.85}
+.nn button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:3px 9px;font:600 .72rem var(--sans);cursor:pointer}
+.nn button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+@media(max-width:720px){.dau nav{display:none}}
+/* 1. Màn đầu */
+.mo{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:center;min-height:calc(100vh - 64px);padding:10px 0 30px}
+.mo .k{color:var(--amber);font:700 .78rem var(--sans);letter-spacing:.08em;text-transform:uppercase;margin:0}
+.mo h1{font:700 clamp(2.3rem,5.4vw,3.8rem)/1.05 var(--serif);margin:.25em 0 .2em}
+.mo .vai{font-weight:600;color:var(--muted);margin:0 0 14px}
+.mo .cau{font-size:1.12rem;max-width:34em;margin:0 0 20px}
+.nut{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);
+  color:var(--ink);text-decoration:none;font-weight:600;background:var(--surface)}
+.btn.chinh{background:var(--clay-ink);color:var(--on-clay);border-color:transparent}
+.mo .phu{font-size:.85rem;color:var(--muted);margin:16px 0 0}
+@media(max-width:860px){.mo{grid-template-columns:1fr;min-height:0;gap:8px;padding-top:4px}}
+/* địa cầu */
+.dctt{position:relative}
+.dctt-san{position:relative;width:min(100%,560px);aspect-ratio:1/1;margin:0 auto;cursor:grab;touch-action:pan-y}
+.dctt-san.keo{cursor:grabbing}
+.dctt-san canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%;outline-offset:6px}
+.dctt-san canvas:focus-visible{outline:2px solid var(--amber)}
+.dctt:not(.dctt-san-sang) .dctt-san{background:radial-gradient(circle at 38% 34%,#6cc3c8,#0d4a55 62%,transparent 63%)}
+.dctt-lop{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.dctt-lop button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  font:600 .85rem var(--sans);cursor:pointer}
+.dctt-lop button[aria-pressed=true]{background:var(--amber);color:#1a140c;border-color:transparent}
+.dctt-the{position:absolute;right:0;bottom:56px;width:min(300px,92%);background:rgba(30,26,39,.94);border:1px solid var(--line);
+  border-radius:16px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+.dctt-the h3{font:700 1.15rem/1.25 var(--serif);margin:2px 0 6px}
+.dctt-the p{margin:0 0 8px;font-size:.9rem}
+.dctt-the .dctt-k{color:var(--amber);font:700 .7rem var(--sans);letter-spacing:.06em;text-transform:uppercase;margin:0}
+.dctt-the .dctt-nut{margin:0;display:flex;gap:14px}
+.dctt-the cite{font-style:normal;color:var(--muted)}
+.dctt-goi{text-align:center;color:var(--muted);font-size:.8rem;margin:0}
+@media(max-width:860px){.dctt-the{position:relative;right:auto;bottom:auto;margin:6px auto 0;width:100%}}
+/* các khối dưới */
+section.khoi{padding:64px 0;border-top:1px solid var(--line)}
+.khoi .k{color:var(--amber);font:700 .75rem var(--sans);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+.khoi h2{font:700 clamp(1.6rem,3.4vw,2.3rem)/1.15 var(--serif);margin:0 0 14px}
+.ben{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.ben img{width:100%;height:auto;border-radius:18px;display:block}
+@media(max-width:860px){.ben{grid-template-columns:1fr}}
+.ba{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.ba{grid-template-columns:1fr}}
+.the{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.the .so{font:700 2.4rem/1 var(--serif);color:var(--amber);margin:6px 0 8px}
+.the h3{font:700 1.15rem/1.3 var(--serif);margin:0 0 8px}
+.the p{margin:0 0 10px;font-size:.93rem}
+.the details{font-size:.85rem;color:var(--muted)}
+.the summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:32px}
+.the img{width:72px;height:72px;object-fit:cover;border-radius:50%;float:right;margin:0 0 6px 10px}
+.cua .the a.di{font-weight:700;text-decoration:none}
+cite{font-style:normal;color:var(--muted)}
+ol.tin{list-style:none;margin:0;padding:0}
+ol.tin li{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+ol.tin time{color:var(--muted);font-size:.85rem;min-width:92px}
+.cuoi{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer{padding:36px 0 60px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line)}
+.ghi{background:#2b2236;border:1px dashed var(--amber);border-radius:12px;padding:10px 14px;font-size:.82rem;color:var(--muted);margin:14px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="dau">
+    <b>Je m’appelle Hương</b>
+    <nav aria-label="Main">
+      <a href="#research"><span class="lang-en">Research</span><span class="lang-vi">Nghiên cứu</span><span class="lang-fr">Recherche</span></a>
+      <a href="#teaching"><span class="lang-en">Teaching</span><span class="lang-vi">Giảng dạy</span><span class="lang-fr">Enseignement</span></a>
+      <a href="#projects"><span class="lang-en">Software</span><span class="lang-vi">Phần mềm</span><span class="lang-fr">Logiciels</span></a>
+      <a href="../blog.html">Blog</a>
+      <a href="../lien-he.html"><span class="lang-en">Contact</span><span class="lang-vi">Liên hệ</span><span class="lang-fr">Contact</span></a>
+    </nav>
+    <div class="nn" role="group" aria-label="Language">
+      <button type="button" data-nn="en" aria-pressed="true">EN</button><button type="button" data-nn="vi" aria-pressed="false">VI</button><button type="button" data-nn="fr" aria-pressed="false">FR</button>
+    </div>
+  </header>
+
+  <p class="ghi"><span class="lang-vi">Bản phác hướng A, chưa nối vào trang chủ thật. Kéo quả địa cầu để xoay, chạm vào chấm để xem thông tin.</span><span class="lang-en">Draft of direction A, not yet on the real homepage. Drag the globe to rotate it; tap a dot for details.</span><span class="lang-fr">Esquisse de la piste A, pas encore sur la vraie page d’accueil. Faites glisser le globe ; touchez un point.</span></p>
+
+  <!-- 1. Màn đầu: ai, làm gì, ba cửa, ngay trong màn hình đầu tiên -->
+  <div class="mo">
+    <div>
+      <p class="k"><span class="lang-en">From the Mekong Delta, Viet Nam</span><span class="lang-vi">Từ đồng bằng sông Cửu Long, Việt Nam</span><span class="lang-fr">Du delta du Mékong, Viêt Nam</span></p>
+      <h1><span class="lang-en">Do Thuy Huong</span><span class="lang-vi">Đỗ Thùy Hương</span><span class="lang-fr">Do Thuy Huong</span></h1>
+      <p class="vai"><span class="lang-en">Lecturer · Researcher · Developer</span><span class="lang-vi">Giảng viên · Nhà nghiên cứu · Nhà phát triển phần mềm</span><span class="lang-fr">Enseignante · Chercheuse · Développeuse</span></p>
+      <p class="cau"><span class="lang-en">I study when going international helps firms in Asia, and under which institutions. Then I turn the findings into games and labs for my students.</span><span class="lang-vi">Tôi nghiên cứu khi nào quốc tế hóa giúp doanh nghiệp châu Á làm ăn tốt hơn, và trong điều kiện thể chế nào. Rồi tôi biến kết quả ấy thành trò chơi và phòng lab cho sinh viên.</span><span class="lang-fr">J’étudie quand l’internationalisation aide les entreprises d’Asie, et sous quelles institutions. Puis je transforme ces résultats en jeux et en labos pour mes étudiants.</span></p>
+      <div class="nut">
+        <a class="btn chinh" href="../publications.html"><span class="lang-en">Publications</span><span class="lang-vi">Công bố</span><span class="lang-fr">Publications</span></a>
+        <a class="btn" href="../cv.html">CV</a>
+        <a class="btn" href="../lien-he.html"><span class="lang-en">Contact</span><span class="lang-vi">Liên hệ</span><span class="lang-fr">Contact</span></a>
+      </div>
+      <p class="phu"><span class="lang-en">PhD candidate, School of Economics, Can Tho University</span><span class="lang-vi">Nghiên cứu sinh, Trường Kinh tế, Đại học Cần Thơ</span><span class="lang-fr">Doctorante, École d’économie, Université de Cần Thơ</span> · <a href="https://orcid.org/0000-0002-7711-2487">ORCID</a> · <a href="https://www.scopus.com/authid/detail.uri?authorId=59893762500">Scopus</a></p>
+    </div>
+    <div class="dctt" data-dia-cau-tt data-dat="../assets/data/dia-cau-dat-lien.json">
+      <div class="dctt-lop" role="group" aria-label="Globe layers">
+        <button type="button" data-lop="nha" aria-pressed="false"><span class="lang-en">Home port</span><span class="lang-vi">Bến nhà</span><span class="lang-fr">Port d’attache</span></button>
+        <button type="button" data-lop="song" aria-pressed="false"><span class="lang-en">The Mekong</span><span class="lang-vi">Dòng Mekong</span><span class="lang-fr">Le Mékong</span></button>
+        <button type="button" data-lop="kt" aria-pressed="false"><span class="lang-en">50 economies</span><span class="lang-vi">50 nền kinh tế</span><span class="lang-fr">50 économies</span></button>
+      </div>
+      <div class="dctt-san"></div>
+      <div class="dctt-the" aria-live="polite" hidden></div>
+      <p class="dctt-goi"><span class="lang-en">Drag to rotate · tap a dot</span><span class="lang-vi">Kéo để xoay · chạm vào chấm</span><span class="lang-fr">Glisser pour tourner · toucher un point</span></p>
+    </div>
+  </div>
+
+  <!-- 2. Bến phù sa: một cảnh -->
+  <section class="khoi" id="ben-song">
+    <div class="ben">
+      <img src="../assets/img/huong-cheo-xuong-v4-poster.webp" width="960" height="540" alt="Clay-style 3D Hương in a white áo dài rowing a small wooden boat on the Mekong" loading="lazy">
+      <div>
+        <p class="k"><span class="lang-en">From river silt to the silver river</span><span class="lang-vi">Từ phù sa tới sông Ngân</span><span class="lang-fr">Des alluvions à la rivière d’argent</span></p>
+        <h2><span class="lang-en">Every journey starts at the silt landing</span><span class="lang-vi">Mọi chuyến đi bắt đầu từ bến phù sa</span><span class="lang-fr">Chaque voyage part du quai des alluvions</span></h2>
+        <p><span class="lang-en">Some of the silt at this landing has travelled thousands of kilometres down the Mekong <cite>(Mekong River Commission [MRC], 2010, pp. 6, 72)</cite>. I study firms that leave their home country in the same way, for markets in host countries. At nightfall the river mirrors the <i lang="vi">sông Ngân</i>, the silver river across the sky <cite>(Hoàng Phê, 2003)</cite>.</span><span class="lang-vi">Có những hạt phù sa ở bến sông này đã theo dòng Mekong xuôi hàng nghìn cây số <cite>(Mekong River Commission [MRC], 2010, pp. 6, 72)</cite>. Tôi nghiên cứu những doanh nghiệp cũng rời nước nhà <i>(home country)</i> như thế để ra với thị trường các nước sở tại <i>(host country)</i>. Đêm xuống, dòng sông soi bóng sông Ngân, dòng sông bạc vắt ngang trời <cite>(Hoàng Phê, 2003)</cite>.</span><span class="lang-fr">Certains grains d’alluvions de ce quai ont descendu le Mékong sur des milliers de kilomètres <cite>(Mekong River Commission [MRC], 2010, pp. 6, 72)</cite>. J’étudie les entreprises qui quittent elles aussi leur pays d’origine pour les marchés des pays d’accueil. La nuit, le fleuve reflète la <i lang="vi">sông Ngân</i>, la rivière d’argent du ciel <cite>(Hoàng Phê, 2003)</cite>.</span></p>
+        <p><button type="button" class="btn">🔊 <span class="lang-en">Hear Hương tell it</span><span class="lang-vi">Nghe Hương kể</span><span class="lang-fr">Écouter Hương</span></button></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Ba câu hỏi: hồi 3–5 gộp lại, kể một lần -->
+  <section class="khoi" id="research">
+    <p class="k"><span class="lang-en">Three questions</span><span class="lang-vi">Ba câu hỏi</span><span class="lang-fr">Trois questions</span></p>
+    <h2><span class="lang-en">What my research has found so far</span><span class="lang-vi">Nghiên cứu của tôi đã tìm thấy gì</span><span class="lang-fr">Ce que ma recherche a trouvé</span></h2>
+    <div class="ba">
+      <article class="the">
+        <h3><span class="lang-en">Does going international pay?</span><span class="lang-vi">Quốc tế hóa có giúp doanh nghiệp không?</span><span class="lang-fr">L’internationalisation paie-t-elle ?</span></h3>
+        <p class="so">r = 0.07</p>
+        <p><span class="lang-en">Across 113 studies, a positive but small link, and the studies differ widely <cite>(Do &amp; Phan, 2025)</cite>.</span><span class="lang-vi">Gộp 113 nghiên cứu: liên hệ dương nhưng nhỏ, và các nghiên cứu khác nhau rất nhiều <cite>(Do &amp; Phan, 2025)</cite>.</span><span class="lang-fr">Sur 113 études : un lien positif mais faible, et des études très différentes <cite>(Do &amp; Phan, 2025)</cite>.</span></p>
+        <details><summary><span class="lang-en">See the evidence</span><span class="lang-vi">Xem bằng chứng</span><span class="lang-fr">Voir les preuves</span></summary><p><span class="lang-en">200 effect sizes, 1977–2022; 95% CI [0.04, 0.09]; prediction interval −0.13 to 0.26; I² = 87.92%. Here the full orbit chart and constellation open.</span><span class="lang-vi">200 hệ số, 1977–2022; khoảng tin cậy 95% từ 0,04 đến 0,09; khoảng dự báo −0,13 tới 0,26; I² = 87,92%. Chỗ này mở đồ thị quỹ đạo và chòm sao đầy đủ.</span><span class="lang-fr">200 tailles d’effet, 1977–2022 ; IC à 95 % [0,04 ; 0,09] ; intervalle de prédiction −0,13 à 0,26 ; I² = 87,92 %. Ici s’ouvrent les graphiques complets.</span></p></details>
+      </article>
+      <article class="the">
+        <h3><span class="lang-en">Can technology shield firms from weak institutions?</span><span class="lang-vi">Công nghệ có che chắn doanh nghiệp khỏi thể chế yếu?</span><span class="lang-fr">La technologie protège-t-elle des institutions faibles ?</span></h3>
+        <p class="so">~83%</p>
+        <p><span class="lang-en">of the productivity loss from institutional obstacles is offset among firms that adopt technology, in 40,633 firms across 17 emerging Asian economies <cite>(Do &amp; Phan, 2026)</cite>.</span><span class="lang-vi">thiệt hại năng suất do trở ngại thể chế được bù ở doanh nghiệp đã ứng dụng công nghệ, trên 40.633 doanh nghiệp ở 17 nền kinh tế châu Á mới nổi <cite>(Do &amp; Phan, 2026)</cite>.</span><span class="lang-fr">de la perte de productivité due aux obstacles institutionnels est compensée chez les entreprises qui adoptent la technologie, sur 40 633 entreprises de 17 économies émergentes d’Asie <cite>(Do &amp; Phan, 2026)</cite>.</span></p>
+        <details><summary><span class="lang-en">See the evidence</span><span class="lang-vi">Xem bằng chứng</span><span class="lang-fr">Voir les preuves</span></summary><p><span class="lang-en">About −12.5% per obstacle step without technology vs about −2.3% with it; association, not causation. Here the digital-shield chart opens.</span><span class="lang-vi">Khoảng −12,5% mỗi bậc trở ngại khi chưa ứng dụng công nghệ, so với khoảng −2,3% khi đã ứng dụng; là liên hệ, chưa phải nhân quả. Chỗ này mở đồ thị lá chắn số.</span><span class="lang-fr">Environ −12,5 % par palier sans technologie contre −2,3 % avec ; association, pas causalité. Ici s’ouvre le graphique du bouclier numérique.</span></p></details>
+      </article>
+      <article class="the">
+        <h3><span class="lang-en">How does research reach the classroom?</span><span class="lang-vi">Nghiên cứu tới lớp học bằng cách nào?</span><span class="lang-fr">Comment la recherche arrive-t-elle en classe ?</span></h3>
+        <p class="so">7</p>
+        <p><span class="lang-en">pieces of software, from BizOn to Gravity Lab, so students decide, see results and reflect <cite>(Kolb, 1984)</cite>.</span><span class="lang-vi">phần mềm, từ BizOn tới Gravity Lab, để người học ra quyết định, thấy kết quả rồi rút kinh nghiệm <cite>(Kolb, 1984)</cite>.</span><span class="lang-fr">logiciels, de BizOn à Gravity Lab, pour que les étudiants décident, voient les résultats et en tirent des leçons <cite>(Kolb, 1984)</cite>.</span></p>
+        <details><summary><span class="lang-en">See the bridge</span><span class="lang-vi">Xem cây cầu</span><span class="lang-fr">Voir le pont</span></summary><p><span class="lang-en">Here the magpie-bridge scene opens.</span><span class="lang-vi">Chỗ này mở cảnh cầu Ô Thước.</span><span class="lang-fr">Ici s’ouvre la scène du pont des pies.</span></p></details>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. Ba cửa -->
+  <section class="khoi cua" id="teaching">
+    <p class="k"><span class="lang-en">Three doors</span><span class="lang-vi">Ba cửa</span><span class="lang-fr">Trois portes</span></p>
+    <h2><span class="lang-en">Research, teaching, software</span><span class="lang-vi">Nghiên cứu, giảng dạy, phần mềm</span><span class="lang-fr">Recherche, enseignement, logiciels</span></h2>
+    <div class="ba" id="projects">
+      <article class="the"><h3><span class="lang-en">Research</span><span class="lang-vi">Nghiên cứu</span><span class="lang-fr">Recherche</span></h3><p><span class="lang-en">Publications, OSF registrations, the map of 50 economies.</span><span class="lang-vi">Công bố, đăng ký OSF, bản đồ 50 nền kinh tế.</span><span class="lang-fr">Publications, enregistrements OSF, carte des 50 économies.</span></p><a class="di" href="../publications.html"><span class="lang-en">Open →</span><span class="lang-vi">Mở →</span><span class="lang-fr">Ouvrir →</span></a></article>
+      <article class="the"><h3><span class="lang-en">Eight courses</span><span class="lang-vi">Tám học phần</span><span class="lang-fr">Huit cours</span></h3><p><span class="lang-en">8 courses · 16 open materials · 4 apps on Google Play.</span><span class="lang-vi">8 học phần · 16 học liệu mở · 4 ứng dụng trên CH Play.</span><span class="lang-fr">8 cours · 16 ressources ouvertes · 4 applications.</span></p><a class="di" href="../index.html#teaching"><span class="lang-en">Open →</span><span class="lang-vi">Mở →</span><span class="lang-fr">Ouvrir →</span></a></article>
+      <article class="the"><h3><span class="lang-en">Software</span><span class="lang-vi">Phần mềm</span><span class="lang-fr">Logiciels</span></h3><p>M-AIDA · BizOn · EnQuiz · Chansonia · ComDraft · CHAM · Gravity Lab</p><a class="di" href="../apps.html"><span class="lang-en">Open →</span><span class="lang-vi">Mở →</span><span class="lang-fr">Ouvrir →</span></a></article>
+    </div>
+  </section>
+
+  <!-- 5. Tin mới + liên hệ -->
+  <section class="khoi">
+    <p class="k"><span class="lang-en">News</span><span class="lang-vi">Tin mới</span><span class="lang-fr">Actualités</span></p>
+    <ol class="tin">
+      <li><time datetime="2026-12-18">18/12/2026</time><a href="../blog.html#goi-tap-huan-moi-khoi-nghiep-4-buoi-bang-bizon"><span class="lang-en">New training package: Start-up in 4 sessions with BizOn</span><span class="lang-vi">Gói tập huấn mới: Khởi nghiệp 4 buổi bằng BizOn</span><span class="lang-fr">Nouvelle formation : créer son entreprise en 4 séances avec BizOn</span></a></li>
+      <li><time datetime="2026-12-17">17/12/2026</time><a href="../blog.html#bizon-dang-ky-trung-bay-o-trien-lam-khcn-dmst-va-chuyen-doi-so-can-tho-2026"><span class="lang-en">BizOn will take part in the Cần Thơ science and innovation exhibition</span><span class="lang-vi">BizOn sẽ tham gia trưng bày ở Triển lãm KH&amp;CN, ĐMST và chuyển đổi số Cần Thơ</span><span class="lang-fr">BizOn participera à l’exposition science et innovation de Cần Thơ</span></a></li>
+    </ol>
+    <div class="cuoi" style="margin-top:36px">
+      <h2 style="margin:0"><span class="lang-en">Research and teach together</span><span class="lang-vi">Cùng nghiên cứu, cùng giảng dạy</span><span class="lang-fr">Chercher et enseigner ensemble</span></h2>
+      <a class="btn chinh" href="../lien-he.html"><span class="lang-en">Contact</span><span class="lang-vi">Liên hệ</span><span class="lang-fr">Contact</span></a>
+    </div>
+    <details class="ghi" style="border-style:solid">
+      <summary><span class="lang-en">References (APA 7)</span><span class="lang-vi">Tài liệu tham khảo (APA 7)</span><span class="lang-fr">Références (APA 7)</span></summary>
+      <ol>
+        <li>Do, T. H., &amp; Phan, A. T. (2025). Internationalization and firm performance: A meta-analysis review. In K. N. Le (Ed.), <i>Proceedings of the Sixth International Conference in Business, Economics and Finance</i> (Vol. 2, pp. 469–489). Can Tho University Publishing House.</li>
+        <li>Do, T. H., &amp; Phan, A. T. (2026). Firm performance heterogeneity in emerging Asia. <i>Vietnam Economic &amp; Financial Review, 2</i>(1), 111–115.</li>
+        <li>Hoàng Phê (Chủ biên). (2003). <i>Từ điển tiếng Việt</i>. NXB Đà Nẵng.</li>
+        <li>Kolb, D. A. (1984). <i>Experiential learning: Experience as the source of learning and development</i>. Prentice-Hall. <a href="https://search.worldcat.org/title/9555621">https://search.worldcat.org/title/9555621</a></li>
+        <li>Mekong River Commission. (2010). <i>State of the basin report 2010</i>. <a href="https://www.mrcmekong.org/publications/state-of-the-basin-report-2010/">https://www.mrcmekong.org/publications/state-of-the-basin-report-2010/</a></li>
+      </ol>
+    </details>
+  </section>
+</div>
+<footer><div class="wrap">© 2026 Đỗ Thùy Hương · <span class="lang-en">Land: Natural Earth (public domain)</span><span class="lang-vi">Đất liền: Natural Earth (phạm vi công cộng)</span><span class="lang-fr">Terres : Natural Earth (domaine public)</span></div></footer>
+<script>
+(function(){var bs=document.querySelectorAll('[data-nn]');function dat(n){document.documentElement.lang=n;for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',bs[i].getAttribute('data-nn')===n?'true':'false');}
+for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){dat(this.getAttribute('data-nn'));});})();
+</script>
+<script src="../assets/js/dia-cau-tuong-tac.js" defer></script>
+</body>
+</html>
