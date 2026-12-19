@@ -55,3 +55,11 @@
 @media (prefers-reduced-motion:reduce){.sns-so,.sns-the{transition:none}}
 /* tiêu đề thẻ đầu là h2 (đề mục của khối) nhưng nằm trong thẻ nhỏ: giữ chữ trắng như các thẻ h3, bỏ kiểu chữ đất sét noir */
 html[data-theme] #main .sns-the h2,html[data-theme] #main .sns-the h2 *{background:none;-webkit-text-fill-color:#fff;color:#fff;text-shadow:none}
+/* nút dừng chuyển động (WCAG 2.2.2), góc trên phải sân khấu, dưới thanh đầu trang */
+.sns-dung{position:absolute;right:16px;top:76px;z-index:2;min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.22);background:rgba(8,12,26,.7);color:#eef1f5;font:600 .82rem/1 inherit}
+.sns-dung:hover,.sns-dung:focus-visible{background:rgba(30,40,70,.9)}
+.sns-dung[aria-pressed="true"]{border-color:#7fd1db}
+/* các bến xếp chồng lên sân khấu: phần trống của bến cho bấm xuyên tới nút dừng, chỉ thẻ chữ nhận bấm */
+.sns-buoc{pointer-events:none}
+.sns-the,.sns-nguon{pointer-events:auto}

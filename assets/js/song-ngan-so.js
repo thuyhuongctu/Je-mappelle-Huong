@@ -38,6 +38,7 @@
   var quanDao = [null, null];
   var TEN_QD = { vi: ['Quần đảo Hoàng Sa', 'Quần đảo Trường Sa'], en: ['Hoàng Sa Archipelago', 'Trường Sa Archipelago'], fr: ['Archipel de Hoàng Sa', 'Archipel de Trường Sa'] };
   var W = 0, H = 0, dpr = 1, hat = [], N = 0, diemVN = [], canTho = [268 / 1129, 1020 / 1129];
+  var dung = false, tDung = 0;   // nút «Dừng chuyển động» (WCAG 2.2.2): đứng yên, chỉ vẽ lại khi cuộn
   var hien = false, raf = 0, t0 = 0, dauCuon = 0, P = 0, bDang = -1;
 
   function rnd(a) { var x = Math.sin(a * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
@@ -241,18 +242,31 @@
     raf = 0;
     if (!hien || document.hidden) return;
     tienDo();
-    ve(ts / 1000);
-    if (!giam) raf = requestAnimationFrame(vong);
+    if (!dung) tDung = ts / 1000;
+    ve(tDung);
+    if (!giam && !dung) raf = requestAnimationFrame(vong);
   }
   function chay() { if (!raf && hien) raf = requestAnimationFrame(vong); }
 
+  if (!giam) {
+    var nut = document.createElement('button');
+    nut.type = 'button'; nut.className = 'sns-dung'; nut.setAttribute('aria-pressed', 'false');
+    nut.innerHTML = '<span aria-hidden="true">⏸</span> <span class="lang-vi">Dừng chuyển động</span><span class="lang-en">Pause motion</span><span class="lang-fr">Mettre en pause</span>';
+    nut.addEventListener('click', function () {
+      dung = !dung;
+      nut.setAttribute('aria-pressed', String(dung));
+      nut.firstChild.textContent = dung ? '▶' : '⏸';
+      chay();
+    });
+    khoi.querySelector('.sns-san').appendChild(nut);
+  }
   doCo();
   tienDo();
   ve(0);
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { hien = es[0].isIntersecting; chay(); }, { rootMargin: '100px 0px' }).observe(khoi);
+    new IntersectionObserver(function (es) { hien = es[es.length - 1].isIntersecting; chay(); }, { rootMargin: '100px 0px' }).observe(khoi);
   } else { hien = true; chay(); }
-  addEventListener('scroll', function () { if (giam) chay(); }, { passive: true });
+  addEventListener('scroll', function () { if (giam || dung) chay(); }, { passive: true });
   var hen = 0;
   addEventListener('resize', function () { clearTimeout(hen); hen = setTimeout(function () { doCo(); chay(); if (giam) ve(0); }, 150); });
   document.addEventListener('visibilitychange', chay);
