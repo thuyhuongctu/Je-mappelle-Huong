@@ -52,9 +52,9 @@
     nha: {
       k: { vi: 'Bến nhà · nước nhà (home country)', en: 'Home port · home country', fr: 'Port d’attache · pays d’origine' },
       t: { vi: 'Cần Thơ, Việt Nam', en: 'Cần Thơ, Việt Nam', fr: 'Cần Thơ, Viêt Nam' },
-      p: { vi: 'Nơi tôi giảng dạy, tại Trường Kinh tế, Đại học Cần Thơ, và nơi BizOn ra đời: trò chơi mô phỏng để sinh viên đưa một doanh nghiệp từ nước nhà ra thị trường các nước sở tại (host country).',
-           en: 'Where I teach, at the School of Economics, Can Tho University, and where BizOn was born: a simulation game in which students take a firm from its home country into host-country markets.',
-           fr: 'Là où j’enseigne, à l’École d’économie de l’Université de Cần Thơ, et là où est né BizOn : un jeu de simulation où les étudiants emmènent une entreprise de son pays d’origine vers les marchés des pays d’accueil.' },
+      p: { vi: 'Nơi tôi là nghiên cứu sinh tiến sĩ Quản trị kinh doanh, tại Trường Kinh tế, Đại học Cần Thơ, và nơi BizOn ra đời: trò chơi mô phỏng để sinh viên đưa một doanh nghiệp từ nước nhà ra thị trường các nước sở tại (host country).',
+           en: 'Where I am a PhD candidate in Business Administration, at the School of Economics, Can Tho University, and where BizOn was born: a simulation game in which students take a firm from its home country into host-country markets.',
+           fr: 'Là où je suis doctorante en gestion, à l’École d’économie de l’Université de Cần Thơ, et là où est né BizOn : un jeu de simulation où les étudiants emmènent une entreprise de son pays d’origine vers les marchés des pays d’accueil.' },
       a: [['#teaching', { vi: 'Giảng dạy', en: 'Teaching', fr: 'Enseignement' }], ['https://bizonland.com/', { vi: 'BizOn', en: 'BizOn', fr: 'BizOn' }]]
     },
     song: {
