@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v448';
+const CACHE = 'jshuong-v451';
 /* 13/12/2026 – danh sách tải trước chỉ giữ thứ trang cần để mở được khi mất mạng: các trang HTML, CSS, JS,
    phông của trang chủ, dữ liệu nhỏ và ảnh từ 30 KB trở xuống (thêm ảnh tĩnh của cảnh mở đầu). Trước đây danh sách
    gồm cả tờ tranh động, bìa nhạc, biểu tượng 512 px, three.js và phông của trang con: khoảng 6,7 MB tải ngầm ở lần ghé
@@ -150,7 +150,12 @@ const CORE = [
 self.addEventListener('install', (e) => {
   // cache.addAll() từ chối cả danh sách nếu có hai mục trùng nhau (InvalidStateError) và service worker không cài được:
   // lỗi này đã nằm trên trang từ bản v120 (21/09/2026) tới v362. Lọc trùng ở đây; scripts/check-site.py cũng kiểm.
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(Array.from(new Set(CORE)))).then(() => self.skipWaiting()));
+  // cache: 'reload' (19/12/2026): addAll() mặc định được lấy từ bộ nhớ đệm HTTP của trình duyệt (GitHub Pages để 10 phút),
+  // nên một vu-tru.css cũ còn trong đó bị chép thẳng vào bộ đệm phiên bản MỚI và nằm lì tới lần nâng số sau, trong khi
+  // trang (đi mạng trước) đã là bản mới: chị thấy ba thẻ «Ba câu hỏi» mất hết kiểu, thành một đoạn chữ gạch chân.
+  e.waitUntil(caches.open(CACHE)
+    .then((c) => c.addAll(Array.from(new Set(CORE)).map((u) => new Request(u, { cache: 'reload' }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {

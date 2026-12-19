@@ -376,6 +376,12 @@ html:not([data-bo-cuc=co-dien]) .quy-dao{display:block}
 .qd-ct dt{font-weight:600;color:#f6f1e7;white-space:nowrap}
 .qd-ct dd{margin:0;color:#c8bdb0;font-size:.92rem}
 .qd-chu-y{font-size:.86rem;border-left:3px solid #c45c3a;padding:4px 0 4px 12px}
+/* băng tranh đất sét đầu mỗi khối (19/12/2026): trải hết hai cột, 21:9 trên máy tính, 16:9 trên điện thoại; cầu Ô Thước 2:1 */
+.nc-tranh{grid-column:1/-1;margin:0;border-radius:26px;overflow:hidden;background:#141821;
+  box-shadow:inset 0 2px 0 rgba(255,240,220,.08),0 18px 36px -18px rgba(0,0,0,.7)}
+.nc-tranh img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover}
+.nc-tranh[data-tranh=cau-o-thuoc] img{aspect-ratio:2/1}
+@media (max-width:860px){.nc-tranh img,.nc-tranh[data-tranh=cau-o-thuoc] img{aspect-ratio:16/9}}
 .qd-phong{margin:0;border-radius:22px;overflow:hidden;background:#1d171d;box-shadow:inset 0 2px 0 rgba(255,240,220,.08),0 14px 30px rgba(0,0,0,.45)}
 .qd-phong canvas{display:block;width:100%;aspect-ratio:16/11}
 .qd-nhom{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 4px}
@@ -522,21 +528,56 @@ dialog.vt-cua-tram::backdrop{background:rgba(3,5,10,.62);backdrop-filter:blur(3p
 .ben-gon a:focus-visible,.ben-gon .btn:focus-visible{outline:3px solid #ffbb4a;outline-offset:3px}
 .ben-gon .bs-nghe[hidden]{display:none}
 
-/* ===== Ba câu hỏi: hồi 3–5 gộp thành ba thẻ ===== */
-.bch3-luoi{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:8px}
+/* ===== Ba câu hỏi: hồi 3–5 gộp thành ba thẻ =====
+   19/12/2026, thiết kế lại: mỗi thẻ một màu của bộ đất sét (data-mau: dat / song / ho), huy hiệu tròn nổi khối như đất
+   nặn, vệt màu ở mép trên, số lớn tô theo màu thẻ. --bch3-chu là màu CHỮ (đã đo ≥ 4,5 trên nền thẻ ở cả hai chế độ),
+   --bch3-mau là màu MẢNG (huy hiệu, vệt mép), --bch3-huy là màu nét trong huy hiệu. */
+.bch3-luoi{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:10px}
 @media(min-width:860px){.bch3-luoi{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.bch3-the{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:20px;text-decoration:none;
-  background:var(--surface,#fff);color:var(--ink,#222);border:1px solid var(--line,#ddd);box-shadow:0 2px 3px rgba(0,0,0,.04),0 12px 28px rgba(0,0,0,.08);
-  transition:transform .2s ease,border-color .2s ease}
-.bch3-the:hover{border-color:var(--clay,#c45c3a);transform:translateY(-2px)}
+.bch3-the{--bch3-mau:#c45c3a;--bch3-chu:#a54d31;--bch3-huy:#fffcf5;
+  position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border-radius:26px;text-decoration:none;overflow:hidden;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bch3-mau) 11%,var(--surface,#fffcf5)) 0,var(--surface,#fffcf5) 58%);
+  color:var(--ink,#1c1814);border:1px solid color-mix(in srgb,var(--bch3-mau) 26%,var(--line,#e2d8c7));
+  box-shadow:inset 0 5px 0 var(--bch3-mau),inset 0 -7px 0 rgba(60,40,20,.07),inset 0 8px 14px rgba(255,255,255,.5),0 18px 34px -20px rgba(60,40,20,.45);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease}
+.bch3-the[data-mau=song]{--bch3-mau:#3f6f68;--bch3-chu:#3a675f}
+.bch3-the[data-mau=ho]{--bch3-mau:#b8842c;--bch3-chu:#7f5b16}
+.bch3-the:hover{transform:translateY(-4px);box-shadow:inset 0 5px 0 var(--bch3-mau),inset 0 -7px 0 rgba(60,40,20,.07),inset 0 8px 14px rgba(255,255,255,.5),0 26px 40px -20px rgba(60,40,20,.55)}
 .bch3-the:focus-visible{outline:3px solid #f2a33a;outline-offset:3px}
-.bch3-hoi{font:700 1.08rem/1.3 var(--sans)}
-.bch3-so{font:800 clamp(2.1rem,4vw,2.8rem)/1 var(--sans);color:var(--clay-ink,#a54d31);letter-spacing:-.02em}
-.bch3-loi{font-size:.92rem;line-height:1.55}
-.bch3-loi cite{font-style:normal;color:var(--muted,#666)}
-.bch3-di{margin-top:auto;font-weight:700;color:var(--clay-ink,#a54d31)}
-.bch3-nguon{margin-top:14px;font-size:.85rem;color:var(--muted,#666)}
-.bch3-nguon summary{cursor:pointer;min-height:32px}
+.bch3-dau{display:flex;align-items:center;gap:12px}
+.bch3-huy{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;color:var(--bch3-huy);
+  background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--bch3-mau) 70%,#fff) 0,var(--bch3-mau) 58%,color-mix(in srgb,var(--bch3-mau) 78%,#000) 100%);
+  box-shadow:inset 0 -5px 0 rgba(0,0,0,.16),inset 0 3px 4px rgba(255,255,255,.35),0 8px 14px -6px color-mix(in srgb,var(--bch3-mau) 70%,transparent)}
+.bch3-huy svg{width:32px;height:32px}
+.bch3-nhan{font:700 .74rem/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--bch3-chu)}
+.bch3-hoi{font:700 1.12rem/1.32 var(--sans);margin-top:4px}
+.bch3-so{font:800 clamp(2.4rem,4.6vw,3.2rem)/1 var(--sans);color:var(--bch3-chu);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bch3-loi{font-size:.93rem;line-height:1.58;color:color-mix(in srgb,var(--ink,#1c1814) 86%,transparent)}
+.bch3-loi cite{font-style:normal;color:var(--muted,#6f6459)}
+.bch3-di{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;
+  font-weight:700;font-size:.92rem;color:var(--bch3-chu);background:color-mix(in srgb,var(--bch3-mau) 13%,transparent);
+  box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--bch3-mau) 22%,transparent)}
+.bch3-the:hover .bch3-di{background:color-mix(in srgb,var(--bch3-mau) 22%,transparent)}
+/* chế độ tối (giao diện vũ trụ mặc định): mặt thẻ là đất sét tối có ánh màu, chữ màu sáng lên cho đủ tương phản */
+:root[data-theme=dark] .bch3-the{--bch3-chu:#f0956a;--bch3-huy:#17130f;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bch3-mau) 24%,#141821) 0,#11151d 62%);border-color:color-mix(in srgb,var(--bch3-mau) 40%,rgba(255,255,255,.08));
+  box-shadow:inset 0 5px 0 var(--bch3-mau),inset 0 -7px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.07),0 22px 40px -22px rgba(0,0,0,.9)}
+:root[data-theme=dark] .bch3-the[data-mau=song]{--bch3-mau:#4f8f86;--bch3-chu:#86cbbf}
+:root[data-theme=dark] .bch3-the[data-mau=ho]{--bch3-mau:#c99a3e;--bch3-chu:#eabd62}
+:root[data-theme=dark] .bch3-the:hover{box-shadow:inset 0 5px 0 var(--bch3-mau),inset 0 -7px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.07),0 30px 46px -22px rgba(0,0,0,.95)}
+:root[data-theme=dark] .bch3-loi{color:#d6dde6}
+:root[data-theme=dark] .bch3-loi cite{color:#aeb8c4}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .bch3-the{--bch3-chu:#f0956a;--bch3-huy:#17130f;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--bch3-mau) 24%,#141821) 0,#11151d 62%);border-color:color-mix(in srgb,var(--bch3-mau) 40%,rgba(255,255,255,.08));
+    box-shadow:inset 0 5px 0 var(--bch3-mau),inset 0 -7px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.07),0 22px 40px -22px rgba(0,0,0,.9)}
+  :root:not([data-theme=light]) .bch3-the[data-mau=song]{--bch3-mau:#4f8f86;--bch3-chu:#86cbbf}
+  :root:not([data-theme=light]) .bch3-the[data-mau=ho]{--bch3-mau:#c99a3e;--bch3-chu:#eabd62}
+  :root:not([data-theme=light]) .bch3-loi{color:#d6dde6}
+  :root:not([data-theme=light]) .bch3-loi cite{color:#aeb8c4}
+}
+.bch3-nguon{margin-top:16px;font-size:.85rem;color:var(--muted,#6f6459)}
+.bch3-nguon summary{cursor:pointer;min-height:44px;line-height:44px}   /* giữ display:list-item cho còn tam giác ▶ */
 .bch3-nguon li{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.bch3-the{transition:none}.bch3-the:hover{transform:none}}
 
