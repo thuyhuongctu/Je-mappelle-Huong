@@ -1,16 +1,23 @@
 /* ============================================================================
    song-ngan-so.js — «Dòng sông Ngân của dữ liệu» (19/12/2026), đi cùng song-ngan-so.css
    ----------------------------------------------------------------------------
-   Ý từ Atlas of Global Development 2026 của Ngân hàng Thế giới: hạt bay tụ thành biểu đồ khi cuộn.
-   Ở đây hạt là sao. Bến 0: sao chảy thành dải sông Ngân. Bến 1–3: dòng dừng lại, lắng thành một vòng
-   hạt, mỗi hạt sáng là một đơn vị của con số đã công bố (113 nghiên cứu; 17 trên 50 nền kinh tế;
-   107 đợt khảo sát quốc gia–năm). Bến 4: sao đổ về hình Việt Nam (assets/js/vn-shape.js, Natural Earth),
-   sáng ở Cần Thơ. Chỉ quy mô và số đã công bố, không có kết quả luận án chưa công bố.
+   Làm lại 19/12/2026 theo trang gốc Atlas of Global Development 2026 (World Bank) và lời chị dặn: «giữ hình
+   3D đất sét vốn có của web và kết hợp hiệu ứng».
 
-   Một canvas 2D dính (sticky) cả khối; tiến độ = vị trí cuộn trong khối. Chỉ vẽ khi khối trong màn hình
-   và tab đang mở. Điện thoại ít hạt hơn, độ phân giải điểm ảnh tối đa 1,5. Giảm chuyển động: dòng không
-   trôi, hạt nhảy thẳng tới bến đang đọc. Tiết kiệm dữ liệu hoặc không có canvas: thêm lớp .sns-tinh,
-   thẻ đứng như đoạn văn.
+   Học từ Atlas: nền trơn, nhiều khoảng thở; mỗi màn một con số lớn ở GIỮA một vòng đo; vòng tô dần khi cuộn
+   tới, hạt bắn ra như bụi ở đầu cung; phần chưa tô là bụi xám. Thẻ chữ có vạch màu bên trái.
+   Giữ của trang: hạt là hạt đất sét (tròn, điểm sáng, bóng đổ), và mỗi bến có một tượng Hương đất sét đã có
+   sẵn trên trang (chào, đọc sách, cuộn thư, tấm bảng, chèo xuồng) đứng cạnh vòng đo.
+
+   Bến 0: hạt trôi thành dòng sông. Bến 1–3: vòng đo, mỗi hạt trên vòng là một đơn vị của con số đã công bố
+   (113 nghiên cứu; 17 trên 50 nền kinh tế; 107 đợt khảo sát quốc gia–năm). Bến 4: bản đồ chấm lưới Việt Nam
+   có quần đảo Hoàng Sa và Trường Sa (assets/js/vn-shape.js, Natural Earth), sáng ở Cần Thơ, xuồng đất sét đậu
+   cạnh đồng bằng. Chỉ quy mô và số đã công bố, không có kết quả luận án chưa công bố.
+
+   Màu đọc từ biến CSS của bảng màu đang dùng (--paper, --ink, --clay, --river, --amber, --muted), nên vòng đo
+   hợp với cả năm bảng màu. Một canvas 2D dính cả khối; chỉ vẽ khi khối trong màn hình và tab đang mở. Giảm
+   chuyển động: không trôi, vòng tô đủ ngay. Tiết kiệm dữ liệu hoặc không có canvas: lớp .sns-tinh, thẻ đứng
+   như đoạn văn, tượng không hiện.
    ========================================================================== */
 (function () {
   'use strict';
@@ -21,34 +28,63 @@
   var tietKiem = !!(navigator.connection && navigator.connection.saveData);
   if (!g || tietKiem) { khoi.classList.add('sns-tinh'); return; }
   var giam = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var san = khoi.querySelector('.sns-san');
   var buoc = [].slice.call(khoi.querySelectorAll('.sns-buoc'));
   var tam = khoi.querySelector('.sns-tam');
   var so = [].slice.call(khoi.querySelectorAll('.sns-so'));
   var S = buoc.length;
 
-  // màu trên trời đêm: đất nung, dòng sông (sáng lên cho nền tối), hổ phách, sao trắng, sao mờ
-  var DAT = [224, 128, 85], SONG = [127, 209, 219], HO = [240, 196, 120], TRANG = [244, 246, 248], MO = [120, 132, 150];
-  // vòng của từng bến: số hạt sáng, số hạt được tô, màu
-  var VONG = {
-    1: { n: 113, sang: 113, mau: DAT },
-    2: { n: 50, sang: 17, mau: SONG },
-    3: { n: 107, sang: 107, mau: HO }
-  };
+  /* tượng đất sét (loading="lazy": bản tĩnh ẩn sân khấu nên trình duyệt không tải) */
+  var tuong = [].slice.call(khoi.querySelectorAll('.sns-tuong img'));
+  function tlAnh(im) { var w = +im.getAttribute('width'), h = +im.getAttribute('height'); return w && h ? w / h : 0.5; }
 
-  var quanDao = [null, null];
+  // vòng của từng bến: số hạt (đơn vị), số hạt được tô, biến màu
+  var VONG = { 1: { n: 113, sang: 113, bien: '--clay' }, 2: { n: 50, sang: 17, bien: '--river' }, 3: { n: 107, sang: 107, bien: '--amber' } };
   var TEN_QD = { vi: ['Quần đảo Hoàng Sa', 'Quần đảo Trường Sa'], en: ['Hoàng Sa Archipelago', 'Trường Sa Archipelago'], fr: ['Archipel de Hoàng Sa', 'Archipel de Trường Sa'] };
-  var W = 0, H = 0, dpr = 1, hat = [], N = 0, diemVN = [], canTho = [268 / 1129, 1020 / 1129];
-  var dung = false, tDung = 0;   // nút «Dừng chuyển động» (WCAG 2.2.2): đứng yên, chỉ vẽ lại khi cuộn
-  var hien = false, raf = 0, t0 = 0, dauCuon = 0, P = 0, bDang = -1;
+
+  /* ---- hạt đất sét: mỗi màu một tấm vẽ sẵn (tròn, sáng trên trái, sẫm ở rìa, bóng đổ nhẹ) ---- */
+  var TAM = {}, CO_TAM = 40;
+  function tamHat(mau) {
+    if (TAM[mau]) return TAM[mau];
+    var c = document.createElement('canvas'); c.width = c.height = CO_TAM;
+    var x = c.getContext('2d'), r = CO_TAM * 0.34, o = CO_TAM / 2;
+    x.fillStyle = 'rgba(20,12,6,.28)'; x.beginPath(); x.ellipse(o + r * 0.2, o + r * 0.38, r * 0.95, r * 0.7, 0, 0, 6.2832); x.fill();
+    var gr = x.createRadialGradient(o - r * 0.4, o - r * 0.45, r * 0.1, o, o, r);
+    gr.addColorStop(0, 'rgba(255,255,255,.65)'); gr.addColorStop(0.3, mau); gr.addColorStop(1, mau);
+    x.fillStyle = gr; x.beginPath(); x.arc(o, o, r, 0, 6.2832); x.fill();
+    var vien = x.createRadialGradient(o, o, r * 0.55, o, o, r);
+    vien.addColorStop(0, 'rgba(0,0,0,0)'); vien.addColorStop(1, 'rgba(30,15,5,.28)');
+    x.fillStyle = vien; x.beginPath(); x.arc(o, o, r, 0, 6.2832); x.fill();
+    TAM[mau] = c; return c;
+  }
+
+  var W = 0, H = 0, dpr = 1, hat = [], N = 0, diemVN = [], quanDao = [null, null], canTho = [268 / 1129, 1020 / 1129], tlVN = 1000 / 1129, oVN = 0.012;
+  var dung = false, tDung = 0, hien = false, raf = 0, P = 0, bDang = -1, M = {};
+  var px = new Float32Array(0), py = new Float32Array(0), sao = [];
 
   function rnd(a) { var x = Math.sin(a * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   function gauss(a) { return (rnd(a) + rnd(a + 17.3) + rnd(a + 41.9) - 1.5) / 1.5; }
   function tron(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+  function ngonNgu() { var l = document.documentElement.lang; return l === 'vi' || l === 'fr' ? l : 'en'; }
 
-  /* điểm rải trong hình Việt Nam (đất liền + đảo + hai quần đảo), toạ độ 0..1 theo chiều cao */
+  /* màu của bảng màu đang dùng; đọc lại khi đổi bảng màu hoặc giao diện sáng/tối */
+  function docMau() {
+    var cs = getComputedStyle(document.documentElement);
+    function v(k, d) { return (cs.getPropertyValue(k) || '').trim() || d; }
+    M = { paper: v('--paper', '#f6f1e7'), ink: v('--ink', '#1c1814'), muted: v('--muted', '#6f6459'),
+      '--clay': v('--clay', '#c45c3a'), '--river': v('--river', '#3f6f68'), '--amber': v('--amber', '#b8842c') };
+    M.dong = [M['--clay'], M['--river'], M['--amber']];
+    // giao diện vũ trụ (nền tối): giữ trời sao và dải Ngân Hà phía sau vòng đo
+    var c = document.createElement('canvas').getContext('2d'); c.fillStyle = M.paper; var hx = c.fillStyle;
+    var rgb = /^#([0-9a-f]{6})$/i.test(hx) ? [1, 3, 5].map(function (i) { return parseInt(hx.substr(i, 2), 16); }) : [255, 255, 255];
+    M.dem = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) < 70;
+  }
+
+  /* bản đồ chấm lưới: điểm lưới so le trong hình Việt Nam, cộng chùm điểm hai quần đảo.
+     [x, y, loại, đảo]: loại 0 = đất liền, 2 = Hoàng Sa, 3 = Trường Sa; toạ độ chia cho chiều cao hình. */
   function taoDiemVN(soDiem) {
     var V = window.VN_SHAPE; diemVN = [];
-    if (!V) return;
+    if (!V || !V.rings) return;
     var rings = V.rings, w = V.w, h = V.h;
     function trong(x, y) {
       var c = false;
@@ -60,107 +96,175 @@
       }
       return c;
     }
-    // một phần tư số điểm nằm trên đường viền cho hình rõ nét
-    var vien = rings[0], dai = Math.round(soDiem * 0.28);
-    for (var k = 0; k < dai; k++) {
-      var q = vien[Math.floor(k / dai * (vien.length - 1))];
-      diemVN.push([q[0] / h, q[1] / h, 1]);
-    }
-    // hai quần đảo Hoàng Sa và Trường Sa: mỗi đảo một chùm hạt sáng, đánh dấu 2 để vẽ to và sáng hơn
-    (V.dao || []).forEach(function (d) { for (var m = 0; m < 9; m++) diemVN.push([(d[0] + gauss(m * 3.7 + d[0]) * d[2] * 0.7) / h, (d[1] + gauss(m * 5.1 + d[1]) * d[2] * 0.7) / h, 2]); });
     var ds = V.dao || [];
+    ds.forEach(function (d, k) {
+      for (var m = 0; m < 5; m++) diemVN.push([(d[0] + gauss(m * 3.7 + d[0]) * d[2] * 0.5) / h, (d[1] + gauss(m * 5.1 + d[1]) * d[2] * 0.5) / h, k < 4 ? 2 : 3, k]);
+    });
     function tamCum(a) { var x = 0, y = 0; a.forEach(function (d) { x += d[0]; y += d[1]; }); return a.length ? [x / a.length / h, y / a.length / h] : null; }
     quanDao = [tamCum(ds.slice(0, 4)), tamCum(ds.slice(4))];
-    var thu = 0;
-    while (diemVN.length < soDiem && thu < soDiem * 60) {
-      thu++;
-      var x = rnd(thu * 1.7) * w, y = rnd(thu * 2.3 + 9) * h;
-      if (trong(x, y)) diemVN.push([x / h, y / h, 0]);
+    var trung = 0; for (var q = 0; q < 1500; q++) if (trong(rnd(q * 1.7) * w, rnd(q * 2.3 + 9) * h)) trung++;
+    var can = Math.max(50, soDiem - diemVN.length), buocL = Math.sqrt(trung / 1500 * w * h / can);
+    var luoi = [];
+    for (var y = buocL / 2, hang = 0; y < h; y += buocL * 0.866, hang++) {
+      for (var x = (hang % 2 ? buocL / 2 : 0) + buocL / 4; x < w; x += buocL) if (trong(x, y)) luoi.push([x / h, y / h, 0, -1]);
     }
-    canTho = [268 / h, 1020 / h];
-    window.__snsW = w / h;
+    var nhay = Math.max(1, luoi.length / can);
+    for (var t = 0; t < luoi.length && diemVN.length < soDiem; t += nhay) diemVN.push(luoi[Math.floor(t)]);
+    canTho = [268 / h, 1020 / h]; tlVN = w / h; oVN = buocL / h;
   }
 
   function taoHat() {
-    var dt = W < 700;
-    N = dt ? 700 : Math.min(2000, Math.round(W * H / 700));
+    N = W < 700 ? 650 : Math.min(1400, Math.round(W * H / 750));
     hat = [];
     for (var i = 0; i < N; i++) {
-      var r1 = rnd(i + 1);
-      hat.push({
-        u: rnd(i * 3.1),                      // vị trí dọc dòng sông
-        lan: gauss(i * 5.7),                  // lệch ngang khỏi tim dòng
-        toc: 0.012 + rnd(i * 7.9) * 0.02,     // tốc độ trôi
-        goc: rnd(i * 2.9) * 6.2832,           // góc khi là bụi quanh vòng
-        rr: gauss(i * 4.3),                   // lệch bán kính khi là bụi
-        tre: rnd(i * 8.3) * 0.28,             // trễ khi chuyển bến
-        co: 0.7 + rnd(i * 6.1) * 1.3,         // cỡ
-        mauSong: r1 < 0.3 ? HO : r1 < 0.45 ? SONG : TRANG,
-        pha: rnd(i * 9.7) * 6.2832
-      });
+      hat.push({ u: rnd(i * 3.1), lan: gauss(i * 5.7), toc: 0.01 + rnd(i * 7.9) * 0.016, g: rnd(i * 1.37),
+        rr: Math.abs(gauss(i * 4.3)), tre: rnd(i * 8.3) * 0.28, co: 0.7 + rnd(i * 6.1) * 0.6, d: i % 3, pha: rnd(i * 9.7) * 6.2832 });
+    }
+    px = new Float32Array(N); py = new Float32Array(N);
+    sao = [];
+    for (var q = 0, ns = Math.round(W * H / 2600); q < ns; q++) {
+      var ux = rnd(q * 5.3 + 2), dai = rnd(q * 3.9 + 7) < 0.45;   // gần nửa số sao tụ theo dải Ngân Hà chéo màn hình
+      sao.push([ux * W, dai ? H * (0.95 - 0.85 * ux) + gauss(q * 2.2) * H * 0.12 : rnd(q * 7.1 + 1) * H, 0.4 + rnd(q * 1.9) * 1.1, rnd(q * 4.4) * 6.28]);
     }
     taoDiemVN(N);
   }
 
+  /* chiều cao thẻ của từng bến (điện thoại: thẻ ở đáy, hình dùng phần phía trên) */
+  var caoThe = [], dem = 0;
+  function doThe() {
+    caoThe = buoc.map(function (el) { var t = el.querySelector('.sns-the'); return t ? t.offsetHeight : 0; });
+    dem = parseFloat(getComputedStyle(buoc[0]).paddingBottom) || 0;
+  }
   function doCo() {
-    var r = khoi.querySelector('.sns-san').getBoundingClientRect();
+    var r = san.getBoundingClientRect();
     dpr = Math.min(1.5, window.devicePixelRatio || 1);
     W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    taoHat();
-    datTam();
+    docMau(); doThe(); taoHat();
   }
 
-  function hinh() {   // tâm và bán kính vòng, khung bản đồ
-    var dt = W <= 860;
-    var cx = dt ? W * 0.5 : W * 0.66, cy = dt ? H * 0.3 : H * 0.5;
-    var R = dt ? Math.min(W * 0.33, H * 0.2) : Math.min(H * 0.3, W * 0.2);
-    var mh = dt ? H * 0.5 : H * 0.84;
-    return { cx: cx, cy: cy, R: R, mh: mh };
+  /* tâm, bán kính vòng đo, khung bản đồ, và vùng dành cho tượng.
+     Máy tính: thẻ bên trái, vòng ở giữa phải, tượng đứng bên phải vòng. Điện thoại: thẻ ở đáy; vòng lệch trái
+     trong phần phía trên thẻ, tượng đứng sát mép phải. Chiều cao thẻ nội suy theo P nên hình co giãn êm. */
+  function hinh() {
+    var dt = W <= 860 && H > W * 0.75, tren = dt ? 70 : 76, k;   // điện thoại nằm ngang: dùng bố cục máy tính
+    if (dt) {
+      var k0 = Math.floor(P), k1 = Math.min(S - 1, k0 + 1), f = P - k0;
+      var the = caoThe.length ? caoThe[k0] + ((caoThe[k1] || 0) - caoThe[k0]) * f : H * 0.4;
+      var day = H - dem - the - 12, cao = Math.max(1, day - tren);
+      var R = Math.max(6, Math.min(W * 0.27, cao / 2.6));
+      k = { dt: true, cx: Math.max(R + 14, W * 0.42), cy: tren + cao / 2, R: R, tren: tren, day: day,
+        mh: Math.max(20, Math.min(cao - 6, (W - 12) / tlVN)), oy: tren + 2 };
+    } else {
+      var R2 = Math.min(H * 0.27, W * 0.16);
+      k = { dt: false, cx: W * 0.6, cy: H * 0.53, R: R2, tren: tren, day: H - 24, mh: H * 0.8, oy: H * 0.12 };
+    }
+    k.ox = dt ? (W - tlVN * k.mh) / 2 : k.cx - tlVN * k.mh / 2;   // điện thoại: bản đồ giữa màn, vòng lệch trái chừa chỗ cho tượng
+    return k;
   }
-  function datTam() {
-    var k = hinh();
-    if (tam) { tam.style.left = k.cx + 'px'; tam.style.top = k.cy + 'px'; }
+  function datTam(k) {
+    if (!tam) return;
+    tam.style.left = k.cx + 'px'; tam.style.top = k.cy + 'px';
+    tam.style.setProperty('--sns-r', Math.round(k.R) + 'px');
+  }
+  // vòng đo tô dần khi cuộn tới bến (giảm chuyển động: tô đủ ngay)
+  function to(b) { return giam ? 1 : tron(b - 0.6, b - 0.08, P); }
+
+  /* tượng của bến j: chỗ đứng (trái, đáy) và chiều cao, theo hình của khung hiện tại */
+  function choTuong(j, im, k) {
+    var tl = tlAnh(im), h, x, y;
+    if (j === S - 1) {
+      var gx = k.ox + canTho[0] * k.mh, gy = k.oy + canTho[1] * k.mh;
+      if (k.dt && quanDao[0] && quanDao[1]) {   // điện thoại: phía tây đồng bằng không còn chỗ, xuồng ra biển giữa hai quần đảo
+        h = k.mh * 0.16;
+        x = k.ox + (quanDao[0][0] + quanDao[1][0]) / 2 * k.mh - h * tl / 2; y = k.oy + (quanDao[0][1] + quanDao[1][1]) / 2 * k.mh + h / 2;
+        x = Math.min(W - h * tl - 4, x);
+      } else {   // máy tính: xuồng đậu phía tây Cần Thơ
+        h = k.mh * 0.19;
+        x = Math.max(4, gx - h * tl - 34); y = gy + h * 0.6;
+      }
+    } else if (j === 0) {   // bến đầu: đứng ở phía phải, dưới dòng sông
+      h = k.dt ? Math.min((k.day - k.tren) * 0.78, H * 0.36) : H * 0.52;
+      x = k.dt ? W - h * tl - 8 : W * 0.8 - h * tl / 2; y = k.dt ? k.day : H * 0.94;
+    } else if (k.dt) {   // điện thoại: sát mép phải, không chạm vòng
+      var rong = Math.max(30, W - (k.cx + k.R * 1.08) - 6);
+      h = Math.min(k.R * 2.3, (k.day - k.tren) * 0.92, rong / tl);
+      x = W - h * tl - 6; y = k.cy + k.R * 1.12;
+    } else {   // máy tính: đứng bên phải vòng, chân ngang đáy vòng
+      h = Math.min(k.R * 2.2, (W - k.cx - k.R * 1.1 - 30) / tl);
+      x = k.cx + k.R * 1.1; y = k.cy + k.R * 1.08;
+    }
+    return { x: x, y: Math.min(H - 4, y), h: Math.max(0, h) };
+  }
+  function veTuong(k) {
+    tuong.forEach(function (im) {
+      var j = +im.getAttribute('data-buoc'), c = choTuong(j, im, k);
+      var op = giam ? (j === Math.round(P) ? 1 : 0) : Math.max(0, 1 - Math.abs(P - j) * 2.2);
+      im.style.height = Math.round(c.h) + 'px';
+      im.style.transform = 'translate(' + Math.round(c.x) + 'px,' + Math.round(c.y - c.h + (1 - op) * 18) + 'px)';
+      im.style.opacity = op.toFixed(2);
+      im.style.visibility = op > 0.01 ? 'visible' : 'hidden';
+    });
   }
 
-  /* vị trí và màu của hạt i ở bến b, thời điểm t */
-  function viTri(i, b, t, o) {
-    var h = hat[i], k = hinh();
-    if (b === 0 || b < 0) {
+  /* vị trí, màu, cỡ của hạt i ở bến b */
+  function viTri(i, b, t, o, k) {
+    var h = hat[i], song = giam || dung ? 0 : 1, sz = k.dt ? 1.6 : 2;
+    if (b <= 0) {   // dòng sông uốn khúc, chảy từ dưới trái lên trên phải
       var u = (h.u + (giam ? 0 : t * h.toc)) % 1;
-      var x = W * (-0.08 + 1.16 * u);
-      var y = H * (0.82 - 0.62 * u) + Math.sin(u * 7.5 + (giam ? 0 : t * 0.25)) * H * 0.06;
-      var be = H * 0.085 * (1 + 0.6 * Math.sin(u * 4 + 1));
-      o.x = x + h.lan * be * 0.45; o.y = y + h.lan * be;
-      o.c = h.mauSong; o.a = 0.45 + 0.55 * (1 - Math.min(1, Math.abs(h.lan))); o.s = 0.6 + h.co; o.tron = false;
+      var x = W * (-0.06 + 1.12 * u);
+      var y = H * (0.78 - 0.5 * u) + Math.sin(u * 6.4 + 0.4) * H * 0.08;
+      var be = H * (k.dt ? 0.045 : 0.06) * (1 + 0.5 * Math.sin(u * 5 + 1));
+      o.x = x + h.lan * be * 0.35; o.y = y + h.lan * be;
+      o.m = Math.abs(h.lan) > 0.8 ? M.muted : M.dong[h.d]; o.a = 0.5 + 0.5 * (1 - Math.min(1, Math.abs(h.lan))); o.s = sz + 0.2 + h.co * 1.1;
       return;
     }
-    if (b >= 4 && !diemVN.length) { viTri(i, 3, t, o); return; }   // vn-shape.js chưa tải (ngoại tuyến): đứng ở vòng bến 3
+    if (b >= 4 && !diemVN.length) b = 3;   // vn-shape.js chưa tải (ngoại tuyến): đứng ở vòng bến 3
     if (b >= 4) {
-      var d = diemVN[i % (diemVN.length || 1)] || [0.3, 0.5, 0];
-      var ww = (window.__snsW || 0.886) * k.mh;
-      var ox = k.cx - ww / 2, oy = (W <= 860 ? k.cy - k.mh * 0.42 : H * 0.08);
-      o.x = ox + d[0] * k.mh; o.y = oy + d[1] * k.mh;
-      var gx = ox + canTho[0] * k.mh, gy = oy + canTho[1] * k.mh;
-      var kc = Math.hypot(o.x - gx, o.y - gy);
-      var gan = Math.max(0, 1 - kc / (k.mh * 0.09));
-      o.c = gan > 0 ? SONG : d[2] ? HO : DAT; o.a = d[2] ? 1 : 0.8 + gan * 0.2; o.s = (d[2] === 2 ? 2.6 : d[2] ? 1.9 : 1.5) + h.co * 0.6 + gan * 2; o.tron = d[2] === 2;
+      var d = diemVN[i % diemVN.length], s0 = oVN * k.mh;
+      o.x = k.ox + d[0] * k.mh; o.y = k.oy + d[1] * k.mh;
+      var gx = k.ox + canTho[0] * k.mh, gy = k.oy + canTho[1] * k.mh;
+      var gan = Math.max(0, 1 - Math.hypot(o.x - gx, o.y - gy) / (k.mh * 0.06));
+      o.m = gan > 0 ? M['--river'] : d[2] >= 2 ? M['--amber'] : M['--clay']; o.a = 1;
+      o.s = d[2] >= 2 ? Math.max(3, s0 * 0.75) : Math.max(1.1, s0 * 0.36) * (0.9 + h.co * 0.2);
       return;
     }
-    var v = VONG[b], quay = giam ? 0 : t * 0.04;
-    if (i < v.n) {
-      var a = -Math.PI / 2 + 6.2832 * i / v.n;
-      o.x = k.cx + Math.cos(a) * k.R; o.y = k.cy + Math.sin(a) * k.R;
-      var bat = i < v.sang;
-      o.c = bat ? v.mau : MO; o.a = bat ? 1 : 0.55; o.s = bat ? 3.1 : 2.2; o.tron = true;
+    var v = VONG[b], s = to(b), R = k.R, mau = M[v.bien], tl = v.sang / v.n;
+    if (i < v.n) {   // một hạt = một đơn vị của con số; hạt tô màu khi cung đi qua, còn lại xám
+      var a = -Math.PI / 2 + 6.2832 * i / v.n, bat = i < v.sang && i / v.n <= s * tl;
+      o.x = k.cx + Math.cos(a) * R * 0.9; o.y = k.cy + Math.sin(a) * R * 0.9;
+      o.m = bat ? mau : M.muted; o.a = bat ? 1 : 0.45; o.s = Math.min(R * 0.9 * 3.1416 / v.n * 0.62, sz * 2.1);
       return;
     }
-    var ag = h.goc + quay * (h.rr > 0 ? 1 : -1);
-    var rr = k.R * (1.12 + Math.abs(h.rr) * 0.55) + (giam ? 0 : Math.sin(t * 0.6 + h.pha) * 3);
-    if (h.rr < -0.55) rr = k.R * (0.55 + rnd(i) * 0.25);
-    o.x = k.cx + Math.cos(ag) * rr; o.y = k.cy + Math.sin(ag) * rr;
-    o.c = h.mauSong === TRANG ? MO : v.mau; o.a = 0.18 + 0.3 * rnd(i * 3.3); o.s = h.co * 0.9; o.tron = false;
+    var ag = -Math.PI / 2 + 6.2832 * h.g;
+    if (i < N * 0.6) {
+      if (h.g <= s * tl) {   // trên cung đã tô; gần đầu cung thì bắn ra như bụi
+        var dau = s * tl - h.g, bui = dau < 0.06 && s < 1 ? (0.06 - dau) / 0.06 : 0;
+        var r = R * (1.02 + h.rr * 0.04) + bui * R * (0.08 + 0.4 * rnd(i * 2.1)) + (h.rr > 1 ? song * Math.sin(t * 1.4 + h.pha) * 1.5 : 0);
+        o.x = k.cx + Math.cos(ag + bui * 0.12) * r; o.y = k.cy + Math.sin(ag + bui * 0.12) * r;
+        o.m = mau; o.a = 1; o.s = sz * 0.9 + h.co * 0.8;
+      } else {   // phần chưa tô: bụi xám tản ngoài vành
+        var r2 = R * (1.04 + h.rr * 0.12) + song * Math.sin(t * 0.9 + h.pha) * 1.2;
+        o.x = k.cx + Math.cos(ag) * r2; o.y = k.cy + Math.sin(ag) * r2;
+        o.m = M.muted; o.a = 0.45; o.s = sz * 0.8 + h.co * 0.5;
+      }
+      return;
+    }
+    // bụi nền: thưa, mờ, lệch về phía trái vòng như trong Atlas
+    var a3 = Math.PI * (0.55 + 0.9 * h.g), r3 = R * (1.14 + h.rr * 0.3) + song * Math.sin(t * 0.7 + h.pha) * 2;
+    o.x = k.cx + Math.cos(a3) * r3; o.y = k.cy + Math.sin(a3) * r3;
+    o.m = M.muted; o.a = 0.28; o.s = sz * 0.7 + h.co * 0.4;
+  }
+
+  /* chữ trên canvas, có viền màu nền để đọc được trên hạt; không tràn khỏi khung */
+  function chu(txt, x, y, co, neo) {
+    g.font = '700 ' + co + 'px "Be Vietnam Pro",system-ui,sans-serif';
+    var w = g.measureText(txt).width, x0 = neo === 'right' ? x - w : neo === 'left' ? x : x - w / 2;
+    x0 = Math.max(4, Math.min(W - 4 - w, x0));
+    g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    g.lineWidth = 4; g.strokeStyle = M.paper; g.strokeText(txt, x0, y);
+    g.fillStyle = M.ink; g.fillText(txt, x0, y);
   }
 
   var A = {}, B = {};
@@ -169,73 +273,81 @@
     var k0 = Math.floor(P), f = P - k0, k1 = Math.min(S - 1, k0 + 1);
     if (giam) { k0 = Math.round(P); k1 = k0; f = 0; }
     var k = hinh();
-    // vạch vòng mờ cho các bến có vòng
-    for (var b = 1; b <= 3; b++) {
-      var w8 = Math.max(0, 1 - Math.abs(P - b) * 1.8);
-      if (!w8) continue;
-      var v = VONG[b];
-      g.lineWidth = 1; g.strokeStyle = 'rgba(255,255,255,' + (0.12 * w8) + ')';
-      g.beginPath(); g.arc(k.cx, k.cy, k.R, 0, 6.2832); g.stroke();
-      g.lineWidth = 6; g.lineCap = 'round';
-      g.strokeStyle = 'rgba(' + v.mau.join(',') + ',' + (0.28 * w8) + ')';
-      g.beginPath(); g.arc(k.cx, k.cy, k.R, -Math.PI / 2, -Math.PI / 2 + 6.2832 * v.sang / v.n * Math.min(1, w8 * 1.4)); g.stroke();
+    datTam(k); veTuong(k);
+    if (M.dem) {   // trời sao lấp lánh (đứng yên khi dừng hoặc giảm chuyển động)
+      g.fillStyle = '#fff';
+      for (var q = 0; q < sao.length; q++) {
+        var st = sao[q]; g.globalAlpha = 0.25 + 0.45 * (giam || dung ? 0.6 : 0.5 + 0.5 * Math.sin(t * 1.3 + st[3]));
+        g.fillRect(st[0], st[1], st[2], st[2]);
+      }
+      g.globalAlpha = 1;
     }
+
+    // lòng sông ở bến 0
+    var w0 = Math.max(0, 1 - P * 1.6);
+    if (w0 > 0) {
+      g.globalAlpha = 0.12 * w0; g.strokeStyle = M['--river']; g.lineWidth = H * (k.dt ? 0.12 : 0.15); g.lineCap = 'round';
+      g.beginPath();
+      for (var s = 0; s <= 40; s++) { var u = s / 40, xx = W * (-0.06 + 1.12 * u), yy = H * (0.78 - 0.5 * u) + Math.sin(u * 6.4 + 0.4) * H * 0.08; if (s) g.lineTo(xx, yy); else g.moveTo(xx, yy); }
+      g.stroke(); g.globalAlpha = 1;
+    }
+    // vòng đo bến 1–3: vành mảnh, vành khuyên tô nhạt, cung đậm
+    for (var b = 1; b <= 3; b++) {
+      var wb = Math.max(0, 1 - Math.abs(P - b) * 1.8);
+      if (!wb) continue;
+      var v = VONG[b], sb = to(b) * v.sang / v.n, mau = M[v.bien], a0 = -Math.PI / 2, a1 = a0 + 6.2832 * sb;
+      g.globalAlpha = 0.3 * wb; g.lineWidth = 1; g.strokeStyle = M.muted;
+      g.beginPath(); g.arc(k.cx, k.cy, k.R, 0, 6.2832); g.stroke();
+      if (sb > 0) {
+        g.globalAlpha = 0.16 * wb; g.fillStyle = mau;
+        g.beginPath(); g.arc(k.cx, k.cy, k.R * 0.99, a0, a1); g.arc(k.cx, k.cy, k.R * 0.8, a1, a0, true); g.closePath(); g.fill();
+        g.globalAlpha = wb; g.strokeStyle = mau; g.lineWidth = k.dt ? 5 : 7; g.lineCap = 'butt';
+        g.beginPath(); g.arc(k.cx, k.cy, k.R * 0.985, a0, a1); g.stroke();
+      }
+      g.globalAlpha = 1;
+    }
+
     for (var i = 0; i < N; i++) {
       var h = hat[i];
-      viTri(i, k0, t, A);
+      viTri(i, k0, t, A, k);
       var e = 0;
-      if (k1 !== k0) {
-        e = tron(0.18 + h.tre, 0.62 + h.tre, f);
-        if (e > 0) viTri(i, k1, t, B);
-      }
-      var x = A.x, y = A.y, c = A.c, a = A.a, s = A.s, tr = A.tron;
+      if (k1 !== k0) { e = tron(0.18 + h.tre, 0.62 + h.tre, f); if (e > 0) viTri(i, k1, t, B, k); }
+      var x = A.x, y = A.y, m2 = A.m, a = A.a, sz = A.s;
       if (e > 0) {
-        var xo = Math.sin(e * Math.PI) * (h.lan * 60 + 30) * (i % 2 ? 1 : -1);
-        x = A.x + (B.x - A.x) * e + xo * 0.6; y = A.y + (B.y - A.y) * e - Math.sin(e * Math.PI) * 40 * rnd(i * 1.3);
-        c = [A.c[0] + (B.c[0] - A.c[0]) * e, A.c[1] + (B.c[1] - A.c[1]) * e, A.c[2] + (B.c[2] - A.c[2]) * e];
-        a = A.a + (B.a - A.a) * e; s = A.s + (B.s - A.s) * e; tr = e > 0.5 ? B.tron : A.tron;
+        var xo = Math.sin(e * Math.PI) * (h.lan * 40 + 18) * (i % 2 ? 1 : -1);
+        x = A.x + (B.x - A.x) * e + xo * 0.5; y = A.y + (B.y - A.y) * e - Math.sin(e * Math.PI) * 26 * rnd(i * 1.3);
+        m2 = e > 0.5 ? B.m : A.m; a = A.a + (B.a - A.a) * e; sz = A.s + (B.s - A.s) * e;
       }
-      var nh = giam ? 1 : 0.78 + 0.22 * Math.sin(t * 1.7 + h.pha);
-      g.fillStyle = 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + (a * nh).toFixed(3) + ')';
-      if (tr) { g.beginPath(); g.arc(x, y, s, 0, 6.2832); g.fill(); }
-      else g.fillRect(x - s / 2, y - s / 2, s, s);
+      px[i] = x; py[i] = y;
+      g.globalAlpha = a;
+      g.drawImage(tamHat(m2), x - sz * 1.47, y - sz * 1.47, sz * 2.94, sz * 2.94);
     }
-    // Cần Thơ: một quầng sáng nhịp chậm ở bến cuối
-    var wc = Math.max(0, 1 - Math.abs(P - (S - 1)) * 1.6);
-    if (wc > 0 && diemVN.length) {
-      var ww = (window.__snsW || 0.886) * k.mh, ox = k.cx - ww / 2, oy = (W <= 860 ? k.cy - k.mh * 0.42 : H * 0.08);
-      var gx = ox + canTho[0] * k.mh, gy = oy + canTho[1] * k.mh, rq = 10 + (giam ? 4 : 6 * (1 + Math.sin(t * 2)));
+    g.globalAlpha = 1;
+
+    // bến cuối: quầng Cần Thơ, nhãn Cần Thơ và hai quần đảo
+    var w4 = Math.max(0, 1 - Math.abs(P - (S - 1)) * 1.6);
+    if (w4 > 0 && diemVN.length) {
+      var gx = k.ox + canTho[0] * k.mh, gy = k.oy + canTho[1] * k.mh, rq = 8 + (giam || dung ? 4 : 4 * (1 + Math.sin(t * 2)));
       var gr = g.createRadialGradient(gx, gy, 0, gx, gy, rq * 2.4);
-      gr.addColorStop(0, 'rgba(255,255,255,' + (0.95 * wc) + ')'); gr.addColorStop(0.3, 'rgba(127,209,219,' + (0.6 * wc) + ')'); gr.addColorStop(1, 'rgba(127,209,219,0)');
+      gr.addColorStop(0, 'rgba(255,255,255,' + (0.9 * w4) + ')'); gr.addColorStop(1, 'rgba(255,255,255,0)');
       g.fillStyle = gr; g.beginPath(); g.arc(gx, gy, rq * 2.4, 0, 6.2832); g.fill();
-      var ng = document.documentElement.lang, ten = TEN_QD[ng] || TEN_QD.en;
-      g.font = '600 ' + (W <= 860 ? 11 : 13) + 'px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'bottom';
-      quanDao.forEach(function (q, j) {
-        if (!q) return;
-        var qx = ox + q[0] * k.mh, qy = oy + q[1] * k.mh - (W <= 860 ? 30 : 24);
-        var bw = g.measureText(ten[j]).width / 2 + 6;
-        qx = Math.max(bw, Math.min(W - bw, qx));
-        g.fillStyle = 'rgba(240,196,120,' + (0.95 * wc) + ')'; g.fillText(ten[j], qx, qy);
-      });
+      if (w4 > 0.4) {
+        var co = k.dt ? 11 : 13, ten = TEN_QD[ngonNgu()];
+        chu('Cần Thơ', gx + rq * 2 + 4, gy - 4, co + 1, 'left');
+        quanDao.forEach(function (qd, j) { if (qd) chu(ten[j], k.ox + qd[0] * k.mh, k.oy + qd[1] * k.mh - (k.dt ? 18 : 22), co); });
+      }
     }
   }
 
   function tienDo() {
-    var r = khoi.getBoundingClientRect();
-    var tong = Math.max(1, buoc.length ? buoc[buoc.length - 1].getBoundingClientRect().bottom - buoc[0].getBoundingClientRect().top - innerHeight : 1);
-    var da = -buoc[0].getBoundingClientRect().top;
-    P = Math.max(0, Math.min(S - 1, da / tong * (S - 1)));
+    var dau = buoc[0].getBoundingClientRect().top, cuoi = buoc[S - 1].getBoundingClientRect().top;
+    P = Math.max(0, Math.min(S - 1, -dau / Math.max(1, cuoi - dau) * (S - 1)));
     var bn = Math.round(P);
-    if (bn !== bDang) {
-      bDang = bn;
-      buoc.forEach(function (el, j) { el.classList.toggle('dang', j === bn); });
-    }
+    if (bn !== bDang) { bDang = bn; buoc.forEach(function (el, j) { el.classList.toggle('dang', j === bn); }); }
     so.forEach(function (el) {
       var j = +el.getAttribute('data-buoc');
-      var op = giam ? (j === bn ? 1 : 0) : Math.max(0, 1 - Math.abs(P - j) * 2.4);
-      el.style.opacity = op.toFixed(2);
+      el.style.opacity = (giam ? (j === bn ? 1 : 0) : Math.max(0, 1 - Math.abs(P - j) * 2.4)).toFixed(2);
     });
-    return r;
   }
 
   function vong(ts) {
@@ -248,26 +360,44 @@
   }
   function chay() { if (!raf && hien) raf = requestAnimationFrame(vong); }
 
+  // nút dừng chuyển động (WCAG 2.2.2): biểu tượng ❚❚ / ▶ do CSS vẽ theo aria-pressed
   if (!giam) {
     var nut = document.createElement('button');
     nut.type = 'button'; nut.className = 'sns-dung'; nut.setAttribute('aria-pressed', 'false');
-    nut.innerHTML = '<span aria-hidden="true">⏸</span> <span class="lang-vi">Dừng chuyển động</span><span class="lang-en">Pause motion</span><span class="lang-fr">Mettre en pause</span>';
-    nut.addEventListener('click', function () {
-      dung = !dung;
-      nut.setAttribute('aria-pressed', String(dung));
-      nut.firstChild.textContent = dung ? '▶' : '⏸';
-      chay();
-    });
-    khoi.querySelector('.sns-san').appendChild(nut);
+    nut.innerHTML = '<span class="sns-ic" aria-hidden="true"></span><span class="sns-nhan"><span class="lang-vi">Dừng chuyển động</span><span class="lang-en">Pause motion</span><span class="lang-fr">Mettre en pause</span></span>';
+    nut.addEventListener('click', function () { dung = !dung; nut.setAttribute('aria-pressed', String(dung)); chay(); });
+    san.appendChild(nut);
   }
-  doCo();
-  tienDo();
-  ve(0);
+  doCo(); tienDo(); ve(0);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { hien = es[es.length - 1].isIntersecting; chay(); }, { rootMargin: '100px 0px' }).observe(khoi);
   } else { hien = true; chay(); }
   addEventListener('scroll', function () { if (giam || dung) chay(); }, { passive: true });
   var hen = 0;
-  addEventListener('resize', function () { clearTimeout(hen); hen = setTimeout(function () { doCo(); chay(); if (giam) ve(0); }, 150); });
+  addEventListener('resize', function () { clearTimeout(hen); hen = setTimeout(function () { doCo(); tienDo(); ve(tDung); chay(); }, 150); });
   document.addEventListener('visibilitychange', chay);
+  // đổi ngôn ngữ, bảng màu hay giao diện: đọc lại màu, đo lại thẻ (bản EN/FR dài hơn), vẽ lại
+  function doiChu() { docMau(); doThe(); tienDo(); ve(tDung); chay(); }
+  if (window.MutationObserver) new MutationObserver(doiChu).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-theme', 'data-bang-mau'] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(doiChu);
+  // bảng màu aqua, đất sét theo giao diện sáng/tối của máy: đổi giữa chừng thì đọc lại màu
+  var mq = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', doiChu); else if (mq.addListener) mq.addListener(doiChu); }
+  if (window.ResizeObserver) { var roHen = 0, ro = new ResizeObserver(function () { clearTimeout(roHen); roHen = setTimeout(doiChu, 60); }); khoi.querySelectorAll('.sns-the').forEach(function (el) { ro.observe(el); }); }
+
+  // cho kiểm thử: đếm điểm hai quần đảo, độ tản của hạt
+  window.__sns = {
+    banDo: function () {
+      var hs = {}, ts = {};
+      diemVN.forEach(function (d, i) { if (i < N && d[2] === 2) hs[d[3]] = 1; if (i < N && d[2] === 3) ts[d[3]] = 1; });
+      return { hoangSa: Object.keys(hs).length, truongSa: Object.keys(ts).length, nhan: diemVN.length ? TEN_QD[ngonNgu()] : [] };
+    },
+    doTan: function () {
+      var mx = 0, my = 0, v = 0, i;
+      for (i = 0; i < N; i++) { mx += px[i]; my += py[i]; }
+      mx /= N; my /= N;
+      for (i = 0; i < N; i++) v += (px[i] - mx) * (px[i] - mx) + (py[i] - my) * (py[i] - my);
+      return Math.sqrt(v / N);
+    }
+  };
 })();
