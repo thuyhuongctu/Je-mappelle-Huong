@@ -30,6 +30,12 @@
     mekong_rise:   { t: 'Mekong Sunfire · Rise With The River', f: A + 'mekong-sunfire-rise-with-the-river.mp3', main: true },
     // 13/12/2026: «Harbor Light» (ballad R&B lời Việt, 4:29) - bài mặc định khi khách mở nhạc ở giao diện Vũ trụ tới 17/12/2026 (từ đó là mekong_rise)
     harbor_light:  { t: 'Harbor Light',                   f: A + 'harbor-light.mp3' },
+    // 19/12/2026 (chị: «Cho bài golden silt journey, returning to shore, người trao ta chân trời vào các bài hát ở trang chủ»).
+    // Bản thu lấy đúng bản trang Âm nhạc đặt đầu mỗi mục: «Returning to Shore» bản 5 (lời Anh, bản của MV), «Golden Silt
+    // Journey · Bến phù sa» bản 2 (khác bản BizOn «Journey Golden Silt» ở trên), «Người trao ta chân trời» trong mục Biển đảo.
+    golden_silt:   { t: 'Golden Silt Journey · Bến phù sa', f: A + 'golden-silt-journey-2.mp3' },
+    returning_shore:{ t: 'Returning to Shore',            f: A + 'tro-ve-bo-5.mp3' },
+    nguoi_trao:    { t: 'Người trao ta chân trời',        f: A + 'nguoi-trao-ta-chan-troi.mp3' },
 
     // M-AIDA
     maida_official:        { t: 'M-AIDA · Official',           f: A + 'maida/maida_song_official.mp3' },
@@ -76,14 +82,14 @@
       vi: { tieude: 'Hôm nay có chút buồn?', noi: 'Để Hương hát một bài sưởi lòng nhé - nghe nhẹ, rồi ngày mai lại sáng.' },
       en: { tieude: 'A little sad today?', noi: 'Let Huong sing something warm - gentle listening, brighter tomorrow.' },
       fr: { tieude: 'Un peu triste aujourd\u2019hui ?', noi: 'Laissez Huong vous chanter une chanson chaleureuse \u2014 une \u00e9coute douce, demain sera plus lumineux.' },
-      bai: ['track01', 'harbor_light', 'track02', 'track05_v2', 'official']
+      bai: ['track01', 'harbor_light', 'returning_shore', 'track02', 'track05_v2', 'official']
     },
     vui: {
       icon: '\u{1F60A}',
       vi: { tieude: 'Hôm nay thật vui!', noi: 'Nghe bài thư giãn thêm - để niềm vui chảy dài thêm chút nữa.' },
       en: { tieude: 'Happy today!', noi: 'Relax and let the joy flow a little longer.' },
       fr: { tieude: 'Heureux aujourd\u2019hui !', noi: 'D\u00e9tendez-vous et laissez la joie s\u2019\u00e9couler un peu plus longtemps.' },
-      bai: ['track04', 'mekong_rise', 'mekong_sunfire', 'official', 'track05_v1', 'track03', 'gravity_vi', 'gravity_en']
+      bai: ['track04', 'mekong_rise', 'nguoi_trao', 'golden_silt', 'mekong_sunfire', 'official', 'track05_v1', 'track03', 'gravity_vi', 'gravity_en']
     },
     binhthuong: {
       icon: '😌',
@@ -92,7 +98,7 @@
       fr: { tieude: 'Une journée paisible', noi: 'Le choix par défaut de la page d’accueil pour vous - bonne écoute.' },
       // 18/12/2026: mở đầu bằng bài Gravity Lab hợp ngôn ngữ (theoNg: bài có trường ng chỉ hiện ở đúng giao diện ấy)
       theoNg: true,
-      bai: ['gravity_vi', 'gravity_en', 'harbor_light', 'mekong_rise', 'track04_v2', 'official', 'track05_v2', 'track01']
+      bai: ['gravity_vi', 'gravity_en', 'golden_silt', 'returning_shore', 'nguoi_trao', 'harbor_light', 'mekong_rise', 'track04_v2', 'official', 'track05_v2', 'track01']
     },
     /* 12/12/2026: nhóm nhạc tần số, dùng hai bản nền 432 Hz và 528 Hz đã có của trang viên.
        Chỉ giới thiệu là âm nền để thư giãn, tập trung; không nêu tác dụng chữa bệnh. */
