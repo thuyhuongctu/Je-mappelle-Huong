@@ -153,6 +153,8 @@ html:not([lang="fr"]) .lang-fr{display:none}
 .affil b{color:var(--ink);font-weight:600}
 /* Dong nguoi huong dan la thong tin phu - nho hon dong co quan o eyebrow. */
 .affil.sup{font-size:.86rem;margin:0 0 18px}
+/* «Hướng dẫn: PGS.TS. Phan Anh Tú» xuống dòng riêng và không bị ngắt giữa tên (19/12/2026, ảnh chụp iPad của chị) */
+.affil .khong-ngat{white-space:nowrap}
 .statement{font-family:var(--serif);font-size:clamp(1.04rem,2.4vw,1.2rem);line-height:1.55;max-width:44ch;margin:0 0 18px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px;padding:0;list-style:none}
 /* Chip phang: cung nen kem, chu muc, bo tron han - it bong hon the du an
@@ -741,10 +743,10 @@ footer.wrap{position:relative;overflow:hidden}
         <button type="button" class="btn vt-bay" id="vt-bay" hidden>✈ <span class="lang-vi">Bay cùng Hương</span><span class="lang-en">Fly with Huong</span><span class="lang-fr">Voler avec Huong</span></button>
       </div>
       <p class="affil sup">
-        <span class="lang-vi">Nghiên cứu sinh, Trường Kinh tế, Đại học Cần Thơ · Hướng dẫn: <a href="https://patueconomics.com/" target="_blank" rel="noopener">PGS.TS. Phan Anh Tú</a></span>
-        <span class="lang-en">PhD candidate, School of Economics, Can Tho University · Supervisor: <a href="https://patueconomics.com/" target="_blank" rel="noopener">Assoc. Prof. Dr. Phan Anh Tu</a></span>
-        <span class="lang-fr">Doctorante, École d’économie, Université de Cần Thơ · Direction : <a href="https://patueconomics.com/" target="_blank" rel="noopener">Pr. Phan Anh Tú</a></span>
-        · <a href="https://orcid.org/0000-0002-7711-2487" target="_blank" rel="noopener">ORCID</a> · <a href="https://www.scopus.com/authid/detail.uri?authorId=59893762500" target="_blank" rel="noopener">Scopus</a>
+        <span class="lang-vi">Nghiên cứu sinh, Trường Kinh tế, Đại học Cần Thơ<br><span class="khong-ngat">Hướng dẫn: <a href="https://patueconomics.com/" target="_blank" rel="noopener">PGS.TS. Phan Anh Tú</a></span></span>
+        <span class="lang-en">PhD candidate, School of Economics, Can Tho University<br><span class="khong-ngat">Supervisor: <a href="https://patueconomics.com/" target="_blank" rel="noopener">Assoc. Prof. Dr. Phan Anh Tu</a></span></span>
+        <span class="lang-fr">Doctorante, École d’économie, Université de Cần Thơ<br><span class="khong-ngat">Direction : <a href="https://patueconomics.com/" target="_blank" rel="noopener">Pr. Phan Anh Tú</a></span></span>
+        <span class="khong-ngat">· <a href="https://orcid.org/0000-0002-7711-2487" target="_blank" rel="noopener">ORCID</a> · <a href="https://www.scopus.com/authid/detail.uri?authorId=59893762500" target="_blank" rel="noopener">Scopus</a></span>
       </p>
     </div>
     <div class="vt-san" id="vt-san" aria-hidden="true"></div>
