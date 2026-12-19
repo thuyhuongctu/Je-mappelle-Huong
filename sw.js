@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v445';
+const CACHE = 'jshuong-v446';
 /* 13/12/2026 – danh sách tải trước chỉ giữ thứ trang cần để mở được khi mất mạng: các trang HTML, CSS, JS,
    phông của trang chủ, dữ liệu nhỏ và ảnh từ 30 KB trở xuống (thêm ảnh tĩnh của cảnh mở đầu). Trước đây danh sách
    gồm cả tờ tranh động, bìa nhạc, biểu tượng 512 px, three.js và phông của trang con: khoảng 6,7 MB tải ngầm ở lần ghé
@@ -26,6 +26,7 @@ const CORE = [
   'chinh-sach-rieng-tu.html',
   'tiep-can.html',
   'apps.html',
+  'nghien-cuu.html',   // 19/12/2026: trang câu chuyện «Từ phù sa tới sông Ngân» (các cảnh dời từ trang chủ)
   // Văn phòng tách thành hai mô-đun từ 20/10. Thiếu một trong hai thì trang
   // mở ra cảnh trống, mà khi có mạng lại chạy y hệt — đúng kiểu hỏng âm thầm.
   'assets/js/office-builder.js',
@@ -33,7 +34,6 @@ const CORE = [
   'assets/js/huong3d.js',
   'assets/js/khoa-email.js',
   'assets/js/giangday-3d.js',
-  'assets/js/vu-tru-trang-chu.js',
   'assets/js/vu-tru-chuong.js',
   'assets/js/ben-song.js',
   'assets/js/quy-dao.js',
@@ -41,9 +41,7 @@ const CORE = [
   'assets/img/huong-cheo-xuong-v4-poster.webp',
   'assets/js/atlas-sao.js',
   'assets/js/bay-cung-huong.js',
-  'assets/js/dia-cau-3d.js',
   'assets/css/vu-tru.css',
-  'assets/img/vu-tru-poster-v5.webp',
   'assets/js/dongho.js',
   'assets/js/music.js',
   // 07/12/2026: Hương cử động ở trang Âm nhạc (tranh-dong-2d.js) và dải «Hương đi dạo» ở trang Vườn.
@@ -87,6 +85,7 @@ const CORE = [
   'assets/css/tap-chi.css',
   'assets/img/dia-cau-nen-v2.svg',
   'assets/js/dia-cau-trang-con.js',
+  'assets/js/dia-cau-tuong-tac.js',   // 19/12/2026: địa cầu tương tác ở màn đầu trang chủ
   'assets/css/song-dong.css',
   'assets/js/song-dong.js',
   'assets/data/dia-cau-dat-lien.json',

@@ -25,6 +25,12 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://jemappellehuong.com/nghien-cuu.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://jemappellehuong.com/garden.html</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.6</priority>

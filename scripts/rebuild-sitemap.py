@@ -100,6 +100,7 @@ PAGE_CONF = [
     ('/publications.html', 'publications.html', '0.9', 'monthly'),
     ('/cv.html', 'cv.html', '0.8', 'monthly'),
     ('/blog.html', 'blog.html', '0.9', 'weekly'),
+    ('/nghien-cuu.html', 'nghien-cuu.html', '0.8', 'monthly'),
     # lop vuon so
     ('/garden.html', 'garden.html', '0.6', 'monthly'),
     ('/music.html', 'music.html', '0.7', 'monthly'),
