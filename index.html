@@ -602,6 +602,10 @@ footer.wrap{position:relative;overflow:hidden}
   .gd-hd{margin-left:0}
 }
 @media print{.gd-3d{display:none}}
+/* 19/12/2026: thẻ Gravity Lab nối với luận án (chị: «kế hoạch lúc trước có sự liên kết giữa gravity lab với luận án») */
+.gl-noi{font-size:.9rem;line-height:1.55}.gl-noi cite{font-style:normal;opacity:.85}.gl-noi a{font-weight:700;color:var(--clay-ink,var(--accent,#c45c3a))}.gl-nguon{font-size:.8rem;margin:4px 0 10px}.gl-nguon summary{cursor:pointer;min-height:32px}.gl-nguon li{overflow-wrap:anywhere}
+/* 19/12/2026 (chị: dấu ngôi sao dễ bị hiểu lầm là logo AI): nút về giao diện vũ trụ dùng hành tinh có quỹ đạo */
+.vt-bc-hanh{vertical-align:-2px}
 </style>
 <script>document.documentElement.className+=" js";</script>
 <script type="application/ld+json">
@@ -744,7 +748,7 @@ footer.wrap{position:relative;overflow:hidden}
       </p>
     </div>
     <div class="vt-san" id="vt-san" aria-hidden="true"></div>
-    <button type="button" class="vt-bo-cuc" id="vt-bo-cuc"><span class="vt-bc-vutru"><span aria-hidden="true">◱</span> <span class="lang-vi">Giao diện cổ điển</span><span class="lang-en">Classic layout</span><span class="lang-fr">Mise en page classique</span></span><span class="vt-bc-codien"><span aria-hidden="true">✦</span> <span class="lang-vi">Giao diện vũ trụ</span><span class="lang-en">Cosmos layout</span><span class="lang-fr">Mise en page cosmos</span></span></button>
+    <button type="button" class="vt-bo-cuc" id="vt-bo-cuc"><span class="vt-bc-vutru"><span aria-hidden="true">◱</span> <span class="lang-vi">Giao diện cổ điển</span><span class="lang-en">Classic layout</span><span class="lang-fr">Mise en page classique</span></span><span class="vt-bc-codien"><svg class="vt-bc-hanh" viewBox="0 0 20 14" width="18" height="13" aria-hidden="true" focusable="false"><circle cx="10" cy="7" r="4" fill="currentColor"/><ellipse cx="10" cy="7" rx="9" ry="3" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-18 10 7)"/></svg> <span class="lang-vi">Giao diện vũ trụ</span><span class="lang-en">Cosmos layout</span><span class="lang-fr">Mise en page cosmos</span></span></button>
     <!-- Giao diện cổ điển (12/12/2026, chị: «vẫn giữ layout cũ của trang web như 1 sự lựa chọn giao diện»):
          địa cầu dữ liệu cũ (assets/js/dia-cau-3d.js, hướng C 04/12/2026) chỉ hiện khi bỏ lớp .vu-tru. -->
     <figure class="dia-cau" id="dia-cau" hidden>
@@ -1328,6 +1332,23 @@ footer.wrap{position:relative;overflow:hidden}
         <a class="go" href="https://maida.jemappellehuong.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở M-AIDA ↗</span><span class="lang-en">Open M-AIDA ↗</span><span class="lang-fr">Ouvrir M-AIDA ↗</span></a>
       </div>
       <div class="tile">
+        <button class="vthumb" type="button" data-vid="assets/video/gravity-lab-trailer.mp4" data-poster="assets/img/gravity-lab-trailer-poster.webp">
+          <img src="assets/img/gravity-lab-trailer-poster.webp" width="1000" height="562" loading="lazy" decoding="async"
+               alt="From the Gravity Lab trailer: a gold three-dimensional map of Vietnam with Ha Noi and Can Tho marked, beside the FDI Room question “Does distance matter for capital flows into Viet Nam?” and the answer −0.38, the coefficient on geographic distance">
+          <span class="vplay" aria-hidden="true">▶</span>
+          <span class="vlen" aria-hidden="true">1:00</span>
+          <span class="vsr"><span class="lang-vi">Xem trailer Gravity Lab</span><span class="lang-en">Watch the Gravity Lab trailer</span><span class="lang-fr">Voir la bande-annonce de Gravity Lab</span></span>
+        </button>
+        <h3>Gravity Lab</h3>
+        <p><span class="lang-vi">Mô hình lực hấp dẫn cho dòng vốn FDI vào Việt Nam: tám mô hình lồng nhau đọc theo khoảng tin cậy, mô phỏng một yếu tố đổi thì FDI đổi bao nhiêu, và ước lượng OLS/PPML ngay trên bộ dữ liệu bảng người học tự nạp.</span><span class="lang-en">A gravity model of FDI into Vietnam: eight nested models read through their confidence intervals, a simulator for how much FDI moves when one factor changes, and OLS/PPML estimation on a panel dataset you load yourself.</span><span class="lang-fr">Un modèle de gravité des IDE au Viêt Nam : huit modèles emboîtés lus par leurs intervalles de confiance, un simulateur, et une estimation OLS/PPML sur vos propres données de panel.</span></p>
+        <p class="gl-noi"><span class="lang-vi"><b>Nối với luận án.</b> Mô hình lực hấp dẫn đọc dòng vốn giữa các nền kinh tế theo quy mô thị trường và khoảng cách <cite>(Tinbergen, 1962; Phan &amp; Do, 2019)</cite>. Luận án hỏi tiếp ở cấp doanh nghiệp: khi rời nước nhà <i>(home country)</i> ra nước sở tại <i>(host country)</i>, doanh nghiệp có hoạt động hiệu quả hơn không, và trong điều kiện thể chế nào. <a href="nghien-cuu.html#quy-dao">Xem câu chuyện ở trang Nghiên cứu →</a></span><span class="lang-en"><b>Link to the dissertation.</b> The gravity model reads capital flows between economies through market size and distance <cite>(Tinbergen, 1962; Phan &amp; Do, 2019)</cite>. The dissertation takes the question down to the firm: when a firm leaves its home country for host countries, does it perform better, and under which institutional conditions? <a href="nghien-cuu.html#quy-dao">Read the story on the Research page →</a></span><span class="lang-fr"><b>Lien avec la thèse.</b> Le modèle de gravité lit les flux de capitaux entre économies par la taille du marché et la distance <cite>(Tinbergen, 1962 ; Phan &amp; Do, 2019)</cite>. La thèse pose la question au niveau de l’entreprise : en quittant son pays d’origine <i>(home country)</i> pour des pays d’accueil <i>(host country)</i>, l’entreprise est-elle plus performante, et dans quelles conditions institutionnelles ? <a href="nghien-cuu.html#quy-dao">Lire le récit sur la page Recherche →</a></span></p>
+        <details class="gl-nguon"><summary><span class="lang-vi">Tài liệu tham khảo (APA 7)</span><span class="lang-en">References (APA 7)</span><span class="lang-fr">Références (APA 7)</span></summary><ol><li>Phan, A. T., &amp; Do, T. H. (2019). Tác động của khoảng cách, quy mô thị trường và dòng vốn FDI vào Việt Nam giai đoạn 2006–2015: Ứng dụng mô hình lực hấp dẫn [The impact of distance, market size and FDI inflows into Vietnam, 2006–2015: Applying the gravity model]. <i>Tạp chí Kinh tế đối ngoại</i>, (114), 14–26.</li><li>Tinbergen, J. (1962). <i>Shaping the world economy: Suggestions for an international economic policy</i>. Twentieth Century Fund. <a href="https://hdl.handle.net/1765/16826">https://hdl.handle.net/1765/16826</a></li></ol></details>
+        <div class="gos">
+          <a class="go" href="https://gravity.bizonland.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở Gravity Lab ↗</span><span class="lang-en">Open Gravity Lab ↗</span><span class="lang-fr">Ouvrir Gravity Lab ↗</span></a>
+          <a class="go" href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.gravitylab" target="_blank" rel="noopener"><span class="lang-vi">Tải trên Google Play ↗</span><span class="lang-en">Get it on Google Play ↗</span><span class="lang-fr">Télécharger sur Google Play ↗</span></a>
+        </div>
+      </div>
+      <div class="tile">
         <button class="vthumb" type="button" data-vid="assets/video/bizon-intro-en.mp4" data-poster="assets/img/bizon-gioi-thieu-v2.webp">
           <img src="assets/img/bizon-gioi-thieu-v2.webp" width="1280" height="720" loading="lazy" decoding="async" alt="BizOn introduction image: the headline «Học kinh doanh qua mô phỏng từ Việt Nam ra thế giới» beside two clay figures in áo dài and the game’s dragon mascot, standing on a 3D diorama of a durian orchard, a river wharf and Cái Mép port, with a QR code to bizonland.com">
           <span class="vplay" aria-hidden="true">▶</span>
@@ -1391,21 +1412,6 @@ footer.wrap{position:relative;overflow:hidden}
         <div class="gos">
           <a class="go" href="https://bizonland.com/cham-homestay.html" target="_blank" rel="noopener"><span class="lang-vi">Đọc tình huống ↗</span><span class="lang-en">Read the case ↗</span><span class="lang-fr">Lire l'étude de cas ↗</span></a>
           <a class="go" href="https://doi.org/10.5281/zenodo.23720576" target="_blank" rel="noopener">DOI 10.5281/zenodo.23720576 ↗</a>
-        </div>
-      </div>
-      <div class="tile">
-        <button class="vthumb" type="button" data-vid="assets/video/gravity-lab-trailer.mp4" data-poster="assets/img/gravity-lab-trailer-poster.webp">
-          <img src="assets/img/gravity-lab-trailer-poster.webp" width="1000" height="562" loading="lazy" decoding="async"
-               alt="From the Gravity Lab trailer: a gold three-dimensional map of Vietnam with Ha Noi and Can Tho marked, beside the FDI Room question “Does distance matter for capital flows into Viet Nam?” and the answer −0.38, the coefficient on geographic distance">
-          <span class="vplay" aria-hidden="true">▶</span>
-          <span class="vlen" aria-hidden="true">1:00</span>
-          <span class="vsr"><span class="lang-vi">Xem trailer Gravity Lab</span><span class="lang-en">Watch the Gravity Lab trailer</span><span class="lang-fr">Voir la bande-annonce de Gravity Lab</span></span>
-        </button>
-        <h3>Gravity Lab</h3>
-        <p><span class="lang-vi">Mô hình lực hấp dẫn cho dòng vốn FDI vào Việt Nam: tám mô hình lồng nhau đọc theo khoảng tin cậy, mô phỏng một yếu tố đổi thì FDI đổi bao nhiêu, và ước lượng OLS/PPML ngay trên bộ dữ liệu bảng người học tự nạp.</span><span class="lang-en">A gravity model of FDI into Vietnam: eight nested models read through their confidence intervals, a simulator for how much FDI moves when one factor changes, and OLS/PPML estimation on a panel dataset you load yourself.</span><span class="lang-fr">Un modèle de gravité des IDE au Viêt Nam : huit modèles emboîtés lus par leurs intervalles de confiance, un simulateur, et une estimation OLS/PPML sur vos propres données de panel.</span></p>
-        <div class="gos">
-          <a class="go" href="https://gravity.bizonland.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở Gravity Lab ↗</span><span class="lang-en">Open Gravity Lab ↗</span><span class="lang-fr">Ouvrir Gravity Lab ↗</span></a>
-          <a class="go" href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.gravitylab" target="_blank" rel="noopener"><span class="lang-vi">Tải trên Google Play ↗</span><span class="lang-en">Get it on Google Play ↗</span><span class="lang-fr">Télécharger sur Google Play ↗</span></a>
         </div>
       </div>
       <div class="tile">
