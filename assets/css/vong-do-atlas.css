@@ -5,7 +5,7 @@
 .vd canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .vd figcaption{position:absolute;inset:22%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:inherit}
 .vd figcaption b{display:block;font:700 clamp(1.15rem,3.6vw,2rem)/1 var(--serif,Georgia,serif);letter-spacing:-.01em;white-space:nowrap}
-.vd figcaption span{display:block;margin-top:.35em;font-size:clamp(.62rem,1.3vw,.8rem);line-height:1.25;opacity:.8}
+.vd figcaption span{display:block;margin-top:.35em;font-size:clamp(.7rem,1.3vw,.8rem);line-height:1.25;opacity:.8}
 .vd-nguon{margin:2px 0 0;font-size:.78rem;opacity:.75}
 /* không có canvas: chỉ còn chữ, đứng như ô số liệu */
 .vd.vd-tinh{aspect-ratio:auto;padding:12px;border-radius:14px;background:rgba(127,127,127,.12)}

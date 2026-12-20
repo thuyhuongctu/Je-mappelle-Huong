@@ -621,6 +621,14 @@ footer a:hover{color:var(--clay-ink)}
 #t07.bonus-track .shead h2 { color: #3e5f9b; }
 #t07.bonus-track .song { background: rgba(255,255,255,.33); border-radius: 14px; }
 #t07.bonus-track .lyrics { background: rgba(255,255,255,.64); }
+/* 20/12/2026: nền pastel sáng ở trên chỉ hợp giao diện sáng; ở giao diện tối chữ sáng nằm trên nền sáng gần như
+   không đọc được (tiêu đề 1,7:1). Giao diện tối dùng bản nền đêm cùng ba sắc xanh, kem, hồng. */
+html[data-theme=dark] #t07.bonus-track { background: linear-gradient(135deg, rgba(32,46,78,.95), rgba(17,21,33,.97) 52%, rgba(66,40,46,.92)) !important; box-shadow: 0 18px 45px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.08); }
+html[data-theme=dark] #t07.bonus-track::before, html[data-theme=dark] #t07.bonus-track::after { opacity: .28; }
+html[data-theme=dark] #t07.bonus-track .shead h2 { color: #b9cdf2; }
+html[data-theme=dark] #t07.bonus-track .song { background: rgba(255,255,255,.05); }
+html[data-theme=dark] #t07.bonus-track .lyrics { background: rgba(10,14,24,.55); }
+html[data-theme=dark] .bonus-ambience-toggle { background: rgba(255,255,255,.07); color: #c9d8f5; border-color: rgba(160,190,240,.45); }
 @keyframes bonus-sky-drift {
   from { transform: translate3d(-12px, 8px, 0) scale(.96); }
   to { transform: translate3d(18px, -4px, 0) scale(1.08); }
@@ -649,7 +657,7 @@ footer a:hover{color:var(--clay-ink)}
   font: 700 .76rem/1 var(--sans);
   padding: 8px 12px;
 }
-.bonus-ambience-toggle:hover, .bonus-ambience-toggle[aria-pressed="true"] { background: #557bb8; color: #fff; }
+.bonus-ambience-toggle:hover, .bonus-ambience-toggle[aria-pressed="true"] { background: #44679f; color: #fff; }
 .bonus-ambience-toggle:focus-visible { outline: 3px solid rgba(85,123,184,.35); outline-offset: 3px; }
 </style><script>/* 13/12/2026: dat lai MOT LAN cho khach cu ve giao dien Vu tru. Bo lua chon giao dien, Sang/Toi va bo cuc
    trang chu da luu tu truoc; danh dau bang khoa huong_dat_lai de khong lap lai. Sau lan nay lua chon moi cua khach
@@ -1110,7 +1118,7 @@ La nuit peut garder ce que tu ne peux plus porter.</p>
 
     <section class="reveal" id="t04" style="border: 2px solid var(--accent); box-shadow: var(--shadow); border-radius: 24px; overflow: hidden; margin-top: 40px;">
     <div class="shead" style="background:var(--clay-ink); color:var(--on-clay); padding: 15px 25px;">
-      <h2 style="color:#fff">Track 04 - 26 Năm Sau (v2) <span style="font-size:.7em; opacity:0.9; font-weight:400">★ Album Title Track</span></h2>
+      <h2 style="color:inherit">Track 04 - 26 Năm Sau (v2) <span style="font-size:.7em; opacity:0.9; font-weight:400">★ Album Title Track</span></h2>
     </div>
     <div class="song" style="padding:25px;background:linear-gradient(180deg,var(--accent-soft) 0%,var(--surface) 100%)">
       <div class="song-head">

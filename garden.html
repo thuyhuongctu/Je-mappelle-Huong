@@ -120,17 +120,20 @@ html:not([lang="fr"]) .lang-fr{display:none}
 @media(prefers-reduced-motion:reduce){.bd-buom{display:none}}
 .tram{position:absolute;z-index:3;transform:translate(-50%,-50%);cursor:pointer;border:none;
   background:rgba(255,253,248,.94);border-radius:13px;padding:.48em .78em;text-align:center;
-  font:700 clamp(.56rem,1.35vw,.74rem)/1.25 var(--sans);color:#463029;
+  font:700 clamp(.66rem,1.35vw,.8rem)/1.25 var(--sans);color:#463029;
   box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 5px 14px rgba(70,40,40,.25);
   transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
 .tram:hover{transform:translate(-50%,-56%) scale(1.07);background:#fff;color:#a8394e;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 9px 22px rgba(70,40,40,.3)}
 .tram:active{transform:translate(-50%,-48%) scale(.97)}
-.tram small{display:block;font-weight:600;color:#8d7166;font-size:.74em}
-.tram-feat{background:rgba(196,92,58,.95);color:#fffdf8;box-shadow:inset 0 2px 0 rgba(255,255,255,.32),0 6px 18px rgba(150,70,45,.35)}
-.tram-feat:hover{background:#c45c3a;color:#fff}
+.tram small{display:block;font-weight:600;color:#74594f;font-size:.84em}
+.tram-feat{background:rgba(169,72,42,.96);color:#fffdf8;box-shadow:inset 0 2px 0 rgba(255,255,255,.32),0 6px 18px rgba(150,70,45,.35)}
+.tram-feat:hover{background:#a9482a;color:#fff}
 .tram-feat small{color:#ffdfd3}
-@media(max-width:560px){.tram{padding:.55em .7em;min-height:32px;display:inline-flex;
+@media(max-width:560px){.tram{padding:.5em .58em;min-height:32px;display:inline-flex;
   align-items:center;justify-content:center}.tram small{display:none}}
+/* 20/12/2026: ở điện thoại bản đồ 16:9 chỉ cao khoảng 200 px nên các nút trạm chồng lên nhau và nút «Trang học thuật»
+   lẹm mép trái. Cho bản đồ cao hơn (ảnh nền vẫn phủ kín, chỉ xén hai bên), dời nút học thuật và nút Trang viên. */
+@media(max-width:560px){#bando{aspect-ratio:4/3}.tram[data-den="index.html"],.tram[data-den="vanphong.html"]{left:22%!important}.tram-feat{top:92%!important}}
 
 /* ===== sections ========================================================= */
 section{padding-block:clamp(26px,4vw,40px);border-top:1px solid var(--line)}
@@ -203,7 +206,7 @@ section{padding-block:clamp(26px,4vw,40px);border-top:1px solid var(--line)}
 .wd-country{font:500 12.5px var(--sans);padding:6px 12px 6px 10px;border:1px solid var(--line);background:var(--paper);color:var(--muted);
   border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all .16s ease}
 .wd-country:hover{border-color:var(--clay);color:var(--ink)}
-.wd-country .dot{width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.25;transition:opacity .16s}
+.wd-country .dot{width:10px;height:10px;border-radius:50%;background:var(--mau-qg,currentColor);opacity:.3;transition:opacity .16s}
 .wd-country[aria-pressed="true"]{color:var(--ink);border-color:var(--line);background:var(--clay-soft)}
 .wd-country[aria-pressed="true"] .dot{opacity:1}
 .wd-charttitle{font-family:var(--serif);font-size:18px;color:var(--ink);margin:2px 0 10px}
@@ -736,12 +739,12 @@ addEventListener('DOMContentLoaded', function(){
   {iso:"VNM",lat:16.0,lon:107.5,vi:"Việt Nam",en:"Vietnam",nvi:"Bối cảnh trong nước, FDI, TMĐT, hiệu quả hoạt động kinh doanh của doanh nghiệp, giá trị nơi làm việc.",nen:"Home context, FDI, e-commerce, firm performance, workplace values."},
   {iso:"SGP",lat:1.35,lon:103.8,vi:"Singapore",en:"Singapore",nvi:"Tính đầy đủ thể chế & quan hệ quốc tế hóa - hiệu quả (bài Singapore).",nen:"Institutional completeness & the internationalization - performance link (Singapore)."},
   {iso:"CHN",lat:35.0,lon:105.0,vi:"Trung Quốc",en:"China",nvi:"Quốc tế hóa DNNVV sản xuất Trung Quốc & hiệu quả (JFAR, 2026).",nen:"Internationalization of Chinese manufacturing SMEs & performance (JFAR, 2026)."},
-  {iso:"THA",lat:15.0,lon:101.0,vi:"Thái Lan",en:"Thailand",nvi:"Nền so sánh khu vực trong khung dữ liệu doanh nghiệp (WBES).",nen:"Regional comparator in the firm-level WBES frame."},
-  {iso:"MYS",lat:3.5,lon:102.0,vi:"Malaysia",en:"Malaysia",nvi:"Nền so sánh khu vực trong khung dữ liệu doanh nghiệp (WBES).",nen:"Regional comparator in the firm-level WBES frame."},
+  {iso:"THA",lat:15.0,lon:101.0,trai:1,vi:"Thái Lan",en:"Thailand",nvi:"Nền so sánh khu vực trong khung dữ liệu doanh nghiệp (WBES).",nen:"Regional comparator in the firm-level WBES frame."},
+  {iso:"MYS",lat:3.5,lon:102.0,trai:1,vi:"Malaysia",en:"Malaysia",nvi:"Nền so sánh khu vực trong khung dữ liệu doanh nghiệp (WBES).",nen:"Regional comparator in the firm-level WBES frame."},
   {iso:"FJI",lat:-17.8,lon:178.0,vi:"Fiji",en:"Fiji",nvi:"Đại diện quốc đảo nhỏ Thái Bình Dương (SIDS) trong nghiên cứu.",nen:"Pacific small-island developing state (SIDS) representative."}
  ];
  var sel=null;
- function lang(){return (document.documentElement.lang||"vi").slice(0,2)==="en"?"en":"vi";}
+ function lang(){return (document.documentElement.lang||"en").slice(0,2)==="vi"?"vi":"en";}   // tiếng Pháp chưa có tên nước: hiện tiếng Anh
  function rad(d){return d*Math.PI/180;}
  function proj(lat,lon){var la=rad(lat),lo=rad(lon);
    var cosc=Math.sin(phi)*Math.sin(la)+Math.cos(phi)*Math.cos(la)*Math.cos(lo-lam);
@@ -763,7 +766,9 @@ addEventListener('DOMContentLoaded', function(){
      var isS=sel===c,r=isS?9:6.5;
      ctx.beginPath();ctx.arc(q.x,q.y,r,0,7);ctx.fillStyle=accent;ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=surf;ctx.stroke();
      if(isS){ctx.beginPath();ctx.arc(q.x,q.y,r+5,0,7);ctx.lineWidth=2;ctx.strokeStyle=sv("--gold");ctx.stroke();}
-     ctx.font="600 20px system-ui,sans-serif";ctx.fillStyle=ink;ctx.textAlign="left";ctx.fillText(c[L],q.x+r+6,q.y+7);});
+     ctx.font="600 20px system-ui,sans-serif";ctx.fillStyle=ink;
+     // Thái Lan cạnh Việt Nam, Malaysia cạnh Singapore: nhãn đặt bên trái chấm để không đè lên nhau
+     if(c.trai){ctx.textAlign="right";ctx.fillText(c[L],q.x-r-6,q.y+7);}else{ctx.textAlign="left";ctx.fillText(c[L],q.x+r+6,q.y+7);}});
  }
  function tick(){if(auto&&!drag){lam+=vel;}draw();requestAnimationFrame(tick);}
  function pos(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*cv.width,y:(e.clientY-r.top)/r.height*cv.height};}
@@ -841,7 +846,7 @@ addEventListener('DOMContentLoaded', function(){
     el.cty.innerHTML='';
     COUNTRIES.forEach(function(c){
       var b=document.createElement('button');
-      b.className='wd-country'; b.style.color=c.color;
+      b.className='wd-country'; b.style.setProperty('--mau-qg', c.color);
       b.setAttribute('aria-pressed', state.sel[c.iso]?'true':'false');
       b.innerHTML='<span class="dot"></span>'+tr(c);
       b.addEventListener('click',function(){ state.sel[c.iso]=!state.sel[c.iso]; buildControls(); render(); });
