@@ -44,10 +44,14 @@ POST_PATTERN = re.compile(
 )
 
 
+NEO_TRUOC = re.compile(r'<span class="neo" id="([^"]+)"></span>\s*$')
+
+
 def slugify(text: str) -> str:
     """Tạo slug URL thân thiện từ tiêu đề bài viết tiếng Việt."""
+    import html as _html
     t = re.sub(r'\s*<[^>]+>', '', text)  # bỏ thẻ trong lang-vi
-    t = t.strip()
+    t = _html.unescape(t).strip()  # '&amp;' thành '&' rồi mới bỏ, không thành '-amp-'
     t = t.lower()
     t = t.replace('đ', 'd').replace('Đ', 'd')
     # chuẩn hóa dấu thanh tiếng Việt
@@ -66,11 +70,14 @@ def scan_blog() -> list[dict]:
     posts = []
     for m in POST_PATTERN.finditer(html):
         dd, mm, yyyy, title = m.group(1), m.group(2), m.group(3), m.group(4)
+        # Bài nào cũng có <span class="neo" id="..."> ngay trước <article>: neo trong
+        # sitemap phải là id ấy, nếu không đường dẫn #slug trỏ vào chỗ không có.
+        neo = NEO_TRUOC.search(html[max(0, m.start() - 400):m.start()])
         posts.append({
             'url': f'{BASE_URL}/blog.html',
             'lastmod': f'{yyyy}-{mm}-{dd}',
             'title': title.strip(),
-            'slug': slugify(title),
+            'slug': neo.group(1) if neo else slugify(title),
             'priority': '0.8' if 'featured' in m.group(0) else '0.7',
         })
     return posts
