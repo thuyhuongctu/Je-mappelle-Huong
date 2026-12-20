@@ -1038,37 +1038,81 @@
      khoi con ben trong thi giu nguyen. Canh deu khong doi cho ngat dong nen trang khong xo lech. Tat: data-chrome="no-deu".
      17/12/2026 (chi: «cac cho chu canh giua bi canh deu can chinh»): moi lan quet go lop cu roi do lai, de doan canh giua do
      thua huong (bo cuc dien thoai) khong bi lop cu de len; bo qua chu co lon (tu 22px) va cot qua hep.
+     19/12/2026 (chi: «chinh hien thi chu cac cho nao loi canh deu, canh giua»): bo luat «chuoi dai 22 ky tu» (no dem ca chu cua
+     ngon ngu dang an nen bo sot nhieu doan); thay bang do that: canh deu xong, dong nao gian qua 0,75 lan co chu thi doan ve canh
+     trai. Doan canh giua nhieu dong duoc chia dong can nhau (text-wrap: balance).
      ============================================================ */
+  // Khoang trang lon nhat giua hai chu lien nhau tren cung mot dong (tinh theo co chu). Chi doc chu dang hien: chu cua ngon
+  // ngu dang an (span display:none) khong co hinh nen bi bo qua.
+  function kheLon(el, co) {
+    var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, r = document.createRange(), truoc = null, max = 0;
+    while ((n = tw.nextNode())) {
+      if (!n.parentElement || !n.parentElement.getClientRects().length) continue;
+      var re = /\S+/g, m;
+      while ((m = re.exec(n.data))) {
+        r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+        var rs = r.getClientRects(); if (!rs.length) continue;
+        var a = rs[0], z = rs[rs.length - 1];
+        if (truoc && Math.abs(a.top - truoc.top) < a.height / 2 && a.left - truoc.right > max) max = a.left - truoc.right;
+        truoc = { top: z.top, right: z.right };
+      }
+    }
+    return max / co;
+  }
+  function chuHien(el) { return (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim(); }
+  // Dau ngan cach co khoang trang hai ben (« · », « / », « – », « | ») bam vao chu dung truoc bang khoang trang khong ngat,
+  // de dau khong roi xuong dau dong moi (vd. «Giang vien · Nha nghien cuu / · Nha phat trien»). Chi doi chu tinh trong trang.
+  function giuDau() {
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      return / [·•|–—\/] /.test(n.data) && !n.parentElement.closest('script, style, pre, code, textarea, [contenteditable]') ? 1 : 3;
+    } });
+    var ds = [], n;
+    while ((n = tw.nextNode())) ds.push(n);
+    ds.forEach(function (x) { x.data = x.data.replace(/ ([·•|–—\/]) /g, '\u00a0$1 '); });
+  }
   function canhDeu() {
     if (tat('no-deu') || !window.getComputedStyle) return;
+    giuDau();
     // Go lop cu truoc khi do: .sc-deu dat tren chinh doan van nen de len kieu canh giua THUA HUONG tu khoi cha. Khong go thi
     // doan duoc canh deu luc bo cuc con canh trai (may tinh) se van canh deu khi bo cuc chuyen sang canh giua (xoay may, thu
     // cua so), vi lan quet sau chi doc thay 'justify'. Canh deu khong doi cho ngat dong nen go roi gan lai khong lam trang xo.
-    var cu = document.body.querySelectorAll('.sc-deu, .sc-deu-giua');
-    for (var j = 0; j < cu.length; j++) cu[j].classList.remove('sc-deu', 'sc-deu-giua');
-    var ds = document.body.querySelectorAll('p, li, figcaption, dd, blockquote');   // nhieu trang dat noi dung ngoai <main> (dau trang, bai viet), nen quet ca than trang
-    var viec = [];
+    var LOP = ['sc-deu', 'sc-deu-giua', 'sc-trai', 'sc-can'], cu = [];
+    var cuEl = document.body.querySelectorAll('.sc-deu, .sc-deu-giua, .sc-trai, .sc-can');
+    for (var j = 0; j < cuEl.length; j++) {
+      cu.push([cuEl[j], LOP.filter(function (l) { return cuEl[j].classList.contains(l); })]);
+      cuEl[j].classList.remove.apply(cuEl[j].classList, LOP);
+    }
+    var ds = document.body.querySelectorAll('p, li, figcaption, dd, blockquote, h1, h2, h3');   // nhieu trang dat noi dung ngoai <main> (dau trang, bai viet), nen quet ca than trang
+    var viec = [], giua = [], soi = [];
     for (var i = 0; i < ds.length; i++) {
       var el = ds[i];
       if (el.closest('nav, #sc-head, .sc-tram, dialog, pre, [hidden], [data-khong-deu]')) continue;
-      if (el.querySelector('br, p, ul, ol, div, table, figure, img, video, audio, canvas, svg, button, input, select, textarea, h1, h2, h3, h4, pre')) continue;
-      var chu = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (chu.length < 60) continue;
+      var tieuDe = /^H[1-3]$/.test(el.tagName);
+      if (!tieuDe && el.querySelector('br, p, ul, ol, div, table, figure, img, video, audio, canvas, svg, button, input, select, textarea, h1, h2, h3, h4, pre')) continue;
+      if (!el.getClientRects().length) continue;
       var cs = getComputedStyle(el);
       if (cs.display !== 'block' && cs.display !== 'list-item') continue;
       var dong = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5;
       var cao = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      var nhieu = cao > dong * 1.6, ta = cs.textAlign;
-      if (!(ta === 'start' || ta === 'left')) continue;   // canh giua, canh phai, canh rieng: de nguyen
-      if (/\S{22,}/.test(chu)) continue;   // chuoi dai lien mach (thu, duong dan): khong canh deu
-      var co = parseFloat(cs.fontSize) || 16;
+      var nhieu = cao > dong * 1.6, ta = cs.textAlign, co = parseFloat(cs.fontSize) || 16;
+      if (!nhieu) continue;
+      if (ta === 'center') { if (!el.querySelector('br')) giua.push(el); continue; }   // canh giua nhieu dong: chia dong can nhau
+      if (tieuDe) continue;
+      if (ta === 'justify') { soi.push([el, co]); continue; }   // trang tu canh deu: van do khe ben duoi
+      if (!(ta === 'start' || ta === 'left')) continue;   // canh phai, canh rieng: de nguyen
+      if (chuHien(el).length < 60) continue;   // chi tinh chu dang hien (khong cong ban dich dang an)
       if (co >= 22) continue;   // chu co lon (khau hieu, loi chao): canh deu lam gian khoang trang rat rong
       if (el.clientWidth / co < 16) continue;   // cot qua hep (duoi khoang 32 ky tu mot dong): canh deu ra lo ho
-      if (nhieu) viec.push(el);
+      viec.push(el); soi.push([el, co]);
     }
-    // Doan dang an luc quet (khoi gap, lop phu chua mo) thi khong do duoc: tra lai lop cu, khoi luc hien ra bi canh trai.
-    for (var k = 0; k < cu.length; k++) if (!cu[k].getClientRects().length) viec.push(cu[k]);
     viec.forEach(function (el) { el.classList.add('sc-deu'); });
+    giua.forEach(function (el) { el.classList.add('sc-can'); });
+    // Do lai sau khi canh deu: dong nao gian qua 1 lan co chu (thuong do mot tu dai, dia chi thu, duong dan, cot hep) thi ca
+    // doan ve canh trai (nguong 0,75 co chu: 1 lan van thay ho ro). Doc het roi moi ghi de chi ep trinh duyet dan trang mot lan.
+    var hong = soi.filter(function (x) { return kheLon(x[0], x[1]) > 0.75; });
+    hong.forEach(function (x) { if (x[0].classList.contains('sc-deu')) x[0].classList.remove('sc-deu'); else x[0].classList.add('sc-trai'); });
+    // Doan dang an luc quet (khoi gap, lop phu chua mo) thi khong do duoc: tra lai lop cu, khoi luc hien ra bi canh trai.
+    for (var k = 0; k < cu.length; k++) if (!cu[k][0].getClientRects().length) cu[k][0].classList.add.apply(cu[k][0].classList, cu[k][1]);
   }
   function veCanhDeu() {
     if (tat('no-deu')) return;
@@ -1076,6 +1120,7 @@
     canhDeu();
     window.addEventListener('load', lai);
     window.addEventListener('resize', lai);
+    document.addEventListener('toggle', lai, true);   // mo khoi gap (details): do lai doan vua hien
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(lai);
     veLai.push(lai);
   }
