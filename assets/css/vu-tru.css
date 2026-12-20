@@ -441,7 +441,7 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
    Trạm bay quanh địa cầu bấm được: con trỏ thành bàn tay, nhãn trạm có dòng mời bấm. Hộp thoại kính buồng lái chứa khối lập
    phương sáu tầng của trang Sơ đồ trạm. ===== */
 .vt-nhan-tram{display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.15}
-.vt-moi-tram{font:600 .62rem/1.1 var(--sans);letter-spacing:.04em;color:#ffe7c2;opacity:.92}
+.vt-moi-tram{font:600 .72rem/1.1 var(--sans);letter-spacing:.04em;color:#ffe7c2;opacity:.92}
 .vt-moi-tram::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#5be38f;box-shadow:0 0 8px #5be38f;vertical-align:1px;animation:vtNhipTram 1.8s ease-in-out infinite}
 @keyframes vtNhipTram{50%{opacity:.35;transform:scale(.7)}}
 html.vt-tro-tram,html.vt-tro-tram body{cursor:pointer}
