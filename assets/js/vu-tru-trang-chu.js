@@ -45,8 +45,8 @@
   // [kinh độ, vĩ độ] — 50 nền kinh tế khung WBES (Việt Nam là Cần Thơ, bỏ khi vẽ cung)
   var NUOC = [[67.7,33.9],[45,40.1],[47.6,40.1],[90.4,23.7],[90.4,27.5],[114.7,4.5],[104.9,12.6],[104.2,35.9],[178.1,-17.7],[43.4,42.3],[79,20.6],[113.9,-0.8],[43.7,33.2],[34.9,31],[138.3,36.2],[36.2,30.6],[66.9,48],[47.5,29.3],[74.8,41.2],[102.5,19.9],[35.9,33.9],[102,4.2],[103.8,46.9],[96,21.9],[84.1,28.4],[55.9,21.5],[69.3,30.4],[144,-6.3],[121.8,12.9],[51.2,25.35],[127.8,35.9],[45.1,23.9],[160.2,-9.6],[80.8,7.9],[121,23.7],[71.3,38.9],[101,15.9],[125.7,-8.9],[59.6,39],[64.6,41.4],[167,-15.4],[105.78,10.03],[48.5,15.6],[114.2,22.3],[103.8,1.35],[73.2,3.2],[50.56,26.07],[173,1.45],[-172.1,-13.76],[-175.2,-21.18]];
   var DAO = [
-    { vi: 'QĐ. Hoàng Sa (VN)', en: 'Hoàng Sa (VN)', fr: 'Hoàng Sa (VN)', at: [112.0, 16.6], cham: [[111.6, 16.5], [112.3, 16.8], [111.2, 15.8]] },
-    { vi: 'QĐ. Trường Sa (VN)', en: 'Trường Sa (VN)', fr: 'Trường Sa (VN)', at: [114.3, 10.2], cham: [[114.3, 10.4], [112.9, 9.9], [115.8, 10.7], [114.4, 11.4]] }
+    { vi: 'QĐ. Hoàng Sa', en: 'Hoàng Sa (VN)', fr: 'Hoàng Sa (VN)', at: [112.0, 16.6], cham: [[111.6, 16.5], [112.3, 16.8], [111.2, 15.8]] },
+    { vi: 'QĐ. Trường Sa', en: 'Trường Sa (VN)', fr: 'Trường Sa (VN)', at: [114.3, 10.2], cham: [[114.3, 10.4], [112.9, 9.9], [115.8, 10.7], [114.4, 11.4]] }
   ];
   // Bảng màu «pastel» của chế độ Vũ trụ trong app M-AIDA Lab 8.0 (cùng tác giả): biển xanh phấn, đất hồng
   // kem, Việt Nam vàng; sợi bay theo màu các hành tinh pastel; thiên hà kem – hồng – xanh phấn
@@ -431,8 +431,72 @@
     var el = document.createElement('span'); el.className = 'vt-nhan'; el.setAttribute('aria-hidden', 'true');
     el.innerHTML = '<span class="lang-vi">' + d.vi + '</span><span class="lang-en">' + d.en + '</span><span class="lang-fr">' + d.fr + '</span>';
     san.appendChild(el);
-    return { el: el, v: vec(d.at[0], d.at[1]).multiplyScalar(R + 0.3) };
+    return { el: el, v: vec(d.at[0], d.at[1]).multiplyScalar(R + 0.3), cho: 0 };
   });
+  /* 21/12/2026 (chị: nút «Dừng chuyển động» và nút nhạc che nhãn Trường Sa trên điện thoại): nhãn đứng trên chấm
+     như cũ; chỗ ấy bị một nút nổi che thì chuyển lên chéo trái, chéo phải, sang trái, phải hoặc dưới chấm;
+     chỗ nào cũng bị che thì ẩn.
+     dx, dy: góc trên trái của nhãn so với chấm, tính theo bề rộng w và bề cao h của nhãn. */
+  var CHO_NHAN = [
+    { t: 'translate(-50%,-160%)', dx: function (w) { return -w / 2; }, dy: function (h) { return -1.6 * h; } },
+    { t: 'translate(calc(-100% + 6px),-160%)', dx: function (w) { return -w + 6; }, dy: function (h) { return -1.6 * h; } },
+    { t: 'translate(-6px,-160%)', dx: function () { return -6; }, dy: function (h) { return -1.6 * h; } },
+    { t: 'translate(calc(-100% - 10px),-50%)', dx: function (w) { return -w - 10; }, dy: function (h) { return -h / 2; } },
+    { t: 'translate(10px,-50%)', dx: function () { return 10; }, dy: function (h) { return -h / 2; } },
+    { t: 'translate(-50%,70%)', dx: function (w) { return -w / 2; }, dy: function (h) { return 0.7 * h; } }
+  ];
+  var NUT_NOI = '.vt-dung,#hm-nut,#hm-tat,.tuyet-an,.tuyet-bat,.vt-cuon-goi';
+  var demTranh = 0, nutNoi = [], gocKhung = { x: 0, y: 0 };
+  function docNutNoi() {
+    var rc = r.domElement.getBoundingClientRect(); gocKhung.x = rc.left; gocKhung.y = rc.top;
+    nutNoi = [];
+    document.querySelectorAll(NUT_NOI).forEach(function (e) {
+      if (e.hidden || !e.offsetWidth) return;
+      var s = getComputedStyle(e);
+      if (s.visibility === 'hidden' || s.display === 'none' || +s.opacity < 0.15) return;
+      var q = e.getBoundingClientRect();
+      if (q.bottom < 0 || q.top > innerHeight) return;
+      nutNoi.push({ l: q.left - 4, t: q.top - 4, r: q.right + 4, b: q.bottom + 4 });
+    });
+    NHAN.forEach(function (n) { n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; });   // đổi thứ tiếng thì bề rộng đổi
+  }
+  function chonCho(n, px, py) {
+    var w = n.w || 0, h = n.h || 0, vw = innerWidth, duPhong = -1;
+    for (var i = 0; i < CHO_NHAN.length; i++) {
+      var l = gocKhung.x + px + CHO_NHAN[i].dx(w), t = gocKhung.y + py + CHO_NHAN[i].dy(h);
+      var che = nutNoi.some(function (q) { return l < q.r && l + w > q.l && t < q.b && t + h > q.t; });
+      if (che) continue;
+      if (l >= 2 && l + w <= vw - 2) return i;
+      if (duPhong < 0) duPhong = i;   // không bị che nhưng chạm mép: chỉ dùng khi không còn chỗ nào gọn hơn
+    }
+    return duPhong;
+  }
+  /* Khi cảnh không chạy (giảm chuyển động hoặc đã bấm «Dừng chuyển động») nhãn chỉ được đặt lại lúc vẽ, nên vẽ
+     lại một khung khi trang cuộn (nút nhạc đứng yên, nhãn trôi theo), khi đổi thứ tiếng (nhãn đổi bề rộng) và
+     khi nút nhạc, nút tắt tiếng hiện hay ẩn. */
+  var henVe = 0;
+  function veLaiKhiDung() {
+    if (chay || !daTai || henVe) return;
+    henVe = requestAnimationFrame(function () { henVe = 0; if (!chay && daTai) ve(performance.now()); });
+  }
+  addEventListener('scroll', veLaiKhiDung, { passive: true });
+  if (window.MutationObserver) {
+    new MutationObserver(veLaiKhiDung).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    var theoNutNhac = function () {
+      var w = document.getElementById('hm-widget');
+      if (!w) return false;
+      var mo = new MutationObserver(veLaiKhiDung);
+      mo.observe(w, { attributes: true, attributeFilter: ['style', 'class'] });
+      var tat = document.getElementById('hm-tat');
+      if (tat) mo.observe(tat, { attributes: true, attributeFilter: ['hidden'] });
+      veLaiKhiDung();
+      return true;
+    };
+    if (!theoNutNhac()) {
+      var choNut = new MutationObserver(function () { if (theoNutNhac()) choNut.disconnect(); });
+      choNut.observe(document.body, { childList: true });
+    }
+  }
 
 
   var w0 = 0, h0 = 0, camGoc = new THREE.Vector3(), nhinGoc = 0, tienCuon = 0;
@@ -619,14 +683,21 @@
     // nhãn quần đảo: ẩn khi điểm quay ra sau chân trời
     dia.updateMatrixWorld();
     cam.getWorldDirection(huongCam);
+    var doLai = !chay || (demTranh++ % 6) === 0;   // đo nút nổi mỗi 6 khung (khi dừng thì đo mỗi lần vẽ)
+    if (doLai) docNutNoi();
     NHAN.forEach(function (n) {
       tmp.copy(n.v).applyMatrix4(dia.matrixWorld);
       var phap = tmp.clone().sub(tdat.position).normalize();
       var toiCam = cam.position.clone().sub(tmp).normalize();
       var thay = phap.dot(toiCam) > 0.08;
       tmp.project(cam);
-      n.el.style.transform = 'translate(' + ((tmp.x + 1) / 2 * w0).toFixed(1) + 'px,' + ((1 - tmp.y) / 2 * h0).toFixed(1) + 'px) translate(-50%,-160%)';
-      n.el.classList.toggle('hien', thay && Math.abs(tmp.x) < 1 && Math.abs(tmp.y) < 1 && (!hanhTrinh || cur < 0.5));
+      var px = (tmp.x + 1) / 2 * w0, py = (1 - tmp.y) / 2 * h0;
+      var hien = thay && Math.abs(tmp.x) < 1 && Math.abs(tmp.y) < 1 && (!hanhTrinh || cur < 0.5);
+      if (hien) n.cho = chonCho(n, px, py);   // chỉ cộng trừ trên số đã đo, chạy mỗi khung cho nhãn bám theo khi địa cầu xoay
+      if (n.cho < 0) hien = false;   // chỗ nào cũng bị nút che: ẩn còn hơn chữ nằm dưới nút
+      var c = CHO_NHAN[Math.max(n.cho, 0)];
+      n.el.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) ' + c.t;
+      n.el.classList.toggle('hien', hien);
     });
     viTrang.copy(trang.position).add(new THREE.Vector3(0, -18, 0)).project(cam);
     nhanTrang.style.transform = 'translate(' + ((viTrang.x + 1) / 2 * w0).toFixed(1) + 'px,' + ((1 - viTrang.y) / 2 * h0).toFixed(1) + 'px) translate(-50%,6px)';
