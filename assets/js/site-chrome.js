@@ -822,7 +822,7 @@
       phong: [['garden.html', 'Vườn số', 'Digital garden', 'Jardin numérique'], ['trangvien.html', 'Trang viên 3D', '3D estate', 'Domaine 3D'], ['vanphong.html', 'Văn phòng', 'Office', 'Bureau'], ['journey.html', 'Hành trình', 'Journey', 'Parcours']] },
     { so: '05', mau: '#b9a6ff', hg: 'hat', hgW: 369, ten: ['Phòng thu', 'Recording studio', 'Studio'],
       phong: [['music.html', 'Âm nhạc', 'Music', 'Musique'], ['songbook.html', 'Sổ bài hát', 'Songbook', 'Recueil'], ['audio.html', 'Bản thu', 'Recordings', 'Enregistrements']] },
-    { so: '06', mau: '#ff8fb3', hg: 'cau-o-thuoc', anh: 'assets/img/huong-phi-hanh-gia-cau-o-thuoc-v1.webp', hgW: 523, ten: ['Cầu Ô Thước', 'Magpie bridge', 'Pont des pies'],   // 18/12/2026: hồi 5 «Cầu Ô Thước» thay «Phòng liên lạc»
+    { so: '06', mau: '#ff8fb3', hg: 'cau-o-thuoc', anh: 'assets/img/huong-phi-hanh-gia-cau-o-thuoc-v2.webp', hgW: 523, ten: ['Cầu Ô Thước', 'Magpie bridge', 'Pont des pies'],   // 18/12/2026: hồi 5 «Cầu Ô Thước» thay «Phòng liên lạc»
       phong: [['lien-he.html', 'Liên hệ', 'Contact', 'Contact'], ['so-luu-niem.html', 'Sổ lưu niệm', 'Guestbook', 'Livre d’or']] }
   ];
   /* Huong phi hanh gia: moi tang mot tu the. Ban -v2 (16/12/2026) do chi tao bang Google Stitch theo bo prompt

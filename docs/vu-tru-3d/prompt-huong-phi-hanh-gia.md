@@ -100,3 +100,10 @@ là lỗ toàn nền nên để trong suốt. Đoạn cầu bị khung cắt ở
 `huong-phi-hanh-gia-cau-o-thuoc-v1.webp` 523×760, 52 KB. **Không** khai trong `CORE` của `sw.js` (CORE đã sát
 ngưỡng 3,5 MB; tiền lệ: ảnh ôm sen, hát, đọc sách cũng không có); ảnh vẫn được lưu đệm khi trang dùng tới.
 `site-chrome.js` đọc trường `anh` nếu tầng có ảnh riêng không theo mẫu `-v2`.
+
+**Bản -v2 (21/12/2026).** Chị: «cần vẽ thêm viền cho giống các trang phục phi hành gia ở các nơi khác». Bộ đồ -v1 chỉ có
+viền xanh ở hai bên hông; các tư thế khác còn đường viền giữa thân, chữ V ở hông và vòng xanh–cam ở cổ giày.
+`scripts/ve-vien-phi-hanh-gia-cau-o-thuoc.py` vẽ thêm ba đường viền (bóng đổ, mép tối, thân dây, điểm sáng như dây đất
+sét) và đổi ống giày cuộn sang màu cam san hô giữ nguyên sáng tối, chỉ trên phần người (alpha đặc). Ra
+`huong-phi-hanh-gia-cau-o-thuoc-v2.webp` 523×760, 60 KB; -v1 giữ nguyên. Đổi đường dẫn ở `index.html`, `tram.html`,
+`site-chrome.js`.
