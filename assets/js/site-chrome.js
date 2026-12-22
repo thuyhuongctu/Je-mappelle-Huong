@@ -531,7 +531,7 @@
         '<a href="tiep-can.html">' + t('Tiếp cận', 'Accessibility', 'Accessibilité') + '</a></span>' +
         /* 22/12/2026: tiện ích kiểm tra văn bản ký số của Trung tâm Chứng thực điện tử quốc gia (NEAC).
            Văn bản ký số của tác giả (quyết định, giấy chứng nhận dạng PDF) ai cũng tự kiểm được ở đây. Chỉ liên kết, không nhúng. */
-        '<span><a href="https://neac.gov.vn/vi/kiem-tra-chu-ky-so" target="_blank" rel="noopener">' + t('Kiểm tra văn bản ký số (NEAC) ↗', 'Verify a digitally signed document (NEAC) ↗', 'Vérifier un document signé numériquement (NEAC) ↗') + '</a></span>' +
+        '<span><a href="https://neac.gov.vn/vi" target="_blank" rel="noopener">' + t('Kiểm tra văn bản ký số (NEAC) ↗', 'Verify a digitally signed document (NEAC) ↗', 'Vérifier un document signé numériquement (NEAC) ↗') + '</a></span>' +
         /* DOI khái niệm của chính trang này (mọi phiên bản), không phải của một bản
            phát hành lẻ. Trước đây chỉ có trong README và CITATION.cff, tức là
            người đọc trang không thấy đường nào để trích dẫn. */
