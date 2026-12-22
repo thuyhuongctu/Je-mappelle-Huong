@@ -64,7 +64,8 @@
 
     // Gravity Lab - bài chủ đề hai thứ tiếng (12/12/2026), chép nguyên vẹn từ kho Gravity-Lab (public/music/)
     // 22/12/2026: bài chủ đề «Hương Station» (5:25, lời Anh, Việt, Pháp), bài mặc định của giao diện Vũ trụ ở mọi ngôn ngữ
-    huong_station:  { t: 'La Maison de Madame Hương (From the Mekong to the Stars)', f: A + 'huong-station-la-maison-de-madame-huong.mp3' },
+    // 22/12/2026 (tối): chị gửi bản thu mới (6:28) thay bản đầu; tệp cũ giữ nguyên, bài trỏ sang tệp -v3
+    huong_station:  { t: 'La Maison de Madame Hương (From the Mekong to the Stars)', f: A + 'huong-station-la-maison-de-madame-huong-v3.mp3' },
     // ng: giao diện nào thì bản này là bài mặc định (18/12/2026, xem baiMacDinh())
     gravity_vi:     { t: 'Gravity Lab · Từ một quả táo rơi',            f: A + 'gravity/tu-mot-qua-tao-roi.mp3', ng: ['vi'] },
     gravity_en:     { t: 'Gravity Lab · From an Apple to the Stars',    f: A + 'gravity/from-an-apple-to-the-stars.mp3', ng: ['en', 'fr'] },
