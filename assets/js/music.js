@@ -63,6 +63,8 @@
     bizon_onreturn:    { t: 'BizOn · Hương on Return',     f: A + 'bizon/huong-on-return.mp3' },
 
     // Gravity Lab - bài chủ đề hai thứ tiếng (12/12/2026), chép nguyên vẹn từ kho Gravity-Lab (public/music/)
+    // 22/12/2026: bài chủ đề «Hương Station» (5:25, lời Anh, Việt, Pháp), bài mặc định của giao diện Vũ trụ ở mọi ngôn ngữ
+    huong_station:  { t: 'La Maison de Madame Hương (From the Mekong to the Stars)', f: A + 'huong-station-la-maison-de-madame-huong.mp3' },
     // ng: giao diện nào thì bản này là bài mặc định (18/12/2026, xem baiMacDinh())
     gravity_vi:     { t: 'Gravity Lab · Từ một quả táo rơi',            f: A + 'gravity/tu-mot-qua-tao-roi.mp3', ng: ['vi'] },
     gravity_en:     { t: 'Gravity Lab · From an Apple to the Stars',    f: A + 'gravity/from-an-apple-to-the-stars.mp3', ng: ['en', 'fr'] },
@@ -98,7 +100,7 @@
       fr: { tieude: 'Une journée paisible', noi: 'Le choix par défaut de la page d’accueil pour vous - bonne écoute.' },
       // 18/12/2026: mở đầu bằng bài Gravity Lab hợp ngôn ngữ (theoNg: bài có trường ng chỉ hiện ở đúng giao diện ấy)
       theoNg: true,
-      bai: ['gravity_vi', 'gravity_en', 'golden_silt', 'returning_shore', 'nguoi_trao', 'harbor_light', 'mekong_rise', 'track04_v2', 'official', 'track05_v2', 'track01']
+      bai: ['huong_station', 'gravity_vi', 'gravity_en', 'golden_silt', 'returning_shore', 'nguoi_trao', 'harbor_light', 'mekong_rise', 'track04_v2', 'official', 'track05_v2', 'track01']
     },
     /* 12/12/2026: nhóm nhạc tần số, dùng hai bản nền 432 Hz và 528 Hz đã có của trang viên.
        Chỉ giới thiệu là âm nền để thư giãn, tập trung; không nêu tác dụng chữa bệnh. */
@@ -325,7 +327,9 @@
   // «Mekong Sunfire · Rise With The River» như Aqua; «Harbor Light» (mặc định của Vũ trụ từ 13/12/2026) vẫn nằm trong danh sách.
   // 18/12/2026 (chị: «Chọn nhạc của trang vũ trụ là 2 bản Gravity Lab tiếng Anh ở giao diện tiếng Anh, Pháp và tiếng Việt
   // cho giao diện tiếng Việt»): bài mặc định đi theo ngôn ngữ đang chọn, đọc ngay lúc phát.
-  function baiMacDinh() { return NG === 'vi' ? 'gravity_vi' : 'gravity_en'; }
+  // 22/12/2026 (chị gửi bài «La Maison de Madame Hương (From the Mekong to the Stars)»: «thêm bài hát chủ đề khi khách vào
+  // trang vũ trụ»): bài chủ đề hát ba thứ tiếng nên dùng chung cho mọi ngôn ngữ; hai bản Gravity Lab vẫn trong danh sách.
+  function baiMacDinh() { return 'huong_station'; }
   function luuTiep() {
     if (nhacNenActive || !dangPhat || audio.paused || choCham || dangTat || tuaToi !== null) return;   // dangTat: nhạc đang nhỏ dần để tắt
     try { sessionStorage.setItem(KHOA_TIEP, JSON.stringify({ k: dangPhat, t: audio.currentTime || 0, m: dangMood, ts: Date.now() })); } catch (e) { }
@@ -442,7 +446,7 @@
       ds = dsMood(dangMood);
     } else {
       // nếu không trong mood, lấy danh sách bài official/songbook làm mặc định
-      ds = ['mekong_rise', 'harbor_light', 'track04_v2', 'official', 'track05_v2', 'track01', 'track02', 'track03'];
+      ds = ['huong_station', 'mekong_rise', 'harbor_light', 'track04_v2', 'official', 'track05_v2', 'track01', 'track02', 'track03'];
     }
 
     var idx = ds.indexOf(dangPhat);
