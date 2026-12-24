@@ -446,21 +446,21 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
 @keyframes vtNhipTram{50%{opacity:.35;transform:scale(.7)}}
 html.vt-tro-tram,html.vt-tro-tram body{cursor:pointer}
 .btn.vt-mo-tram{border-color:rgba(255,196,107,.55)}
-dialog.vt-cua-tram{box-sizing:border-box;width:min(960px,calc(100vw - 20px));height:min(760px,calc(100dvh - 24px));max-width:none;max-height:none;padding:0;border:1px solid rgba(127,209,219,.4);border-radius:22px;
+dialog.vt-cua-tram{box-sizing:border-box;width:min(960px,calc(100vw - 20px));height:min(760px,calc(100dvh - 24px));max-width:none;max-height:none;padding:0;border:1px solid rgba(224,128,85,.45);border-radius:26px;
   color:#eef3f8;background:linear-gradient(180deg,rgba(13,20,36,.94),rgba(7,10,19,.96));
-  box-shadow:0 0 0 6px rgba(26,34,50,.85),0 0 0 7px rgba(44,58,80,.9),0 30px 80px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden}
+  box-shadow:0 0 0 6px rgba(58,37,28,.88),0 0 0 7px rgba(120,72,48,.7),0 30px 80px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden}
 dialog.vt-cua-tram[open]{display:flex;flex-direction:column;animation:vtMoCua .32s cubic-bezier(.2,.8,.2,1)}
 dialog.vt-cua-tram::backdrop{background:rgba(3,5,10,.62);backdrop-filter:blur(3px)}
 @keyframes vtMoCua{from{opacity:0;transform:translateY(14px) scale(.96)}}
-.vt-ct-dau{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 18px;border-bottom:1px solid rgba(127,209,219,.22)}
-.vt-ct-ten{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font:700 12px/1.3 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#ffbb4a}
+.vt-ct-dau{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 18px;border-bottom:1px solid rgba(224,128,85,.25)}
+.vt-ct-ten{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font:700 12px/1.3 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#f3d2a8}
 .vt-ct-den{width:8px;height:8px;border-radius:50%;background:#5be38f;box-shadow:0 0 10px #5be38f}
 .vt-ct-dong{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:14px;cursor:pointer;font:700 13px/1 var(--sans);color:#f3e9d6;
   background:linear-gradient(172deg,#4a4239,#201c17);box-shadow:inset 0 1.5px 0 rgba(255,246,230,.22),0 3px 0 #14110d,0 6px 10px rgba(0,0,0,.45)}
 .vt-ct-dong:hover{color:#fff}.vt-ct-dong:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .vt-ct-khung{flex:1 1 auto;width:100%;min-height:0;border:0;background:transparent;color-scheme:dark}
-.vt-ct-chan{flex:none;margin:0;padding:9px 18px 12px;border-top:1px solid rgba(127,209,219,.18);font:400 13px/1.45 var(--sans);color:#b9c3cf}
-.vt-ct-chan a{color:#9fe3ee;white-space:nowrap}
+.vt-ct-chan{flex:none;margin:0;padding:9px 18px 12px;border-top:1px solid rgba(224,128,85,.2);font:400 13px/1.45 var(--sans);color:#b9c3cf}
+.vt-ct-chan a{color:#f0a27a;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){dialog.vt-cua-tram[open]{animation:none}.vt-moi-tram::before{animation:none}}
 
 /* ===== 19/12/2026 (chị chọn hướng A): màn đầu hai cột — chữ bên trái, địa cầu đất sét tương tác bên phải ===== */

@@ -2,9 +2,8 @@
  * Sáu thẻ tầng (li.sd-mat) có sẵn trong HTML, xếp lưới khi không có JS hoặc khi khách chọn giảm chuyển động.
  * Có JS: thêm .sd-3d để dựng khối lập phương bằng CSS 3D (chạy mọi trình duyệt), kéo / vuốt / phím mũi tên để xoay,
  * nhả tay thì khối tự về mặt gần nhất; nút tầng bên dưới đưa thẳng tới mặt ấy; Tab vào một phòng ở mặt khuất thì khối
- * tự quay mặt ấy ra. Bảng dưới khối kể tầng đang xem; trình duyệt có HTML-in-Canvas (Chrome 157+) thì bảng ấy nằm
- * trong <canvas content="drawable"> và được vẽ lại qua canvas, thêm lớp kính buồng lái (vệt sáng quét, viền phát sáng)
- * – chữ vẫn là HTML thật nên chọn chữ, đọc màn hình, bấm liên kết như thường. */
+ * tự quay mặt ấy ra. Bảng dưới khối kể tầng đang xem. 24/12/2026: mặt, nút và bảng theo kiểu đất sét, biểu tượng đất sét
+ * #dt-0…#dt-5 khai trong tram.html. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -54,15 +53,15 @@
 
   function veNut() {
     dk.innerHTML = mat.map(function (m, i) {
-      return '<button type="button" data-i="' + i + '" style="--m:' + m.style.getPropertyValue('--m') + '" aria-pressed="' + (i === hien) + '">' +
-        soTang(m) + '</button>';
+      return '<button type="button" data-i="' + i + '" style="--m:' + m.style.getPropertyValue('--m') + '" aria-pressed="' + (i === hien) + '"' +
+        ' aria-label="' + soTang(m) + ' · ' + chu(m, 'h2') + '" title="' + chu(m, 'h2') + '">' +
+        '<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#dt-' + i + '"/></svg>0' + (i + 1) + '</button>';
     }).join('');
   }
   function veBang() {
     var m = mat[hien];
-    var html = '<div class="sd-the" style="--m:' + m.style.getPropertyValue('--m') + '"><b>' + soTang(m) + ' · ' + chu(m, 'h2') + '</b>' +
-      '<p>' + chu(m, 'p.mo') + '</p></div>';
-    if (kinh) kinh.dat(html); else bang.innerHTML = html;
+    bang.innerHTML = '<div class="sd-the" style="--m:' + m.style.getPropertyValue('--m') + '">' + huy(hien) + '<div><b>' + soTang(m) + ' · ' + chu(m, 'h2') + '</b>' +
+      '<p>' + chu(m, 'p.mo') + '</p></div></div>';
   }
   function toi(i, giuGoc) {
     hien = i;
@@ -72,55 +71,9 @@
     veBang();
   }
 
-  /* ---------- lớp kính HTML-in-Canvas (chỉ khi trình duyệt có) ---------- */
-  var kinh = null;
-  (function () {
-    var thu = document.createElement('canvas');
-    thu.setAttribute('content', 'drawable');
-    var co = thu.content === 'drawable' && 'requestPaint' in HTMLCanvasElement.prototype &&
-      typeof CanvasRenderingContext2D !== 'undefined' && 'drawElementImage' in CanvasRenderingContext2D.prototype;
-    if (!co) return;
-    var cv = document.createElement('canvas');
-    cv.setAttribute('content', 'drawable');
-    var con = document.createElement('div');   // phần tử HTML thật, con của canvas, được canvas vẽ lại
-    cv.appendChild(con);
-    var x = cv.getContext('2d');
-    if (!x) return;
-    bang.appendChild(cv);
-    var t0 = performance.now(), raf = 0;
-    function coGiay() {
-      var w = bang.clientWidth || 600, dpr = Math.min(devicePixelRatio || 1, 2);
-      con.style.width = w + 'px';
-      var h = Math.max(60, con.scrollHeight || con.offsetHeight || 90) + 8;
-      cv.style.height = h + 'px';
-      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-      cv.requestPaint();
-    }
-    cv.addEventListener('paint', function () {
-      var dpr = cv.width / (bang.clientWidth || 1);
-      x.setTransform(1, 0, 0, 1, 0, 0);
-      x.clearRect(0, 0, cv.width, cv.height);
-      x.save(); x.scale(dpr, dpr);
-      try { x.drawElementImage(con, 0, 0); } catch (e) {}
-      x.restore();
-      // lớp kính: vệt sáng quét chéo và viền phát sáng, vẽ đè lên ảnh của chữ (không đọc lại điểm ảnh)
-      var w = cv.width, h = cv.height, p = ((performance.now() - t0) / 4200) % 1;
-      var g = x.createLinearGradient(w * (p * 1.6 - 0.4), 0, w * (p * 1.6 - 0.1), h);
-      g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,.10)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-      x.fillStyle = g; x.fillRect(0, 0, w, h);
-      for (var y = 0; y < h; y += 4 * dpr) { x.fillStyle = 'rgba(127,209,219,.035)'; x.fillRect(0, y, w, dpr); }
-    });
-    function chay() { cv.requestPaint(); raf = requestAnimationFrame(chay); }
-    kinh = {
-      dat: function (html) { con.innerHTML = html; coGiay(); },
-      bat: function () { if (!raf && !giam) raf = requestAnimationFrame(chay); },
-      tat: function () { if (raf) cancelAnimationFrame(raf); raf = 0; }
-    };
-    root.classList.add('sd-co-kinh');
-    addEventListener('resize', coGiay);
-    document.addEventListener('visibilitychange', function () { if (document.hidden) kinh.tat(); else kinh.bat(); });
-    kinh.bat();
-  })();
+  /* 24/12/2026: bỏ lớp kính HTML-in-Canvas. Trên Chromium hiện tại nó vẽ vệt sọc mà không vẽ chữ, nên dưới khối chỉ còn
+     một mảng tối trống. Bảng tầng nay là tấm đất sét bằng HTML thường. */
+  function huy(i) { return '<span class="sd-huy" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#dt-' + i + '"/></svg></span>'; }
 
   veNut();
   dk.addEventListener('click', function (e) {
