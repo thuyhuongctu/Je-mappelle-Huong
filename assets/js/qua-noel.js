@@ -4,7 +4,7 @@
    Phỏng theo hiệu ứng Holiday của Gemini (đồ trang trí 3D bay vào, xoay lộn rồi rơi), nhưng mỗi trang có một nhân vật
    bay ngang trời rắc quà, và quà là chính các tạo hình đất sét của trang:
    - jemappellehuong.com: Hương phi hành gia rắc sáu biểu tượng đất sét của sáu tầng Hương Station;
-   - bizonland.com: rồng xanh ôm sầu riêng rắc sầu riêng, cúp, hoa hồng vàng, huy hiệu.
+   - bizonland.com: hai bé rồng đội mũ Noel rắc sầu riêng, cúp, hoa hồng vàng, huy hiệu.
    Dùng chung cho hai kho (assets/js/ bên jemappellehuong.com, js/ bên bizonland.com): sửa một bên thì chép sang bên kia.
    tuyet-roi.js nạp tệp này với data-bo="jmh" hoặc data-bo="bizon", nên chỉ chạy trong mùa tuyết (1/12 – 10/1).
 
@@ -39,7 +39,8 @@
       sang: 'rgba(255,196,140,', kim: ['#ffd98a', '#fff3d6', '#f2a9bd']
     },
     bizon: {
-      bay: 'assets/character/arcade-rong-bay-sau-rieng-cut.webp', bayCao: 0.22,
+      // 24/12/2026: hai bé rồng đội mũ Noel bay ngang (tranh chị Hương tạo), thay bé rồng ôm sầu riêng
+      bay: 'assets/noel/rong-noel-bay.webp', bayCao: 0.24,
       qua: ['sau-rieng', 'cup', 'hoa-hong', 'huy-hieu-84', 'huy-hieu-sao', 'huy-hieu-vn'].concat(NHO).map(function (t) { return 'assets/noel/' + t + '.webp'; }),
       sang: 'rgba(150,230,200,', kim: ['#ffd36b', '#fff4c9', '#9fe3c8']
     }
