@@ -626,7 +626,7 @@ addEventListener('DOMContentLoaded', function(){
        en:'Live data from the World Bank - compare indicators across the economies studied in my dissertation.',
        fr:'Des données en direct de la Banque mondiale - comparer les économies analysées dans ma thèse.'}]
   ];
-  var i=-1, io=null, scrollBound=false;
+  var i=-1, io=null, scrollBound=false, henDoc=null;
   function L(){var l=document.documentElement.lang;return (l==='en'||l==='fr')?l:'vi';}
   function bien(){
     var l=L();
@@ -655,14 +655,22 @@ addEventListener('DOMContentLoaded', function(){
     var g=(speechSynthesis.getVoices()||[]).filter(function(v){return v.lang.indexOf(MA[l].split('-')[0])===0;});
     return g.find(function(v){return /female|woman|zira|samantha|victoria|audrey|amelie|denise|hortense|moira|karen|google/i.test(v.name);})||g[0]||null;
   }
-  function say(t){
-    var l=L(); stopTTS(); stopAU();
-    AU.src='assets/audio/tour/'+(i<0?'chao':KHU[i][0])+'_'+l+'.mp3';
+  /* 24/12/2026: tệp giọng chọn theo khóa truyền vào (k), không đọc lại biến i lúc phát */
+  var CHAO={vi:'Xin chào! Tôi là Hương AI. Bấm vào biển chỉ đường để cùng đạp xe thăm từng khu trong vườn nhé!',
+      en:'Hello! I am Huong AI. Click a sign and we will ride from area to area in the garden.',
+      fr:'Bonjour ! Je suis Hương IA. Cliquez sur une enseigne et nous pédalerons de zone en zone.'};
+  /* luot: mỗi lần đọc một số. Dừng một tệp đang tải làm play() báo lỗi AbortError; không có số lượt thì nhánh dự phòng
+     tưởng tệp hỏng và cho giọng máy đọc lời CŨ chồng lên lời mới, hay đọc cả khi tour đã đóng (code review 24/12/2026). */
+  var luot=0;
+  function say(t,k){
+    var l=L(), my=++luot; stopTTS(); stopAU();
+    AU.src='assets/audio/tour/'+k+'_'+l+'.mp3';
     ne(true);
     AU.play().then(function(){
       playing=true; LOI.textContent='🔈';
       AU.onended=function(){playing=false;LOI.textContent='🔊';ne(false);};
-    }).catch(function(){
+    }).catch(function(err){
+      if(my!==luot||hg.hidden||(err&&err.name==='AbortError')) return;   // lượt này đã bị thay hoặc tour đã đóng
       if(!('speechSynthesis' in window)){ ne(false); return; }
       var u=new SpeechSynthesisUtterance(t[l]); u.lang=MA[l];
       var v=voice(l); if(v) u.voice=v; u.rate=1; u.pitch=1.05;
@@ -673,23 +681,28 @@ addEventListener('DOMContentLoaded', function(){
   }
   function narrate(){
     if(speaking&&!playing){ stopTTS(); return; }
-    if(playing){ stopAU(); LOI.textContent='🔊'; return; }
-    if(i<0){ say({vi:'Xin chào! Tôi là Hương AI. Bấm vào biển chỉ đường để cùng đạp xe thăm từng khu trong vườn nhé!',
-      en:'Hello! I am Huong AI. Click a sign and we will ride from area to area in the garden.',
-      fr:'Bonjour ! Je suis Hương IA. Cliquez sur une enseigne et nous pédalerons de zone en zone.'}); return; }
-    say(KHU[i][3]);
+    if(playing){ luot++; stopAU(); LOI.textContent='🔊'; return; }
+    if(i<0){ say(CHAO,'chao'); return; }
+    say(KHU[i][3],KHU[i][0]);
   }
   LOI.addEventListener('click',narrate);
-  function start(){
+  /* 24/12/2026: khách bấm «Dạo cùng Hương» thì đọc lời chào ngay (cú bấm cho phép phát tiếng). Trước đây lời chào chỉ
+     phát khi chưa tới trạm nào, mà trên điện thoại trạm đầu đã nằm trong màn hình lúc bắt đầu nên không bao giờ nghe được. */
+  function start(ev){
     hg.hidden=false; btn.hidden=true;
     try{sessionStorage.setItem('huong_tour','1');}catch(e){}
     bien();
+    if(ev&&ev.type==='click'){ touched=true; say(CHAO,'chao'); }
     if(!io){
       io=new IntersectionObserver(function(es){
         es.forEach(function(e){
           if(!e.isIntersecting) return;
           var k=KHU.findIndex(function(x){return x[0]===e.target.id;});
-          if(k>=0&&k!==i){ var old=i; i=k; bien(); if(touched&&old>=0) narrate(); }
+          // sang trạm mới thì luôn đọc lời của trạm ấy. Trước 24/12/2026 gọi narrate() - vốn là công tắc của nút loa -
+          // nên lời trạm trước còn đang đọc thì nó chỉ tắt đi rồi thôi: cứ một trạm có tiếng là trạm sau im.
+          // Chờ dừng ở trạm 0,7 giây rồi mới đọc: cuộn lướt qua nhiều trạm (nút «Quay lại đầu») thì chỉ đọc trạm dừng lại.
+          if(k>=0&&k!==i){ var old=i; i=k; bien();
+            if(touched&&old>=0){ clearTimeout(henDoc); henDoc=setTimeout(function(){ if(i===k&&!hg.hidden) say(KHU[k][3],KHU[k][0]); },700); } }
         });
       },{rootMargin:'-30% 0px -55% 0px'});
       KHU.forEach(function(k){var el=document.getElementById(k[0]); if(el) io.observe(el);});
@@ -707,7 +720,7 @@ addEventListener('DOMContentLoaded', function(){
     }
   }
   function stop(){
-    hg.hidden=true; btn.hidden=false; stopTTS(); stopAU(); ne(false);
+    hg.hidden=true; btn.hidden=false; clearTimeout(henDoc); luot++; stopTTS(); stopAU(); ne(false);
     try{sessionStorage.removeItem('huong_tour');}catch(e){}
   }
   btn.addEventListener('click',start);
