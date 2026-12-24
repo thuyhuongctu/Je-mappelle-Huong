@@ -213,6 +213,14 @@
   }
   // Chỉ bắt đầu sau khi trang tải xong và đứng yên một nhịp: vòng vẽ chạy sớm làm lộ khung hình dở dang của trang
   // (đo trên AIBIS: CLS 0,003 → 0,12 khi tuyết chạy ngay lúc DOMContentLoaded).
-  function hen() { setTimeout(daAn ? nutBat : batDau, 800); }
+  // 24/12/2026: hiệu ứng «Quà Noel» (qua-noel.js, cùng thư mục) chỉ nạp trong mùa tuyết; bộ hình chọn theo trang.
+  function napQua() {
+    if (window.__quaNoel || document.querySelector('script[src*="qua-noel.js"]') || !sc || !sc.src) return;
+    var s = document.createElement('script');
+    s.src = sc.src.replace(/tuyet-roi\.js(\?.*)?$/, 'qua-noel.js');
+    s.setAttribute('data-bo', /\/assets\/js\/tuyet-roi\.js/.test(sc.src) ? 'jmh' : 'bizon');
+    s.async = true; document.head.appendChild(s);
+  }
+  function hen() { setTimeout(daAn ? nutBat : batDau, 800); napQua(); }
   if (document.readyState === 'complete') hen(); else addEventListener('load', hen, { once: true });
 })();
