@@ -573,3 +573,4 @@ html.sc-san.sc-san-tram:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-
    tránh dòng cuối chỉ còn một hai chữ. */
 .sc-trai{text-align:start!important}
 .sc-can{text-wrap:balance}
+.sc-deu-giua{text-align:justify;text-align-last:center;text-justify:inter-word;hyphens:manual}
