@@ -2355,7 +2355,8 @@ function hatGiiong(kieu){
   // nay thi khu moi «Loi ke chuyen» se goi mot tep khong ton tai va de lai mot
   // loi 404 trong bang dieu khien cua khach. Thu am xong thi them id vao day.
   const CO_GIONG = ['welcome','gioi-thieu','hoc-thuat','du-an','thu-vien',
-                    'am-nhac','bang-tin','kho-tuong-lai'];
+                    'am-nhac','bang-tin','kho-tuong-lai',
+                    'loi-ke-chuyen'];   // 24/12/2026: chị Hương thu giọng (vi/en)
   if(!CO_GIONG.includes(kieu)){ neGiong(false); return; }
   const path = `assets/voice/voice_${kieu}_${NG}.mp3`;
   huongAudio = new Audio(path);
