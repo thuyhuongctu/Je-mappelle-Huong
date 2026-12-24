@@ -86,9 +86,9 @@ header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:
 .sd-mat ul a{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:999px;text-decoration:none;font-size:.84rem;font-weight:800;
   color:var(--mu);background:linear-gradient(180deg,#fffdf8,#f3e9dc);
   box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 color-mix(in srgb,var(--m) 26%,#e2d3c0),0 4px 8px rgba(60,30,15,.2);transition:transform .15s var(--ra),box-shadow .15s}
-.sd-mat ul a:hover{transform:translateY(-1px);color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--m) 82%,#fff),var(--mu));box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.18),0 5px 10px rgba(60,30,15,.25)}
+.sd-mat ul a:hover{transform:translateY(-1px);color:#fff;background:var(--mu);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.18),0 5px 10px rgba(60,30,15,.25)}
 .sd-mat ul a:active{transform:translateY(1px);box-shadow:inset 0 3px 6px rgba(0,0,0,.25)}
-.sd-mat ul a:focus-visible{outline:3px solid var(--mu);outline-offset:2px}
+.sd-mat ul a:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px var(--mu)}
 .sd-mat img{position:absolute;right:-4px;bottom:0;height:86%;width:auto;pointer-events:none;filter:drop-shadow(0 10px 12px rgba(60,30,15,.35))}
 .sd-kho{position:absolute;width:0;height:0;overflow:hidden}
 /* tầng 06 · cầu Ô Thước: ảnh rộng (523×760, có chim hai bên) nên giữ trong 40% bề ngang mặt, khỏi đè chữ */
@@ -119,9 +119,9 @@ header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:
   box-shadow:inset 0 2px 0 #fff,inset 0 -4px 0 color-mix(in srgb,var(--m,#3f6f68) 30%,#dccbb6),0 5px 10px rgba(0,0,0,.3);transition:transform .15s var(--ra)}
 .sd-dk button svg{width:36px;height:36px;overflow:visible}
 .sd-dk button:hover{transform:translateY(-2px)}
-.sd-dk button[aria-pressed="true"]{color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--m,#3f6f68) 85%,#fff),var(--mu));
+.sd-dk button[aria-pressed="true"]{color:#fff;background:var(--mu);
   box-shadow:inset 0 3px 7px rgba(0,0,0,.28),inset 0 -2px 0 rgba(255,255,255,.18),0 2px 4px rgba(0,0,0,.3);transform:translateY(2px)}
-.sd-dk button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sd-dk button:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px var(--mu)}
 .sd-goi{margin:10px 0 0;text-align:center;font-size:.82rem;color:var(--muted)}
 /* bảng tầng đang xem: tấm đất sét có huy hiệu (24/12/2026 bỏ lớp kính HTML-in-Canvas: trên Chromium hiện tại nó chỉ vẽ
    vệt sọc mà không vẽ chữ, để lại một mảng tối trống dưới khối) */
@@ -175,7 +175,7 @@ header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:
    Ở chế độ nhúng chỉ còn khối lập phương; liên kết mở ở cửa sổ chính. */
 if(/[?&]nhung=1(&|$)/.test(location.search)){var r=document.documentElement;r.classList.add('nhung');r.setAttribute('data-chrome','no-menu no-tram no-foot no-map no-util no-next no-protect no-deu');var b=document.createElement('base');b.target='_top';document.head.appendChild(b);}</script>
 <style>html.nhung,html.nhung body{background:transparent!important;min-height:0}
-html.nhung body>*:not(.wrap),html.nhung .wrap>*:not(main),html.nhung main>*:not(#sd){display:none!important}
+html.nhung body>*:not(.wrap),html.nhung .wrap>*:not(main),html.nhung main>*:not(#sd):not(.sd-kho){display:none!important}
 html.nhung body::before,html.nhung body::after{display:none!important}
 html.nhung .wrap{margin:0 auto;padding:6px 10px 10px;max-width:none}html.nhung #sd{margin:0;padding-top:0}
 /* 24/12/2026: trong cửa trạm thì khối nhỏ hơn một chút để bảng tầng nằm gọn trong khung */
