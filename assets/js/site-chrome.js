@@ -1086,12 +1086,14 @@
       cuEl[j].classList.remove.apply(cuEl[j].classList, LOP);
     }
     var ds = document.body.querySelectorAll('p, li, figcaption, dd, blockquote, h1, h2, h3');   // nhieu trang dat noi dung ngoai <main> (dau trang, bai viet), nen quet ca than trang
-    var viec = [], giua = [], soi = [];
+    var viec = [], giua = [], soi = [], deuGiua = [];
     for (var i = 0; i < ds.length; i++) {
       var el = ds[i];
       if (el.closest('nav, #sc-head, .sc-tram, dialog, pre, [hidden], [data-khong-deu]')) continue;
       var tieuDe = /^H[1-3]$/.test(el.tagName);
-      if (!tieuDe && el.querySelector('br, p, ul, ol, div, table, figure, img, video, audio, canvas, svg, button, input, select, textarea, h1, h2, h3, h4, pre')) continue;
+      // <br> khong chan canh deu: dong dung truoc <br> la dong cuoi nen tu canh theo dau dong (loi bai hat moi dong mot <br> nen
+      // khong doi gi). 24/12/2026: truoc day <br> loai ca doan, nen chu thich MV, dong chu co xuong dong deu bi bo sot.
+      if (!tieuDe && el.querySelector('p, ul, ol, div, table, figure, img, video, audio, canvas, svg, button, input, select, textarea, h1, h2, h3, h4, pre')) continue;
       if (!el.getClientRects().length) continue;
       var cs = getComputedStyle(el);
       if (cs.display !== 'block' && cs.display !== 'list-item') continue;
@@ -1099,7 +1101,14 @@
       var cao = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
       var nhieu = cao > dong * 1.6, ta = cs.textAlign, co = parseFloat(cs.fontSize) || 16;
       if (!nhieu) continue;
-      if (ta === 'center') { if (!el.querySelector('br')) giua.push(el); continue; }   // canh giua nhieu dong: chia dong can nhau
+      if (ta === 'center') {
+        if (el.querySelector('br')) continue;
+        // 24/12/2026: doan canh giua dai (tu 4 dong, tu 160 chu) kho doc vi hai mep deu lom chom: canh deu, rieng dong cuoi
+        // canh giua. Doan ngan (loi dan mot hai dong) giu canh giua, chia dong can nhau.
+        if (!tieuDe && cao > dong * 3.6 && chuHien(el).length >= 160 && co < 22 && el.clientWidth / co >= 16) { deuGiua.push(el); soi.push([el, co]); }
+        else giua.push(el);
+        continue;
+      }
       if (tieuDe) continue;
       if (ta === 'justify') { soi.push([el, co]); continue; }   // trang tu canh deu: van do khe ben duoi
       if (!(ta === 'start' || ta === 'left')) continue;   // canh phai, canh rieng: de nguyen
@@ -1110,10 +1119,24 @@
     }
     viec.forEach(function (el) { el.classList.add('sc-deu'); });
     giua.forEach(function (el) { el.classList.add('sc-can'); });
+    deuGiua.forEach(function (el) { el.classList.add('sc-deu-giua'); });
+    // Quy tac canh giua cua trang manh hon lop nay (vd .dia-cau figcaption) thi lop khong an: tra ve canh giua can dong nhu cu.
+    deuGiua.forEach(function (el) {
+      if (getComputedStyle(el).textAlign !== 'justify') { el.classList.remove('sc-deu-giua'); el.classList.add('sc-can'); }
+    });
     // Do lai sau khi canh deu: dong nao gian qua 1 lan co chu (thuong do mot tu dai, dia chi thu, duong dan, cot hep) thi ca
     // doan ve canh trai (nguong 0,75 co chu: 1 lan van thay ho ro). Doc het roi moi ghi de chi ep trinh duyet dan trang mot lan.
-    var hong = soi.filter(function (x) { return kheLon(x[0], x[1]) > 0.75; });
-    hong.forEach(function (x) { if (x[0].classList.contains('sc-deu')) x[0].classList.remove('sc-deu'); else x[0].classList.add('sc-trai'); });
+    // 24/12/2026: nguong theo be rong cot. Cot rong (tu 28 lan co chu) chiu duoc khe toi 1,15 lan co chu: do tren trang that,
+    // doan van thuong o cot 666 px co dong gian 0,86-1,06 lan ma nhin van deu, con cho xau that (chu dinh bieu tuong, duong dan)
+    // ra tu 1,4 tro len. Nguong cu 0,75 tra ve canh trai ca nhung doan ay. Cot hep (dien thoai) nguong 1,0: khe rong hon nua thi canh trai de doc hon.
+    var hong = soi.filter(function (x) { return kheLon(x[0], x[1]) > (x[0].clientWidth / x[1] >= 28 ? 1.15 : 1.0); });
+    hong.forEach(function (x) {
+      var c = x[0].classList;
+      if (c.contains('sc-deu')) c.remove('sc-deu');
+      else if (c.contains('sc-deu-giua')) { c.remove('sc-deu-giua'); c.add('sc-can'); }
+      else if (c.contains('sc-can')) return;   // da tra ve canh giua o tren: khong ep canh trai
+      else c.add('sc-trai');
+    });
     // Doan dang an luc quet (khoi gap, lop phu chua mo) thi khong do duoc: tra lai lop cu, khoi luc hien ra bi canh trai.
     for (var k = 0; k < cu.length; k++) if (!cu[k][0].getClientRects().length) cu[k][0].classList.add.apply(cu[k][0].classList, cu[k][1]);
   }
@@ -1126,6 +1149,16 @@
     document.addEventListener('toggle', lai, true);   // mo khoi gap (details): do lai doan vua hien
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(lai);
     veLai.push(lai);
+    // 24/12/2026: noi dung chen sau khi tai (bai viet, so luu niem, the dung tu du lieu) cung duoc quet. Chi phan ung khi co
+    // khoi chu moi duoc chen (bo qua dong ho, thanh nhac... chi doi chu hay thuoc tinh), de khong do lai lien tuc.
+    if ('MutationObserver' in window) {
+      new MutationObserver(function (ds) {
+        for (var i = 0; i < ds.length; i++) for (var j = 0; j < ds[i].addedNodes.length; j++) {
+          var n = ds[i].addedNodes[j];
+          if (n.nodeType === 1 && !n.closest('#sc-head, .sc-tram, nav') && (n.matches('p, li, figcaption, dd, blockquote') || n.querySelector('p, li, figcaption, dd, blockquote'))) { lai(); return; }
+        }
+      }).observe(document.body, { childList: true, subtree: true });
+    }
   }
 
   function chay() {
