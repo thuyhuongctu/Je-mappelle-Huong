@@ -524,6 +524,7 @@ html:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[d
 .sc-dieukhien .b-tren:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 /* giữ chỗ thanh bảng (50px + viền 2px + lề) trên trang Ứng dụng trước khi site-chrome.js dựng nó */
 html.sc-san.sc-san-tram:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-bang-mau=mekong])[data-theme=dark]:not(.sc-co-tram) #main:has(> section.nhom li.app)::before{content:"";display:block;height:52px;margin:26px 0 8px}
+@media(max-width:760px){.sc-dieukhien .b-ms{display:none}}
 @media(max-width:560px){.sc-dieukhien .b-so{display:none}}
 .sc-dieukhien h2{margin:0;font:700 12.5px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#7fd1db}
 .sc-dieukhien .b-cuon{overflow-x:auto;position:relative}   /* relative: chữ ẩn .sr-only (position:absolute) ở lại trong khung cuộn, khỏi tràn trang */

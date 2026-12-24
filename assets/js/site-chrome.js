@@ -959,12 +959,13 @@
     var main = document.getElementById('main');
     var ds = main ? [].slice.call(main.querySelectorAll('section.nhom li.app')) : [];
     if (!ds.length || document.getElementById('sc-dieukhien')) return;
-    var doi = 0, play = 0;
+    var doi = 0, play = 0, ms = 0;
     var dong = ds.map(function (li, i) {
       if (!li.id) li.id = 'ud-' + (i + 1);
       var h3 = li.querySelector('h3'), sec = li.closest('section.nhom'), h2 = sec && sec.querySelector('h2');
       var mo = li.querySelector('h3 ~ p:not(.dc)');
-      var coDoi = !!li.querySelector('a[href*="doi.org/"]'), coPlay = !!li.querySelector('.nhan.play');
+      var coDoi = !!li.querySelector('a[href*="doi.org/"]'), coPlay = !!li.querySelector('a[href*="play.google.com/store/"]');
+      if (li.querySelector('a[href*="apps.microsoft.com/detail/"]')) ms++;
       if (coDoi) doi++; if (coPlay) play++;
       return '<tr><th scope="row"><a href="#' + li.id + '">' + (h3 ? h3.innerHTML : '') + '</a></th>' +
         '<td class="b-nhom">' + (h2 ? h2.innerHTML : '') + '</td>' +
@@ -977,7 +978,7 @@
     function dau() {
       // thanh gọn cao cố định (CSS giữ chỗ sẵn trước khi JS chạy, khỏi xô trang); bấm thì mở bảng
       return '<details class="b-mo-bang"><summary class="b-tren"><h2 id="sc-dk-h">' + t('Bảng điều khiển', 'Control panel', 'Tableau de bord') + '</h2>' +
-        '<span class="b-so">' + ds.length + ' ' + t('ứng dụng', 'apps', 'applications') + ' · ' + doi + ' DOI · ' + play + ' Google Play</span>' +
+        '<span class="b-so">' + ds.length + ' ' + t('ứng dụng', 'apps', 'applications') + ' · ' + doi + ' DOI · ' + play + ' Google Play' + (ms ? '<span class="b-ms"> · ' + ms + ' Microsoft Store</span>' : '') + '</span>' +
         '<span class="b-nut"><span class="b-n-mo">' + t('Mở bảng', 'Open panel', 'Ouvrir') + '</span><span class="b-n-dong">' + t('Thu bảng', 'Close panel', 'Fermer') + '</span></span></summary>' +
         '<div class="b-cuon"><table><caption class="sr-only">' + t('Mọi ứng dụng trên trang: nhóm, việc làm được, DOI, bản Google Play', 'Every app on this page: group, purpose, DOI, Google Play build', 'Toutes les applications : groupe, usage, DOI, version Google Play') + '</caption>' +
         '<thead><tr><th scope="col">' + t('Ứng dụng', 'App', 'Application') + '</th><th scope="col">' + t('Nhóm', 'Group', 'Groupe') + '</th><th scope="col">' + t('Việc làm được', 'What it does', 'Usage') + '</th><th scope="col">DOI</th><th scope="col">Play</th></tr></thead>' +
