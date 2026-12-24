@@ -578,9 +578,9 @@ html.sc-san.sc-san-tram:is([data-bang-mau=vu-tru],[data-bang-mau=sen-dem],[data-
 /* Link tới CH Play hiện biểu tượng của chính app ấy (24/12/2026, chị Hương: «Gắn link app CH Play kèm biểu tượng»).
    Gắn bằng CSS theo mã gói trong href, nên mọi link — cả link về sau mới thêm — tự có, không phải sửa từng trang.
    Không dùng :has() — trình duyệt cũ bỏ cả quy tắc. Ảnh 96 px lấy từ icon-512 của từng app (bản CH Play dùng). */
-a[href*="play.google.com/store/apps/details?id="]::before{content:"";display:inline-block;flex:none;width:1.4em;height:1.4em;margin-right:.45em;vertical-align:-.36em;border-radius:24%;background:#fff center/cover no-repeat;box-shadow:0 1px 3px rgba(28,24,20,.28),inset 0 0 0 1px rgba(28,24,20,.08)}
+a[href*="play.google.com/store/apps/details?id="]::before,a[href*="apps.microsoft.com/detail/"]::before{content:"";display:inline-block;flex:none;width:1.4em;height:1.4em;margin-right:.45em;vertical-align:-.36em;border-radius:24%;background:#fff center/cover no-repeat;box-shadow:0 1px 3px rgba(28,24,20,.28),inset 0 0 0 1px rgba(28,24,20,.08)}
 a[href*="play.google.com/store/apps/details?id=io.github.thuyhuongctu.gravitylab"]::before{background-image:url(../img/apps/gravity-lab.webp)}
-a[href*="play.google.com/store/apps/details?id=io.github.thuyhuongctu.bizon"]::before{background-image:url(../img/apps/bizon.webp)}
+a[href*="play.google.com/store/apps/details?id=io.github.thuyhuongctu.bizon"]::before,a[href*="apps.microsoft.com/detail/9MVDTHNNN8ZK"]::before{background-image:url(../img/apps/bizon.webp)}
 a[href*="play.google.com/store/apps/details?id=io.github.thuyhuongctu.enquiz"]::before{background-image:url(../img/apps/enquiz.webp)}
 a[href*="play.google.com/store/apps/details?id=com.jemappellehuong.songbook"]::before{background-image:url(../img/apps/chansonia.webp)}
 a[href*="play.google.com/store/apps/details?id=io.github.thuyhuongctu.comdraft"]::before{background-image:url(../img/apps/comdraft.webp)}
