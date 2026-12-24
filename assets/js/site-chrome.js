@@ -652,7 +652,7 @@
       ['index.html#about', 'Giới thiệu', 'About', 'À propos'],
       ['index.html#research', 'Nghiên cứu', 'Research', 'Recherche'],
       ['publications.html', 'Công bố', 'Publications', 'Publications'],
-      ['index.html#teaching', 'Giảng dạy', 'Teaching', 'Enseignement'],
+      ['index.html#teaching', 'Học liệu mở', 'Open materials', 'Ressources ouvertes'],
       ['apps.html', 'Dự án', 'Projects', 'Projets'],
       ['tin-tuc.html', 'Tin tức', 'News', 'Actualités'],
       ['blog.html', 'Blog', 'Blog', 'Blog']
