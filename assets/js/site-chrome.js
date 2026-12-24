@@ -1120,6 +1120,10 @@
     viec.forEach(function (el) { el.classList.add('sc-deu'); });
     giua.forEach(function (el) { el.classList.add('sc-can'); });
     deuGiua.forEach(function (el) { el.classList.add('sc-deu-giua'); });
+    // Quy tac canh giua cua trang manh hon lop nay (vd .dia-cau figcaption) thi lop khong an: tra ve canh giua can dong nhu cu.
+    deuGiua.forEach(function (el) {
+      if (getComputedStyle(el).textAlign !== 'justify') { el.classList.remove('sc-deu-giua'); el.classList.add('sc-can'); }
+    });
     // Do lai sau khi canh deu: dong nao gian qua 1 lan co chu (thuong do mot tu dai, dia chi thu, duong dan, cot hep) thi ca
     // doan ve canh trai (nguong 0,75 co chu: 1 lan van thay ho ro). Doc het roi moi ghi de chi ep trinh duyet dan trang mot lan.
     // 24/12/2026: nguong theo be rong cot. Cot rong (tu 28 lan co chu) chiu duoc khe toi 1,15 lan co chu: do tren trang that,
@@ -1130,6 +1134,7 @@
       var c = x[0].classList;
       if (c.contains('sc-deu')) c.remove('sc-deu');
       else if (c.contains('sc-deu-giua')) { c.remove('sc-deu-giua'); c.add('sc-can'); }
+      else if (c.contains('sc-can')) return;   // da tra ve canh giua o tren: khong ep canh trai
       else c.add('sc-trai');
     });
     // Doan dang an luc quet (khoi gap, lop phu chua mo) thi khong do duoc: tra lai lop cu, khoi luc hien ra bi canh trai.
