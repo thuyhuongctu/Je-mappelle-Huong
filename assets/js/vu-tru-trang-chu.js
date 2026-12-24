@@ -227,6 +227,25 @@
       'void main(){ vec3 c=texture2D(anh,vUv).rgb; float d=dot(normalize(vN),normalize(chieu)); gl_FragColor=vec4(c*(0.035+1.1*smoothstep(-0.04,0.3,d)),1.0); }' }));
   trang.visible = false; sc.add(trang);   // chỗ đứng đặt trong datTram, theo khung nhìn chặng 3
   var nhanTrang = document.createElement('span'); nhanTrang.className = 'vt-nhan vt-nhan-trang'; nhanTrang.setAttribute('aria-hidden', 'true');
+  // 24/12/2026 (chị: «gắn link liên kết đến các trang mà web có đề cập như trang về thể chế»): bấm nhãn này thì mở trang
+  // chính thức của bộ chỉ số WGI. Nhãn nằm ở lớp nền (sau nội dung, trong khối aria-hidden) nên không làm thẻ <a> được:
+  // bắt cú bấm theo toạ độ, y như nhãn Hương Station (ganTram). Người dùng bàn phím có liên kết WGI ngay trong chữ thẻ «03 · Dữ liệu».
+  var WGI_URL = 'https://www.worldbank.org/en/publication/worldwide-governance-indicators';
+  function hienThat(el) {   // lớp «hien» chỉ được vòng vẽ cập nhật; vòng vẽ dừng thì nó đứng yên, nên đo độ mờ thật cả chuỗi cha
+    for (var o = 1; el && el.nodeType === 1; el = el.parentElement) {
+      var cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+      o *= parseFloat(cs.opacity) || 0;
+    }
+    return o > 0.5;
+  }
+  function ganWGI(x, y, dich) {
+    if (!nhanTrang.classList.contains('hien') || root.classList.contains('vt-qua') || !hienThat(nhanTrang)) return false;
+    if (dich && dich.closest && dich.closest('a, button, input, select, textarea, label, summary, dialog, [role=button]')) return false;
+    // bấm vào chữ đọc được (đoạn văn, tiêu đề, thẻ chương) thì là bấm chữ, không phải bấm nhãn nằm dưới nó
+    if (dich && dich.closest && dich.closest('p, h1, h2, h3, h4, li, figcaption, blockquote, .vt-the')) return false;
+    var nr = nhanTrang.getBoundingClientRect();
+    return x >= nr.left - 6 && x <= nr.right + 6 && y >= nr.top - 6 && y <= nr.bottom + 6;
+  }
   nhanTrang.innerHTML = '<span class="lang-vi">Bối cảnh thể chế (WGI)</span><span class="lang-en">Institutional context (WGI)</span><span class="lang-fr">Contexte institutionnel (WGI)</span>';
   san.appendChild(nhanTrang);
   var trucDung = new THREE.Vector3(0, 1, 0), tuTrang = new THREE.Vector3(), viTrang = new THREE.Vector3(), trangGoc = null;
@@ -356,10 +375,12 @@
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || Math.abs(e.clientX - xNhan) + Math.abs(e.clientY - yNhan) > 10) return;   // vừa kéo quả cầu thì không tính là bấm
     if (ganTram(e.clientX, e.clientY, e.target, 46)) { e.preventDefault(); moCuaTram(); }
+    else if (ganWGI(e.clientX, e.clientY, e.target)) { e.preventDefault(); window.open(WGI_URL, '_blank', 'noopener'); }
   });
   document.addEventListener('pointermove', function (e) {
     if (e.pointerType === 'touch') return;
     root.classList.toggle('vt-tro-tram', ganTram(e.clientX, e.clientY, e.target, 40));
+    root.classList.toggle('vt-tro-wgi', ganWGI(e.clientX, e.clientY, e.target));
   }, { passive: true });
   var nuaTram = 0;
   san.appendChild(nhanTram);
