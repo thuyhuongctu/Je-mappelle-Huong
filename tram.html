@@ -69,18 +69,28 @@ header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sd{margin:26px 0 40px}
 .sd-luoi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.sd-mat{--m:#7fd1db;position:relative;display:flex;flex-direction:column;gap:6px;min-height:260px;padding:18px 18px 16px;border-radius:20px;overflow:hidden;
-  background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--m) 30%,transparent),transparent 60%),linear-gradient(160deg,#101a2c,#070b14);
-  border:1px solid color-mix(in srgb,var(--m) 45%,transparent);color:#eef3f8;box-shadow:0 14px 40px rgba(0,0,0,.35)}
-.sd-so{margin:0;font:700 12px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
-.sd-mat h2{font:700 1.35rem/1.2 var(--sans);color:#fff;margin:0;max-width:62%}
-.sd-mat p.mo{margin:0;font-size:.88rem;line-height:1.45;color:#c7d0db;max-width:62%}
-.sd-mat ul{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
-.sd-mat ul a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;text-decoration:none;font-size:.82rem;font-weight:700;
-  color:#fff;background:rgba(9,14,26,.72);border:1px solid color-mix(in srgb,var(--m) 55%,transparent)}
-.sd-mat ul a:hover{background:color-mix(in srgb,var(--m) 22%,rgba(9,14,26,.8))}
-.sd-mat ul a:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.sd-mat img{position:absolute;right:-4px;bottom:0;height:86%;width:auto;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+/* 24/12/2026 (chị: «Hương Station đẹp hơn dạng 3D đất sét, các icone tạo lại cho đẹp»): mỗi mặt là một tấm đất sét
+   sáng màu của tầng (mực đậm trên nền sáng, cả hai chế độ sáng/tối), viền dày bo tròn, sáng ở mép trên, sẫm ở mép dưới. */
+.sd-mat{--m:#3f6f68;--mu:color-mix(in srgb,var(--m) 68%,#000);position:relative;display:flex;flex-direction:column;gap:6px;min-height:260px;padding:18px 18px 16px;border-radius:30px;overflow:hidden;
+  background:radial-gradient(120% 80% at 0% 0%,#fffaf2 0%,transparent 55%),linear-gradient(160deg,color-mix(in srgb,var(--m) 16%,#fff8ee),color-mix(in srgb,var(--m) 34%,#efe1cf));
+  border:0;color:#2a211b;box-shadow:inset 0 3px 0 rgba(255,255,255,.75),inset 0 -8px 16px color-mix(in srgb,var(--m) 30%,transparent),inset 0 0 0 2px color-mix(in srgb,var(--m) 22%,#fff),0 16px 34px rgba(30,16,8,.35)}
+.sd-dau{display:flex;align-items:center;gap:10px}
+.sd-huy{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fffdf8,color-mix(in srgb,var(--m) 22%,#f6ebdc) 70%);
+  box-shadow:inset 0 2px 0 #fff,inset 0 -4px 8px color-mix(in srgb,var(--m) 28%,transparent),0 5px 10px rgba(60,30,15,.22)}
+.sd-huy svg{width:44px;height:44px;overflow:visible}
+.sd-so{margin:0;font:800 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.sd-mat h2{font:800 1.35rem/1.2 var(--sans);color:#2a211b;margin:0;max-width:62%}
+.sd-mat p.mo{margin:0;font-size:.9rem;line-height:1.45;color:#4a3d33;max-width:62%}
+.sd-mat ul{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.sd-mat ul a{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:999px;text-decoration:none;font-size:.84rem;font-weight:800;
+  color:var(--mu);background:linear-gradient(180deg,#fffdf8,#f3e9dc);
+  box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 color-mix(in srgb,var(--m) 26%,#e2d3c0),0 4px 8px rgba(60,30,15,.2);transition:transform .15s var(--ra),box-shadow .15s}
+.sd-mat ul a:hover{transform:translateY(-1px);color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--m) 82%,#fff),var(--mu));box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.18),0 5px 10px rgba(60,30,15,.25)}
+.sd-mat ul a:active{transform:translateY(1px);box-shadow:inset 0 3px 6px rgba(0,0,0,.25)}
+.sd-mat ul a:focus-visible{outline:3px solid var(--mu);outline-offset:2px}
+.sd-mat img{position:absolute;right:-4px;bottom:0;height:86%;width:auto;pointer-events:none;filter:drop-shadow(0 10px 12px rgba(60,30,15,.35))}
+.sd-kho{position:absolute;width:0;height:0;overflow:hidden}
 /* tầng 06 · cầu Ô Thước: ảnh rộng (523×760, có chim hai bên) nên giữ trong 40% bề ngang mặt, khỏi đè chữ */
 .sd-mat[data-i="5"] img{max-width:38%;object-fit:contain;object-position:right bottom}
 /* khối 3D */
@@ -100,22 +110,31 @@ header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:
 .sd-3d .sd-mat[data-i="3"]{transform:rotateY(-90deg) translateZ(calc(var(--c) / 2))}
 .sd-3d .sd-mat[data-i="4"]{transform:rotateX(90deg) translateZ(calc(var(--c) / 2))}
 .sd-3d .sd-mat[data-i="5"]{transform:rotateX(-90deg) translateZ(calc(var(--c) / 2))}
-.sd-3d .sd-mat::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.14),rgba(255,255,255,0) 38%)}
+.sd-3d .sd-mat::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.28),rgba(255,255,255,0) 34%)}
 .sd-dk{display:none}
 .sd-3d .sd-dk{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 0}
-.sd-dk button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--m,#7fd1db) 45%,transparent);background:rgba(9,14,26,.6);
-  color:#d6dde6;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
-.sd-dk button[aria-pressed="true"]{color:#fff;background:color-mix(in srgb,var(--m,#7fd1db) 22%,rgba(9,14,26,.8));border-color:var(--m,#7fd1db)}
-.sd-dk button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sd-dk button{--mu:color-mix(in srgb,var(--m,#3f6f68) 68%,#000);display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px 0 6px;border-radius:999px;border:0;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--m,#3f6f68) 12%,#fffaf2),color-mix(in srgb,var(--m,#3f6f68) 26%,#efe2d1));color:var(--mu);
+  font:800 13px/1 var(--sans);letter-spacing:.06em;cursor:pointer;
+  box-shadow:inset 0 2px 0 #fff,inset 0 -4px 0 color-mix(in srgb,var(--m,#3f6f68) 30%,#dccbb6),0 5px 10px rgba(0,0,0,.3);transition:transform .15s var(--ra)}
+.sd-dk button svg{width:36px;height:36px;overflow:visible}
+.sd-dk button:hover{transform:translateY(-2px)}
+.sd-dk button[aria-pressed="true"]{color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--m,#3f6f68) 85%,#fff),var(--mu));
+  box-shadow:inset 0 3px 7px rgba(0,0,0,.28),inset 0 -2px 0 rgba(255,255,255,.18),0 2px 4px rgba(0,0,0,.3);transform:translateY(2px)}
+.sd-dk button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .sd-goi{margin:10px 0 0;text-align:center;font-size:.82rem;color:var(--muted)}
-/* bảng tầng đang xem (lớp kính HTML-in-Canvas khi trình duyệt có) */
-.sd-bang{margin:22px auto 0;max-width:640px}
-.sd-bang canvas{display:block;width:100%}
-.sd-the{--m:#7fd1db;padding:16px 18px;border-radius:16px;background:rgba(9,14,26,.82);border:1px solid color-mix(in srgb,var(--m) 40%,transparent);color:#d6dde6}
-.sd-the b{color:var(--m);font:700 12px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
-.sd-the p{margin:6px 0 0;font-size:.92rem;line-height:1.5}
+/* bảng tầng đang xem: tấm đất sét có huy hiệu (24/12/2026 bỏ lớp kính HTML-in-Canvas: trên Chromium hiện tại nó chỉ vẽ
+   vệt sọc mà không vẽ chữ, để lại một mảng tối trống dưới khối) */
+.sd-bang{margin:20px auto 0;max-width:640px}
+.sd-the{--m:#3f6f68;--mu:color-mix(in srgb,var(--m) 68%,#000);display:flex;gap:14px;align-items:center;padding:14px 18px 14px 14px;border-radius:24px;color:#2a211b;
+  background:linear-gradient(160deg,#fffaf2,color-mix(in srgb,var(--m) 18%,#f3e6d6));
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.8),inset 0 -5px 10px color-mix(in srgb,var(--m) 22%,transparent),0 10px 24px rgba(0,0,0,.3)}
+.sd-the .sd-huy{width:64px;height:64px}.sd-the .sd-huy svg{width:48px;height:48px}
+.sd-the b{display:block;color:var(--mu);font:800 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.sd-the p{margin:4px 0 0;font-size:.95rem;line-height:1.5;color:#4a3d33}
 @media(prefers-reduced-motion:reduce){.sd-3d .sd-luoi{transition:none}}
-@media(max-width:520px){.sd-mat h2,.sd-mat p.mo{max-width:66%}.sd-3d .sd-mat h2{font-size:1.1rem}.sd-3d .sd-mat p.mo{font-size:.78rem}}
+@media(max-width:520px){.sd-mat h2,.sd-mat p.mo{max-width:66%}.sd-3d .sd-mat h2{font-size:1.1rem}.sd-3d .sd-mat p.mo{font-size:.78rem}
+  .sd-3d .sd-huy{width:46px;height:46px}.sd-3d .sd-huy svg{width:34px;height:34px}.sd-dk{gap:6px}.sd-dk button{padding:0 11px 0 4px}.sd-dk button svg{width:32px;height:32px}}
 </style>
 
 <style>
@@ -158,7 +177,9 @@ if(/[?&]nhung=1(&|$)/.test(location.search)){var r=document.documentElement;r.cl
 <style>html.nhung,html.nhung body{background:transparent!important;min-height:0}
 html.nhung body>*:not(.wrap),html.nhung .wrap>*:not(main),html.nhung main>*:not(#sd){display:none!important}
 html.nhung body::before,html.nhung body::after{display:none!important}
-html.nhung .wrap{margin:0 auto;padding:6px 10px 10px;max-width:none}html.nhung #sd{margin:0;padding-top:0}</style>
+html.nhung .wrap{margin:0 auto;padding:6px 10px 10px;max-width:none}html.nhung #sd{margin:0;padding-top:0}
+/* 24/12/2026: trong cửa trạm thì khối nhỏ hơn một chút để bảng tầng nằm gọn trong khung */
+html.nhung .sd-3d .sd-san{height:min(84vw,400px)}html.nhung .sd-3d .sd-luoi{--c:min(72vw,350px)}html.nhung .sd-bang{margin-top:14px}</style>
 <script>/* giữ chỗ cho thanh đầu trang trước khi site-chrome.js chèn nó vào, để nội dung không bị đẩy xuống */(function(r){r.classList.add("sc-san");function bo(){if(!r.classList.contains("sc-co-menu"))r.classList.remove("sc-san");}addEventListener("load",function(){setTimeout(bo,300);});setTimeout(bo,20000);})(document.documentElement);</script>
 </head><body>
   <div class="dmnav" id="dmnav">
@@ -188,47 +209,116 @@ html.nhung .wrap{margin:0 auto;padding:6px 10px 10px;max-width:none}html.nhung #
 </header>
 
 <main id="main">
+<svg class="sd-kho" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <!-- 24/12/2026: «dat set» = moi khoi duoc chieu den diem (feSpecularLighting tren alpha da lam mo) va do bong mem,
+         nen hinh phang nao cung phong len nhu nan tay. Mot bo loc dung chung cho ca sau bieu tuong. -->
+    <filter id="dt-loc" x="-20%" y="-20%" width="140%" height="150%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="mo"/>
+      <feSpecularLighting in="mo" surfaceScale="2.6" specularConstant=".75" specularExponent="16" lighting-color="#fff" result="sang">
+        <fePointLight x="-12" y="-22" z="34"/>
+      </feSpecularLighting>
+      <feComposite in="sang" in2="SourceAlpha" operator="in" result="sang2"/>
+      <feOffset in="mo" dx="-1.2" dy="-1.6" result="lech"/>
+      <feComposite in="SourceAlpha" in2="lech" operator="out" result="toi"/>
+      <feFlood flood-color="#2a1a10" flood-opacity=".32"/>
+      <feComposite in2="toi" operator="in" result="toi2"/>
+      <feComposite in="SourceGraphic" in2="sang2" operator="arithmetic" k2="1" k3=".55" result="hinh"/>
+      <feMerge><feMergeNode in="hinh"/><feMergeNode in="toi2"/></feMerge>
+    </filter>
+  </defs>
+  <symbol id="dt-0" viewBox="0 0 48 48"><g filter="url(#dt-loc)">
+    <path d="M4 15 Q14 11 24 16 Q34 11 44 15 V39 Q34 35 24 40 Q14 35 4 39Z" fill="#3f6f68"/>
+    <path d="M7 14 Q15 10.5 22.5 15 V36 Q15 32 7 35.5Z" fill="#fffcf5"/>
+    <path d="M25.5 15 Q33 10.5 41 14 V35.5 Q33 32 25.5 36Z" fill="#f6f1e7"/>
+    <rect x="10" y="18" width="9" height="2" rx="1" fill="#c9bba5"/><rect x="10" y="22.5" width="7" height="2" rx="1" fill="#c9bba5"/>
+    <circle cx="33" cy="27" r="8.2" fill="#b8842c"/><circle cx="33" cy="27" r="5.4" fill="#cfe9e4"/>
+    <rect x="37.6" y="31.4" width="4.6" height="11" rx="2.3" fill="#c45c3a" transform="rotate(-45 39.9 36.9)"/>
+  </g></symbol>
+  <symbol id="dt-1" viewBox="0 0 48 48"><g filter="url(#dt-loc)">
+    <rect x="31" y="9" width="6" height="31" rx="2.5" fill="#fffcf5"/>
+    <rect x="9" y="7" width="25" height="35" rx="4.5" fill="#b8842c"/>
+    <rect x="9" y="7" width="5" height="35" rx="2.5" fill="#8f6420"/>
+    <rect x="17" y="13" width="13" height="7.5" rx="2" fill="#fffcf5"/>
+    <g transform="rotate(38 33 30)"><rect x="30" y="16" width="6.4" height="21" rx="2" fill="#c45c3a"/><path d="M30 37 h6.4 l-3.2 6.5Z" fill="#f2dcc0"/><rect x="30" y="14" width="6.4" height="4" rx="1.5" fill="#e98aa5"/></g>
+  </g></symbol>
+  <symbol id="dt-2" viewBox="0 0 48 48"><g filter="url(#dt-loc)">
+    <rect x="8" y="9" width="32" height="23" rx="4" fill="#2f5752"/>
+    <rect x="11.5" y="12.5" width="25" height="16" rx="2.2" fill="#e4f1ed"/>
+    <path d="M19 16.5 l-4.5 4 4.5 4 1.6-1.6 -2.8-2.4 2.8-2.4Z M29 16.5 l4.5 4 -4.5 4 -1.6-1.6 2.8-2.4 -2.8-2.4Z" fill="#c45c3a"/>
+    <path d="M25.6 15.6 l1.8 .6 -4.9 10.3 -1.8-.6Z" fill="#b8842c"/>
+    <path d="M3.5 34 H44.5 L41.5 39.5 Q40.8 40.5 39.4 40.5 H8.6 Q7.2 40.5 6.5 39.5Z" fill="#e2d8c7"/>
+  </g></symbol>
+  <symbol id="dt-3" viewBox="0 0 48 48"><g filter="url(#dt-loc)">
+    <ellipse cx="24" cy="38.5" rx="18" ry="5" fill="#5f8f45"/>
+    <ellipse cx="13" cy="27" rx="5.6" ry="10.5" transform="rotate(-48 13 27)" fill="#e98aa5"/>
+    <ellipse cx="35" cy="27" rx="5.6" ry="10.5" transform="rotate(48 35 27)" fill="#e98aa5"/>
+    <ellipse cx="18" cy="22" rx="5.6" ry="12" transform="rotate(-20 18 22)" fill="#f2a9bd"/>
+    <ellipse cx="30" cy="22" rx="5.6" ry="12" transform="rotate(20 30 22)" fill="#f2a9bd"/>
+    <ellipse cx="24" cy="20" rx="6" ry="13" fill="#fbd3de"/>
+    <ellipse cx="24" cy="33" rx="7" ry="3" fill="#e2b04a"/>
+  </g></symbol>
+  <symbol id="dt-4" viewBox="0 0 48 48"><g filter="url(#dt-loc)">
+    <rect x="15" y="4" width="14" height="22" rx="7" fill="#7a62c4"/>
+    <rect x="17.5" y="9" width="9" height="1.8" rx=".9" fill="#c9bdf0"/><rect x="17.5" y="13" width="9" height="1.8" rx=".9" fill="#c9bdf0"/><rect x="17.5" y="17" width="9" height="1.8" rx=".9" fill="#c9bdf0"/>
+    <path d="M10.5 19 h3.4 v2 a8.1 8.1 0 0 0 16.2 0 v-2 h3.4 v2 a11.5 11.5 0 0 1 -9.8 11.4 V37 h-3.4 v-4.6 A11.5 11.5 0 0 1 10.5 21Z" fill="#b8842c"/>
+    <rect x="12" y="37" width="20" height="5" rx="2.5" fill="#8f6420"/>
+    <ellipse cx="36" cy="27" rx="4.4" ry="3.4" transform="rotate(-22 36 27)" fill="#c45c3a"/>
+    <rect x="38.6" y="8" width="2.6" height="19" rx="1.2" fill="#c45c3a"/>
+    <path d="M40 8 Q46 10 45.4 17 Q44 13 40 12.6Z" fill="#c45c3a"/>
+  </g></symbol>
+  <symbol id="dt-5" viewBox="0 0 48 48"><g filter="url(#dt-loc)">
+    <rect x="2" y="36" width="44" height="7" rx="3.5" fill="#3f6f68"/>
+    <path d="M3 37 Q24 12 45 37 V40 H41.5 Q24 20 6.5 40 H3Z" fill="#c08a5a"/>
+    <rect x="11" y="27" width="2.6" height="11" rx="1.2" fill="#8f5f36"/><rect x="34.4" y="27" width="2.6" height="11" rx="1.2" fill="#8f5f36"/>
+    <defs><g id="dt-chim"><path d="M1 13 Q6 7 13 9 L17 8.4 L14 11 Q11 15 5 14.4 L0 17Z" fill="#2b2a38"/>
+      <path d="M5.5 10 Q7 1.5 15 1 Q12 5 11 10Z" fill="#2b2a38"/><path d="M7 9.6 Q8.6 4 12.6 3.2 Q10.8 6.4 10.4 9.6Z" fill="#fffcf5"/>
+      <ellipse cx="8.6" cy="12.6" rx="3.2" ry="1.5" fill="#fffcf5"/><path d="M16.6 8.2 l3.2 .5 -2.8 1.5Z" fill="#e2b04a"/></g></defs>
+    <use href="#dt-chim" transform="translate(5 13) scale(.74)"/><use href="#dt-chim" transform="translate(43 13) scale(-.74 .74)"/>
+    <path d="M24 9.4 c-1.6-2.5-5.6-1.3-4.5 1.8 .7 1.8 4.5 4.2 4.5 4.2 s3.8-2.4 4.5-4.2 c1.1-3.1-2.9-4.3-4.5-1.8Z" fill="#c2557a"/>
+  </g></symbol>
+</svg>
 <section class="sd" id="sd" aria-labelledby="sd-h">
   <h2 class="sr-only" id="sd-h"><span class="lang-vi">Sáu tầng của trạm</span><span class="lang-en">The six decks</span><span class="lang-fr">Les six ponts</span></h2>
   <div class="sd-san">
   <ul class="sd-luoi">
-    <li class="sd-mat" data-i="0" style="--m:#7fd1db">
-      <p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 01</p>
+    <li class="sd-mat" data-i="0" style="--m:#3f6f68">
+      <div class="sd-dau"><span class="sd-huy" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#dt-0"/></svg></span><p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 01</p></div>
       <h2><span class="lang-vi">Phòng nghiên cứu</span><span class="lang-en">Research deck</span><span class="lang-fr">Pont recherche</span></h2>
       <p class="mo"><span class="lang-vi">Công bố khoa học, hồ sơ học thuật: quốc tế hoá, hiệu quả doanh nghiệp, FDI.</span><span class="lang-en">Publications and the academic record: internationalization, firm performance, FDI.</span><span class="lang-fr">Publications et dossier académique : internationalisation, performance, IDE.</span></p>
       <img src="assets/img/huong-phi-hanh-gia-doc-sach-v2.webp" width="321" height="760" alt="" loading="lazy" decoding="async">
       <ul><li><a href="publications.html"><span class="lang-vi">Công bố</span><span class="lang-en">Publications</span><span class="lang-fr">Publications</span></a></li><li><a href="cv.html"><span class="lang-vi">CV</span><span class="lang-en">CV</span><span class="lang-fr">CV</span></a></li></ul>
     </li>
-    <li class="sd-mat" data-i="1" style="--m:#ffbb4a">
-      <p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 02</p>
+    <li class="sd-mat" data-i="1" style="--m:#b8842c">
+      <div class="sd-dau"><span class="sd-huy" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#dt-1"/></svg></span><p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 02</p></div>
       <h2><span class="lang-vi">Phòng nhật ký</span><span class="lang-en">Logbook deck</span><span class="lang-fr">Pont journal</span></h2>
       <p class="mo"><span class="lang-vi">Ghi chép học thuật, tin tức và những điều Hương đang làm.</span><span class="lang-en">Academic notes, news and what Hương is working on.</span><span class="lang-fr">Notes, actualités et travaux en cours de Hương.</span></p>
       <img src="assets/img/huong-phi-hanh-gia-ghi-so-v2.webp" width="358" height="760" alt="" loading="lazy" decoding="async">
       <ul><li><a href="blog.html"><span class="lang-vi">Blog</span><span class="lang-en">Blog</span><span class="lang-fr">Blog</span></a></li><li><a href="tin-tuc.html"><span class="lang-vi">Tin tức</span><span class="lang-en">News</span><span class="lang-fr">Actualités</span></a></li></ul>
     </li>
-    <li class="sd-mat" data-i="2" style="--m:#ff9e7a">
-      <p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 03</p>
+    <li class="sd-mat" data-i="2" style="--m:#c45c3a">
+      <div class="sd-dau"><span class="sd-huy" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#dt-2"/></svg></span><p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 03</p></div>
       <h2><span class="lang-vi">Xưởng phần mềm</span><span class="lang-en">Software workshop</span><span class="lang-fr">Atelier logiciel</span></h2>
       <p class="mo"><span class="lang-vi">Các ứng dụng có DOI, bản Google Play, hợp tác và dịch vụ.</span><span class="lang-en">Apps with DOIs, Google Play builds, workshops and services.</span><span class="lang-fr">Applications avec DOI, versions Google Play, ateliers et services.</span></p>
       <img src="assets/img/huong-phi-hanh-gia-bang-sang-v2.webp" width="346" height="760" alt="" loading="lazy" decoding="async">
       <ul><li><a href="apps.html"><span class="lang-vi">Ứng dụng</span><span class="lang-en">Apps</span><span class="lang-fr">Applications</span></a></li><li><a href="hop-tac.html"><span class="lang-vi">Hợp tác</span><span class="lang-en">Workshops</span><span class="lang-fr">Ateliers</span></a></li></ul>
     </li>
-    <li class="sd-mat" data-i="3" style="--m:#9be3a5">
-      <p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 04</p>
+    <li class="sd-mat" data-i="3" style="--m:#5f8f45">
+      <div class="sd-dau"><span class="sd-huy" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#dt-3"/></svg></span><p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 04</p></div>
       <h2><span class="lang-vi">Vườn sáng tạo</span><span class="lang-en">Creative garden</span><span class="lang-fr">Jardin créatif</span></h2>
       <p class="mo"><span class="lang-vi">Vườn số, trang viên 3D, văn phòng và nhật ký sáng tạo.</span><span class="lang-en">The digital garden, the 3D estate, the office and the creative journal.</span><span class="lang-fr">Jardin numérique, domaine 3D, bureau et journal créatif.</span></p>
       <img src="assets/img/huong-phi-hanh-gia-om-sen-v2.webp" width="503" height="760" alt="" loading="lazy" decoding="async">
       <ul><li><a href="garden.html"><span class="lang-vi">Vườn số</span><span class="lang-en">Garden</span><span class="lang-fr">Jardin</span></a></li><li><a href="trangvien.html"><span class="lang-vi">Trang viên 3D</span><span class="lang-en">3D estate</span><span class="lang-fr">Domaine 3D</span></a></li><li><a href="vanphong.html"><span class="lang-vi">Văn phòng</span><span class="lang-en">Office</span><span class="lang-fr">Bureau</span></a></li><li><a href="journey.html"><span class="lang-vi">Hành trình</span><span class="lang-en">Journey</span><span class="lang-fr">Parcours</span></a></li></ul>
     </li>
-    <li class="sd-mat" data-i="4" style="--m:#b9a6ff">
-      <p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 05</p>
+    <li class="sd-mat" data-i="4" style="--m:#7a62c4">
+      <div class="sd-dau"><span class="sd-huy" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#dt-4"/></svg></span><p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 05</p></div>
       <h2><span class="lang-vi">Phòng thu</span><span class="lang-en">Recording studio</span><span class="lang-fr">Studio</span></h2>
       <p class="mo"><span class="lang-vi">Bài hát, sổ bài hát và các bản thu lời dẫn.</span><span class="lang-en">Songs, the songbook and narration recordings.</span><span class="lang-fr">Chansons, recueil et enregistrements.</span></p>
       <img src="assets/img/huong-phi-hanh-gia-hat-v2.webp" width="369" height="760" alt="" loading="lazy" decoding="async">
       <ul><li><a href="music.html"><span class="lang-vi">Âm nhạc</span><span class="lang-en">Music</span><span class="lang-fr">Musique</span></a></li><li><a href="songbook.html"><span class="lang-vi">Sổ bài hát</span><span class="lang-en">Songbook</span><span class="lang-fr">Recueil</span></a></li><li><a href="audio.html"><span class="lang-vi">Bản thu</span><span class="lang-en">Recordings</span><span class="lang-fr">Enregistrements</span></a></li></ul>
     </li>
-    <li class="sd-mat" data-i="5" style="--m:#ff8fb3">
-      <p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 06</p>
+    <li class="sd-mat" data-i="5" style="--m:#c2557a">
+      <div class="sd-dau"><span class="sd-huy" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#dt-5"/></svg></span><p class="sd-so"><span class="lang-vi">Tầng</span><span class="lang-en">Deck</span><span class="lang-fr">Pont</span> 06</p></div>
       <h2><span class="lang-vi">Cầu Ô Thước</span><span class="lang-en">Magpie bridge</span><span class="lang-fr">Pont des pies</span></h2>
       <p class="mo"><span class="lang-vi">Liên hệ với Hương và để lại lời trong sổ lưu niệm.</span><span class="lang-en">Contact Hương and leave a note in the guest book.</span><span class="lang-fr">Contacter Hương et laisser un mot dans le livre d’or.</span></p>
       <img src="assets/img/huong-phi-hanh-gia-cau-o-thuoc-v2.webp" width="523" height="760" alt="" loading="lazy" decoding="async">
