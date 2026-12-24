@@ -39,6 +39,7 @@ html{--vt-troi:
   background:rgba(8,11,18,.72);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 9px;opacity:0;transition:opacity .2s}
 .vt-nhan.hien{opacity:1}
 .vt-nhan-trang{color:#9fe3ee;border-color:rgba(95,208,230,.45)}
+html.vt-tro-wgi,html.vt-tro-wgi body{cursor:pointer}html.vt-tro-wgi .vt-nhan-trang{color:#fff;border-color:#9fe3ee}
 .vt-nhan-tram{color:#ffd9a0;border-color:rgba(255,196,107,.5)}
 
 .hero.vu-tru > div:first-of-type{max-width:none;margin:0 auto}

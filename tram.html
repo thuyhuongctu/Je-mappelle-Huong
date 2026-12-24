@@ -211,71 +211,79 @@ html.nhung .sd-3d .sd-san{height:min(84vw,400px)}html.nhung .sd-3d .sd-luoi{--c:
 <main id="main">
 <svg class="sd-kho" aria-hidden="true" focusable="false" width="0" height="0">
   <defs>
-    <!-- 24/12/2026: «dat set» = moi khoi duoc chieu den diem (feSpecularLighting tren alpha da lam mo) va do bong mem,
-         nen hinh phang nao cung phong len nhu nan tay. Mot bo loc dung chung cho ca sau bieu tuong. -->
-    <filter id="dt-loc" x="-20%" y="-20%" width="140%" height="150%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="mo"/>
-      <feSpecularLighting in="mo" surfaceScale="2.6" specularConstant=".75" specularExponent="16" lighting-color="#fff" result="sang">
-        <fePointLight x="-12" y="-22" z="34"/>
+    <!-- 24/12/2026 (chị: «các icone vẽ dạng 3D đất sét rõ và đẹp hơn»): mỗi mảnh có khối riêng — mặt tô dải sáng từ góc
+         trên trái (dk-*), một lớp bề dày sẫm lệch xuống 1,25 đơn vị nằm dưới, rồi bộ lọc chung thêm ánh bóng và bóng đổ
+         dưới chân. Trước đây chỉ có bộ lọc chung chiếu lên cả hình nên các mảnh dính vào nhau, trông bẹt. -->
+    <filter id="dt-nan" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation=".9" result="m"/>
+      <feSpecularLighting in="m" surfaceScale="3" specularConstant=".9" specularExponent="18" lighting-color="#fff" result="s"><fePointLight x="-14" y="-26" z="26"/></feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+      <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k2="1" k3=".55"/>
+    </filter>
+    <filter id="dt-loc" x="-25%" y="-25%" width="150%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="mo"/>
+      <feSpecularLighting in="mo" surfaceScale="2.2" specularConstant=".6" specularExponent="22" lighting-color="#fff" result="sang">
+        <fePointLight x="-10" y="-24" z="30"/>
       </feSpecularLighting>
       <feComposite in="sang" in2="SourceAlpha" operator="in" result="sang2"/>
-      <feOffset in="mo" dx="-1.2" dy="-1.6" result="lech"/>
-      <feComposite in="SourceAlpha" in2="lech" operator="out" result="toi"/>
-      <feFlood flood-color="#2a1a10" flood-opacity=".32"/>
-      <feComposite in2="toi" operator="in" result="toi2"/>
-      <feComposite in="SourceGraphic" in2="sang2" operator="arithmetic" k2="1" k3=".55" result="hinh"/>
-      <feMerge><feMergeNode in="hinh"/><feMergeNode in="toi2"/></feMerge>
+      <feComposite in="SourceGraphic" in2="sang2" operator="arithmetic" k2="1" k3=".12" result="hinh"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="mo2"/>
+      <feOffset in="mo2" dy="2.2" result="bong"/>
+      <feFlood flood-color="#2a1a10" flood-opacity=".38"/>
+      <feComposite in2="bong" operator="in" result="bong2"/>
+      <feMerge><feMergeNode in="bong2"/><feMergeNode in="hinh"/></feMerge>
     </filter>
+    <radialGradient id="dk-2b2a38" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#6b6a74"/><stop offset=".55" stop-color="#2b2a38"/><stop offset="1" stop-color="#27242c"/></radialGradient><radialGradient id="dk-2f5752" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#6d8986"/><stop offset=".55" stop-color="#2f5752"/><stop offset="1" stop-color="#2a443e"/></radialGradient><radialGradient id="dk-3f6f68" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#799a95"/><stop offset=".55" stop-color="#3f6f68"/><stop offset="1" stop-color="#36554e"/></radialGradient><radialGradient id="dk-5f8f45" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#8fb17d"/><stop offset=".55" stop-color="#5f8f45"/><stop offset="1" stop-color="#4d6c35"/></radialGradient><radialGradient id="dk-7a62c4" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#a291d6"/><stop offset=".55" stop-color="#7a62c4"/><stop offset="1" stop-color="#604c90"/></radialGradient><radialGradient id="dk-8f5f36" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#b18f72"/><stop offset=".55" stop-color="#8f5f36"/><stop offset="1" stop-color="#6f4a2a"/></radialGradient><radialGradient id="dk-8f6420" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#b19263"/><stop offset=".55" stop-color="#8f6420"/><stop offset="1" stop-color="#6f4d1a"/></radialGradient><radialGradient id="dk-b8842c" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#cda96b"/><stop offset=".55" stop-color="#b8842c"/><stop offset="1" stop-color="#8d6423"/></radialGradient><radialGradient id="dk-c08a5a" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#d3ad8c"/><stop offset=".55" stop-color="#c08a5a"/><stop offset="1" stop-color="#936944"/></radialGradient><radialGradient id="dk-c2557a" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#d488a2"/><stop offset=".55" stop-color="#c2557a"/><stop offset="1" stop-color="#94435b"/></radialGradient><radialGradient id="dk-c45c3a" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#d68d75"/><stop offset=".55" stop-color="#c45c3a"/><stop offset="1" stop-color="#96482d"/></radialGradient><radialGradient id="dk-c9bba5" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#d9cfc0"/><stop offset=".55" stop-color="#c9bba5"/><stop offset="1" stop-color="#998c7a"/></radialGradient><radialGradient id="dk-c9bdf0" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#d9d1f4"/><stop offset=".55" stop-color="#c9bdf0"/><stop offset="1" stop-color="#998db0"/></radialGradient><radialGradient id="dk-cfe9e4" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#ddf0ec"/><stop offset=".55" stop-color="#cfe9e4"/><stop offset="1" stop-color="#9dada8"/></radialGradient><radialGradient id="dk-e2b04a" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#ebc880"/><stop offset=".55" stop-color="#e2b04a"/><stop offset="1" stop-color="#ab8439"/></radialGradient><radialGradient id="dk-e2d8c7" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#ebe4d8"/><stop offset=".55" stop-color="#e2d8c7"/><stop offset="1" stop-color="#aba193"/></radialGradient><radialGradient id="dk-e4f1ed" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#ecf5f2"/><stop offset=".55" stop-color="#e4f1ed"/><stop offset="1" stop-color="#adb3ae"/></radialGradient><radialGradient id="dk-e98aa5" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#f0adc0"/><stop offset=".55" stop-color="#e98aa5"/><stop offset="1" stop-color="#b0697a"/></radialGradient><radialGradient id="dk-f2a9bd" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#f6c3d1"/><stop offset=".55" stop-color="#f2a9bd"/><stop offset="1" stop-color="#b77f8b"/></radialGradient><radialGradient id="dk-f2dcc0" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#f6e6d3"/><stop offset=".55" stop-color="#f2dcc0"/><stop offset="1" stop-color="#b7a48e"/></radialGradient><radialGradient id="dk-f6f1e7" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#f9f5ee"/><stop offset=".55" stop-color="#f6f1e7"/><stop offset="1" stop-color="#bab3aa"/></radialGradient><radialGradient id="dk-fbd3de" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fce0e8"/><stop offset=".55" stop-color="#fbd3de"/><stop offset="1" stop-color="#bd9da3"/></radialGradient><radialGradient id="dk-fffcf5" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fffdf8"/><stop offset=".55" stop-color="#fffcf5"/><stop offset="1" stop-color="#c0bbb4"/></radialGradient>
   </defs>
   <symbol id="dt-0" viewBox="0 0 48 48"><g filter="url(#dt-loc)">
-    <path d="M4 15 Q14 11 24 16 Q34 11 44 15 V39 Q34 35 24 40 Q14 35 4 39Z" fill="#3f6f68"/>
-    <path d="M7 14 Q15 10.5 22.5 15 V36 Q15 32 7 35.5Z" fill="#fffcf5"/>
-    <path d="M25.5 15 Q33 10.5 41 14 V35.5 Q33 32 25.5 36Z" fill="#f6f1e7"/>
-    <rect x="10" y="18" width="9" height="2" rx="1" fill="#c9bba5"/><rect x="10" y="22.5" width="7" height="2" rx="1" fill="#c9bba5"/>
-    <circle cx="33" cy="27" r="8.2" fill="#b8842c"/><circle cx="33" cy="27" r="5.4" fill="#cfe9e4"/>
-    <rect x="37.6" y="31.4" width="4.6" height="11" rx="2.3" fill="#c45c3a" transform="rotate(-45 39.9 36.9)"/>
+    <g transform="translate(0 1.15)"><path d="M4 15 Q14 11 24 16 Q34 11 44 15 V39 Q34 35 24 40 Q14 35 4 39Z" fill="#30463f"/></g><path d="M4 15 Q14 11 24 16 Q34 11 44 15 V39 Q34 35 24 40 Q14 35 4 39Z" fill="url(#dk-3f6f68)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><path d="M7 14 Q15 10.5 22.5 15 V36 Q15 32 7 35.5Z" fill="#9a938c"/></g><path d="M7 14 Q15 10.5 22.5 15 V36 Q15 32 7 35.5Z" fill="url(#dk-fffcf5)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><path d="M25.5 15 Q33 10.5 41 14 V35.5 Q33 32 25.5 36Z" fill="#958d84"/></g><path d="M25.5 15 Q33 10.5 41 14 V35.5 Q33 32 25.5 36Z" fill="url(#dk-f6f1e7)" filter="url(#dt-nan)"/>
+    <rect x="10" y="18" width="9" height="2" rx="1" fill="url(#dk-c9bba5)"/><rect x="10" y="22.5" width="7" height="2" rx="1" fill="url(#dk-c9bba5)"/>
+    <g transform="translate(0 1.15)"><circle cx="33" cy="27" r="8.2" fill="#73511e"/></g><circle cx="33" cy="27" r="8.2" fill="url(#dk-b8842c)" filter="url(#dt-nan)"/><g transform="translate(0 1.15)"><circle cx="33" cy="27" r="5.4" fill="#7f8983"/></g><circle cx="33" cy="27" r="5.4" fill="url(#dk-cfe9e4)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><rect x="37.6" y="31.4" width="4.6" height="11" rx="2.3" fill="#793b25" transform="rotate(-45 39.9 36.9)"/></g><rect x="37.6" y="31.4" width="4.6" height="11" rx="2.3" fill="url(#dk-c45c3a)" filter="url(#dt-nan)" transform="rotate(-45 39.9 36.9)"/>
   </g></symbol>
   <symbol id="dt-1" viewBox="0 0 48 48"><g filter="url(#dt-loc)">
-    <rect x="31" y="9" width="6" height="31" rx="2.5" fill="#fffcf5"/>
-    <rect x="9" y="7" width="25" height="35" rx="4.5" fill="#b8842c"/>
-    <rect x="9" y="7" width="5" height="35" rx="2.5" fill="#8f6420"/>
-    <rect x="17" y="13" width="13" height="7.5" rx="2" fill="#fffcf5"/>
-    <g transform="rotate(38 33 30)"><rect x="30" y="16" width="6.4" height="21" rx="2" fill="#c45c3a"/><path d="M30 37 h6.4 l-3.2 6.5Z" fill="#f2dcc0"/><rect x="30" y="14" width="6.4" height="4" rx="1.5" fill="#e98aa5"/></g>
+    <g transform="translate(0 1.15)"><rect x="31" y="9" width="6" height="31" rx="2.5" fill="#9a938c"/></g><rect x="31" y="9" width="6" height="31" rx="2.5" fill="url(#dk-fffcf5)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><rect x="9" y="7" width="25" height="35" rx="4.5" fill="#73511e"/></g><rect x="9" y="7" width="25" height="35" rx="4.5" fill="url(#dk-b8842c)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><rect x="9" y="7" width="5" height="35" rx="2.5" fill="#5c4017"/></g><rect x="9" y="7" width="5" height="35" rx="2.5" fill="url(#dk-8f6420)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><rect x="17" y="13" width="13" height="7.5" rx="2" fill="#9a938c"/></g><rect x="17" y="13" width="13" height="7.5" rx="2" fill="url(#dk-fffcf5)" filter="url(#dt-nan)"/>
+    <g transform="rotate(38 33 30)"><g transform="translate(0 1.15)"><rect x="30" y="16" width="6.4" height="21" rx="2" fill="#793b25"/></g><rect x="30" y="16" width="6.4" height="21" rx="2" fill="url(#dk-c45c3a)" filter="url(#dt-nan)"/><g transform="translate(0 1.15)"><path d="M30 37 h6.4 l-3.2 6.5Z" fill="#93826f"/></g><path d="M30 37 h6.4 l-3.2 6.5Z" fill="url(#dk-f2dcc0)" filter="url(#dt-nan)"/><g transform="translate(0 1.15)"><rect x="30" y="14" width="6.4" height="4" rx="1.5" fill="#8e5460"/></g><rect x="30" y="14" width="6.4" height="4" rx="1.5" fill="url(#dk-e98aa5)" filter="url(#dt-nan)"/></g>
   </g></symbol>
   <symbol id="dt-2" viewBox="0 0 48 48"><g filter="url(#dt-loc)">
-    <rect x="8" y="9" width="32" height="23" rx="4" fill="#2f5752"/>
-    <rect x="11.5" y="12.5" width="25" height="16" rx="2.2" fill="#e4f1ed"/>
-    <path d="M19 16.5 l-4.5 4 4.5 4 1.6-1.6 -2.8-2.4 2.8-2.4Z M29 16.5 l4.5 4 -4.5 4 -1.6-1.6 2.8-2.4 -2.8-2.4Z" fill="#c45c3a"/>
-    <path d="M25.6 15.6 l1.8 .6 -4.9 10.3 -1.8-.6Z" fill="#b8842c"/>
-    <path d="M3.5 34 H44.5 L41.5 39.5 Q40.8 40.5 39.4 40.5 H8.6 Q7.2 40.5 6.5 39.5Z" fill="#e2d8c7"/>
+    <g transform="translate(0 1.15)"><rect x="8" y="9" width="32" height="23" rx="4" fill="#273832"/></g><rect x="8" y="9" width="32" height="23" rx="4" fill="url(#dk-2f5752)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><rect x="11.5" y="12.5" width="25" height="16" rx="2.2" fill="#8b8d88"/></g><rect x="11.5" y="12.5" width="25" height="16" rx="2.2" fill="url(#dk-e4f1ed)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><path d="M19 16.5 l-4.5 4 4.5 4 1.6-1.6 -2.8-2.4 2.8-2.4Z M29 16.5 l4.5 4 -4.5 4 -1.6-1.6 2.8-2.4 -2.8-2.4Z" fill="#793b25"/></g><path d="M19 16.5 l-4.5 4 4.5 4 1.6-1.6 -2.8-2.4 2.8-2.4Z M29 16.5 l4.5 4 -4.5 4 -1.6-1.6 2.8-2.4 -2.8-2.4Z" fill="url(#dk-c45c3a)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><path d="M25.6 15.6 l1.8 .6 -4.9 10.3 -1.8-.6Z" fill="#73511e"/></g><path d="M25.6 15.6 l1.8 .6 -4.9 10.3 -1.8-.6Z" fill="url(#dk-b8842c)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><path d="M3.5 34 H44.5 L41.5 39.5 Q40.8 40.5 39.4 40.5 H8.6 Q7.2 40.5 6.5 39.5Z" fill="#8a7f73"/></g><path d="M3.5 34 H44.5 L41.5 39.5 Q40.8 40.5 39.4 40.5 H8.6 Q7.2 40.5 6.5 39.5Z" fill="url(#dk-e2d8c7)" filter="url(#dt-nan)"/>
   </g></symbol>
   <symbol id="dt-3" viewBox="0 0 48 48"><g filter="url(#dt-loc)">
-    <ellipse cx="24" cy="38.5" rx="18" ry="5" fill="#5f8f45"/>
-    <ellipse cx="13" cy="27" rx="5.6" ry="10.5" transform="rotate(-48 13 27)" fill="#e98aa5"/>
-    <ellipse cx="35" cy="27" rx="5.6" ry="10.5" transform="rotate(48 35 27)" fill="#e98aa5"/>
-    <ellipse cx="18" cy="22" rx="5.6" ry="12" transform="rotate(-20 18 22)" fill="#f2a9bd"/>
-    <ellipse cx="30" cy="22" rx="5.6" ry="12" transform="rotate(20 30 22)" fill="#f2a9bd"/>
-    <ellipse cx="24" cy="20" rx="6" ry="13" fill="#fbd3de"/>
-    <ellipse cx="24" cy="33" rx="7" ry="3" fill="#e2b04a"/>
+    <g transform="translate(0 1.15)"><ellipse cx="24" cy="38.5" rx="18" ry="5" fill="#42572b"/></g><ellipse cx="24" cy="38.5" rx="18" ry="5" fill="url(#dk-5f8f45)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><ellipse cx="13" cy="27" rx="5.6" ry="10.5" transform="rotate(-48 13 27)" fill="#8e5460"/></g><ellipse cx="13" cy="27" rx="5.6" ry="10.5" transform="rotate(-48 13 27)" fill="url(#dk-e98aa5)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><ellipse cx="35" cy="27" rx="5.6" ry="10.5" transform="rotate(48 35 27)" fill="#8e5460"/></g><ellipse cx="35" cy="27" rx="5.6" ry="10.5" transform="rotate(48 35 27)" fill="url(#dk-e98aa5)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><ellipse cx="18" cy="22" rx="5.6" ry="12" transform="rotate(-20 18 22)" fill="#93666d"/></g><ellipse cx="18" cy="22" rx="5.6" ry="12" transform="rotate(-20 18 22)" fill="url(#dk-f2a9bd)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><ellipse cx="30" cy="22" rx="5.6" ry="12" transform="rotate(20 30 22)" fill="#93666d"/></g><ellipse cx="30" cy="22" rx="5.6" ry="12" transform="rotate(20 30 22)" fill="url(#dk-f2a9bd)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><ellipse cx="24" cy="20" rx="6" ry="13" fill="#987d80"/></g><ellipse cx="24" cy="20" rx="6" ry="13" fill="url(#dk-fbd3de)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><ellipse cx="24" cy="33" rx="7" ry="3" fill="#8a692e"/></g><ellipse cx="24" cy="33" rx="7" ry="3" fill="url(#dk-e2b04a)" filter="url(#dt-nan)"/>
   </g></symbol>
   <symbol id="dt-4" viewBox="0 0 48 48"><g filter="url(#dt-loc)">
-    <rect x="15" y="4" width="14" height="22" rx="7" fill="#7a62c4"/>
-    <rect x="17.5" y="9" width="9" height="1.8" rx=".9" fill="#c9bdf0"/><rect x="17.5" y="13" width="9" height="1.8" rx=".9" fill="#c9bdf0"/><rect x="17.5" y="17" width="9" height="1.8" rx=".9" fill="#c9bdf0"/>
-    <path d="M10.5 19 h3.4 v2 a8.1 8.1 0 0 0 16.2 0 v-2 h3.4 v2 a11.5 11.5 0 0 1 -9.8 11.4 V37 h-3.4 v-4.6 A11.5 11.5 0 0 1 10.5 21Z" fill="#b8842c"/>
-    <rect x="12" y="37" width="20" height="5" rx="2.5" fill="#8f6420"/>
-    <ellipse cx="36" cy="27" rx="4.4" ry="3.4" transform="rotate(-22 36 27)" fill="#c45c3a"/>
-    <rect x="38.6" y="8" width="2.6" height="19" rx="1.2" fill="#c45c3a"/>
-    <path d="M40 8 Q46 10 45.4 17 Q44 13 40 12.6Z" fill="#c45c3a"/>
+    <g transform="translate(0 1.15)"><rect x="15" y="4" width="14" height="22" rx="7" fill="#513e71"/></g><rect x="15" y="4" width="14" height="22" rx="7" fill="url(#dk-7a62c4)" filter="url(#dt-nan)"/>
+    <rect x="17.5" y="9" width="9" height="1.8" rx=".9" fill="url(#dk-c9bdf0)"/><rect x="17.5" y="13" width="9" height="1.8" rx=".9" fill="url(#dk-c9bdf0)"/><rect x="17.5" y="17" width="9" height="1.8" rx=".9" fill="url(#dk-c9bdf0)"/>
+    <g transform="translate(0 1.15)"><path d="M10.5 19 h3.4 v2 a8.1 8.1 0 0 0 16.2 0 v-2 h3.4 v2 a11.5 11.5 0 0 1 -9.8 11.4 V37 h-3.4 v-4.6 A11.5 11.5 0 0 1 10.5 21Z" fill="#73511e"/></g><path d="M10.5 19 h3.4 v2 a8.1 8.1 0 0 0 16.2 0 v-2 h3.4 v2 a11.5 11.5 0 0 1 -9.8 11.4 V37 h-3.4 v-4.6 A11.5 11.5 0 0 1 10.5 21Z" fill="url(#dk-b8842c)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><rect x="12" y="37" width="20" height="5" rx="2.5" fill="#5c4017"/></g><rect x="12" y="37" width="20" height="5" rx="2.5" fill="url(#dk-8f6420)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><ellipse cx="36" cy="27" rx="4.4" ry="3.4" transform="rotate(-22 36 27)" fill="#793b25"/></g><ellipse cx="36" cy="27" rx="4.4" ry="3.4" transform="rotate(-22 36 27)" fill="url(#dk-c45c3a)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><rect x="38.6" y="8" width="2.6" height="19" rx="1.2" fill="#793b25"/></g><rect x="38.6" y="8" width="2.6" height="19" rx="1.2" fill="url(#dk-c45c3a)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><path d="M40 8 Q46 10 45.4 17 Q44 13 40 12.6Z" fill="#793b25"/></g><path d="M40 8 Q46 10 45.4 17 Q44 13 40 12.6Z" fill="url(#dk-c45c3a)" filter="url(#dt-nan)"/>
   </g></symbol>
   <symbol id="dt-5" viewBox="0 0 48 48"><g filter="url(#dt-loc)">
-    <rect x="2" y="36" width="44" height="7" rx="3.5" fill="#3f6f68"/>
-    <path d="M3 37 Q24 12 45 37 V40 H41.5 Q24 20 6.5 40 H3Z" fill="#c08a5a"/>
-    <rect x="11" y="27" width="2.6" height="11" rx="1.2" fill="#8f5f36"/><rect x="34.4" y="27" width="2.6" height="11" rx="1.2" fill="#8f5f36"/>
-    <defs><g id="dt-chim"><path d="M1 13 Q6 7 13 9 L17 8.4 L14 11 Q11 15 5 14.4 L0 17Z" fill="#2b2a38"/>
-      <path d="M5.5 10 Q7 1.5 15 1 Q12 5 11 10Z" fill="#2b2a38"/><path d="M7 9.6 Q8.6 4 12.6 3.2 Q10.8 6.4 10.4 9.6Z" fill="#fffcf5"/>
-      <ellipse cx="8.6" cy="12.6" rx="3.2" ry="1.5" fill="#fffcf5"/><path d="M16.6 8.2 l3.2 .5 -2.8 1.5Z" fill="#e2b04a"/></g></defs>
+    <g transform="translate(0 1.15)"><rect x="2" y="36" width="44" height="7" rx="3.5" fill="#30463f"/></g><rect x="2" y="36" width="44" height="7" rx="3.5" fill="url(#dk-3f6f68)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><path d="M3 37 Q24 12 45 37 V40 H41.5 Q24 20 6.5 40 H3Z" fill="#775437"/></g><path d="M3 37 Q24 12 45 37 V40 H41.5 Q24 20 6.5 40 H3Z" fill="url(#dk-c08a5a)" filter="url(#dt-nan)"/>
+    <g transform="translate(0 1.15)"><rect x="11" y="27" width="2.6" height="11" rx="1.2" fill="#5c3d23"/></g><rect x="11" y="27" width="2.6" height="11" rx="1.2" fill="url(#dk-8f5f36)" filter="url(#dt-nan)"/><g transform="translate(0 1.15)"><rect x="34.4" y="27" width="2.6" height="11" rx="1.2" fill="#5c3d23"/></g><rect x="34.4" y="27" width="2.6" height="11" rx="1.2" fill="url(#dk-8f5f36)" filter="url(#dt-nan)"/>
+    <defs><g id="dt-chim"><g transform="translate(0 1.15)"><path d="M1 13 Q6 7 13 9 L17 8.4 L14 11 Q11 15 5 14.4 L0 17Z" fill="#252024"/></g><path d="M1 13 Q6 7 13 9 L17 8.4 L14 11 Q11 15 5 14.4 L0 17Z" fill="url(#dk-2b2a38)" filter="url(#dt-nan)"/>
+      <g transform="translate(0 1.15)"><path d="M5.5 10 Q7 1.5 15 1 Q12 5 11 10Z" fill="#252024"/></g><path d="M5.5 10 Q7 1.5 15 1 Q12 5 11 10Z" fill="url(#dk-2b2a38)" filter="url(#dt-nan)"/><g transform="translate(0 1.15)"><path d="M7 9.6 Q8.6 4 12.6 3.2 Q10.8 6.4 10.4 9.6Z" fill="#9a938c"/></g><path d="M7 9.6 Q8.6 4 12.6 3.2 Q10.8 6.4 10.4 9.6Z" fill="url(#dk-fffcf5)" filter="url(#dt-nan)"/>
+      <g transform="translate(0 1.15)"><ellipse cx="8.6" cy="12.6" rx="3.2" ry="1.5" fill="#9a938c"/></g><ellipse cx="8.6" cy="12.6" rx="3.2" ry="1.5" fill="url(#dk-fffcf5)" filter="url(#dt-nan)"/><g transform="translate(0 1.15)"><path d="M16.6 8.2 l3.2 .5 -2.8 1.5Z" fill="#8a692e"/></g><path d="M16.6 8.2 l3.2 .5 -2.8 1.5Z" fill="url(#dk-e2b04a)" filter="url(#dt-nan)"/></g></defs>
     <use href="#dt-chim" transform="translate(5 13) scale(.74)"/><use href="#dt-chim" transform="translate(43 13) scale(-.74 .74)"/>
-    <path d="M24 9.4 c-1.6-2.5-5.6-1.3-4.5 1.8 .7 1.8 4.5 4.2 4.5 4.2 s3.8-2.4 4.5-4.2 c1.1-3.1-2.9-4.3-4.5-1.8Z" fill="#c2557a"/>
+    <g transform="translate(0 1.15)"><path d="M24 9.4 c-1.6-2.5-5.6-1.3-4.5 1.8 .7 1.8 4.5 4.2 4.5 4.2 s3.8-2.4 4.5-4.2 c1.1-3.1-2.9-4.3-4.5-1.8Z" fill="#783749"/></g><path d="M24 9.4 c-1.6-2.5-5.6-1.3-4.5 1.8 .7 1.8 4.5 4.2 4.5 4.2 s3.8-2.4 4.5-4.2 c1.1-3.1-2.9-4.3-4.5-1.8Z" fill="url(#dk-c2557a)" filter="url(#dt-nan)"/>
   </g></symbol>
 </svg>
 <section class="sd" id="sd" aria-labelledby="sd-h">
