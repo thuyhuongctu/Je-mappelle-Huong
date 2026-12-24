@@ -154,12 +154,9 @@ html:not([lang="fr"]) .lang-fr{display:none}
         <label class="tag" for="khu"><span class="lang-vi">Khu</span><span class="lang-en">Area</span><span class="lang-fr">Étape</span></label>
         <select id="khu">
           <option value="chao">chao</option>
-          <option value="about">about</option>
-          <option value="inspiration">inspiration</option>
-          <option value="ecosystem">ecosystem</option>
+          <option value="estate">estate</option>
           <option value="gallery">gallery</option>
-          <option value="pubs">pubs</option>
-          <option value="teaching">teaching</option>
+          <option value="media">media</option>
           <option value="worlddata">worlddata</option>
         </select>
         <select id="nn" aria-label="Ngôn ngữ / Language / Langue">
@@ -197,7 +194,7 @@ html:not([lang="fr"]) .lang-fr{display:none}
   var khuSel=document.getElementById('khu'), nnSel=document.getElementById('nn'),
       tenGoiY=document.getElementById('tenGoiY'), hangTve=document.getElementById('hangTve'),
       tenVe=document.getElementById('tenVe'), ngLai=document.getElementById('ngheLai');
-  var KHU=['chao','about','inspiration','ecosystem','gallery','pubs','teaching','worlddata'];
+  var KHU=['chao','estate','gallery','media','worlddata'];   // năm trạm của tour dạo vườn (garden.html), 24/12/2026
   var NN={vi:{kh:'Khu',nn:'Ngôn ngữ'},en:{kh:'Area',nn:'Language'},fr:{kh:'Étape',nn:'Langue'}};
   function tenFile(){ return khuSel.value + '_' + nnSel.value + '.mp3'; }
   function capNhatTen(){ tenGoiY.textContent = tenFile(); }
@@ -217,7 +214,7 @@ html:not([lang="fr"]) .lang-fr{display:none}
   document.getElementById('fileUp').addEventListener('change', function(e){
     var f=e.target.files[0]; if(!f) return;
     // tự đoán khu_nn từ tên file
-    var m=f.name.toLowerCase().match(/^(chao|about|inspiration|ecosystem|gallery|pubs|teaching|worlddata)_(vi|en|fr)/);
+    var m=f.name.toLowerCase().match(/^(chao|estate|gallery|media|worlddata)_(vi|en|fr)/);
     if(m){ khuSel.value=m[1]; nnSel.value=m[2]; capNhatTen(); }
     datBai(f);
   });
@@ -256,7 +253,7 @@ html:not([lang="fr"]) .lang-fr{display:none}
     }); });
     document.getElementById('bang').innerHTML = html;
   }
-  function khuNhan(k,L){ var map={chao:'Greeting',about:'About',inspiration:'Inspiration',ecosystem:'Ecosystem',gallery:'Gallery',pubs:'Publications',teaching:'Teaching',worlddata:'World data'}; return map[k]||k; }
+  function khuNhan(k,L){ var map={chao:'Greeting',estate:'The estate',gallery:'Virtual character',media:'Music',worlddata:'World data'}; return map[k]||k; }
 
   // Ngôn ngữ (cơ chế đồng bộ với trang chủ)
   function lang(){ var l=document.documentElement.lang; return (l==='en'||l==='fr') ? l : 'vi'; }
