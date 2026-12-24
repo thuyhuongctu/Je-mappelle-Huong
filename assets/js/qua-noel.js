@@ -6,7 +6,7 @@
    - jemappellehuong.com: Hương phi hành gia rắc sáu biểu tượng đất sét của sáu tầng Hương Station;
    - bizonland.com: hai bé rồng đội mũ Noel rắc sầu riêng, cúp, hoa hồng vàng, huy hiệu.
    Dùng chung cho hai kho (assets/js/ bên jemappellehuong.com, js/ bên bizonland.com): sửa một bên thì chép sang bên kia.
-   tuyet-roi.js nạp tệp này với data-bo="jmh" hoặc data-bo="bizon", nên chỉ chạy trong mùa tuyết (1/12 – 10/1).
+   tuyet-roi.js nạp tệp này với data-bo="jmh" hoặc data-bo="bizon", nên chỉ chạy trong mùa tuyết (1/12 – 25/12).
 
    - 24/12 (chị gửi bản quay thứ hai, «xem lại»): bên Gemini quà BUNG THEO THAO TÁC — vuốt sang thẻ mới thì một chùm đồ
      trang trí bắn từ đáy màn hình lên rồi bay vụt ra mép trên. Nay cũng vậy: cuộn được khoảng một màn hình thì bung một

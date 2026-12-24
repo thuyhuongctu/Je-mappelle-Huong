@@ -4,7 +4,9 @@
    các nút tròn nổi; có nút «Ẩn tuyết ×». Dùng chung cho jemappellehuong.com (assets/js/) và bizonland.com (js/, nạp qua js/site-vnmap.js):
    sửa một bên thì chép sang bên kia.
 
-   - Chỉ chạy trong mùa: 1/12 đến hết 10/1 (giờ Việt Nam). Thử ngoài mùa: thêm ?tuyet=1; tắt hẳn: ?tuyet=0.
+   - Chỉ chạy trong mùa: 1/12 đến hết 25/12 (giờ Việt Nam). Thử ngoài mùa: thêm ?tuyet=1; tắt hẳn: ?tuyet=0.
+     24/12/2026 (chị: «Nhớ tắt hiệu ứng noel sau hết noel / Và đón tết dương lịch 2027»): mùa tuyết vốn kéo tới 10/1, nay
+     dừng sau 25/12, kéo theo quà Noel; từ 26/12 tới hết 3/1 tệp này nạp phao-hoa.js (pháo hoa đón năm mới) thay vào.
    - Khách bấm «Ẩn tuyết»: nhớ theo mùa (khóa localStorage 'tuyet_an' = mã mùa, ví dụ '2026-27'), mùa sau lại rơi.
    - 17/12/2026 (chị: «Có làm nút bật tuyết»): đã ẩn thì trong mùa vẫn còn một nút tròn ❄ nhỏ ở đúng chỗ nút «Ẩn tuyết»;
      bấm vào thì tuyết rơi lại và trang quên lựa chọn ẩn. Trước đây ẩn rồi thì chỉ còn cách thêm ?tuyet=1.
@@ -25,12 +27,14 @@
   // ---- mùa tuyết, theo giờ Việt Nam ----
   var bay = new Date(Date.now() + 7 * 3600e3);                 // giờ VN đọc bằng các hàm UTC
   var thang = bay.getUTCMonth() + 1, ngay = bay.getUTCDate(), nam = bay.getUTCFullYear();
-  var trongMua = thang === 12 || (thang === 1 && ngay <= 10);
+  var trongMua = thang === 12 && ngay <= 25;
+  var trongTet = (thang === 12 && ngay >= 26) || (thang === 1 && ngay <= 3);   // Tết Dương lịch: pháo hoa (phao-hoa.js)
   var MUA = thang === 12 ? nam + '-' + String(nam + 1).slice(2) : (nam - 1) + '-' + String(nam).slice(2);
   var q = location.search, ep = /[?&]tuyet=1\b/.test(q), cam = /[?&]tuyet=0\b/.test(q);
   function doc(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function ghi(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } }
   if (ep) ghi('tuyet_an', null);
+  if ((trongTet && !ep) || /[?&]phao=1\b/.test(q)) napPhao();
   if (cam || (!trongMua && !ep)) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var daAn = doc('tuyet_an') === MUA;   // khách đã ẩn trong mùa này: không rơi, chỉ để lại nút ❄ bật lại
@@ -218,6 +222,14 @@
     if (window.__quaNoel || document.querySelector('script[src*="qua-noel.js"]') || !sc || !sc.src) return;
     var s = document.createElement('script');
     s.src = sc.src.replace(/tuyet-roi\.js(\?.*)?$/, 'qua-noel.js');
+    s.setAttribute('data-bo', /\/assets\/js\/tuyet-roi\.js/.test(sc.src) ? 'jmh' : 'bizon');
+    s.async = true; document.head.appendChild(s);
+  }
+  // Pháo hoa đón năm mới (phao-hoa.js, cùng thư mục): nạp khi trong dịp Tết Dương lịch hay khi thử bằng ?phao=1.
+  function napPhao() {
+    if (window.__phaoHoa || document.querySelector('script[src*="phao-hoa.js"]') || !sc || !sc.src) return;
+    var s = document.createElement('script');
+    s.src = sc.src.replace(/tuyet-roi\.js(\?.*)?$/, 'phao-hoa.js');
     s.setAttribute('data-bo', /\/assets\/js\/tuyet-roi\.js/.test(sc.src) ? 'jmh' : 'bizon');
     s.async = true; document.head.appendChild(s);
   }

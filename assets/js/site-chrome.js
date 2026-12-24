@@ -158,7 +158,7 @@
     document.head.appendChild(sc);
   })();
 
-  /* tuyết rơi mùa đông (16/12/2026, như Google Stitch, có nút «Ẩn tuyết»): tệp tự kiểm mùa (1/12–10/1) và lựa chọn
+  /* tuyết rơi mùa đông (16/12/2026, như Google Stitch, có nút «Ẩn tuyết»): tệp tự kiểm mùa (1/12–25/12; 26/12–3/1 thì nạp pháo hoa) và lựa chọn
      ẩn của khách. Không nạp ở trang 3D toàn màn hình (data-chrome="no-util": trang viên). Tuyết đọng trên nút nhạc. */
   (function () {
     if (tat('no-util') || window.__tuyetRoi || document.querySelector('script[src*="tuyet-roi.js"]')) return;
