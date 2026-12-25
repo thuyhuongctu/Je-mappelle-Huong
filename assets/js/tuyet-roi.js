@@ -6,13 +6,15 @@
 
    - Chỉ chạy trong mùa: 1/12 đến hết 25/12 (giờ Việt Nam). Thử ngoài mùa: thêm ?tuyet=1; tắt hẳn: ?tuyet=0.
      24/12/2026 (chị: «Nhớ tắt hiệu ứng noel sau hết noel / Và đón tết dương lịch 2027»): mùa tuyết vốn kéo tới 10/1, nay
-     dừng sau 25/12, kéo theo quà Noel; từ 26/12 tới hết 3/1 tệp này nạp phao-hoa.js (pháo hoa đón năm mới) thay vào.
+     dừng sau 25/12, kéo theo quà Noel; từ 26/12 tới hết 3/1 tệp này nạp phao-hoa.js (pháo hoa đón năm mới) thay vào; dịp Tết Nguyên đán cũng vậy (xem TET_AM).
    - Khách bấm «Ẩn tuyết»: nhớ theo mùa (khóa localStorage 'tuyet_an' = mã mùa, ví dụ '2026-27'), mùa sau lại rơi.
    - 17/12/2026 (chị: «Có làm nút bật tuyết»): đã ẩn thì trong mùa vẫn còn một nút tròn ❄ nhỏ ở đúng chỗ nút «Ẩn tuyết»;
      bấm vào thì tuyết rơi lại và trang quên lựa chọn ẩn. Trước đây ẩn rồi thì chỉ còn cách thêm ?tuyet=1.
    - Không chạy khi khách bật «giảm chuyển động». Canvas không nhận chuột, không đổi bố cục trang; bắt đầu sau khi trang tải xong.
    - Thuộc tính trên thẻ <script>: data-dong="<bộ chọn CSS>" các nút để tuyết đọng lên (nút tròn thì đọng theo vòm),
      data-vi-tri="trai|phai" chỗ đặt nút «Ẩn tuyết» (mặc định trai), data-cach-day="<px>" cách đáy (mặc định 14).
+     data-ban="<đường dẫn ảnh>" (24/12/2026, chị: «2 bé rồng đón giáng sinh… ngồi cạnh nút Hide snow»): ảnh trang trí ngồi
+     sát bên trong nút, đáy ngang đáy nút; chỉ trên máy tính (điện thoại nút đã vào menu ☰), đi theo nút: ẩn tuyết là gỡ.
    - Nền trang sáng: bông tuyết có viền xanh xám để vẫn thấy.
    ============================================================ */
 (function () {
@@ -29,12 +31,15 @@
   var thang = bay.getUTCMonth() + 1, ngay = bay.getUTCDate(), nam = bay.getUTCFullYear();
   var trongMua = thang === 12 && ngay <= 25;
   var trongTet = (thang === 12 && ngay >= 26) || (thang === 1 && ngay <= 3);   // Tết Dương lịch: pháo hoa (phao-hoa.js)
+  // Tết Nguyên đán: 23 tháng Chạp tới mùng 7 (mùng 1 Tết Đinh Mùi là 6/2/2027). Năm sau thêm một dòng.
+  var TET_AM = { 2027: [130, 212] }[nam], maNgay = thang * 100 + ngay;
+  var trongTetAm = !!TET_AM && maNgay >= TET_AM[0] && maNgay <= TET_AM[1];
   var MUA = thang === 12 ? nam + '-' + String(nam + 1).slice(2) : (nam - 1) + '-' + String(nam).slice(2);
   var q = location.search, ep = /[?&]tuyet=1\b/.test(q), cam = /[?&]tuyet=0\b/.test(q);
   function doc(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function ghi(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } }
   if (ep) ghi('tuyet_an', null);
-  if ((trongTet && !ep) || /[?&]phao=1\b/.test(q)) napPhao();
+  if (((trongTet || trongTetAm) && !ep) || /[?&]phao=(1|tet)\b/.test(q)) napPhao();
   if (cam || (!trongMua && !ep)) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var daAn = doc('tuyet_an') === MUA;   // khách đã ẩn trong mùa này: không rơi, chỉ để lại nút ❄ bật lại
@@ -76,10 +81,45 @@
       'display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 10px;border-radius:999px;cursor:pointer;' +
       'font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#eef3f8;background:rgba(18,24,38,.78);' +
       'border:1px solid rgba(255,255,255,.22);box-shadow:0 6px 18px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)';
-    function veNut() { nut.innerHTML = '<span aria-hidden="true">❄</span><span>' + chuNut() + '</span><span aria-hidden="true" style="opacity:.75;font-size:15px">×</span>'; }
+    // 23/12/2026 (chị duyệt): trên điện thoại (≤ 600 px) nút dài «Ẩn tuyết ×» đè lên chữ của thẻ khi cuộn, nên thu gọn
+    // thành nút tròn «❄×» cao 40 px, cùng cỡ nút ⋯ bên dưới; tên nút vẫn đọc được qua aria-label và title.
+    var gon = window.matchMedia ? matchMedia('(max-width: 600px)') : null;
+    function veNut() {
+      var nho = !!(gon && gon.matches);
+      nut.style.minHeight = nho ? '40px' : '36px'; nut.style.minWidth = nho ? '40px' : '';
+      nut.style.padding = nho ? '0 9px' : '0 12px 0 10px'; nut.style.gap = nho ? '2px' : '6px'; nut.style.justifyContent = 'center';
+      if (nho) { nut.setAttribute('aria-label', chuNut()); nut.title = chuNut(); } else { nut.removeAttribute('aria-label'); nut.removeAttribute('title'); }
+      nut.innerHTML = '<span aria-hidden="true"' + (nho ? ' style="font-size:16px"' : '') + '>❄</span>' + (nho ? '' : '<span>' + chuNut() + '</span>') +
+        '<span aria-hidden="true" style="opacity:.75;font-size:15px">×</span>';
+    }
     veNut();
     document.body.appendChild(nut);
-    var moNut = new MutationObserver(veNut); moNut.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    var ban = null, BAN = sc && sc.getAttribute('data-ban');
+    if (BAN) {
+      ban = document.createElement('img');
+      ban.className = 'tuyet-ban'; ban.alt = ''; ban.setAttribute('aria-hidden', 'true'); ban.decoding = 'async'; ban.src = BAN;
+      ban.style.cssText = 'position:fixed;z-index:66;height:74px;width:auto;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.28));' +
+        'transition:opacity .5s ease;animation:tuyet-ban-nhun 3.2s ease-in-out infinite';
+      var stB = document.createElement('style');
+      stB.textContent = '@keyframes tuyet-ban-nhun{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@media (max-width:600px){.tuyet-ban{display:none!important}}';
+      document.head.appendChild(stB);
+      document.body.appendChild(ban);
+    }
+    // ảnh ngồi sát phía trong nút (nút góc phải thì ảnh bên trái nút và ngược lại), đáy ngang đáy nút; đo lại khi chữ nút đổi
+    function datBan() {
+      if (!ban || !nut.isConnected) return;
+      var r = nut.getBoundingClientRect();
+      // clientWidth/clientHeight chứ không innerWidth/innerHeight: vị trí fixed tính từ mép KHÔNG kể thanh cuộn
+      var g = document.documentElement;
+      if (VI_TRI === 'phai') { ban.style.right = (g.clientWidth - r.left + 2) + 'px'; ban.style.left = ''; }
+      else { ban.style.left = (r.right + 2) + 'px'; ban.style.right = ''; }
+      ban.style.bottom = (g.clientHeight - r.bottom - 2) + 'px';
+    }
+    datBan(); addEventListener('resize', datBan);
+    var moNut = new MutationObserver(function () { veNut(); datBan(); }); moNut.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    // nút đổi cỡ khi qua mốc 600 px (sau sự kiện resize), nên đặt lại ảnh SAU khi vẽ lại nút
+    function doiCo() { veNut(); datBan(); }
+    if (gon) { if (gon.addEventListener) gon.addEventListener('change', doiCo); else if (gon.addListener) gon.addListener(doiCo); }
 
     var W = 0, H = 0, R = 1, BUOC = 3, nen = [], bong = [], muc = [], raf = 0, chay = true, tTruoc = 0, demKhung = 0;
     // nền trang sáng hay tối (đo lại mỗi 60 khung vì khách có thể đổi giao diện): nền sáng thì bông tuyết có viền
@@ -206,6 +246,7 @@
     nut.addEventListener('click', function () {
       chay = false; ghi('tuyet_an', MUA);
       cv.style.opacity = '0'; nut.remove(); moNut.disconnect();
+      if (ban) { ban.style.opacity = '0'; removeEventListener('resize', datBan); setTimeout(function () { ban.remove(); }, 500); }
       removeEventListener('resize', doKhung); document.removeEventListener('visibilitychange', batTat);
       setTimeout(function () { if (raf) cancelAnimationFrame(raf); cv.remove(); nutBat(); }, 700);
     });
@@ -214,6 +255,38 @@
     doKhung(); doMuc();
     raf = requestAnimationFrame(ve);
     window.__tuyetRoi = { mua: MUA, an: function () { nut.click(); } };
+  }
+  // 23/12/2026 (chị duyệt): trên điện thoại (≤ 600 px) nút tuyết không nổi riêng nữa (nút nổi nào cũng che chữ khi cuộn:
+  // đo trên trang chủ, góc phải che chữ ở 33/121 vị trí cuộn, góc trái 75/121). Nút chuyển vào menu ☰ của thanh đầu trang
+  // (js/bizon-clay-nav.js, #cn-panel .cn-pextra); trang không có menu ấy mà có bảng tiện ích ⋯ (js/site-dock.js) thì vào bảng ⋯.
+  // Nút trong menu chỉ bấm hộ nút nổi (vẫn còn trong trang, chỉ bị giấu), nên cách nhớ theo mùa giữ nguyên. Trang không có
+  // chỗ nào (như jemappellehuong.com) thì vẫn dùng nút nổi.
+  function ganBang() {
+    if (document.getElementById('tuyet-menu') || !document.querySelector('.tuyet-an,.tuyet-bat')) return;
+    var menu = document.querySelector('#cn-panel .cn-pextra'), dock = !menu && document.querySelector('#bz-dock .bz-row');
+    if (!menu && !dock) return;
+    var st = document.createElement('style');
+    st.textContent = '@media (max-width:600px){html.tuyet-trong-menu .tuyet-an,html.tuyet-trong-menu .tuyet-bat{display:none!important}}' +
+      '@media (min-width:601px){#tuyet-menu{display:none!important}}';
+    document.head.appendChild(st);
+    document.documentElement.classList.add('tuyet-trong-menu');
+    var o = document.createElement('button');
+    o.type = 'button'; o.id = 'tuyet-menu'; o.className = menu ? 'cn-ptheme' : 'bz-chip';
+    function dat() {
+      var dang = !!document.querySelector('.tuyet-an'), t = dang ? chuNut() : chuBat();
+      o.setAttribute('aria-pressed', dang ? 'false' : 'true');
+      if (menu) o.textContent = '❄ ' + t; else { o.textContent = '❄'; o.setAttribute('aria-label', t); o.title = t; o.style.opacity = dang ? '' : '.55'; }
+    }
+    o.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var n = document.querySelector('.tuyet-an') || document.querySelector('.tuyet-bat');
+      // bấm hộ nút nổi bằng sự kiện không nổi lên document: menu ☰ coi cú bấm ngoài bảng là lệnh đóng menu
+      if (n) n.dispatchEvent(new MouseEvent('click', { bubbles: false, cancelable: true }));
+    });
+    if (menu) menu.insertBefore(o, menu.firstChild.nextSibling); else dock.appendChild(o);
+    dat();
+    new MutationObserver(dat).observe(document.body, { childList: true });
+    new MutationObserver(dat).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
   // Chỉ bắt đầu sau khi trang tải xong và đứng yên một nhịp: vòng vẽ chạy sớm làm lộ khung hình dở dang của trang
   // (đo trên AIBIS: CLS 0,003 → 0,12 khi tuyết chạy ngay lúc DOMContentLoaded).
@@ -225,14 +298,15 @@
     s.setAttribute('data-bo', /\/assets\/js\/tuyet-roi\.js/.test(sc.src) ? 'jmh' : 'bizon');
     s.async = true; document.head.appendChild(s);
   }
-  // Pháo hoa đón năm mới (phao-hoa.js, cùng thư mục): nạp khi trong dịp Tết Dương lịch hay khi thử bằng ?phao=1.
+  // Pháo hoa đón năm mới (phao-hoa.js, cùng thư mục): nạp khi trong dịp Tết Dương lịch, Tết Nguyên đán hay khi thử bằng ?phao=1, ?phao=tet.
   function napPhao() {
     if (window.__phaoHoa || document.querySelector('script[src*="phao-hoa.js"]') || !sc || !sc.src) return;
     var s = document.createElement('script');
     s.src = sc.src.replace(/tuyet-roi\.js(\?.*)?$/, 'phao-hoa.js');
+    if (trongTetAm) s.setAttribute('data-dip', 'tet-am');
     s.setAttribute('data-bo', /\/assets\/js\/tuyet-roi\.js/.test(sc.src) ? 'jmh' : 'bizon');
     s.async = true; document.head.appendChild(s);
   }
-  function hen() { setTimeout(daAn ? nutBat : batDau, 800); napQua(); }
+  function hen() { setTimeout(function () { (daAn ? nutBat : batDau)(); ganBang(); }, 800); napQua(); }
   if (document.readyState === 'complete') hen(); else addEventListener('load', hen, { once: true });
 })();
