@@ -3,14 +3,17 @@
    Hết Noel thì tuyết và quà Noel tự tắt (tuyet-roi.js: mùa tuyết 1/12 – hết 25/12); từ 26/12 tới hết 3/1 (giờ Việt Nam)
    tuyet-roi.js nạp tệp này thay vào. Màn hình tối dịu đi một nhịp, nhân vật của trang bay ngang để lại vệt sáng, pháo hoa
    nổ theo màu của trang, rồi một chùm pháo kết thành số năm mới (2027) kèm lời chúc ba thứ tiếng; xong tự gỡ (~7,5 giây).
-   - jemappellehuong.com: Hương phi hành gia, pháo màu đất sét (đất nung, hổ phách, xanh sông);
-   - bizonland.com: bé rồng ôm sầu riêng, pháo màu BizOn (cam, xanh ngọc, vàng).
+   - jemappellehuong.com: năm 2027 là Hương áo dài cầm cành mai và bé Mùi (dê đất sét ngậm hoa sen, linh vật năm Đinh Mùi);
+     năm khác là Hương phi hành gia. Pháo màu đất sét (đất nung, hổ phách, xanh sông);
+   - bizonland.com: năm 2027 là Tèo Soi, bé dê (linh vật năm Đinh Mùi) và bé rồng vàng bay cùng nhau; năm khác thì Tèo Soi
+     bay một mình. Pháo màu BizOn (cam, xanh ngọc, vàng).
    Dùng chung cho hai kho (assets/js/ bên jemappellehuong.com, js/ bên bizonland.com): sửa một bên thì chép sang bên kia.
 
    - Chạy MỘT lần mỗi phiên, sau khi trang tải xong. Không chạy khi khách bật «giảm chuyển động».
      Thử: ?phao=1 (chạy cả ngoài mùa, kể cả đã xem trong phiên); tắt hẳn: ?phao=0.
    - Một canvas phủ màn hình, không nhận chuột, aria-hidden; khách chuyển thẻ thì dừng và gỡ ngay.
-   - Số năm tính theo giờ Việt Nam: tháng 12 thì là năm sau, tháng 1 thì là năm đang chạy.
+   - Số năm tính theo giờ Việt Nam: tháng 12 thì là năm sau, từ tháng 1 thì là năm đang chạy.
+   - Tết Nguyên đán (tuyet-roi.js đặt data-dip="tet-am"; thử: ?phao=tet): cùng màn này, lời chúc Tết.
    ============================================================ */
 (function () {
   'use strict';
@@ -20,7 +23,7 @@
   var SRC = (sc && sc.src) || '';
   var q = location.search;
   if (/[?&]phao=0\b/.test(q)) return;
-  var ep = /[?&]phao=1\b/.test(q);
+  var ep = /[?&]phao=(1|tet)\b/.test(q);
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   function docP(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function ghiP(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { } }
@@ -29,14 +32,19 @@
 
   var gio = new Date(Date.now() + 7 * 3600e3);   // giờ VN đọc bằng các hàm UTC
   var NAM = gio.getUTCMonth() === 11 ? gio.getUTCFullYear() + 1 : gio.getUTCFullYear();
+  var TET_AM = /[?&]phao=tet\b/.test(q) || (sc && sc.getAttribute('data-dip')) === 'tet-am';
   var GOC = SRC.replace(/(assets\/)?js\/phao-hoa\.js(\?.*)?$/, '');
   var CAU_HINH = {
-    jmh: { bay: 'assets/img/huong-phi-hanh-gia-bay-v2.webp', bayCao: 0.17,
+    // 26/12/2026 (chị: «Ok và lấy ảnh cho jemappellehuong.com»): Hương và bé Mùi; ảnh rộng gấp rưỡi cao nên để cao hơn phi hành gia
+    jmh: { bay: NAM === 2027 ? 'assets/img/huong-be-mui-don-xuan-2027-v1.webp' : 'assets/img/huong-phi-hanh-gia-bay-v2.webp', bayCao: NAM === 2027 ? 0.24 : 0.17,
       mau: ['#ffb38a', '#ffd98a', '#8fd4c6', '#fff3d6', '#f2a9bd', '#e08055'] },
-    bizon: { bay: 'assets/character/arcade-rong-bay-sau-rieng-cut.webp', bayCao: 0.2,
+    // 26/12/2026 (chị: «Rồng xanh bạn lấy ảnh tèo soi mới nhất / Ảnh bay ngang màn hình trang chủ đổi rồng mới»): Tèo Soi tạo hình mới
+    // 26/12/2026 (chị: «Bạn cho 2 bé rồng với Linh vật đó»): bé dê chỉ đúng năm Đinh Mùi 2027, sang 2028 là linh vật khác
+    bizon: { bay: NAM === 2027 ? 'assets/character/ba-be-don-xuan-2027-v1.webp' : 'assets/character/teo-soi-bay-gon-v1.webp', bayCao: 0.2,
       mau: ['#ffb070', '#8fd4ea', '#ffe08a', '#ffffff', '#ff8fa3', '#e8762d'] }
   }[BO];
-  var CHUC = { vi: 'Chúc mừng năm mới', en: 'Happy New Year', fr: 'Bonne année' };
+  var CHUC = TET_AM ? { vi: NAM === 2027 ? 'Mừng xuân Đinh Mùi' : 'Chúc mừng năm mới', en: 'Happy Lunar New Year', fr: 'Bonne année lunaire' }
+    : { vi: 'Chúc mừng năm mới', en: 'Happy New Year', fr: 'Bonne année' };
   function ng() { var l = (document.documentElement.lang || 'vi').slice(0, 2); return l === 'en' || l === 'fr' ? l : 'vi'; }
 
   var T_HET = 7.4;                                       // giây: hết màn
