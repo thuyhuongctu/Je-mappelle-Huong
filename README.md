@@ -121,7 +121,7 @@ own repository and is deposited.
 | Work | What it does | | |
 |---|---|---|---|
 | **M-AIDA** | Meta-Analysis Intelligent Data Assistant — LLM extraction of effect sizes with 100 % human verification and immutable locking | [site](https://maida.jemappellehuong.com/) | [`zenodo.21282516`](https://doi.org/10.5281/zenodo.21282516) |
-| **Gravity Lab** | A browser-based gravity-model laboratory for FDI into Vietnam | [site](https://gravity.bizonland.com/) · [Play](https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.gravitylab) | [`zenodo.23307832`](https://doi.org/10.5281/zenodo.23307832) |
+| **Gravity Lab** | A browser-based gravity-model laboratory for FDI into Vietnam | [site](https://gravity.bizonland.com/) · [Play](https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.gravitylab) · [Microsoft Store](https://apps.microsoft.com/detail/9NW2Q9V7B5F9) | [`zenodo.23307832`](https://doi.org/10.5281/zenodo.23307832) |
 | **Distance, FDI and Trade** | Research code and data mappings (DA0–DA4) for the Vietnam FDI paper | — | [`zenodo.23115783`](https://doi.org/10.5281/zenodo.23115783) |
 | **AIBIS Global Market Engine** | A deterministic engine for choosing international market-entry modes | [site](https://bizonland.com/aibis-entry-mode-preview.html) | [`zenodo.23317596`](https://doi.org/10.5281/zenodo.23317596) |
 | **Le Bureau de Hương** | An offline 3D research office with a mode-of-entry board for International Business teaching | [site](https://bureau.jemappellehuong.com/) | [`zenodo.22971293`](https://doi.org/10.5281/zenodo.22971293) |
@@ -132,7 +132,7 @@ own repository and is deposited.
 | Work | What it does | | |
 |---|---|---|---|
 | **BizOn: Business Simulation** | A 3D claymorphism business-simulation game for entrepreneurship education | [site](https://bizonland.com/) · [Play](https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.bizon) · [Microsoft Store](https://apps.microsoft.com/detail/9MVDTHNNN8ZK) | [`zenodo.21592241`](https://doi.org/10.5281/zenodo.21592241) |
-| **EnQuiz: Entrepreneurship** | An offline-first bilingual quiz app for entrepreneurship revision — 300 questions, installable | [site](https://enquiz.bizonland.com/) · [Play](https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.enquiz) | [`zenodo.21850735`](https://doi.org/10.5281/zenodo.21850735) |
+| **EnQuiz: Entrepreneurship** | An offline-first bilingual quiz app for entrepreneurship revision — 300 questions, installable | [site](https://enquiz.bizonland.com/) · [Play](https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.enquiz) · [Microsoft Store](https://apps.microsoft.com/detail/9NDM44N15NPW) | [`zenodo.21850735`](https://doi.org/10.5281/zenodo.21850735) |
 | **ComDraft** | A full teaching package: five lecture decks, three lab workbooks, a 200-question bank, eight subtitled videos and an offline revision app | [site](https://comdraft.jemappellehuong.com/) | [`zenodo.22003676`](https://doi.org/10.5281/zenodo.22003676) |
 | **Vietnamese history games** | Vân Đồn (1149), Bắc Hải Đảo (1780, 2D and 3D), Chợ Nổi (19th century) | [site](https://games.jemappellehuong.com/) · [Microsoft Store](https://apps.microsoft.com/detail/9NG29ZK443DG) | [`zenodo.21850564`](https://doi.org/10.5281/zenodo.21850564) |
 
