@@ -210,10 +210,42 @@ def check_trang_chu_dong_bo() -> list[str]:
     return errors
 
 
+def check_so_dem() -> list[str]:
+    """27/12/2026: các ô số ở mục Giảng dạy từng lệch với bảng ngay bên dưới (ghi 20 học liệu trong khi bảng
+    liệt kê 24) và với trang Ứng dụng. Mỗi số phải đếm lại được: học phần, học liệu, trò chơi và cảnh 3D theo
+    bảng học phần; số ứng dụng trên hai cửa hàng theo trang Ứng dụng."""
+    import re
+    errors = []
+    def doc(f):
+        with open(os.path.join(REPO, f), encoding='utf-8') as fh:
+            return fh.read()
+    chu, ud = doc('index.html'), doc('apps.html')
+    muc = {}
+    hang = re.findall(r'<tr data-nhom=.*?</tr>', chu, re.S)
+    for h in hang:
+        ds = re.findall(r'<a class="mat" data-loai="(\w+)" href="([^"]+)"', h)
+        ma, tong = re.search(r'gd-ma">([^<]+)', h).group(1), re.search(r'gd-tong">(\d+)', h).group(1)
+        if len(ds) != int(tong):
+            errors.append(f'index.html: {ma} ghi {tong} hoc lieu, bang liet ke {len(ds)}')
+        muc.update({href: loai for loai, href in ds})
+    loai = list(muc.values())
+    dung = {'học phần': len(hang), 'học liệu mở': len(muc), 'trò chơi mô phỏng': loai.count('game'), 'cảnh 3D': loai.count('ba'),
+            'ứng dụng trên CH Play': len(set(re.findall(r'play\.google\.com/store/apps/details\?id=[\w.]+', ud))),
+            'ứng dụng trên Microsoft Store': len(set(re.findall(r'apps\.microsoft\.com/detail/\w+', ud)))}
+    o = re.findall(r'<b>(\d+)</b>\s*(?:<span>)?<span class="lang-vi">([^<:]+)', chu)
+    for nhan, so in dung.items():
+        ghi = [int(s) for s, n in o if n.strip() == nhan]
+        if not ghi or any(g != so for g in ghi):
+            errors.append(f'index.html: o «{nhan}» ghi {ghi}, dem lai duoc {so}')
+    if not errors:
+        print('  trang chu: o so khop bang hoc phan va trang Ung dung — ' + ', '.join(f'{v} {k}' for k, v in dung.items()))
+    return errors
+
+
 def main() -> int:
-    """Chạy cả ba phép kiểm tra, in kết quả, trả 0 nếu đạt và 1 nếu có lỗi."""
+    """Chạy các phép kiểm tra, in kết quả, trả 0 nếu đạt và 1 nếu có lỗi."""
     print('Kiem tra website tinh:')
-    errors = check_service_worker() + check_sitemap() + check_links() + check_trang_chu_dong_bo()
+    errors = check_service_worker() + check_sitemap() + check_links() + check_trang_chu_dong_bo() + check_so_dem()
     if errors:
         print(f'\nPhat hien {len(errors)} loi:', file=sys.stderr)
         for e in errors:
