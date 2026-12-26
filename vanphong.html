@@ -239,6 +239,8 @@ body.mo-thoai #can,body.mo-thoai #goiy-tay{display:none}
 #vao li{display:flex;gap:10px;align-items:center;font-size:.8rem}
 #vao kbd{font:600 .7rem var(--sans);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:3px 7px;background:var(--paper);min-width:74px;text-align:center}
 #batdau{width:100%;height:48px;border:0;border-radius:12px;background:var(--clay-ink);color:var(--on-clay);font:700 1rem var(--hien);cursor:pointer}
+/* đang mở bằng ứng dụng đã cài thì không mời cài nữa */
+@media (display-mode:standalone),(display-mode:fullscreen){.tai-ms{display:none}}
 #xemphim{width:100%;height:40px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:600 .82rem var(--sans);cursor:pointer}
 #intro{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(23,19,15,.82)}
 #intro[hidden]{display:none}
@@ -395,6 +397,11 @@ body.mo-thoai #can,body.mo-thoai #goiy-tay{display:none}
       <span class="l-vi">Đây là bản trưng bày. Bản chính thức để trích dẫn nằm ở kho riêng, lưu trữ trên Zenodo:</span>
       <span class="l-en">This is the display copy. The citable version lives in its own repository, archived on Zenodo:</span>
       <a href="https://doi.org/10.5281/zenodo.22971293" target="_blank" rel="noopener">DOI 10.5281/zenodo.22971293</a>
+    </p>
+    <p class="trich-dan tai-ms">
+      <span class="l-vi">Cài trên máy tính Windows:</span>
+      <span class="l-en">Install on a Windows PC:</span>
+      <a href="https://apps.microsoft.com/detail/9N8XDGPQ7LHW" target="_blank" rel="noopener">Microsoft Store ↗</a>
     </p>
   </div>
 </div>
