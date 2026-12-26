@@ -104,6 +104,7 @@
 
   function ve(now) {
     if (!D) return;
+    if (!D.W || !D.H) { xong(); return; }   // khung vừa bị ẩn giữa chừng
     if (!D.truoc) D.truoc = now;
     var dt = Math.min(0.05, (now - D.truoc) / 1000), x = D.x, W = D.W, H = D.H, t; D.truoc = now;
     t = D.t += dt; window.__phaoHoa.t = t;   // thời điểm đang vẽ (giây), cho test và ảnh chụp đọc
@@ -199,6 +200,7 @@
     im.onerror = function () { chay(null); };   // thiếu ảnh nhân vật thì vẫn bắn pháo
     im.src = GOC + CAU_HINH.bay;
   }
-  function cho() { setTimeout(function () { if (!document.hidden) batDau(); }, 700); }
+  // 27/12/2026: khung ẩn (iframe rộng 0, như engine của Bến Phù Sa bản gọn) thì không bắn, không ghi «đã xem»
+  function cho() { setTimeout(function () { if (!document.hidden && innerWidth && innerHeight) batDau(); }, 700); }
   if (document.readyState === 'complete') cho(); else addEventListener('load', cho, { once: true });
 })();
