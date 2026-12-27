@@ -599,3 +599,41 @@ html.vt-hanh-trinh .ben-gon{background:linear-gradient(rgba(5,7,13,0),rgba(5,7,1
 html.vt-hanh-trinh .ben-gon .bg-chu{background:rgba(8,11,18,.78);border-color:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 /* dải Hương Station ở đầu mục: chữ sáng nên cần nền tối riêng khi dải ngoài đã trong mờ */
 html.vt-hanh-trinh .ben-gon .ben-tram{background:linear-gradient(rgba(5,7,13,.9),rgba(5,7,13,.82) 75%,rgba(5,7,13,0))}
+
+/* ===== Trang chủ gọn (27/12/2026) =====
+   1. «Khám phá 3D»: một nút mở ra hai lối (Hương Station, Bay cùng Hương). */
+.vt-3d{position:relative}
+.vt-3d:not(:has(button:not([hidden]))){display:none}
+.hero .acts .btn{min-height:44px;box-sizing:border-box}
+.vt-3d>summary{list-style:none;cursor:pointer}
+.vt-3d>summary::-webkit-details-marker{display:none}
+.vt-3d>summary::after{content:"";width:7px;height:7px;margin:-4px 0 0 8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);display:inline-block}
+.vt-3d[open]>summary::after{transform:rotate(225deg);margin-top:3px}
+.vt-3d-bang{position:absolute;z-index:5;top:calc(100% + 8px);left:0;display:grid;gap:8px;width:max-content;max-width:calc(100vw - 32px);padding:10px;border-radius:18px;
+  background:var(--surface,#fff);border:1px solid var(--line,rgba(0,0,0,.14));box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.vt-3d-bang .btn{justify-content:flex-start;width:100%;min-height:44px}
+.vu-tru .vt-3d-bang{background:rgba(10,14,24,.97);border-color:rgba(255,255,255,.2)}
+.vu-tru .vt-3d>summary{border-color:var(--vt-cam);color:var(--vt-cam)}
+@media(max-width:1099px){.vt-3d-bang{left:50%;transform:translateX(-50%)}}
+
+/* 2. Hành trình đang bật thì bốn thẻ chặng 02, 04, 05, 06 đã nói tiêu đề và lời dẫn; bốn khu nội dung cùng tên bên dưới
+   gập lại một dòng (Liên hệ trùng hết thì ẩn hẳn). Bấm dòng ấy, bấm nút trên thẻ chặng hoặc vào bằng neo # thì mở
+   (vu-tru-chuong.js). Giao diện cổ điển, giảm chuyển động, không WebGL, không JS và bản in: hiện đủ như trước. */
+.ct-dau{display:none}
+@media screen{
+  html.vt-hanh-trinh .ct{padding-top:6px;margin-top:0;border:0}
+  html.ct-dang-bam .ct{overflow-anchor:none}   /* chỉ lúc vừa bấm mở / gập: giữ nguyên chỗ nút, trình duyệt khỏi neo vào mục bên dưới rồi cuộn theo */
+  html.vt-hanh-trinh .ct>.shead>.k,html.vt-hanh-trinh .ct>.shead>h2{display:none}
+  html.vt-hanh-trinh .ct:not(.ct-mo){padding-bottom:6px;margin-bottom:0}
+  html.vt-hanh-trinh #research{margin-top:28px}
+  html.vt-hanh-trinh .ct:not(.ct-mo)>:not(.ct-dau):not(#about){display:none!important}
+  html.vt-hanh-trinh #lien-he-nhanh:not(.ct-mo){display:none}
+  html.vt-hanh-trinh .ct-dau{display:block;margin:0}
+  html.vt-hanh-trinh .ct-mo>.ct-dau{margin-bottom:18px}
+  .ct-nut{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:60px;padding:14px 20px;border:1px solid var(--line);border-radius:18px;
+    background:var(--surface);color:var(--ink);font:700 1.02rem/1.35 var(--sans,system-ui);text-align:left;cursor:pointer}   /* .ct-dau là div role=heading, không phải h2: h2 của trang tô chữ đất sét bằng màu trong suốt */
+  .ct-nut::after{content:"";flex:none;width:9px;height:9px;margin-top:-5px;border:solid currentColor;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+  .ct-nut[aria-expanded=true]::after{transform:rotate(225deg);margin-top:5px}
+  .ct-nut:hover{border-color:var(--accent)}
+  .ct-nut:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+}

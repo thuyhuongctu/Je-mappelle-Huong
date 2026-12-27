@@ -27,6 +27,51 @@
       hoi: [].slice.call(document.querySelectorAll('[data-ray="' + id + '"]')) };
   }).filter(function (m) { return m.el; });
   function coHanhTrinh() { return root.classList.contains('vt-hanh-trinh'); }
+  // Khu nội dung gập (27/12/2026): hành trình bật thì các khu .ct thu về một dòng (vu-tru.css), .ct-mo là đang mở.
+  var GAP = [].slice.call(document.querySelectorAll('.ct'));
+  var henBam = 0;
+  function moThemNC() {
+    var sec = document.getElementById('research'), nut = sec && sec.querySelector('.xem-them-nc');
+    if (sec) sec.classList.add('mo-nc');
+    if (nut) nut.setAttribute('aria-expanded', 'true');
+  }
+  function datGap(sec, mo) {
+    sec.classList.toggle('ct-mo', mo);
+    var n = sec.querySelector('.ct-nut'); if (n) n.setAttribute('aria-expanded', String(mo));
+  }
+  function moGap(el) { var sec = el && el.closest && el.closest('.ct'); if (sec && !sec.classList.contains('ct-mo')) datGap(sec, true); }
+  function dichNeo(h) { if (!h || h.length < 2) return null; try { return document.getElementById(decodeURIComponent(h.slice(1))); } catch (e) { return null; } }
+  GAP.forEach(function (sec) {
+    var n = sec.querySelector('.ct-nut');
+    if (n) n.addEventListener('click', function () {
+      var mo = !sec.classList.contains('ct-mo');
+      clearTimeout(henBam); root.classList.add('ct-dang-bam'); henBam = setTimeout(function () { root.classList.remove('ct-dang-bam'); }, 600);
+      datGap(sec, mo);
+      if (mo && sec.id === 'research') moThemNC();   // dòng này hứa cả đăng ký OSF, bản đồ, phương pháp: mở luôn khối «Xem thêm»
+    });
+  });
+  // liên kết # cùng trang (menu, địa cầu, thẻ chặng): mở trước khi trình duyệt cuộn tới
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (a && a.origin === location.origin && a.pathname === location.pathname && !ray.contains(a)) moGap(dichNeo(a.hash));
+  }, true);
+  addEventListener('hashchange', function () { var el = dichNeo(location.hash); if (el && el.closest('.ct:not(.ct-mo)')) { moGap(el); el.scrollIntoView(); } });
+  // sắp bật hành trình: khu nào người xem đã cuộn tới (hoặc neo # đang trỏ vào) thì để mở, chỗ đang đọc không nhảy
+  document.addEventListener('vt-sap-hanh-trinh', function () {
+    moGap(dichNeo(location.hash));
+    GAP.forEach(function (sec) { if ((window.scrollY || 0) > 0 && sec.getBoundingClientRect().top < innerHeight) datGap(sec, true); });
+  });
+
+  // «Khám phá 3D»: chọn xong, bấm ra ngoài hoặc Esc thì đóng, tiêu điểm về nút
+  var kp = document.getElementById('vt-3d');
+  if (kp) {
+    var kpNut = kp.querySelector('summary');
+    kp.addEventListener('click', function (e) { if (e.target.closest('.vt-3d-bang button')) { kp.open = false; kpNut.focus({ preventScroll: true }); } }, true);
+    document.addEventListener('click', function (e) { if (kp.open && !kp.contains(e.target)) kp.open = false; });
+    kp.addEventListener('focusout', function (e) { if (kp.open && e.relatedTarget && !kp.contains(e.relatedTarget)) kp.open = false; });   // Tab ra khỏi bảng: đóng, khỏi che liên kết bên dưới
+    kp.addEventListener('keydown', function (e) { if (e.key === 'Escape' && kp.open) { kp.open = false; kpNut.focus({ preventScroll: true }); } });
+  }
+
   if (!MUC.length) return;
   ray.hidden = false;
 
@@ -99,12 +144,9 @@
 
   // Tới một khu nội dung (dùng cho thanh chương khi không có hành trình và cho nút trên thẻ chặng)
   function denNoiDung(el) {
+    moGap(el);
     // chương nằm trong khối đang thu gọn: mở khối trực tiếp (không bấm nút, vì nút còn dời tiêu điểm và cuộn trang)
-    if (!dangHien(el)) {
-      var sec = document.getElementById('research'), nut = sec && sec.querySelector('.xem-them-nc');
-      if (sec) sec.classList.add('mo-nc');
-      if (nut) nut.setAttribute('aria-expanded', 'true');
-    }
+    if (!dangHien(el)) moThemNC();
     // 'instant' bỏ qua html{scroll-behavior:smooth} khi người xem chọn giảm chuyển động
     var cach = giam ? 'instant' : 'smooth';
     el.scrollIntoView({ behavior: cach, block: 'start' });
