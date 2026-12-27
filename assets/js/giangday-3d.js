@@ -140,7 +140,7 @@
   R.domElement.addEventListener('pointercancel', tha);
 
   function co() {
-    var w = san.clientWidth, h = san.clientHeight;
+    var w = san.clientWidth, h = san.clientHeight; if (!w || !h) return;   // khu Giảng dạy đang gập
     R.setSize(w, h, false); cam.aspect = w / h; cam.position.z = w < 560 ? 19 : 16; cam.updateProjectionMatrix();
     yeuCau();
   }
@@ -181,7 +181,7 @@
   }
   function yeuCau() { if (!raf) raf = requestAnimationFrame(ve); }
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { hien = es[0].isIntersecting; if (hien) yeuCau(); }).observe(khung);
+    new IntersectionObserver(function (es) { hien = es[0].isIntersecting; if (hien) co(); }).observe(khung);
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) yeuCau(); });
   function apMau() {

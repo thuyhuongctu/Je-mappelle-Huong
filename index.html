@@ -746,8 +746,12 @@ footer.wrap{position:relative;overflow:hidden}
         <a class="btn primary" href="publications.html">📚 <span class="lang-vi">Công bố</span><span class="lang-en">Publications</span><span class="lang-fr">Publications</span></a>
         <a class="btn" href="cv.html">📄 CV</a>
         <a class="btn" href="lien-he.html">✉ <span class="lang-vi">Liên hệ</span><span class="lang-en">Contact</span><span class="lang-fr">Contact</span></a>
-        <button type="button" class="btn vt-mo-tram" id="vt-mo-tram" hidden><span aria-hidden="true">🛰</span> <span class="lang-vi">Vào Hương Station</span><span class="lang-en">Enter Hương Station</span><span class="lang-fr">Entrer dans la station</span></button>
-        <button type="button" class="btn vt-bay" id="vt-bay" hidden>✈ <span class="lang-vi">Bay cùng Hương</span><span class="lang-en">Fly with Huong</span><span class="lang-fr">Voler avec Huong</span></button>
+        <!-- 27/12/2026 (chị duyệt gọn màn đầu): «Vào Hương Station» và «Bay cùng Hương» nằm chung một nút; giữ nguyên id cho hai script. -->
+        <details class="vt-3d" id="vt-3d"><summary class="btn"><span aria-hidden="true">🛰</span> <span class="lang-vi">Khám phá 3D</span><span class="lang-en">Explore in 3D</span><span class="lang-fr">Explorer en 3D</span></summary>
+        <div class="vt-3d-bang">
+          <button type="button" class="btn vt-mo-tram" id="vt-mo-tram" hidden><span aria-hidden="true">🛰</span> <span class="lang-vi">Vào Hương Station</span><span class="lang-en">Enter Hương Station</span><span class="lang-fr">Entrer dans la station</span></button>
+          <button type="button" class="btn vt-bay" id="vt-bay" hidden>✈ <span class="lang-vi">Bay cùng Hương</span><span class="lang-en">Fly with Huong</span><span class="lang-fr">Voler avec Huong</span></button>
+        </div></details>
       </div>
       <p class="affil sup">
         <span class="lang-vi">Nghiên cứu sinh, Trường Kinh tế, Đại học Cần Thơ<br><span class="khong-ngat">Hướng dẫn: <a href="https://patueconomics.com/" target="_blank" rel="noopener">PGS.TS. Phan Anh Tú</a>&nbsp;·</span></span>
@@ -948,7 +952,8 @@ footer.wrap{position:relative;overflow:hidden}
     </details>
   </section>
 
-  <section id="research" class="rv">
+  <section id="research" class="rv ct">
+    <div class="ct-dau" role="heading" aria-level="2"><button type="button" class="ct-nut" aria-expanded="false"><span class="lang-vi">Chi tiết luận án: câu hỏi, số liệu, đăng ký OSF, bản đồ, phương pháp</span><span class="lang-en">Dissertation details: question, data, OSF registrations, map, methods</span><span class="lang-fr">Détails de la thèse : question, données, enregistrements OSF, carte, méthodes</span></button></div>
     <span id="about"></span>
     <div class="shead">
       <span class="k"><span class="lang-vi">Nghiên cứu</span><span class="lang-en">Research</span><span class="lang-fr">Recherche</span></span>
@@ -1232,7 +1237,8 @@ footer.wrap{position:relative;overflow:hidden}
   </div>
   </section>
 
-    <section id="teaching" class="rv">
+    <section id="teaching" class="rv ct">
+    <div class="ct-dau" role="heading" aria-level="2"><button type="button" class="ct-nut" aria-expanded="false"><span class="lang-vi">Danh sách tám học phần và học liệu mở</span><span class="lang-en">The eight courses and their open materials</span><span class="lang-fr">Les huit cours et leurs ressources ouvertes</span></button></div>
     <div class="shead">
       <span class="k"><span class="lang-vi">Giảng dạy</span><span class="lang-en">Teaching</span><span class="lang-fr">Enseignement</span></span>
       <h2><span class="lang-vi">Tám học phần, bốn mạch chương trình</span><span class="lang-en">Eight courses, four strands</span><span class="lang-fr">Huit cours, quatre axes</span></h2>
@@ -1328,7 +1334,8 @@ footer.wrap{position:relative;overflow:hidden}
     </p>
   </section>
 
-  <section id="projects" class="rv">
+  <section id="projects" class="rv ct">
+    <div class="ct-dau" role="heading" aria-level="2"><button type="button" class="ct-nut" aria-expanded="false"><span class="lang-vi">Danh sách phần mềm: phim giới thiệu và đường dẫn</span><span class="lang-en">The software list: films and links</span><span class="lang-fr">La liste des logiciels : films et liens</span></button></div>
     <div class="shead">
       <span class="k"><span class="lang-vi">Dự án</span><span class="lang-en">Projects</span><span class="lang-fr">Projets</span></span>
       <h2><span class="lang-vi">Phần mềm cho nghiên cứu và giảng dạy</span><span class="lang-en">Software for research and teaching</span><span class="lang-fr">Logiciels pour la recherche et l'enseignement</span></h2>
@@ -1498,7 +1505,7 @@ footer.wrap{position:relative;overflow:hidden}
     <a class="xemhet" href="tin-tuc.html"><span class="lang-vi">Mọi tin tức →</span><span class="lang-en">All news →</span><span class="lang-fr">Toutes les actualités →</span></a>
   </section>
 
-  <section id="lien-he-nhanh" class="rv">
+  <section id="lien-he-nhanh" class="rv ct">
     <div class="lhn">
       <div>
         <h2><span class="lang-vi">Cùng nghiên cứu, cùng giảng dạy</span><span class="lang-en">Research and teach together</span><span class="lang-fr">Chercher et enseigner ensemble</span></h2>
@@ -1727,7 +1734,7 @@ footer.wrap{position:relative;overflow:hidden}
   if(document.readyState==='complete') ranh(); else addEventListener('load',ranh,{once:true});
   document.addEventListener('vt-bo-cuc',function(){ if(daSan) napCanh(); });
   var gd=document.getElementById('gd-3d');
-  var khoiGd=document.getElementById('teaching')||gd;
+  var khoiGd=document.querySelector('#teaching .gd-bang-wrap')||gd;   /* bảng ngay dưới đồ thị: mục đang gập thì chưa nạp */
   if(gd&&'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ io.disconnect();
       three().then(function(){return nap('assets/js/giangday-3d.js');}).catch(function(){}); } },{rootMargin:'400px 0px'});

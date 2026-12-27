@@ -198,7 +198,7 @@
     if (xongHet) { eSo.textContent = ''; eLoi.textContent = NHAN[ngonNgu()].het; nDung.hidden = nSau.hidden = nTieng.hidden = true; if (nTruoc) nTruoc.hidden = true; if (eGoiY) eGoiY.hidden = true; hen = setTimeout(dong, 3500); }
     else dong();
   }
-  function dong() { bang.hidden = true; nDung.hidden = nTieng.hidden = false; try { nutVua.focus({ preventScroll: true }); } catch (e) {} }
+  function dong() { bang.hidden = true; nDung.hidden = nTieng.hidden = false; try { var gap = nutVua.closest('details:not([open])'); (gap ? gap.querySelector('summary') : nutVua).focus({ preventScroll: true }); } catch (e) {} }
   // khách tự cuộn: dừng chuyến bay (phím trong bảng điều khiển thì không tính)
   var SU_KIEN = ['wheel', 'touchmove', 'keydown'], PHIM = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '];
   function tuCuon(e) {

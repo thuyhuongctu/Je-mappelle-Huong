@@ -967,12 +967,18 @@
       if (!lop) { lop = document.createElement('div'); lop.className = 'vt-ghim'; lop.setAttribute('aria-hidden', 'true'); document.body.insertBefore(lop, document.body.firstChild); }
       lop.appendChild(r.domElement); NHAN.forEach(function (x) { lop.appendChild(x.el); }); lop.appendChild(nhanTrang); lop.appendChild(nhanTram); // hai nhãn này phải theo canvas, nếu không sẽ trôi mất khi cuộn
       r.setPixelRatio(Math.min(window.devicePixelRatio || 1, HEP ? 1.25 : 1.5));
+      document.dispatchEvent(new CustomEvent('vt-sap-hanh-trinh'));   // vu-tru-chuong.js: khu nào người xem đã tới thì để mở, trước khi các khu trùng gập lại
       root.classList.add('vt-hanh-trinh');
       cuonY = window.scrollY || 0; w0 = h0 = 0; doKhung(); dinhTram(); cur = dich0; daBay = false; tTruoc = 0;
     } else {
       san.appendChild(r.domElement); NHAN.forEach(function (x) { san.appendChild(x.el); }); san.appendChild(nhanTrang); san.appendChild(nhanTram);
       r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+      // tắt hành trình: các khu .ct đang gập bung ra và Liên hệ hiện lại; giữ khu đang đọc đứng yên trên màn hình
+      var moc = innerHeight * 0.4, dangDoc = [].slice.call(document.querySelectorAll('#main > section')).filter(function (el) {
+        var q = el.getBoundingClientRect(); return el.getClientRects().length && q.top <= moc && q.bottom > moc; })[0];
+      var tDoc = dangDoc && dangDoc.getBoundingClientRect().top;
       root.classList.remove('vt-hanh-trinh', 'vt-qua'); cam.clearViewOffset(); vet.visible = false;
+      if (dangDoc) window.scrollBy({ top: dangDoc.getBoundingClientRect().top - tDoc, behavior: 'instant' });
       w0 = h0 = 0; doKhung();
     }
     batTat();
