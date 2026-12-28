@@ -4,6 +4,8 @@
        đã công bố của Do & Phan (2025): r = 0,07, KTC 95% 0,04–0,09, khoảng dự báo −0,13–0,26. Không phải từng nghiên
        cứu trong bài; trang ghi rõ điều ấy dưới hình.
      #cs-cau · Cầu Ô Thước: chim đất sét bay tới bắc cầu qua sông Ngân, nối bờ nghiên cứu với bờ người học.
+       Nền và chim là ảnh (28/12/2026): assets/img/minh-hoa/cau-o-thuoc-{nen,chim}-v1.webp, tải khi khung sắp hiện;
+       chưa có ảnh thì vẽ bằng hạt đất sét như bản đầu.
    Bộ đất sét (hạt, ống, khung) lấy từ quy-dao.js qua window.datSet, nên tệp này phải nạp SAU quy-dao.js.
    Chữ trên canvas đọc thứ tiếng lúc vẽ; chỉ vẽ canvas đang hiện; giảm chuyển động: vẽ khung cuối, đứng yên.
    ============================================================ */
@@ -158,49 +160,98 @@
     g.beginPath(); g.moveTo(x + rr * 0.3, y); g.lineTo(x + rr * 1.9, y - rr * (0.6 + v)); g.lineTo(x + rr * 0.6, y + rr * 0.3); g.fill();
     veHat(g, x, y, rr, mau);
   }
-  function veC(t) {
-    D.coKhung(cau, C);
-    var g = C.g, W = C.W, H = C.H, i;
-    g.fillStyle = '#1d171d'; g.fillRect(0, 0, W, H);
-    // sông Ngân: dải hạt sáng chảy chéo giữa khung
-    var r = D.rng(9), troi = giam ? 0 : t / 9000;
-    for (i = 0; i < 170; i++) {
-      var u = (r() + troi) % 1, lech = (r() - 0.5) * (0.16 + 0.1 * r());
-      var x = W * (0.5 + lech + (u - 0.5) * 0.16), y = u * H;
-      g.globalAlpha = 0.25 + 0.5 * r(); veHat(g, x, y, 0.8 + r() * 1.6, D.MAU_SAO[i % 4]);
-    }
-    g.globalAlpha = 1;
-    g.fillStyle = 'rgba(207,227,255,.55)'; g.font = 'italic 12px ' + FONT; g.textAlign = 'center';
-    g.fillText(T(CHU_C.song), W * 0.5, H - 12);
-    // hai bờ: sao Ngưu Lang (Altair) bên nghiên cứu, sao Chức Nữ (Vega) bên người học
-    var yb = H * 0.66, xa = W * 0.11, xb = W * 0.89;
+  // Ảnh nền hai bờ và tờ sáu dáng chim: 0 cánh lên · 1 cánh ngang · 2 cánh xuống · 3 lượn (chim khách), 4 · 5 quạ.
+  // Sáu ô canh theo con mắt nên đổi dáng đầu không giật. taiAnh gọi một lần, lúc khung sắp hiện.
+  var ANH = { nen: null, chim: null, goi: false }, CHIM_CAO = 207 / 220;
+  function taiAnh() {
+    if (ANH.goi) return; ANH.goi = true;
+    ['nen', 'chim'].forEach(function (k) {
+      var im = new Image(); im.decoding = 'async';
+      im.onload = function () { ANH[k] = im; if (ANH.nen && ANH.chim) { if (hienC) t0 = performance.now(); if (giam) veTinh(); } };
+      im.src = 'assets/img/minh-hoa/cau-o-thuoc-' + k + '-v1.webp';
+    });
+  }
+  function veChimAnh(g, x, y, rong, o, trai, nghieng) {   // (x, y) là thân chim; trai: quay mặt sang trái
+    var c = ANH.chim, w = c.width / 6;
+    g.save(); g.translate(x, y); g.rotate(nghieng); if (trai) g.scale(-1, 1);
+    g.drawImage(c, w * o, 0, w, c.height, -rong * 0.6, -rong * CHIM_CAO * 0.58, rong, rong * CHIM_CAO);
+    g.restore();
+  }
+  function veBoCu(g, W, H, yb) {   // hai bờ bằng hạt: sao Ngưu Lang (Altair) bên nghiên cứu, sao Chức Nữ (Vega) bên người học
     veOng(g, [[0, yb + 26], [W * 0.22, yb + 18]], 14, '#6b5446', 1);
     veOng(g, [[W * 0.78, yb + 18], [W, yb + 26]], 14, '#6b5446', 1);
-    veHat(g, xa, yb - 8, 13, '#e3b46b'); veHat(g, xb, yb - 8, 13, '#7fd1db');
-    g.fillStyle = '#f6f1e7'; g.font = '600 13px ' + FONT;
-    g.fillText(T(CHU_C.nc), xa, yb + 52); g.fillText(T(CHU_C.nh), xb, yb + 52);
-    // vòm cầu
-    var p0 = [W * 0.2, yb - 4], p1 = [W * 0.5, H * 0.16], p2 = [W * 0.8, yb - 4];
+    veHat(g, W * 0.11, yb - 8, 13, '#e3b46b'); veHat(g, W * 0.89, yb - 8, 13, '#7fd1db');
+  }
+  function nhanC(g, chu, x, y, mau) {   // chữ trên nền tối bo tròn, luôn nằm gọn trong khung
+    var w = g.measureText(chu).width + 16; x = Math.max(w / 2 + 6, Math.min(C.W - w / 2 - 6, x));
+    g.fillStyle = 'rgba(20,16,30,.78)'; g.beginPath();
+    if (g.roundRect) g.roundRect(x - w / 2, y - 14, w, 20, 10); else g.rect(x - w / 2, y - 14, w, 20);
+    g.fill(); g.fillStyle = mau; g.fillText(chu, x, y);
+  }
+  // giữa dòng sông Ngân trong ảnh nền, theo tỉ lệ khung (ngang, dọc)
+  var SONG = [[0.43, 0], [0.47, 0.17], [0.535, 0.35], [0.52, 0.52], [0.48, 0.66], [0.5, 0.78], [0.56, 0.85], [0.42, 1]];
+  function giuaSong(u) { var i = Math.min(SONG.length - 2, Math.floor(u * (SONG.length - 1))), f = u * (SONG.length - 1) - i, a = SONG[i], b = SONG[i + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; }
+  function veC(t) {
+    D.coKhung(cau, C);
+    var g = C.g, W = C.W, H = C.H, i, coAnh = !!(ANH.nen && ANH.chim);
+    g.fillStyle = '#1d171d'; g.fillRect(0, 0, W, H);
+    var r = D.rng(9), troi = giam ? 0 : t / 9000, yb = H * 0.66;
+    if (coAnh) {   // phủ kín khung, cắt bớt hai mép
+      var n = ANH.nen, k = Math.max(W / n.width, H / n.height);
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(n, (W - n.width * k) / 2, (H - n.height * k) / 2, n.width * k, n.height * k);
+    }
+    // hạt sáng trôi theo dòng sông Ngân
+    for (i = 0; i < (coAnh ? 46 : 170); i++) {
+      var u = (r() + troi * (coAnh ? 0.6 : 1)) % 1, lech = r() - 0.5, ro = r(), sg = 0.25 + 0.5 * r(), p = coAnh ? giuaSong(u) : [0.5 + lech * 0.1 + (u - 0.5) * 0.16, u];
+      g.globalAlpha = coAnh ? sg * Math.min(1, u * 8, (1 - u) * 8) : sg;
+      veHat(g, W * (p[0] + lech * 0.1), p[1] * H, 0.8 + ro * 1.6, D.MAU_SAO[i % 4]);
+    }
+    g.globalAlpha = 1;
+    if (!coAnh) veBoCu(g, W, H, yb);
+    g.textAlign = 'center'; g.font = 'italic 12px ' + FONT;
+    nhanC(g, T(CHU_C.song), W * 0.5, H - 12, '#cfe3ff');
+    g.font = '600 13px ' + FONT;
+    nhanC(g, T(CHU_C.nc), W * 0.15, coAnh ? H - 12 : yb + 52, '#ffe2aa'); nhanC(g, T(CHU_C.nh), W * 0.86, coAnh ? H - 12 : yb + 52, '#bdeef0');
+    // vòm cầu: từ mép bờ nghiên cứu sang mép bờ người học
+    var p0 = coAnh ? [W * 0.27, H * 0.7] : [W * 0.2, yb - 4], p1 = [W * 0.505, coAnh ? H * 0.06 : H * 0.16], p2 = coAnh ? [W * 0.74, H * 0.7] : [W * 0.8, yb - 4];
     function q(s) { var a = 1 - s; return [a * a * p0[0] + 2 * a * s * p1[0] + s * s * p2[0], a * a * p0[1] + 2 * a * s * p1[1] + s * s * p2[1]]; }
+    function doc(s) { return Math.atan2((1 - s) * (p1[1] - p0[1]) + s * (p2[1] - p1[1]), (1 - s) * (p1[0] - p0[0]) + s * (p2[0] - p1[0])); }
+    // chim cách đều nhau theo chiều dài vòm, không theo tham số của đường cong
+    var dai = [0], N = 60, cu = q(0);
+    for (i = 1; i <= N; i++) { var m = q(i / N); dai.push(dai[i - 1] + Math.hypot(m[0] - cu[0], m[1] - cu[1])); cu = m; }
+    function deu(s) { var L = s * dai[N], j = 1; while (j < N && dai[j] < L) j++; return (j - 1 + (L - dai[j - 1]) / (dai[j] - dai[j - 1])) / N; }
     var tg = giam ? 99 : (t - t0) / 1000, ve = [], nhan = W >= 520;
-    CHIM.forEach(function (c, k) {
-      var d = q(c.s), u = Math.max(0, Math.min(1, (tg - c.tre) / 1.4)), e = 1 - Math.pow(1 - u, 3);
-      var sx = c.x0 < 0.5 ? -30 : W + 30, sy = c.y0 * H * 0.5;
+    // chim lớn vẽ sau cùng để không bị đàn chim nhỏ che
+    CHIM.map(function (c, j) { return j; }).sort(function (a, b) { return CHIM[a].lon - CHIM[b].lon; }).forEach(function (j) {
+      var c = CHIM[j], cs = coAnh ? deu(c.s) : c.s, d = q(cs), u = Math.max(0, Math.min(1, (tg - c.tre) / 1.4)), e = 1 - Math.pow(1 - u, 3);
+      var trai = c.s > 0.5, tuPhai = coAnh ? trai : c.x0 >= 0.5;   // mỗi nửa đàn bay vô từ bờ của mình, đầu hướng về đỉnh cầu
+      var sx = tuPhai ? W + 40 : -40, sy = c.y0 * H * 0.5;
       var x = sx + (d[0] - sx) * e, y = sy + (d[1] - sy) * e - Math.sin(e * Math.PI) * 30;
-      var vo = u < 1 ? tg * 14 + c.pha : 1.2 + Math.sin(tg * 2 + c.pha) * 0.25;
-      veChim(g, x, y, c.lon ? 8 : 5.5, vo, c.lon ? '#f3c9b8' : '#cfc3b6');
-      if (c.lon && u >= 1 && nhan) ve.push([x, y, c.ten, k]);
+      if (coAnh) {
+        var nhip = tg * 1.1 + c.pha, dap = nhip % 6.283 < 0.9, o;   // đậu rồi: phần lớn thời gian lượn, lâu lâu vỗ cánh một nhịp
+        if (c.lon || j % 2) o = u < 1 ? [0, 1, 2, 1][Math.floor(tg * 11 + c.pha) % 4] : !giam && dap ? [1, 0, 1][Math.floor(nhip % 6.283 / 0.3)] : 3;
+        else o = u < 1 ? 4 + Math.floor(tg * 9 + c.pha) % 2 : !giam && dap ? 4 : 5;
+        if (u >= 1 && !giam) y += Math.sin(tg * 1.6 + c.pha) * 1.2;
+        if (c.lon) {
+          var hq = g.createRadialGradient(x, y, 1, x, y, W * 0.055);
+          hq.addColorStop(0, 'rgba(255,220,150,.5)'); hq.addColorStop(1, 'rgba(255,220,150,0)');
+          g.fillStyle = hq; g.fillRect(x - W * 0.06, y - W * 0.06, W * 0.12, W * 0.12);
+        }
+        veChimAnh(g, x, y, W * (c.lon ? 0.118 : 0.09), o, trai, doc(cs) * 0.6 * u);
+      } else veChim(g, x, y, c.lon ? 8 : 5.5, u < 1 ? tg * 14 + c.pha : 1.2 + Math.sin(tg * 2 + c.pha) * 0.25, c.lon ? '#f3c9b8' : '#cfc3b6');
+      if (c.lon && u >= 1 && nhan) ve.push([d[0], d[1], c.ten, doc(cs)]);
     });
-    g.font = '11px ' + FONT; g.fillStyle = '#f6f1e7';
-    ve.forEach(function (v, j) { g.fillText(v[2], v[0], v[1] - (j % 2 ? 30 : 15)); });
+    g.font = '600 11px ' + FONT;
+    ve.forEach(function (v, j) { if (coAnh) { var ph1 = Math.sin(v[3]), xa = W * 0.066; nhanC(g, v[2], v[0] + ph1 * (xa + g.measureText(v[2]).width / 2 + 4), v[1] - Math.cos(v[3]) * xa + 4, '#f6f1e7'); } else { g.fillStyle = '#f6f1e7'; g.fillText(v[2], v[0], v[1] - (j % 2 ? 30 : 15)); } });
     // khi cầu đã liền: một hạt ý tưởng đi từ bờ nghiên cứu qua cầu tới người học
     var lien = tg - CHIM[SO_CHIM - 1].tre - 1.4;
     if (lien > 0) {
-      var s = giam ? 0.5 : (lien / 3.2) % 1, d = q(s);
-      var gl = g.createRadialGradient(d[0], d[1] - 12, 1, d[0], d[1] - 12, 18);
+      var s = giam ? 0.5 : (lien / 3.2) % 1, d = q(coAnh ? deu(s) : s), yh = d[1] - (coAnh ? W * 0.03 : 12), rh = coAnh ? Math.max(18, W * 0.045) : 18;
+      var gl = g.createRadialGradient(d[0], yh, 1, d[0], yh, rh);
       gl.addColorStop(0, 'rgba(255,226,170,.85)'); gl.addColorStop(1, 'rgba(255,226,170,0)');
-      g.fillStyle = gl; g.beginPath(); g.arc(d[0], d[1] - 12, 18, 0, 6.283); g.fill();
-      veHat(g, d[0], d[1] - 12, 5, '#fff3d6');
+      g.fillStyle = gl; g.beginPath(); g.arc(d[0], yh, rh, 0, 6.283); g.fill();
+      veHat(g, d[0], yh, 5, '#fff3d6');
     }
   }
 
@@ -227,7 +278,9 @@
       if (giam) veTinh(); else chay();
     });
     io.observe(ph); io.observe(cau);
-  } else { hienPH = hienC = true; nHien = MUC[chon]; }
+    var ioTai = new IntersectionObserver(function (ds) { if (ds.some(function (e) { return e.isIntersecting; })) { ioTai.disconnect(); taiAnh(); } }, { rootMargin: '900px 0px' });
+    ioTai.observe(cau);
+  } else { taiAnh(); hienPH = hienC = true; nHien = MUC[chon]; }
   function doiChu() { chuPH(); chuC(); veTinh(); }
   new MutationObserver(doiChu).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-bang-mau', 'data-theme', 'data-bo-cuc'] });
   addEventListener('resize', veTinh);
