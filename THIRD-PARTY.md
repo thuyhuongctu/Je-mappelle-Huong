@@ -485,9 +485,15 @@ khung ở giây 40 (tấm «FDI ROOM — Does distance matter for capital flows 
 Viet Nam?» với hệ số −0,38), thu về 1000×562 bằng LANCZOS, WebP chất lượng 84,
 28 694 byte — cùng khoảng với các ảnh bìa đã có (23–64 KB).
 
+Từ 28/12/2026 trang chủ và trang Ứng dụng dùng ảnh giới thiệu mới
+`assets/img/gravity-lab-gioi-thieu.webp` (1200×675, WebP chất lượng 84,
+59 264 byte): khung ở giây 1,4 của chính phim này (Newton dưới gốc táo) làm nền,
+ghép ảnh chụp màn hình phòng Thương mại của Gravity Lab. Ảnh bìa cũ cắt mất
+Hà Nội và không có Hoàng Sa, Trường Sa; tệp cũ vẫn giữ trong kho.
+
 **Đồng sở hữu với Phan Anh Tú.** Dòng bản quyền in trên khung hình ghi hai tác
 giả, và `publications.html` cũng khai Gravity Lab là «Phan Anh Tu · Do Thuy
-Huong». Nên phim này và ảnh bìa cắt từ nó nằm trong phần đồng sở hữu ở mục 8,
+Huong». Nên phim này, ảnh bìa cắt từ nó và ảnh giới thiệu mới nằm trong phần đồng sở hữu ở mục 8,
 cùng loại với tạo hình nhân vật BizOn và hai mươi bản thu trong
 `assets/audio/bizon/`.
 
