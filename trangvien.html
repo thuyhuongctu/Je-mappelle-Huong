@@ -3262,8 +3262,12 @@ let dangHienTai = 'teo2', latNV = 1;
    cùng vòng vẽ, phần «biểu cảm tự động» gọi datBieuCam() cho khu ấy, và
    datBieuCam() lại đặt dáng theo BC_SANG_DANG - ghi đè mất dáng của khu.
    Nên khu âm nhạc vẫn đứng yên chứ không ngồi gảy đàn. */
+const DUNG_XE = 2.6;   // giây đứng yên trước khi xuống xe
 function dangHopCanh(bc){
-  if(phuongTien === 'xe') return 'xedap';
+  /* Như ở Garden Hub (assets/js/huong3d.js, dungLau > 2.6): đang đi thì đạp xe,
+     dừng hẳn 2,6 giây mới xuống xe đứng vẫy tay chào. Ngưỡng 0,4 giây của lớp
+     body.dang-di là chuyện khác; dùng nó thì nhả phím nửa giây là xe biến mất. */
+  if(phuongTien === 'xe') return dungYen < DUNG_XE ? 'xedap' : 'gioithieu';
   if(phuongTien === 'xuong') return 'thuyen';
   if(khuGan && typeof KHU_SANG_DANG !== 'undefined' && KHU_SANG_DANG[khuGan.id])
     return KHU_SANG_DANG[khuGan.id];
@@ -3564,6 +3568,9 @@ function capNhatNutXe(){
 function doiXe(){
   phuongTien = PT_TIEP[phuongTien];
   xeDap.visible = false;   // đã có ảnh cô Hương đạp xe thật
+  /* Vừa chọn xe thì phải thấy xe, dù đang đứng yên: lùi đồng hồ về đúng 0,4 để
+     còn 2,2 giây trên yên mà lớp body.dang-di (dungYen < .4) không bật nhầm. */
+  if(phuongTien === 'xe') dungYen = Math.min(dungYen, .4);
   if(phuongTien === 'xuong'){
     // xuồng phải ở dưới nước: đưa nhân vật ra chỗ sông gần nhất
     const ben = benGanNhat(nhanVat.position.x, nhanVat.position.z);
@@ -5386,22 +5393,24 @@ function vong(){
   });
 
   /* --- đặt ảnh cô Hương: luôn quay mặt về máy quay --- */
-  if(phuongTien !== 'bo') datDang(phuongTien === 'xe' ? 'xedap' : 'thuyen');
-  const caoNV  = phuongTien === 'xe' ? CAO_XE : phuongTien === 'xuong' ? CAO_XUONG : CAO_NV;
+  if(phuongTien !== 'bo') datDang(dangHopCanh());
+  const dangDap = phuongTien === 'xe' && dangHienTai === 'xedap';   // dừng xe thì về cỡ và nhịp của dáng đứng
+  const caoNV  = dangDap ? CAO_XE : phuongTien === 'xuong' ? CAO_XUONG : CAO_NV;
   // xe thì nhún theo nhịp đạp, xuồng thì dập dềnh chậm hơn và sâu hơn
-  const chanNV = phuongTien === 'xe'    ? .02 + Math.abs(Math.sin(t*7))*.03
+  const chanNV = dangDap                ? .02 + Math.abs(Math.sin(t*7))*.03
                : phuongTien === 'xuong' ? .02 + Math.sin(t*1.6)*.05
+               : phuongTien === 'xe'    ? 0   // dừng xe: nhanVat.y vẫn là độ cao yên xe (.62), đừng để người lơ lửng
                : nhanVat.position.y;
   const rongNV = caoNV * (DANG_TL[dangHienTai] || .4);
   anhHuong.position.set(nhanVat.position.x, chanNV + caoNV*.5 + 0.05, nhanVat.position.z);
   anhHuong.quaternion.copy(camera.quaternion);
-  const nhipNghieng = phuongTien === 'xe' ? [3.2, .02] : phuongTien === 'xuong' ? [1.1, .026] : [1.4, .012];
+  const nhipNghieng = dangDap ? [3.2, .02] : phuongTien === 'xuong' ? [1.1, .026] : [1.4, .012];
   anhHuong.rotateZ(Math.sin(t*nhipNghieng[0]) * nhipNghieng[1]);  // nhún nhẹ
   const lech = Math.sin(nhanVat.rotation.y - gocMay);
   if(Math.abs(lech) > .25) latNV = lech > 0 ? 1 : -1;
   anhHuong.scale.set(rongNV * latNV, caoNV, 1);
   bongHuong.position.set(nhanVat.position.x, .035, nhanVat.position.z);
-  const bongCo = phuongTien === 'xe' ? [1.55, 1.1] : phuongTien === 'xuong' ? [2.0, 1.15] : [1, 1];
+  const bongCo = dangDap ? [1.55, 1.1] : phuongTien === 'xuong' ? [2.0, 1.15] : [1, 1];
   bongHuong.scale.set(bongCo[0], bongCo[1], 1);
   bongHuong.material.opacity = phuongTien === 'bo' ? .85 : .7;
 
