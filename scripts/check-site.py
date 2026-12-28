@@ -237,6 +237,19 @@ def check_so_dem() -> list[str]:
         ghi = [int(s) for s, n in o if n.strip() == nhan]
         if not ghi or any(g != so for g in ghi):
             errors.append(f'index.html: o «{nhan}» ghi {ghi}, dem lai duoc {so}')
+    # 28/12/2026: hai thẻ cửa hàng – số to và các biểu tượng phải trùng danh sách ở trang Ứng dụng
+    dem = {}
+    for lop, mau in (('ch-play', r'play\.google\.com/store/apps/details\?id=[\w.]+'), ('ch-ms', r'apps\.microsoft\.com/detail/\w+')):
+        m = re.search(r'<div class="ch-the ' + lop + r'">.*?</ul>', chu, re.S)
+        the = m.group(0) if m else ''
+        co, can = re.findall(mau, the), set(re.findall(mau, ud))
+        so = re.search(r'<strong>(\d+)</strong>', the)
+        if not so or int(so.group(1)) != len(can) or len(co) != len(can) or set(co) != can:
+            errors.append(f'index.html: the {lop} ghi {so and so.group(1)}, co {len(co)} bieu tuong, trang Ung dung co {len(can)}')
+        dem[lop] = set(re.findall(r'<a href.*?assets/img/apps/([\w-]+)\.webp', the))
+    chung, tong = len(dem['ch-play'] & dem['ch-ms']), len(dem['ch-play'] | dem['ch-ms'])
+    if (tong, chung) != (9, 4) or 'Chín ứng dụng, hai cửa hàng' not in chu:
+        errors.append(f'index.html: khoi hai cua hang co {tong} ung dung, {chung} o ca hai — sua lai cau «Chín ứng dụng», «Bốn ứng dụng»')
     if not errors:
         print('  trang chu: o so khop bang hoc phan va trang Ung dung — ' + ', '.join(f'{v} {k}' for k, v in dung.items()))
     return errors
