@@ -1053,20 +1053,33 @@ SynthID chìm vẫn còn trong tệp.
 chính thức để trích dẫn (có DOI Zenodo); bản ở đây là bản trưng bày trong hệ
 sinh thái trang cá nhân.
 
-**Văn phòng không còn là một tệp.** Từ 20/10 nó là bốn tệp, phải chép sang cả
-hai kho cùng lúc:
+**Văn phòng không còn là một tệp.** Từ 20/10 nó tách thành nhiều tệp, phải chép sang
+cả hai kho cùng lúc:
 
 | tệp | là gì |
 | --- | --- |
 | `vanphong.html` / `index.html` | trang, HUD, hội thoại, hai bảng, vòng lặp |
 | `assets/js/office-builder.js` | `xayVanPhong()` dựng phòng, `lamNguoi()` dựng người |
 | `assets/js/characters.js` | `window.NGUOI` — sáu người và câu trả lời viết sẵn |
+| `assets/js/mo-dau-van-phong.js` | màn mở đầu: bản vẽ mọc thành phòng (từ 29/12/2026) |
 | `assets/video/le-bureau-intro.mp4` + `-poster.webp` | phim giới thiệu 63 giây |
 
-Hai tệp JS **phải nằm trong `CORE` của `sw.js`**: thiếu một trong hai thì trang
-mở ra cảnh trống, mà khi có mạng lại chạy y hệt. Video thì **không** — 3,8 MB,
+Hai tệp JS đầu **phải nằm trong `CORE` của `sw.js`**: thiếu một trong hai thì trang
+mở ra cảnh trống, mà khi có mạng lại chạy y hệt. `mo-dau-van-phong.js` thì không:
+`CORE` đã sát mức 3,5 MB, thiếu nó trang chỉ bỏ màn mở đầu. Video cũng **không** — 3,8 MB,
 `preload="none"`, mở trong bảng riêng, thiếu nó văn phòng vẫn chạy (đúng tiền
 lệ cảnh tháp).
+
+### Màn mở đầu (29/12/2026)
+
+Tự chạy **một lần** cho mỗi máy (`localStorage.vp_modau`), sau đó mở lại bằng nút
+ở bảng mở đầu. Không tự chạy khi máy xin giảm chuyển động, khi mở bằng `?vao=1`
+hay `?modau=0`; `?modau=1` thì luôn chạy. Cảnh dựng riêng bằng `xayVanPhong()` và
+tự dọn khi xong, nên không đụng cảnh của trang. Bản vẽ được vẽ từ kích thước của
+mô hình, **đừng thay bằng ảnh**: sửa phòng là bản vẽ đổi theo. Khung cuối phải
+trùng chỗ đứng đầu tiên (`nx` = 0; 1,62; 9,3) và ánh sáng của `apNen()`: đổi một
+trong hai thì sửa cả `duong` và các số cuối trong `ve()`. Đo khung cố định:
+`__md.dung(); __md.ve(giây)`.
 
 ### Đã lệch nhau một lần, ba tuần mới phát hiện
 
