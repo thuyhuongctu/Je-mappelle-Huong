@@ -247,6 +247,10 @@ def check_so_dem() -> list[str]:
         if not so or int(so.group(1)) != len(can) or len(co) != len(can) or set(co) != can:
             errors.append(f'index.html: the {lop} ghi {so and so.group(1)}, co {len(co)} bieu tuong, trang Ung dung co {len(can)}')
         dem[lop] = set(re.findall(r'<a href.*?assets/img/apps/([\w-]+)\.webp', the))
+        # 29/12/2026: ứng dụng đã có link tải thì không còn nằm ở ô «chờ duyệt» của cùng thẻ
+        cho = set(re.findall(r'<li class="ch-cho">.*?assets/img/apps/([\w-]+)\.webp', the))
+        if cho & dem[lop]:
+            errors.append(f'index.html: the {lop} vua co link tai vua ghi «chờ duyệt»: {sorted(cho & dem[lop])}')
     chung, tong = len(dem['ch-play'] & dem['ch-ms']), len(dem['ch-play'] | dem['ch-ms'])
     if (tong, chung) != (9, 6) or 'Chín ứng dụng, hai cửa hàng' not in chu or 'Sáu ứng dụng có mặt ở cả hai nơi' not in chu:
         errors.append(f'index.html: khoi hai cua hang co {tong} ung dung, {chung} o ca hai — sua lai cau «Chín ứng dụng», «Sáu ứng dụng»')
