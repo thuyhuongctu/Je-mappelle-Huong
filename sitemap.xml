@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jemappellehuong.com/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
   </url>
@@ -107,6 +107,13 @@
     <lastmod>2026-12-21</lastmod>
     <priority>0.3</priority>
     <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://jemappellehuong.com/blog.html#le-domaine-de-huong-len-microsoft-store-ung-dung-thu-tam-tren-windows</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+    <changefreq>yearly</changefreq>
+    <!-- Le Domaine de Hương lên Microsoft Store: ứng dụng thứ tám trên Windows -->
   </url>
   <url>
     <loc>https://jemappellehuong.com/blog.html#wait-let-kheo-count-22-phim-hoat-hinh-ngan-ve-kinh-doanh-tren-youtube</loc>
