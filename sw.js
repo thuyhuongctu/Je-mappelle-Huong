@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v524';
+const CACHE = 'jshuong-v525';
 /* 13/12/2026 – danh sách tải trước chỉ giữ thứ trang cần để mở được khi mất mạng: các trang HTML, CSS, JS,
    phông của trang chủ, dữ liệu nhỏ và ảnh từ 30 KB trở xuống (thêm ảnh tĩnh của cảnh mở đầu). Trước đây danh sách
    gồm cả tờ tranh động, bìa nhạc, biểu tượng 512 px, three.js và phông của trang con: khoảng 6,7 MB tải ngầm ở lần ghé
@@ -97,7 +97,8 @@ const CORE = [
   'assets/fonts/bevietnampro-600-vn.woff2',
   'assets/fonts/bevietnampro-700-vn.woff2',
   'manifest.webmanifest',
-  'assets/img/maida-film-poster.webp',
+  // 29/12/2026: maida-film-poster.webp (25 KB, bia phim M-AIDA; phim von can mang moi xem duoc) ra khoi CORE de CORE duoi 3,5 MB
+  // khi music.html them bai «Truoc anh binh minh»; van luu dem khi trang dung toi.
   'assets/img/chansonia-app-poster-v2.webp',
   'assets/img/huong-nghe-nhac-dung.webp',
   'assets/img/huong-ao-dai-sen.webp',
