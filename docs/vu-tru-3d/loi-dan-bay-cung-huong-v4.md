@@ -1,4 +1,4 @@
-# Lời dẫn «Bay cùng Hương», bản 4: đã duyệt 28/12/2026, chờ thu giọng
+# Lời dẫn «Bay cùng Hương», bản 4: đã duyệt 28/12/2026, chặng 5 sửa 29/12/2026, chờ thu giọng
 
 Thay cho bản 3 (`loi-dan-bay-cung-huong-v3.md`) và chặng 1 sửa sau đó. Mảng `LOI` trong `assets/js/bay-cung-huong.js` **chưa đổi**:
 phụ đề và giọng đọc đổi cùng một lần, khi có đủ tệp thu, để phụ đề không nói khác giọng.
@@ -25,7 +25,7 @@ Tìm được gì, tôi mang về lớp học. Tám học phần, môn nào cũn
 
 ### 05 · Phần mềm
 
-Một phần lớp học ấy có thể đi cùng bạn. Có BizOn để tập điều hành doanh nghiệp, có EnQuiz để ôn môn khởi nghiệp. Còn Gravity Lab mượn công thức lực hấp dẫn để tìm hiểu dòng vốn nước ngoài chảy vào Việt Nam. Cả ba đều có trên Google Play và Microsoft Store.
+Một phần lớp học ấy có thể đi cùng bạn. Tôi tự viết ứng dụng để sinh viên tập điều hành doanh nghiệp, ôn bài, hay tìm hiểu dòng vốn nước ngoài ngay trên điện thoại và máy tính. Ứng dụng nào cũng mở được trên web. Bạn ghé trang Ứng dụng, xem cái nào hợp với mình nhé.
 
 ### 06 · Cầu Ô Thước
 
@@ -51,7 +51,7 @@ What I find, I bring back to class. Eight courses, each with open materials I ma
 
 ### 05 · Phần mềm
 
-You can take a little of that classroom with you, too. BizOn lets you practise running a business. EnQuiz helps you study for your entrepreneurship course. And Gravity Lab borrows the formula for gravity to make sense of the foreign investment flowing into Viet Nam. All three apps are on Google Play and the Microsoft Store.
+You can take a little of that classroom with you, too. I write apps that let students practise running a business, review their lessons, or explore foreign investment, on a phone or a computer. Every one of them opens on the web. Visit the Apps page and see which one suits you.
 
 ### 06 · Cầu Ô Thước
 
@@ -77,7 +77,7 @@ Ce que je trouve, je l’apporte en classe. Huit cours, chacun avec des ressourc
 
 ### 05 · Phần mềm
 
-Un peu de cette classe peut aussi voyager avec vous. BizOn, pour s’exercer à diriger une entreprise. EnQuiz, pour réviser l’entrepreneuriat. Et Gravity Lab emprunte la formule de la gravitation pour lire les investissements étrangers qui entrent au Viêt Nam. Ces trois applications sont sur Google Play et sur le Microsoft Store.
+Un peu de cette classe peut aussi voyager avec vous. J’écris des applications pour que les étudiants s’exercent à diriger une entreprise, révisent leurs cours ou explorent les investissements étrangers, sur téléphone comme sur ordinateur. Toutes s’ouvrent aussi sur le web. Passez voir la page Applications et choisissez celle qui vous convient.
 
 ### 06 · Cầu Ô Thước
 
@@ -99,6 +99,7 @@ Selon un vieux conte, des pies unissent leurs ailes en un pont sur la Voie lact�
   Nguồn: trở ngại về điện và hải quan có trong phần dẫn Do & Phan (2026) ở trang Nghiên cứu.
 - **04.** Thêm «một mình hoặc cùng đồng nghiệp», vì Gravity Lab và M-AIDA đứng tên chung với PGS.TS. Phan Anh Tú.
 - **05.** Bản cũ nói «năm ứng dụng trên Google Play», nay là sáu. Bản mới không đếm số, nên có thêm ứng dụng cũng không phải thu lại.
+  Sửa 29/12/2026: bản duyệt 28/12 còn kể tên ba ứng dụng và nói «cả ba»; nay bỏ luôn tên và số, chỉ nói ứng dụng giúp làm gì rồi mời ghé trang Ứng dụng.
 - **06.** Giữ tên Ngưu Lang, Chức Nữ; nói rõ cây cầu nối nghiên cứu với lớp học.
   Nguồn: Feeney Beaton (2020), như trang Nghiên cứu.
 

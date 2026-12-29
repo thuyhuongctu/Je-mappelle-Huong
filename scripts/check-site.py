@@ -255,10 +255,26 @@ def check_so_dem() -> list[str]:
     return errors
 
 
+def check_chan_trang() -> list[str]:
+    """29/12/2026: chân trang từng thiếu bốn ứng dụng (AIBIS, CHAM, Le Bureau, Le Domaine) vì danh sách viết tay.
+    Ứng dụng nào có nút «Mở bản web» ở trang Ứng dụng thì cột Dự án ở chân trang phải có liên kết tới đó."""
+    import re
+    with open(os.path.join(REPO, 'apps.html'), encoding='utf-8') as fh:
+        web = re.findall(r'<a class="mo-web" href="([^"]+)"', fh.read())
+    with open(os.path.join(REPO, 'assets/js/site-chrome.js'), encoding='utf-8') as fh:
+        m = re.search(r"t\('Dự án', 'Projects', 'Projets'\).*?class=\"sf-rule\"", fh.read(), re.S)
+    cot = m.group(0) if m else ''
+    thieu = [u for u in web if f'href="{u}"' not in cot]
+    if not web or thieu:
+        return [f'assets/js/site-chrome.js: cot Du an o chan trang thieu {thieu or "(khong doc duoc trang Ung dung)"}']
+    print(f'  chan trang: du {len(web)} ung dung nhu trang Ung dung')
+    return []
+
+
 def main() -> int:
     """Chạy các phép kiểm tra, in kết quả, trả 0 nếu đạt và 1 nếu có lỗi."""
     print('Kiem tra website tinh:')
-    errors = check_service_worker() + check_sitemap() + check_links() + check_trang_chu_dong_bo() + check_so_dem()
+    errors = check_service_worker() + check_sitemap() + check_links() + check_trang_chu_dong_bo() + check_so_dem() + check_chan_trang()
     if errors:
         print(f'\nPhat hien {len(errors)} loi:', file=sys.stderr)
         for e in errors:
