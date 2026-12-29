@@ -103,7 +103,7 @@
       fr: { tieude: 'Une journée paisible', noi: 'Le choix par défaut de la page d’accueil pour vous - bonne écoute.' },
       // 18/12/2026: mở đầu bằng bài Gravity Lab hợp ngôn ngữ (theoNg: bài có trường ng chỉ hiện ở đúng giao diện ấy)
       theoNg: true,
-      bai: ['truoc_binh_minh', 'huong_station', 'gravity_vi', 'gravity_en', 'golden_silt', 'returning_shore', 'nguoi_trao', 'harbor_light', 'mekong_rise', 'track04_v2', 'official', 'track05_v2', 'track01']
+      bai: ['huong_station', 'truoc_binh_minh', 'gravity_vi', 'gravity_en', 'golden_silt', 'returning_shore', 'nguoi_trao', 'harbor_light', 'mekong_rise', 'track04_v2', 'official', 'track05_v2', 'track01']
     },
     /* 12/12/2026: nhóm nhạc tần số, dùng hai bản nền 432 Hz và 528 Hz đã có của trang viên.
        Chỉ giới thiệu là âm nền để thư giãn, tập trung; không nêu tác dụng chữa bệnh. */
@@ -340,6 +340,13 @@
     return (th === 12 && ng >= 26) || th === 1 || (th === 2 && ng <= 12);
   }
   function baiMacDinh() { return dipNamMoi() ? 'truoc_binh_minh' : 'huong_station'; }
+  // Trong dịp năm mới bài đón năm mới đứng đầu danh sách; ngoài dịp lùi về cuối, khỏi chen ngay sau bài chủ đề giữa mùa hè.
+  function xepNamMoi(ds) {
+    var r = ds.filter(function (k) { return k !== 'truoc_binh_minh'; });
+    if (dipNamMoi()) r.unshift('truoc_binh_minh'); else r.push('truoc_binh_minh');
+    return r;
+  }
+  MOODS.binhthuong.bai = xepNamMoi(MOODS.binhthuong.bai);
   function luuTiep() {
     if (nhacNenActive || !dangPhat || audio.paused || choCham || dangTat || tuaToi !== null) return;   // dangTat: nhạc đang nhỏ dần để tắt
     try { sessionStorage.setItem(KHOA_TIEP, JSON.stringify({ k: dangPhat, t: audio.currentTime || 0, m: dangMood, ts: Date.now() })); } catch (e) { }
@@ -456,7 +463,7 @@
       ds = dsMood(dangMood);
     } else {
       // nếu không trong mood, lấy danh sách bài official/songbook làm mặc định
-      ds = ['huong_station', 'truoc_binh_minh', 'mekong_rise', 'harbor_light', 'track04_v2', 'official', 'track05_v2', 'track01', 'track02', 'track03'];
+      ds = xepNamMoi(['huong_station', 'mekong_rise', 'harbor_light', 'track04_v2', 'official', 'track05_v2', 'track01', 'track02', 'track03']);
     }
 
     var idx = ds.indexOf(dangPhat);
