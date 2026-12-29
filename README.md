@@ -142,7 +142,7 @@ own repository and is deposited.
 | Work | What it does | | |
 |---|---|---|---|
 | **We Create Tomorrow** | Bilingual karaoke for the anthem of the School of Economics, Can Tho University — with Assoc. Prof. Dr. Phan Anh Tú | [site](https://wct.jemappellehuong.com/) | [`zenodo.22080060`](https://doi.org/10.5281/zenodo.22080060) |
-| **Chansonia** | A lyrics-synchronised player for the album «La lampe, le fleuve et les couleurs» | [site](https://chansonia.jemappellehuong.com/) | [`zenodo.22172794`](https://doi.org/10.5281/zenodo.22172794) |
+| **Chansonia** | A lyrics-synchronised player for the album «La lampe, le fleuve et les couleurs» | [site](https://chansonia.jemappellehuong.com/) · [Play](https://play.google.com/store/apps/details?id=com.jemappellehuong.songbook) · [Microsoft Store](https://apps.microsoft.com/detail/9MVZ61RDPQXK) | [`zenodo.22172794`](https://doi.org/10.5281/zenodo.22172794) |
 
 Courses taught, with the open material released for each, are listed on the
 [homepage](https://jemappellehuong.com/#teaching).

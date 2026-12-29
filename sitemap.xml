@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://jemappellehuong.com/music.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://jemappellehuong.com/vanphong.html</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.5</priority>
     <changefreq>monthly</changefreq>
   </url>
@@ -107,6 +107,13 @@
     <lastmod>2026-12-15</lastmod>
     <priority>0.3</priority>
     <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://jemappellehuong.com/blog.html#chansonia-len-microsoft-store-ung-dung-thu-chin-tren-windows</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+    <changefreq>yearly</changefreq>
+    <!-- Chansonia lên Microsoft Store: ứng dụng thứ chín trên Windows -->
   </url>
   <url>
     <loc>https://jemappellehuong.com/blog.html#le-domaine-de-huong-len-microsoft-store-ung-dung-thu-tam-tren-windows</loc>
