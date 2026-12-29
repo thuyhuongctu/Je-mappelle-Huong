@@ -66,6 +66,8 @@
     // 22/12/2026: bài chủ đề «Hương Station» (5:25, lời Anh, Việt, Pháp), bài mặc định của giao diện Vũ trụ ở mọi ngôn ngữ
     // 22/12/2026 (tối): chị gửi bản thu mới (6:28) thay bản đầu; tệp cũ giữ nguyên, bài trỏ sang tệp -v3
     huong_station:  { t: 'La Maison de Madame Hương (From the Mekong to the Stars)', f: A + 'huong-station-la-maison-de-madame-huong-v3.mp3' },
+    // 29/12/2026: bài đón năm mới (6:38, lời Việt, Anh, Pháp, có đoạn đếm ngược); là bài mặc định trong dịp năm mới (xem baiMacDinh())
+    truoc_binh_minh: { t: 'Trước ánh bình minh (Before the First Light)', f: A + 'truoc-anh-binh-minh.mp3' },
     // ng: giao diện nào thì bản này là bài mặc định (18/12/2026, xem baiMacDinh())
     gravity_vi:     { t: 'Gravity Lab · Từ một quả táo rơi',            f: A + 'gravity/tu-mot-qua-tao-roi.mp3', ng: ['vi'] },
     gravity_en:     { t: 'Gravity Lab · From an Apple to the Stars',    f: A + 'gravity/from-an-apple-to-the-stars.mp3', ng: ['en', 'fr'] },
@@ -101,7 +103,7 @@
       fr: { tieude: 'Une journée paisible', noi: 'Le choix par défaut de la page d’accueil pour vous - bonne écoute.' },
       // 18/12/2026: mở đầu bằng bài Gravity Lab hợp ngôn ngữ (theoNg: bài có trường ng chỉ hiện ở đúng giao diện ấy)
       theoNg: true,
-      bai: ['huong_station', 'gravity_vi', 'gravity_en', 'golden_silt', 'returning_shore', 'nguoi_trao', 'harbor_light', 'mekong_rise', 'track04_v2', 'official', 'track05_v2', 'track01']
+      bai: ['truoc_binh_minh', 'huong_station', 'gravity_vi', 'gravity_en', 'golden_silt', 'returning_shore', 'nguoi_trao', 'harbor_light', 'mekong_rise', 'track04_v2', 'official', 'track05_v2', 'track01']
     },
     /* 12/12/2026: nhóm nhạc tần số, dùng hai bản nền 432 Hz và 528 Hz đã có của trang viên.
        Chỉ giới thiệu là âm nền để thư giãn, tập trung; không nêu tác dụng chữa bệnh. */
@@ -330,7 +332,14 @@
   // cho giao diện tiếng Việt»): bài mặc định đi theo ngôn ngữ đang chọn, đọc ngay lúc phát.
   // 22/12/2026 (chị gửi bài «La Maison de Madame Hương (From the Mekong to the Stars)»: «thêm bài hát chủ đề khi khách vào
   // trang vũ trụ»): bài chủ đề hát ba thứ tiếng nên dùng chung cho mọi ngôn ngữ; hai bản Gravity Lab vẫn trong danh sách.
-  function baiMacDinh() { return 'huong_station'; }
+  // 29/12/2026 (chị gửi bài «Trước ánh bình minh»: «Đây là bài đón năm mới, mở trên trang chủ»): trong dịp năm mới, từ 26/12
+  // tới hết 12/2 theo giờ Việt Nam (Tết Dương lịch tới hết Tết Nguyên đán 2027, cùng mùa với pháo hoa), bài mặc định là bài
+  // đón năm mới; ngoài dịp ấy vẫn là bài chủ đề «La Maison de Madame Hương».
+  function dipNamMoi() {
+    var bay = new Date(Date.now() + 7 * 3600e3), th = bay.getUTCMonth() + 1, ng = bay.getUTCDate();   // giờ VN đọc bằng các hàm UTC
+    return (th === 12 && ng >= 26) || th === 1 || (th === 2 && ng <= 12);
+  }
+  function baiMacDinh() { return dipNamMoi() ? 'truoc_binh_minh' : 'huong_station'; }
   function luuTiep() {
     if (nhacNenActive || !dangPhat || audio.paused || choCham || dangTat || tuaToi !== null) return;   // dangTat: nhạc đang nhỏ dần để tắt
     try { sessionStorage.setItem(KHOA_TIEP, JSON.stringify({ k: dangPhat, t: audio.currentTime || 0, m: dangMood, ts: Date.now() })); } catch (e) { }
@@ -447,7 +456,7 @@
       ds = dsMood(dangMood);
     } else {
       // nếu không trong mood, lấy danh sách bài official/songbook làm mặc định
-      ds = ['huong_station', 'mekong_rise', 'harbor_light', 'track04_v2', 'official', 'track05_v2', 'track01', 'track02', 'track03'];
+      ds = ['huong_station', 'truoc_binh_minh', 'mekong_rise', 'harbor_light', 'track04_v2', 'official', 'track05_v2', 'track01', 'track02', 'track03'];
     }
 
     var idx = ds.indexOf(dangPhat);
