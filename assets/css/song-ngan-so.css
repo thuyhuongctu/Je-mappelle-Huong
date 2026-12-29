@@ -54,6 +54,11 @@
   .sns-the{max-width:none;width:100%;padding:16px 18px}
   .sns-the p{font-size:.94rem;line-height:1.55}
 }
+/* 29/12/2026: điện thoại, từ bến thứ hai mỗi bến thấp hơn cả màn, để trang chủ ngắn lại. Bớt tối đa 118 px (đệm dưới thẻ 64 px +
+   thanh đầu trang 59 px, trừ hao 5 px): nhiều hơn thì thẻ cũ còn ló ra khi thẻ mới đã tới đáy. song-ngan-so.js đo theo đáy từng bến. */
+@media (max-width:860px) and (max-aspect-ratio:4/3){
+  .sns-buoc + .sns-buoc{min-height:max(84vh,calc(100vh - 118px));min-height:max(84svh,calc(100svh - 118px))}
+}
 /* không vẽ được (tiết kiệm dữ liệu, không có canvas): bỏ sân khấu, thẻ đứng như đoạn văn thường */
 .sns.sns-tinh .sns-san{display:none}
 .sns.sns-tinh .sns-buoc{min-height:0;padding-top:18px;padding-bottom:18px}

@@ -654,13 +654,17 @@
     h.className = 'sc-head'; h.id = 'sc-head';
     var MUC = [
       ['index.html#about', 'Giới thiệu', 'About', 'À propos'],
-      ['index.html#research', 'Nghiên cứu', 'Research', 'Recherche'],
-      ['publications.html', 'Công bố', 'Publications', 'Publications'],
+      { id: 'sch-nc', ten: ['Nghiên cứu', 'Research', 'Recherche'], muc: [
+        ['index.html#research', 'Hướng nghiên cứu', 'Research themes', 'Axes de recherche', 'Câu hỏi, dữ liệu, kết quả', 'Questions, data, findings', 'Questions, données, résultats'],
+        ['publications.html', 'Công bố', 'Publications', 'Publications', 'Bài báo, dữ liệu, phần mềm', 'Papers, data, software', 'Articles, données, logiciels']
+      ] },
       ['index.html#teaching', 'Giảng dạy', 'Teaching', 'Enseignement'],
       ['apps.html', 'Dự án', 'Projects', 'Projets'],
-      ['tin-tuc.html', 'Tin tức', 'News', 'Actualités'],
-      ['blog.html', 'Blog', 'Blog', 'Blog']
-    ];
+      { id: 'sch-tb', ten: ['Tin &amp; Blog', 'News &amp; Blog', 'Actus &amp; Blog'], muc: [
+        ['tin-tuc.html', 'Tin tức', 'News', 'Actualités', 'Việc mới, theo ngày', 'What is new, by date', 'Les nouveautés, par date'],
+        ['blog.html', 'Blog', 'Blog', 'Blog', 'Bài viết dài hơn', 'Longer reads', 'Articles plus longs']
+      ] }
+    ];   // 29/12/2026: gom Nghiên cứu + Công bố, Tin tức + Blog thành hai nhóm, thanh menu còn sáu mục
     var SANG_TAO = [
       ['garden.html', 'Vườn số', 'Digital garden', 'Jardin numérique', 'Lối vào mọi trò chơi và sáng tác', 'Entry to every game and creation', 'Entrée vers jeux et créations'],
       ['trangvien.html', 'Trang viên 3D', '3D estate', 'Domaine 3D', 'Đi bộ qua tám khu', 'Walk through eight areas', 'Promenade en huit zones'],
@@ -668,25 +672,29 @@
       ['journey.html', 'Hành trình', 'Journey', 'Parcours', 'Chặng đường nghiên cứu', 'The research path', 'Le parcours de recherche'],
       ['so-luu-niem.html', 'Sổ lưu niệm', 'Guestbook', 'Livre d’or', 'Lời nhắn của khách', 'Notes from visitors', 'Mots des visiteurs']
     ];
+    function duong(h) { return (TRANG === 'index.html' && h.indexOf('index.html#') === 0) ? h.slice(10) : h; }   // trên trang chủ: #about, không tải lại trang
     function lk(m, cls) {
       var on = laTrang(m[0]) && m[0].indexOf('#') < 0;
-      var href = (TRANG === 'index.html' && m[0].indexOf('index.html#') === 0) ? m[0].slice(10) : m[0];   // trên trang chủ: #about, không tải lại trang
-      return '<a href="' + href + '"' + (cls ? ' class="' + cls + '"' : '') + (on ? ' aria-current="page"' : '') + '>' + t(m[1], m[2], m[3]) + '</a>';
+      return '<a href="' + duong(m[0]) + '"' + (cls ? ' class="' + cls + '"' : '') + (on ? ' aria-current="page"' : '') + '>' + t(m[1], m[2], m[3]) + '</a>';
+    }
+    // một nhóm mở ra danh sách; g = { id, ten: [vi, en, fr], muc: [[href, vi, en, fr, mô tả vi, en, fr], …] }
+    function nhom(g) {
+      var on = g.muc.some(function (m) { return laTrang(m[0]) && m[0].indexOf('#') < 0; });
+      return '<li class="sch-grp"><button type="button" class="sch-mo' + (on ? ' on' : '') + '" aria-expanded="false" aria-controls="' + g.id + '">' +
+        t(g.ten[0], g.ten[1], g.ten[2]) + ' <span aria-hidden="true">▾</span></button>' +
+        '<ul class="sch-sub" id="' + g.id + '" hidden>' +
+        g.muc.map(function (m) {
+          var dang = laTrang(m[0]) && m[0].indexOf('#') < 0;
+          return '<li><a href="' + duong(m[0]) + '"' + (dang ? ' aria-current="page"' : '') + '><b>' + t(m[1], m[2], m[3]) + '</b><small>' + t(m[4], m[5], m[6]) + '</small></a></li>';
+        }).join('') + '</ul></li>';
     }
     function noiDung() {
-      var stOn = SANG_TAO.some(function (m) { return laTrang(m[0]); });
       return '<div class="sch-in">' +
         '<a class="sch-mark" href="index.html" aria-label="' + t('Je m\'appelle Hương: về trang chủ', 'Je m\'appelle Hương: home', 'Je m\'appelle Hương : accueil') + '"><img src="assets/img/logo-huong-144.webp" alt="" width="34" height="34" onerror="this.style.display=\'none\'">' +
         '<span><b>Je m\'appelle Hương</b><small>' + t('Giảng viên &amp; Nhà nghiên cứu', 'Lecturer &amp; Researcher', 'Enseignante &amp; Chercheuse') + '</small></span></a>' +
         '<nav class="sch-nav" id="sch-nav" aria-label="' + t('Mục chính', 'Main', 'Principal') + '"><ul>' +
-        MUC.map(function (m) { return '<li>' + lk(m) + '</li>'; }).join('') +
-        '<li class="sch-grp"><button type="button" class="sch-mo' + (stOn ? ' on' : '') + '" aria-expanded="false" aria-controls="sch-st">' +
-        t('Sáng tạo', 'Creative', 'Création') + ' <span aria-hidden="true">▾</span></button>' +
-        '<ul class="sch-sub" id="sch-st" hidden>' +
-        SANG_TAO.map(function (m) {
-          var on = laTrang(m[0]);
-          return '<li><a href="' + m[0] + '"' + (on ? ' aria-current="page"' : '') + '><b>' + t(m[1], m[2], m[3]) + '</b><small>' + t(m[4], m[5], m[6]) + '</small></a></li>';
-        }).join('') + '</ul></li>' +
+        MUC.map(function (m) { return m.muc ? nhom(m) : '<li>' + lk(m) + '</li>'; }).join('') +
+        nhom({ id: 'sch-st', ten: ['Sáng tạo', 'Creative', 'Création'], muc: SANG_TAO }) +
         '<li class="sch-chi-dt">' + lk(['cv.html', 'CV', 'CV', 'CV']) + '</li>' +
         '<li class="sch-chi-dt">' + lk(['hop-tac.html', 'Hợp tác &amp; dịch vụ', 'Workshops &amp; services', 'Ateliers &amp; services']) + '</li>' +
         '<li class="sch-chi-dt">' + lk(['lien-he.html', 'Liên hệ', 'Contact', 'Contact']) + '</li>' +
@@ -714,17 +722,41 @@
     function datMenuCu() { if (menuCu && menuCu.parentNode !== h) h.appendChild(menuCu); }
     datCtl(); datMenuCu();
 
+    // màn hẹp (≤ 1320 px): bảng ☰ bày sẵn mọi nhóm, nút nhóm chỉ là nhãn, nên không nhận Tab và không báo «đang đóng»
+    var hep = window.matchMedia ? window.matchMedia('(max-width:1320px)') : { matches: false };
+    function trangThaiNhom() {
+      h.querySelectorAll('.sch-mo').forEach(function (mo) {
+        mo.setAttribute('aria-expanded', String(!!hep.matches));
+        if (hep.matches) mo.setAttribute('tabindex', '-1'); else mo.removeAttribute('tabindex');
+        var sub = document.getElementById(mo.getAttribute('aria-controls')); if (sub) sub.hidden = !hep.matches;
+      });
+    }
+    if (hep.addEventListener) hep.addEventListener('change', function () { dongHet(); trangThaiNhom(); });
+    function dongNhom(tru) {
+      if (hep.matches) return;
+      h.querySelectorAll('.sch-mo').forEach(function (mo) {
+        if (mo === tru) return;
+        mo.setAttribute('aria-expanded', 'false'); var sub = document.getElementById(mo.getAttribute('aria-controls')); if (sub) sub.hidden = true;
+      });
+    }
     function dongHet() {
-      var mo = h.querySelector('.sch-mo'), sub = h.querySelector('#sch-st'), bg = h.querySelector('.sch-burger');
-      if (mo) mo.setAttribute('aria-expanded', 'false'); if (sub) sub.hidden = true;
+      var bg = h.querySelector('.sch-burger');
+      dongNhom();
       h.classList.remove('mo'); if (bg) bg.setAttribute('aria-expanded', 'false');
     }
     // một lần cho cả trang (không gắn lại mỗi lần đổi ngôn ngữ)
     document.addEventListener('click', function (e) { if (!h.contains(e.target)) dongHet(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dongHet(); });
     function ganSuKien() {
-      var mo = h.querySelector('.sch-mo'), sub = h.querySelector('#sch-st'), bg = h.querySelector('.sch-burger');
-      if (mo) mo.addEventListener('click', function (e) { e.stopPropagation(); var m = mo.getAttribute('aria-expanded') !== 'true'; mo.setAttribute('aria-expanded', String(m)); sub.hidden = !m; });
+      var bg = h.querySelector('.sch-burger');
+      trangThaiNhom();
+      h.querySelectorAll('.sch-mo').forEach(function (mo) {
+        mo.addEventListener('click', function (e) {
+          e.stopPropagation(); if (hep.matches) return; dongNhom(mo);
+          var m = mo.getAttribute('aria-expanded') !== 'true', sub = document.getElementById(mo.getAttribute('aria-controls'));
+          mo.setAttribute('aria-expanded', String(m)); if (sub) sub.hidden = !m;
+        });
+      });
       if (bg) bg.addEventListener('click', function (e) { e.stopPropagation(); var m = !h.classList.contains('mo'); h.classList.toggle('mo', m); bg.setAttribute('aria-expanded', String(m)); });
       h.querySelectorAll('.sch-nav a').forEach(function (a) { a.addEventListener('click', dongHet); });
     }
@@ -1154,6 +1186,12 @@
     document.addEventListener('toggle', lai, true);   // mo khoi gap (details): do lai doan vua hien
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(lai);
     veLai.push(lai);
+    // 29/12/2026: trang chu chuyen chu man dau tu canh giua sang canh trai khi canh 3D chay duoc (lop vt-hanh-trinh them sau khi
+    // da quet), nen dong cuoi doan gioi thieu bi giu canh giua: do lai moi khi lop ay doi. Lop khac cua <html> doi khi cuon thi bo qua.
+    if ('MutationObserver' in window) {
+      var ht = root.classList.contains('vt-hanh-trinh');
+      new MutationObserver(function () { var c = root.classList.contains('vt-hanh-trinh'); if (c !== ht) { ht = c; lai(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
+    }
     // 24/12/2026: noi dung chen sau khi tai (bai viet, so luu niem, the dung tu du lieu) cung duoc quet. Chi phan ung khi co
     // khoi chu moi duoc chen (bo qua dong ho, thanh nhac... chi doi chu hay thuoc tinh), de khong do lai lien tuc.
     if ('MutationObserver' in window) {
