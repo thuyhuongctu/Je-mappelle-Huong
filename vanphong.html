@@ -223,10 +223,11 @@ body.mo-thoai #can,body.mo-thoai #goiy-tay{display:none}
 @media (max-width:560px){.ab-luoi{grid-template-columns:1fr}}
 
 /* ---- màn vào ---- */
-#vao{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;
+#vao{position:fixed;inset:0;z-index:60;display:flex;overflow:auto;align-items:center;justify-content:center;padding:20px;
   background:color-mix(in srgb,var(--paper) 55%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #vao.an{display:none}
-#vao .hop{position:relative;max-width:440px;width:100%;padding:26px 26px 22px}
+/* margin:auto + overflow: màn hình thấp (điện thoại xoay ngang) thì cuộn được, không mất phần đầu bảng */
+#vao .hop{position:relative;max-width:440px;width:100%;padding:26px 26px 22px;margin:auto}
 /* Dong trich dan duoi bang mo dau. Dat o DAY chu khong o the danh tinh goc
    tren phai: the ay o 360px da chong 2px voi #bang tu truoc, them mot dong
    nua chi lam dai them vung chong. Bang mo dau thi rong rai va ai cung thay. */
@@ -242,6 +243,15 @@ body.mo-thoai #can,body.mo-thoai #goiy-tay{display:none}
 /* đang mở bằng ứng dụng đã cài thì không mời cài nữa */
 @media (display-mode:standalone),(display-mode:fullscreen){.tai-ms{display:none}}
 #xemphim{width:100%;height:40px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:600 .82rem var(--sans);cursor:pointer}
+#xemmodau{width:100%;height:40px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:600 .82rem var(--sans);cursor:pointer}
+/* ---- màn mở đầu: bản vẽ mọc thành phòng (assets/js/mo-dau-van-phong.js) ---- */
+#modau{position:fixed;inset:0;z-index:90;background:#2b211a}
+#modau canvas{display:block;width:100%;height:100%}
+#bomodau{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));min-width:96px;height:46px;padding:0 18px;border:0;border-radius:999px;background:rgba(255,252,245,.94);color:#2a2620;font:700 .9rem var(--sans);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+#bomodau:focus-visible{outline:3px solid #e08055;outline-offset:3px}
+body.dang-mo-dau>*:not(#modau){visibility:hidden}
+#vao.hien-sau{animation:vao-hien .5s .75s both}
+@keyframes vao-hien{from{opacity:0}to{opacity:1}}
 #intro{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(23,19,15,.82)}
 #intro[hidden]{display:none}
 #intro .khung{position:relative;width:min(960px,100%)}
@@ -393,6 +403,7 @@ body.mo-thoai #can,body.mo-thoai #goiy-tay{display:none}
     </ul>
     <button id="batdau" type="button"><span class="l-vi">Bước vào</span><span class="l-en">Step inside</span></button>
     <button id="xemphim" type="button">▶ <span class="l-vi">Xem phim giới thiệu (63 giây, lời tiếng Anh)</span><span class="l-en">Watch the intro (63 s)</span></button>
+    <button id="xemmodau" type="button" hidden><span class="l-vi">Xem bản vẽ mọc thành văn phòng</span><span class="l-en">Watch the floor plan become the office</span></button>
     <p class="trich-dan">
       <span class="l-vi">Đây là bản trưng bày. Bản chính thức để trích dẫn nằm ở kho riêng, lưu trữ trên Zenodo:</span>
       <span class="l-en">This is the display copy. The citable version lives in its own repository, archived on Zenodo:</span>
@@ -418,6 +429,7 @@ body.mo-thoai #can,body.mo-thoai #goiy-tay{display:none}
 <script src="assets/vendor/three-r128.min.js"></script>
 <script src="assets/js/office-builder.js"></script>
 <script src="assets/js/characters.js"></script>
+<script src="assets/js/mo-dau-van-phong.js"></script>
 <script>
 (function () {
 'use strict';
@@ -978,9 +990,24 @@ function veABDiem() {
 function batDau() { if (dangChoi) return; dangChoi = true; $('vao').classList.add('an'); veNhacNho(); khung.focus && khung.focus(); }
 $('batdau').onclick = batDau;
 
+/* ---- màn mở đầu: tự chạy ở lần ghé đầu tiên, sau đó mở lại bằng nút ở bảng này.
+   Không tự chạy khi máy xin giảm chuyển động, khi mở thẳng bằng ?vao=1 hay ?modau=0. ---- */
+var dangMoDau = false;
+function moMoDau(ep) {
+  if (dangMoDau || dangChoi || !window.moDauVanPhong) return;
+  dangMoDau = true; $('vao').classList.remove('hien-sau');
+  window.moDauVanPhong(T, { ng: NG(), toi: laToi(), tay: TAY, fov: may.fov, ep: ep, lam: function () { buoc(); }, xong: function (nhanh, banPhim) {
+    dangMoDau = false; ghi('vp_modau', '1'); phim = {};
+    $('vao').classList.toggle('hien-sau', !nhanh); if (banPhim || ep) $('batdau').focus({ preventScroll: true });
+  } });
+}
+/* giữ phím để bỏ qua màn mở đầu thì không bấm luôn «Bước vào» */
+addEventListener('keydown', function (e) { if (e.repeat && !dangChoi && /^(Enter| )$/.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+if (window.moDauVanPhong) { $('xemmodau').hidden = false; $('xemmodau').onclick = function () { moMoDau(true); }; }
+
 /* =============================== VÒNG LẶP ================================= */
 var dongHo = new T.Clock(), khungSo = 0;
-function ve() { requestAnimationFrame(ve); buoc(); }
+function ve() { requestAnimationFrame(ve); if (!dangMoDau) buoc(); }
 function buoc() {
   var dt = Math.min(dongHo.getDelta(), 0.05), t = dongHo.elapsedTime;
   if (!coPanel()) {
@@ -1024,6 +1051,8 @@ datNgonNgu(doc('huong_lang', 'en') === 'vi' ? 'vi' : 'en', false);
 veCaiDat(); apNen(); veChuCanh();
 if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 40px "Baloo 2"'), document.fonts.load('500 26px "Be Vietnam Pro"'), document.fonts.load('700 26px "Be Vietnam Pro"')]).then(veChuCanh, function () {});
 if (/[?&]vao=1/.test(location.search)) batDau();
+else if (/[?&]modau=1/.test(location.search)) moMoDau(true);
+else if (!/[?&]modau=0/.test(location.search) && doc('vp_modau', null) == null && !matchMedia('(prefers-reduced-motion: reduce)').matches) moMoDau(false);
 ve();
 addEventListener('resize', function () { may.aspect = innerWidth / innerHeight; may.updateProjectionMatrix(); vien.setSize(innerWidth, innerHeight); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (!doc('huong_theme', null)) apNen(); });

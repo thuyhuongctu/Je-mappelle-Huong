@@ -283,7 +283,8 @@ trên GitHub Pages.
 │
 ├── assets/
 │   ├── css, js, img, audio, video, data
-│   ├── js/office-builder.js, js/characters.js   The office, split into modules
+│   ├── js/office-builder.js, js/characters.js, js/mo-dau-van-phong.js
+│   │                        The office, split into modules (room, people, opening scene)
 │   ├── vendor/              three.js r128 — the only third-party script
 │   └── fonts/               Be Vietnam Pro and Baloo 2, subset to Vietnamese
 │                            and self-hosted; no page calls Google Fonts
