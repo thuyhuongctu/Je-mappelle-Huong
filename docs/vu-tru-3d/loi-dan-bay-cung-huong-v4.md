@@ -1,9 +1,9 @@
-# Lời dẫn «Bay cùng Hương», bản 4: đã duyệt 28/12/2026, chặng 5 sửa 29/12/2026, chờ thu giọng
+# Lời dẫn «Bay cùng Hương», bản 4: đang dùng trên trang từ 29/12/2026
 
-Thay cho bản 3 (`loi-dan-bay-cung-huong-v3.md`) và chặng 1 sửa sau đó. Mảng `LOI` trong `assets/js/bay-cung-huong.js` **chưa đổi**:
-phụ đề và giọng đọc đổi cùng một lần, khi có đủ tệp thu, để phụ đề không nói khác giọng.
+Duyệt 28/12/2026, chặng 5 sửa 29/12/2026, chị thu giọng 29/12/2026. Thay cho bản 3 (`loi-dan-bay-cung-huong-v3.md`).
 
-Tệp mới đặt tên `01-v6.mp3` … `06-v6.mp3` trong `assets/audio/bay-cung-huong/<vi|en|fr>/`, không ghi đè bản cũ, rồi mới đổi `danh-sach.json`.
+Giọng: `01-v7.mp3` … `06-v7.mp3` trong `assets/audio/bay-cung-huong/<vi|en|fr>/`, khai trong `danh-sach.json`; các bản cũ giữ nguyên.
+Phụ đề: mảng `LOI` trong `assets/js/bay-cung-huong.js`, giống từng chữ với lời dưới đây. Sửa lời thì phải thu lại tệp ấy, đổi cả hai cùng một lần.
 
 ## Tiếng Việt
 
