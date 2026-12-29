@@ -351,8 +351,9 @@
   }
 
   function tienDo() {
-    var dau = buoc[0].getBoundingClientRect().top, cuoi = buoc[S - 1].getBoundingClientRect().top;
-    P = Math.max(0, Math.min(S - 1, -dau / Math.max(1, cuoi - dau) * (S - 1)));
+    // đo theo đáy bến: thẻ j nằm sát đáy sân đúng lúc P = j, kể cả khi bến thấp hơn màn hình (điện thoại, 29/12/2026)
+    var dau = buoc[0].getBoundingClientRect().bottom, cuoi = buoc[S - 1].getBoundingClientRect().bottom;
+    P = Math.max(0, Math.min(S - 1, (san.getBoundingClientRect().height - dau) / Math.max(1, cuoi - dau) * (S - 1)));
     var bn = Math.round(P);
     if (bn !== bDang) { bDang = bn; buoc.forEach(function (el, j) { el.classList.toggle('dang', j === bn); }); }
     so.forEach(function (el) {

@@ -637,3 +637,10 @@ html.vt-hanh-trinh .ben-gon .ben-tram{background:linear-gradient(rgba(5,7,13,.9)
   .ct-nut:hover{border-color:var(--accent)}
   .ct-nut:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 }
+/* 29/12/2026 (chị duyệt sửa tiếp giao diện): nút màn đầu dùng nét vẽ thay emoji; máy tính (thanh menu ngang, từ 1321 px)
+   đã có CV và Liên hệ ngay phía trên nên màn đầu thôi lặp lại, chỉ còn Công bố và Khám phá 3D. */
+.hero .acts .btn{display:inline-flex;align-items:center;gap:7px}
+.hero .acts .btn[hidden]{display:none}
+.vt-ic{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:1321px){html.sc-co-menu .hero .acts .vt-o-menu,html.sc-san .hero .acts .vt-o-menu{display:none}}
+.hero .acts + .affil.sup{margin-top:16px}
