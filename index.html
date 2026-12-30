@@ -111,10 +111,7 @@ html:not([lang="fr"]) .lang-fr{display:none}
 /* contain, khong cover: thu nho cho vua khung chu khong cat mat phan nao cua hinh.
    04/12/2026: chi muon tra lai phim cam co tron khung 16:9 nhu truoc #170 (dai ngang cat mat la co). */
 .herofilm img,.herofilm video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-/* 04/12/2026: sau khi co dia cau o dau trang, chi chon cach A «phim vua»: tu 721 px phim nam giua,
-   rong toi da 960 px va cao khoang 58% man hinh (svh = phan thay duoc khi thanh trinh duyet hien), nen dau trang
-   (ten + dia cau) va phim can nhau, gon trong khoang mot man ruoi. Laptop 1366x620: khoang 640x360.
-   San 480 px: man rat thap (dien thoai xoay ngang, duoi ~465 px) thi phim cao hon 58% de khong qua nho. */
+/* Phim giua trang, rong toi da 960 px, cao khoang 58% man hinh (svh); san 480 px de man rat thap khong lam phim qua nho. */
 @media(min-width:721px){.herofilm{width:min(960px,calc(100vw - 48px),max(480px,calc(58vh * 16 / 9)));
   width:min(960px,calc(100vw - 48px),max(480px,calc(58svh * 16 / 9)));
   margin-left:50%;transform:translateX(-50%)}}
@@ -176,9 +173,7 @@ html:not([lang="fr"]) .lang-fr{display:none}
 .byline .eyebrow{margin:0}
 .avatar{width:62px;height:62px;flex:none;border-radius:50%;object-fit:cover;background:var(--sunk);
   border:1px solid var(--line);box-shadow:var(--lift)}
-/* 04/12/2026: bo khung anh chan dung lon (.heroart/#claysan) ben phai ten, truoc do la canh 3D ban do dat set.
-   Hero con mot cot (khoi thuong, khong con grid); khong con gioi han chieu cao anh cho first fold.
-   Chan dung nho (.avatar) nap luoi: may tinh an no nen khong tai. May tinh khong hien chan dung; dien thoai giu chan dung nho canh chuc danh nhu cu. */
+/* Hero mot cot; .avatar nap luoi: may tinh an no nen khong tai, dien thoai giu chan dung nho canh chuc danh. */
 @media(min-width:721px){.byline .avatar{display:none}}
 @media(max-width:560px){.avatar{width:54px;height:54px}}
 
@@ -761,11 +756,7 @@ footer.wrap{position:relative;overflow:hidden}
       <li><a href="#lien-he-nhanh"><span class="vt-nhan-ch"><span class="vt-so" aria-hidden="true">06</span><span class="vt-ten"><span class="lang-vi">Câu hỏi tiếp theo</span><span class="lang-en">The next question</span><span class="lang-fr">La question suivante</span></span></span></a></li>
     </ol>
   </nav>
-  <!-- 19/12/2026 (chị chọn hướng A: «Chọn A và tôi muốn tương tác được trên trái đất ở trang chủ»; bản phác
-       design-demos/trangchu-a-dia-cau.html). Màn đầu: ai, làm gì, mở cửa nào, ngay trong màn hình đầu tiên, cạnh quả địa
-       cầu đất sét tương tác (assets/js/dia-cau-tuong-tac.js). Cảnh vũ trụ WebGL, tranh Hương chèo thuyền, thẻ hành trình
-       02–06 và địa cầu three.js của giao diện cổ điển thôi dùng ở đây; các cảnh dài của câu chuyện (Bến phù sa ba bước,
-       quỹ đạo, lá chắn số, chòm sao, cầu Ô Thước, phim bên sông) chuyển sang nghien-cuu.html. -->
+  <!-- Màn đầu: ai, làm gì, mở cửa nào, ngay trong màn hình đầu tiên. -->
   <!-- 19/12/2026 tối (chị: «Ý tôi khôi phục giao diện vũ trụ có hương phi hành gia và quả địa cầu, kết hợp với hiệu ứng của wb360»;
        «Trước đó đã bỏ chỗ hóa thân từ áo dài thành phi hành gia»): trả lại cảnh vũ trụ WebGL (Trái Đất, Mặt Trăng, Hương Station,
        assets/js/vu-tru-trang-chu.js) và thẻ hành trình 02–06 có Hương phi hành gia, như trước #314; giữ chữ mới của màn đầu.
