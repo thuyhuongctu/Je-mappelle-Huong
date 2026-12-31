@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v536';
+const CACHE = 'jshuong-v537';
 /* 13/12/2026 – danh sách tải trước chỉ giữ thứ trang cần để mở được khi mất mạng: các trang HTML, CSS, JS,
    phông của trang chủ, dữ liệu nhỏ và ảnh từ 30 KB trở xuống (thêm ảnh tĩnh của cảnh mở đầu). Trước đây danh sách
    gồm cả tờ tranh động, bìa nhạc, biểu tượng 512 px, three.js và phông của trang con: khoảng 6,7 MB tải ngầm ở lần ghé
@@ -62,8 +62,6 @@ const CORE = [
   'assets/img/tranh-dong/lumina-somi-gioi-thieu-v2.json',
   'assets/img/lumina-aodai-nhac-v2-tinh.webp',
   'assets/img/tranh-dong/lumina-aodai-nhac-v2.json',
-  'assets/img/lumina-ao-len-v3-tinh.webp',
-  'assets/img/tranh-dong/lumina-ao-len-v3.json',
   'assets/js/loi-dong-bo.js',
   'assets/js/hat-theo.js',
   'assets/js/atlas.js',
@@ -91,6 +89,9 @@ const CORE = [
   'assets/js/dia-cau-tuong-tac.js',   // 19/12/2026: địa cầu tương tác ở màn đầu trang chủ
   'assets/css/song-dong.css',
   'assets/js/song-dong.js',
+  // 31/12/2026: trang Ứng dụng dựng lại thành «Xưởng phần mềm» (mười hai hành tinh quanh Hương); hình cắt từ tranh có sẵn
+  'assets/css/xuong-ung-dung.css',
+  'assets/js/xuong-ung-dung.js',
   'assets/data/dia-cau-dat-lien.json',
   'assets/fonts/bevietnampro-400-vn.woff2',
   'assets/fonts/bevietnampro-500-vn.woff2',

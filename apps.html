@@ -58,43 +58,7 @@ a{color:var(--clay-ink)}
 html[lang="vi"] .lang-en,html[lang="vi"] .lang-fr{display:none}
 html[lang="en"] .lang-vi,html[lang="en"] .lang-fr{display:none}
 html[lang="fr"] .lang-vi,html[lang="fr"] .lang-en{display:none}
-header.page{margin:40px 0 14px;text-align:center;position:relative}
-header.page h1{font-size:clamp(1.7rem,5vw,2.5rem);margin:0 0 8px}
-.page-kicker{margin:0 0 6px;font:700 .7rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--clay-ink)}
-header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent-soft),var(--accent),var(--accent-soft))}
-.sub{color:var(--muted)}
-
-/* ---- danh sách ứng dụng ---------------------------------------------- */
-.nhom{margin:34px 0 0}
-.nhom h2{font-size:clamp(1.2rem,3.2vw,1.5rem);margin:0 0 4px}
-.nhom .mo{color:var(--muted);font-size:.9rem;margin:0 0 14px}
-.luoi{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:0;padding:0;list-style:none}
-.app{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
-.app h3{font-size:1.08rem}
-.app p{margin:0;font-size:.9rem;color:var(--ink)}
-.app .dc{font:500 .78rem/1.4 var(--sans);color:var(--muted);overflow-wrap:anywhere}
-.app .dc a{color:var(--clay-ink)}
-.app .nut{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:6px}
-.mo-web{display:inline-flex;align-items:center;gap:6px;background:var(--clay-ink);color:var(--on-clay);text-decoration:none;
-  font:700 .8rem var(--sans);border-radius:999px;padding:7px 14px}
-.mo-web:hover,.mo-web:focus-visible{opacity:.88}
-.mo-web:focus-visible,.nhan a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.nhan{display:inline-flex;align-items:center;gap:5px;font:700 .7rem/1 var(--sans);letter-spacing:.02em;border-radius:999px;padding:6px 10px;border:1px solid var(--line);color:var(--muted)}
-.nhan.play{border-color:var(--accent2);color:var(--accent2)}
-.nhan.play a{color:inherit;text-decoration:none}
-.nhan.kin{border-style:dashed}
-/* 14/12/2026 – điện thoại: nút «Mở bản web» (30 px) và nhãn «Google Play ↗» (chữ liên kết chỉ cao 11 px) có vùng chạm 44 px;
-   liên kết phủ kín cả nhãn thay vì chỉ phần chữ. */
-@media(max-width:640px){
-  .mo-web{min-height:44px}
-  .nhan.play{padding:0}
-  .nhan.play a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px}
-}
-.ghichu{margin:40px 0 10px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--accent-soft);font-size:.88rem}
-.ghichu p{margin:0 0 8px}.ghichu p:last-child{margin:0}
-
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
-.gl-noi{font-size:.9rem;line-height:1.55}.gl-noi cite{font-style:normal;opacity:.85}.gl-noi a{font-weight:700;color:var(--clay-ink,var(--accent,#c45c3a))}.gl-nguon{font-size:.8rem;margin:4px 0 10px}.gl-nguon summary{cursor:pointer;min-height:32px}.gl-nguon li{overflow-wrap:anywhere}
 </style>
 <style>
 /* ===== đầu trang dùng chung (kiểu DeepMind) ===== */
@@ -129,10 +93,8 @@ header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:
 <script>(function(h){var b=null,t=null;try{b=localStorage.getItem('huong_bang_mau');t=localStorage.getItem('huong_theme')}catch(e){}if(b!=='aqua'&&b!=='dat-set'&&b!=='sen-dem'&&b!=='mekong')b='vu-tru';if(b!=='aqua')h.setAttribute('data-bang-mau',b);if(b!=='aqua'&&b!=='dat-set'&&t!=='light')h.setAttribute('data-theme','dark')})(document.documentElement)</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/bang-mau.css">
-<link rel="stylesheet" href="assets/css/dau-trang.css">
-<link rel="stylesheet" href="assets/css/tap-chi.css">
-<link rel="stylesheet" href="assets/css/song-dong.css">
 <link rel="stylesheet" href="assets/css/site-chrome.css">
+<link rel="stylesheet" href="assets/css/xuong-ung-dung.css">
 <script>/* giữ chỗ cho thanh đầu trang trước khi site-chrome.js chèn nó vào, để nội dung không bị đẩy xuống */(function(r){r.classList.add("sc-san","sc-san-tram");function bo(){if(!r.classList.contains("sc-co-menu"))r.classList.remove("sc-san");}addEventListener("load",function(){setTimeout(bo,300);});setTimeout(bo,20000);})(document.documentElement);</script>
 </head><body>
   <div class="dmnav" id="dmnav">
@@ -153,132 +115,186 @@ header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:
 <a class="brandmini" href="./" aria-label="Je m'appelle Hương · Lecturer &amp; Researcher" title="Je m'appelle Hương · Lecturer &amp; Researcher"><img loading="lazy" src="assets/img/logo-huong-chu.webp" alt="Je m'appelle Hương · Lecturer &amp; Researcher" fetchpriority="high"></a>
 <div class="topctl"><span class="langtog"><button type="button" data-lang="vi" class="active">🇻🇳 VI</button><button type="button" data-lang="en">🇬🇧 EN</button><button type="button" data-lang="fr">🇫🇷 FR</button></span><button type="button" class="toggle" id="tg"><span class="lang-vi">◐ Sáng / Tối</span><span class="lang-en">◐ Light / Dark</span><span class="lang-fr">◐ Clair / Sombre</span></button></div>
 
-<div class="wrap tap-chi">
-<header class="page co-anh">
-<div class="dau-chu">
-  <p class="page-kicker"><span class="lang-vi">Ứng dụng</span><span class="lang-en">Apps</span><span class="lang-fr">Applications</span></p>
-  <h1><span class="lang-vi">Mọi ứng dụng ở một chỗ</span><span class="lang-en">Every app in one place</span><span class="lang-fr">Toutes les applications au même endroit</span></h1>
-  <p class="sub"><span class="lang-vi">Mỗi ứng dụng chạy ngay trên trình duyệt ở địa chỉ riêng thuộc jemappellehuong.com hoặc bizonland.com. Một số có thêm bản Android trên Google Play; chín ứng dụng có cả bản Windows trên Microsoft Store.</span><span class="lang-en">Each app runs in the browser at its own address under jemappellehuong.com or bizonland.com. Some also have an Android build on Google Play; nine of them also have a Windows build on Microsoft Store.</span><span class="lang-fr">Chaque application fonctionne dans le navigateur, à sa propre adresse sous jemappellehuong.com ou bizonland.com. Certaines ont aussi une version Android sur Google Play ; neuf existent aussi pour Windows sur Microsoft Store.</span></p>
-</div>
-<figure class="dau-anh"><img src="assets/img/lumina-ao-len-v3-tinh.webp" width="398" height="768" alt="Hương AI in a cardigan using an app on a tablet" decoding="async" fetchpriority="high" data-tranh-dong="assets/img/tranh-dong/lumina-ao-len-v3"></figure>
+<div class="wrap xuong">
+<header class="ud-dau">
+  <div class="ud-chu">
+    <p class="ud-nhan"><span class="lang-vi">Ứng dụng</span><span class="lang-en">Apps</span><span class="lang-fr">Applications</span></p>
+    <h1><span class="lang-vi">Mọi ứng dụng ở một chỗ</span><span class="lang-en">Every app in one place</span><span class="lang-fr">Toutes les applications au même endroit</span></h1>
+  </div>
+  <p class="ud-loi"><span class="lang-vi">Mỗi ứng dụng chạy ngay trên trình duyệt ở địa chỉ riêng thuộc jemappellehuong.com hoặc bizonland.com. Một số có thêm bản Android trên Google Play; chín ứng dụng có cả bản Windows trên Microsoft Store.</span><span class="lang-en">Each app runs in the browser at its own address under jemappellehuong.com or bizonland.com. Some also have an Android build on Google Play; nine of them also have a Windows build on Microsoft Store.</span><span class="lang-fr">Chaque application fonctionne dans le navigateur, à sa propre adresse sous jemappellehuong.com ou bizonland.com. Certaines ont aussi une version Android sur Google Play ; neuf existent aussi pour Windows sur Microsoft Store.</span></p>
+  <nav class="ud-quy-dao" aria-labelledby="ud-qd">
+    <h2 class="sr-only" id="ud-qd"><span class="lang-vi">Mười hai ứng dụng trên ba quỹ đạo</span><span class="lang-en">Twelve apps on three orbits</span><span class="lang-fr">Douze applications sur trois orbites</span></h2>
+    <svg class="ud-vong" viewBox="0 0 100 112" preserveAspectRatio="none" aria-hidden="true"><g data-nhom="gd"><ellipse cx="50" cy="53.2" rx="43" ry="47"/><circle r=".8"><animateMotion dur="46s" repeatCount="indefinite" path="M7 53.2a43 47 0 1 1 86 0a43 47 0 1 1 -86 0"/></circle></g><g data-nhom="nc"><ellipse cx="50" cy="53.2" rx="32" ry="33.5"/><circle r=".8"><animateMotion dur="34s" repeatCount="indefinite" path="M18 53.2a32 33.5 0 1 1 64 0a32 33.5 0 1 1 -64 0"/></circle></g><g data-nhom="an"><ellipse cx="50" cy="53.2" rx="19.5" ry="19.5"/><circle r=".8"><animateMotion dur="22s" repeatCount="indefinite" path="M30.5 53.2a19.5 19.5 0 1 1 39.0 0a19.5 19.5 0 1 1 -39.0 0"/></circle></g></svg>
+    <img class="ud-huong" src="assets/img/huong-phi-hanh-gia-vay-chao-v2.webp" width="367" height="760" alt="" decoding="async" fetchpriority="high">
+    <ul class="ud-ht">
+    <li data-nhom="nc" style="--x:29.9%;--y:24.3%;--i:0"><a href="#ud-m-aida"><img src="assets/img/xuong/m-aida.webp" width="200" height="200" alt="" decoding="async"><span>M-AIDA</span></a></li>
+    <li data-nhom="nc" style="--x:50.0%;--y:17.6%;--i:1"><a href="#ud-gravity-lab"><img src="assets/img/xuong/gravity-lab.webp" width="200" height="200" alt="" decoding="async"><span>Gravity Lab</span></a></li>
+    <li data-nhom="nc" style="--x:79.2%;--y:35.3%;--i:2"><a href="#ud-aibis"><img src="assets/img/xuong/aibis.webp" width="200" height="200" alt="" decoding="async"><span>AIBIS</span></a></li>
+    <li data-nhom="nc" style="--x:63.5%;--y:74.6%;--i:3"><a href="#ud-le-bureau"><img src="assets/img/xuong/le-bureau.webp" width="200" height="200" alt="" decoding="async"><span>Le Bureau</span></a></li>
+    <li data-nhom="nc" style="--x:27.8%;--y:69.0%;--i:4"><a href="#ud-le-domaine"><img src="assets/img/xuong/le-domaine.webp" width="200" height="200" alt="" decoding="async"><span>Le Domaine</span></a></li>
+    <li data-nhom="gd" style="--x:44.8%;--y:89.2%;--i:5"><a href="#ud-bizon"><img src="assets/img/xuong/bizon.webp" width="200" height="200" alt="" decoding="async"><span>BizOn</span></a></li>
+    <li data-nhom="gd" style="--x:9.9%;--y:62.5%;--i:6"><a href="#ud-enquiz"><img src="assets/img/xuong/enquiz.webp" width="200" height="200" alt="" decoding="async"><span>EnQuiz</span></a></li>
+    <li data-nhom="gd" style="--x:8.3%;--y:37.3%;--i:7"><a href="#ud-comdraft"><img src="assets/img/xuong/comdraft.webp" width="200" height="200" alt="" decoding="async"><span>ComDraft</span></a></li>
+    <li data-nhom="gd" style="--x:77.1%;--y:14.9%;--i:8"><a href="#ud-cham"><img src="assets/img/xuong/cham.webp" width="200" height="200" alt="" decoding="async"><span>CHAM</span></a></li>
+    <li data-nhom="gd" style="--x:88.3%;--y:66.6%;--i:9"><a href="#ud-su-viet"><img src="assets/img/xuong/su-viet.webp" width="200" height="200" alt="" decoding="async"><span><span class="lang-vi">Sử Việt</span><span class="lang-en">History Games</span><span class="lang-fr">Jeux d’histoire</span></span></a></li>
+    <li data-nhom="an" style="--x:68.1%;--y:54.0%;--i:10"><a href="#ud-chansonia"><img src="assets/img/xuong/chansonia.webp" width="200" height="200" alt="" decoding="async"><span>Chansonia</span></a></li>
+    <li data-nhom="an" style="--x:30.7%;--y:45.1%;--i:11"><a href="#ud-wct"><img src="assets/img/xuong/wct.webp" width="200" height="200" alt="" decoding="async"><span>We Create Tomorrow</span></a></li>
+    </ul>
+  </nav>
+  <section class="ud-man" id="ud-man" aria-live="polite" aria-labelledby="ud-m-ten" data-nhom="nc">
+    <img class="m-bia" src="assets/img/maida-film-poster.webp" width="176" height="99" alt=""><img class="m-bi" src="assets/img/xuong/m-aida.webp" width="64" height="64" alt="">
+    <div class="m-chu"><p class="m-nhom"><span class="lang-vi">Nghiên cứu và phương pháp</span><span class="lang-en">Research and method</span><span class="lang-fr">Recherche et méthode</span></p><h2 class="m-ten" id="ud-m-ten">M-AIDA</h2><p class="m-mo"><span class="lang-vi">Trợ lý dữ liệu cho phân tích tổng hợp: trích xuất mức độ ảnh hưởng từ PDF bằng mô hình ngôn ngữ lớn, con người kiểm chứng 100%, khóa bất biến.</span><span class="lang-en">Meta-Analysis Intelligent Data Assistant: effect-size extraction from PDFs with large language models, 100% human verification and immutable locking.</span><span class="lang-fr">Assistant de données pour la méta-analyse : extraction des tailles d'effet depuis des PDF par grands modèles de langage, vérification humaine à 100 %, verrouillage immuable.</span></p></div>
+    <div class="m-nut"><a class="m-mo-web" href="https://maida.jemappellehuong.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở ứng dụng</span><span class="lang-en">Open the app</span><span class="lang-fr">Ouvrir</span> ↗</a><a class="m-xem" href="#ud-m-aida"><span class="lang-vi">Xem chi tiết</span><span class="lang-en">See details</span><span class="lang-fr">Détails</span> ↓</a></div>
+  </section>
 </header>
 <main id="main">
-  <section class="nhom" id="nghien-cuu" aria-labelledby="nghien-cuu-h">
+  <div class="ud-loc" id="ud-loc" role="group" aria-labelledby="ud-loc-n"><span class="sr-only" id="ud-loc-n"><span class="lang-vi">Lọc ứng dụng</span><span class="lang-en">Filter apps</span><span class="lang-fr">Filtrer les applications</span></span></div>
+  <section class="nhom" id="nghien-cuu" data-nhom="nc" data-loc aria-labelledby="nghien-cuu-h">
     <h2 id="nghien-cuu-h"><span class="lang-vi">Nghiên cứu và phương pháp</span><span class="lang-en">Research and method</span><span class="lang-fr">Recherche et méthode</span></h2>
     <p class="mo"><span class="lang-vi">Công cụ cho phân tích tổng hợp, mô hình thương mại và hai tác phẩm 3D.</span><span class="lang-en">Tools for meta-analysis and trade models, and two 3D works.</span><span class="lang-fr">Outils pour la méta-analyse et les modèles de commerce, et deux œuvres 3D.</span></p>
     <ul class="luoi">
-      <li class="app">
-        <img class="app-anh" src="assets/img/maida-film-poster.webp" width="1000" height="562" alt="M-AIDA film poster: the data assistant for meta-analysis" loading="lazy" decoding="async">
-
-        <h3>M-AIDA</h3>
-        <p><span class="lang-vi">Trợ lý dữ liệu cho phân tích tổng hợp: trích xuất mức độ ảnh hưởng từ PDF bằng mô hình ngôn ngữ lớn, con người kiểm chứng 100%, khóa bất biến.</span><span class="lang-en">Meta-Analysis Intelligent Data Assistant: effect-size extraction from PDFs with large language models, 100% human verification and immutable locking.</span><span class="lang-fr">Assistant de données pour la méta-analyse : extraction des tailles d'effet depuis des PDF par grands modèles de langage, vérification humaine à 100 %, verrouillage immuable.</span></p>
-        <p class="dc">maida.jemappellehuong.com · <a href="https://doi.org/10.5281/zenodo.21282516" target="_blank" rel="noopener">DOI 10.5281/zenodo.21282516</a></p>
-        <div class="nut"><a class="mo-web" href="https://maida.jemappellehuong.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan"><span class="lang-vi">Chỉ bản web</span><span class="lang-en">Web only</span><span class="lang-fr">Web uniquement</span></span></div>
+      <li class="app" id="ud-m-aida" data-phim="assets/video/maida-film.mp4" data-dai="1:07">
+        <div class="ud-cua"><img class="app-anh" src="assets/img/maida-film-poster.webp" width="1000" height="562" alt="M-AIDA film poster: the data assistant for meta-analysis" loading="lazy" decoding="async"></div>
+        <div class="ud-than">
+          <img class="ud-bi" src="assets/img/xuong/m-aida.webp" width="46" height="46" alt="" loading="lazy" decoding="async">
+          <h3>M-AIDA</h3>
+          <p class="mo-ta"><span class="lang-vi">Trợ lý dữ liệu cho phân tích tổng hợp: trích xuất mức độ ảnh hưởng từ PDF bằng mô hình ngôn ngữ lớn, con người kiểm chứng 100%, khóa bất biến.</span><span class="lang-en">Meta-Analysis Intelligent Data Assistant: effect-size extraction from PDFs with large language models, 100% human verification and immutable locking.</span><span class="lang-fr">Assistant de données pour la méta-analyse : extraction des tailles d'effet depuis des PDF par grands modèles de langage, vérification humaine à 100 %, verrouillage immuable.</span></p>
+          <p class="dc">maida.jemappellehuong.com · <a href="https://doi.org/10.5281/zenodo.21282516" target="_blank" rel="noopener">DOI 10.5281/zenodo.21282516</a></p>
+          <div class="nut"><a class="mo-web" href="https://maida.jemappellehuong.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan"><span class="lang-vi">Chỉ bản web</span><span class="lang-en">Web only</span><span class="lang-fr">Web uniquement</span></span></div>
+        </div>
       </li>
-      <li class="app">
-        <img class="app-anh" src="assets/img/gravity-lab-gioi-thieu.webp" width="1200" height="675" alt="Gravity Lab: Isaac Newton reads under an apple tree at night, beside a tablet showing the Trade room, a globe with trade arcs from Vietnam and the Hoang Sa and Truong Sa archipelagos labelled" loading="lazy" decoding="async">
-
-        <h3>Gravity Lab</h3>
-        <p><span class="lang-vi">Phòng thí nghiệm mô hình lực hấp dẫn chạy trên trình duyệt, cho dòng vốn FDI vào Việt Nam.</span><span class="lang-en">A browser-based gravity-model laboratory for FDI into Vietnam.</span><span class="lang-fr">Un laboratoire du modèle de gravité dans le navigateur, pour les IDE au Vietnam.</span></p>
-        <p class="gl-noi"><span class="lang-vi"><b>Nối với luận án.</b> Mô hình lực hấp dẫn đọc dòng vốn giữa các nền kinh tế theo quy mô thị trường và khoảng cách <cite>(Tinbergen, 1962; Phan &amp; Do, 2019)</cite>. Luận án hỏi tiếp ở cấp doanh nghiệp: khi rời nước nhà <i>(home country)</i> ra nước sở tại <i>(host country)</i>, doanh nghiệp có hoạt động hiệu quả hơn không, và trong điều kiện thể chế nào. <a href="nghien-cuu.html#quy-dao">Xem câu chuyện ở trang Nghiên cứu →</a></span><span class="lang-en"><b>Link to the dissertation.</b> The gravity model reads capital flows between economies through market size and distance <cite>(Tinbergen, 1962; Phan &amp; Do, 2019)</cite>. The dissertation takes the question down to the firm: when a firm leaves its home country for host countries, does it perform better, and under which institutional conditions? <a href="nghien-cuu.html#quy-dao">Read the story on the Research page →</a></span><span class="lang-fr"><b>Lien avec la thèse.</b> Le modèle de gravité lit les flux de capitaux entre économies par la taille du marché et la distance <cite>(Tinbergen, 1962 ; Phan &amp; Do, 2019)</cite>. La thèse pose la question au niveau de l’entreprise : en quittant son pays d’origine <i>(home country)</i> pour des pays d’accueil <i>(host country)</i>, l’entreprise est-elle plus performante, et dans quelles conditions institutionnelles ? <a href="nghien-cuu.html#quy-dao">Lire le récit sur la page Recherche →</a></span></p>
-        <details class="gl-nguon"><summary><span class="lang-vi">Tài liệu tham khảo (APA 7)</span><span class="lang-en">References (APA 7)</span><span class="lang-fr">Références (APA 7)</span></summary><ol><li>Phan, A. T., &amp; Do, T. H. (2019). Tác động của khoảng cách, quy mô thị trường và dòng vốn FDI vào Việt Nam giai đoạn 2006–2015: Ứng dụng mô hình lực hấp dẫn [The impact of distance, market size and FDI inflows into Vietnam, 2006–2015: Applying the gravity model]. <i>Tạp chí Kinh tế đối ngoại</i>, (114), 14–26.</li><li>Tinbergen, J. (1962). <i>Shaping the world economy: Suggestions for an international economic policy</i>. Twentieth Century Fund. <a href="https://hdl.handle.net/1765/16826">https://hdl.handle.net/1765/16826</a></li></ol></details>
-        <p class="dc">gravity.bizonland.com · <a href="https://doi.org/10.5281/zenodo.23307832" target="_blank" rel="noopener">DOI 10.5281/zenodo.23307832</a></p>
-        <div class="nut"><a class="mo-web" href="https://gravity.bizonland.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.gravitylab" target="_blank" rel="noopener">Google Play ↗</a></span><span class="nhan play"><a href="https://apps.microsoft.com/detail/9NW2Q9V7B5F9" target="_blank" rel="noopener">Microsoft Store ↗</a></span></div>
+      <li class="app" id="ud-gravity-lab" data-phim="assets/video/gravity-lab-trailer.mp4" data-dai="1:00">
+        <div class="ud-cua"><img class="app-anh" src="assets/img/gravity-lab-gioi-thieu.webp" width="1200" height="675" alt="Gravity Lab: Isaac Newton reads under an apple tree at night, beside a tablet showing the Trade room, a globe with trade arcs from Vietnam and the Hoang Sa and Truong Sa archipelagos labelled" loading="lazy" decoding="async"></div>
+        <div class="ud-than">
+          <img class="ud-bi" src="assets/img/xuong/gravity-lab.webp" width="46" height="46" alt="" loading="lazy" decoding="async">
+          <h3>Gravity Lab</h3>
+          <p class="mo-ta"><span class="lang-vi">Phòng thí nghiệm mô hình lực hấp dẫn chạy trên trình duyệt, cho dòng vốn FDI vào Việt Nam.</span><span class="lang-en">A browser-based gravity-model laboratory for FDI into Vietnam.</span><span class="lang-fr">Un laboratoire du modèle de gravité dans le navigateur, pour les IDE au Vietnam.</span></p>
+          <details class="ud-noi"><summary><span class="lang-vi">Nối với luận án</span><span class="lang-en">Link to the dissertation</span><span class="lang-fr">Lien avec la thèse</span></summary>
+            <p class="gl-noi"><span class="lang-vi">Mô hình lực hấp dẫn đọc dòng vốn giữa các nền kinh tế theo quy mô thị trường và khoảng cách <cite>(Tinbergen, 1962; Phan &amp; Do, 2019)</cite>. Luận án hỏi tiếp ở cấp doanh nghiệp: khi rời nước nhà <i>(home country)</i> ra nước sở tại <i>(host country)</i>, doanh nghiệp có hoạt động hiệu quả hơn không, và trong điều kiện thể chế nào. <a href="nghien-cuu.html#quy-dao">Xem câu chuyện ở trang Nghiên cứu →</a></span><span class="lang-en">The gravity model reads capital flows between economies through market size and distance <cite>(Tinbergen, 1962; Phan &amp; Do, 2019)</cite>. The dissertation takes the question down to the firm: when a firm leaves its home country for host countries, does it perform better, and under which institutional conditions? <a href="nghien-cuu.html#quy-dao">Read the story on the Research page →</a></span><span class="lang-fr">Le modèle de gravité lit les flux de capitaux entre économies par la taille du marché et la distance <cite>(Tinbergen, 1962 ; Phan &amp; Do, 2019)</cite>. La thèse pose la question au niveau de l’entreprise : en quittant son pays d’origine <i>(home country)</i> pour des pays d’accueil <i>(host country)</i>, l’entreprise est-elle plus performante, et dans quelles conditions institutionnelles ? <a href="nghien-cuu.html#quy-dao">Lire le récit sur la page Recherche →</a></span></p>
+            <div class="gl-nguon"><p><span class="lang-vi">Tài liệu tham khảo (APA 7)</span><span class="lang-en">References (APA 7)</span><span class="lang-fr">Références (APA 7)</span></p><ol><li>Phan, A. T., &amp; Do, T. H. (2019). Tác động của khoảng cách, quy mô thị trường và dòng vốn FDI vào Việt Nam giai đoạn 2006–2015: Ứng dụng mô hình lực hấp dẫn [The impact of distance, market size and FDI inflows into Vietnam, 2006–2015: Applying the gravity model]. <i>Tạp chí Kinh tế đối ngoại</i>, (114), 14–26.</li><li>Tinbergen, J. (1962). <i>Shaping the world economy: Suggestions for an international economic policy</i>. Twentieth Century Fund. <a href="https://hdl.handle.net/1765/16826">https://hdl.handle.net/1765/16826</a></li></ol></div></details>
+          <p class="dc">gravity.bizonland.com · <a href="https://doi.org/10.5281/zenodo.23307832" target="_blank" rel="noopener">DOI 10.5281/zenodo.23307832</a></p>
+          <div class="nut"><a class="mo-web" href="https://gravity.bizonland.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.gravitylab" target="_blank" rel="noopener">Google Play ↗</a></span><span class="nhan play"><a href="https://apps.microsoft.com/detail/9NW2Q9V7B5F9" target="_blank" rel="noopener">Microsoft Store ↗</a></span></div>
+        </div>
       </li>
-      <li class="app">
-        <h3>AIBIS Global Market Engine</h3>
-        <p><span class="lang-vi">Bộ máy tất định để chọn phương thức thâm nhập thị trường quốc tế.</span><span class="lang-en">A deterministic engine for choosing international market-entry modes.</span><span class="lang-fr">Un moteur déterministe pour choisir le mode d'entrée sur un marché étranger.</span></p>
-        <p class="dc">bizonland.com/app/aibis.html · <a href="https://doi.org/10.5281/zenodo.23317596" target="_blank" rel="noopener">DOI 10.5281/zenodo.23317596</a></p>
-        <div class="nut"><a class="mo-web" href="https://bizonland.com/app/aibis.html" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan"><span class="lang-vi">Chỉ bản web</span><span class="lang-en">Web only</span><span class="lang-fr">Web uniquement</span></span></div>
+      <li class="app" id="ud-aibis">
+        <div class="ud-cua"><img class="app-anh" src="assets/img/xuong/aibis-bia.webp" width="800" height="450" alt="Clay map with landmarks, sailing boats and flags, standing for foreign markets" loading="lazy" decoding="async"></div>
+        <div class="ud-than">
+          <img class="ud-bi" src="assets/img/xuong/aibis.webp" width="46" height="46" alt="" loading="lazy" decoding="async">
+          <h3>AIBIS Global Market Engine</h3>
+          <p class="mo-ta"><span class="lang-vi">Bộ máy tất định để chọn phương thức thâm nhập thị trường quốc tế.</span><span class="lang-en">A deterministic engine for choosing international market-entry modes.</span><span class="lang-fr">Un moteur déterministe pour choisir le mode d'entrée sur un marché étranger.</span></p>
+          <p class="dc">bizonland.com/app/aibis.html · <a href="https://doi.org/10.5281/zenodo.23317596" target="_blank" rel="noopener">DOI 10.5281/zenodo.23317596</a></p>
+          <div class="nut"><a class="mo-web" href="https://bizonland.com/app/aibis.html" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan"><span class="lang-vi">Chỉ bản web</span><span class="lang-en">Web only</span><span class="lang-fr">Web uniquement</span></span></div>
+        </div>
       </li>
-      <li class="app">
-        <img class="app-anh" src="assets/img/vanphong-bia.webp" width="1200" height="675" alt="Le Bureau de Hương: the 3D research office" loading="lazy" decoding="async">
-
-        <h3>Le Bureau de Hương</h3>
-        <p><span class="lang-vi">Văn phòng nghiên cứu 3D chạy ngoại tuyến, có bảng phương thức thâm nhập thị trường cho môn Kinh doanh quốc tế.</span><span class="lang-en">An offline 3D research office with a mode-of-entry board for International Business teaching.</span><span class="lang-fr">Un bureau de recherche 3D hors ligne, avec un tableau des modes d'entrée pour l'enseignement du commerce international.</span></p>
-        <p class="dc">bureau.jemappellehuong.com · <a href="https://doi.org/10.5281/zenodo.22971293" target="_blank" rel="noopener">DOI 10.5281/zenodo.22971293</a> · <a href="vanphong.html"><span class="lang-vi">xem trong trang này</span><span class="lang-en">view on this site</span><span class="lang-fr">voir sur ce site</span></a></p>
-        <div class="nut"><a class="mo-web" href="https://bureau.jemappellehuong.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://apps.microsoft.com/detail/9N8XDGPQ7LHW" target="_blank" rel="noopener">Microsoft Store ↗</a></span><span class="nhan kin"><span class="lang-vi">Android: đang thử nghiệm kín</span><span class="lang-en">Android: closed testing</span><span class="lang-fr">Android : test fermé</span></span></div>
+      <li class="app" id="ud-le-bureau" data-phim="assets/video/vanphong-intro.mp4" data-dai="1:03">
+        <div class="ud-cua"><img class="app-anh" src="assets/img/vanphong-bia.webp" width="1200" height="675" alt="Le Bureau de Hương: the 3D research office" loading="lazy" decoding="async"></div>
+        <div class="ud-than">
+          <img class="ud-bi" src="assets/img/xuong/le-bureau.webp" width="46" height="46" alt="" loading="lazy" decoding="async">
+          <h3>Le Bureau de Hương</h3>
+          <p class="mo-ta"><span class="lang-vi">Văn phòng nghiên cứu 3D chạy ngoại tuyến, có bảng phương thức thâm nhập thị trường cho môn Kinh doanh quốc tế.</span><span class="lang-en">An offline 3D research office with a mode-of-entry board for International Business teaching.</span><span class="lang-fr">Un bureau de recherche 3D hors ligne, avec un tableau des modes d'entrée pour l'enseignement du commerce international.</span></p>
+          <p class="dc">bureau.jemappellehuong.com · <a href="https://doi.org/10.5281/zenodo.22971293" target="_blank" rel="noopener">DOI 10.5281/zenodo.22971293</a> · <a href="vanphong.html"><span class="lang-vi">xem trong trang này</span><span class="lang-en">view on this site</span><span class="lang-fr">voir sur ce site</span></a></p>
+          <div class="nut"><a class="mo-web" href="https://bureau.jemappellehuong.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://apps.microsoft.com/detail/9N8XDGPQ7LHW" target="_blank" rel="noopener">Microsoft Store ↗</a></span><span class="nhan kin"><span class="lang-vi">Android: đang thử nghiệm kín</span><span class="lang-en">Android: closed testing</span><span class="lang-fr">Android : test fermé</span></span></div>
+        </div>
       </li>
-      <li class="app">
-        <img class="app-anh" src="assets/img/trangvien-intro-poster.webp" width="1000" height="562" alt="Le Domaine de Hương: the 3D estate" loading="lazy" decoding="async">
-
-        <h3>Le Domaine de Hương</h3>
-        <p><span class="lang-vi">Trang viên 3D như một tác phẩm độc lập: tám khu, bốn thời khắc ánh sáng, năm mô-đun trò chơi, không gửi yêu cầu mạng nào.</span><span class="lang-en">The 3D estate as a standalone work: eight zones, four lighting states, five gameplay modules, no network request at all.</span><span class="lang-fr">Le domaine 3D comme œuvre autonome : huit zones, quatre éclairages, cinq modules de jeu, aucune requête réseau.</span></p>
-        <p class="dc">domaine.jemappellehuong.com · <a href="https://doi.org/10.5281/zenodo.23539409" target="_blank" rel="noopener">DOI 10.5281/zenodo.23539409</a> · <a href="trangvien.html"><span class="lang-vi">xem trong trang này</span><span class="lang-en">view on this site</span><span class="lang-fr">voir sur ce site</span></a></p>
-        <div class="nut"><a class="mo-web" href="https://domaine.jemappellehuong.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.ledomaine" target="_blank" rel="noopener">Google Play ↗</a></span><span class="nhan play"><a href="https://apps.microsoft.com/detail/9N2CGNCMK48J" target="_blank" rel="noopener">Microsoft Store ↗</a></span></div>
+      <li class="app" id="ud-le-domaine" data-phim="assets/video/trangvien-intro.mp4" data-dai="0:10">
+        <div class="ud-cua"><img class="app-anh" src="assets/img/trangvien-intro-poster.webp" width="1000" height="562" alt="Le Domaine de Hương: the 3D estate" loading="lazy" decoding="async"></div>
+        <div class="ud-than">
+          <img class="ud-bi" src="assets/img/xuong/le-domaine.webp" width="46" height="46" alt="" loading="lazy" decoding="async">
+          <h3>Le Domaine de Hương</h3>
+          <p class="mo-ta"><span class="lang-vi">Trang viên 3D như một tác phẩm độc lập: tám khu, bốn thời khắc ánh sáng, năm mô-đun trò chơi, không gửi yêu cầu mạng nào.</span><span class="lang-en">The 3D estate as a standalone work: eight zones, four lighting states, five gameplay modules, no network request at all.</span><span class="lang-fr">Le domaine 3D comme œuvre autonome : huit zones, quatre éclairages, cinq modules de jeu, aucune requête réseau.</span></p>
+          <p class="dc">domaine.jemappellehuong.com · <a href="https://doi.org/10.5281/zenodo.23539409" target="_blank" rel="noopener">DOI 10.5281/zenodo.23539409</a> · <a href="trangvien.html"><span class="lang-vi">xem trong trang này</span><span class="lang-en">view on this site</span><span class="lang-fr">voir sur ce site</span></a></p>
+          <div class="nut"><a class="mo-web" href="https://domaine.jemappellehuong.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.ledomaine" target="_blank" rel="noopener">Google Play ↗</a></span><span class="nhan play"><a href="https://apps.microsoft.com/detail/9N2CGNCMK48J" target="_blank" rel="noopener">Microsoft Store ↗</a></span></div>
+        </div>
       </li>
     </ul>
   </section>
-  <section class="nhom" id="giang-day" aria-labelledby="giang-day-h">
+  <section class="nhom" id="giang-day" data-nhom="gd" data-loc aria-labelledby="giang-day-h">
     <h2 id="giang-day-h"><span class="lang-vi">Giảng dạy</span><span class="lang-en">Teaching</span><span class="lang-fr">Enseignement</span></h2>
     <p class="mo"><span class="lang-vi">Học liệu và trò chơi cho các học phần khởi nghiệp, soạn thảo văn bản và lịch sử.</span><span class="lang-en">Course material and games for entrepreneurship, document drafting and history.</span><span class="lang-fr">Supports de cours et jeux pour l'entrepreneuriat, la rédaction et l'histoire.</span></p>
     <ul class="luoi">
-      <li class="app">
-        <img class="app-anh" src="assets/img/bizon-gioi-thieu-v2.webp" width="1280" height="720" alt="BizOn introduction image: business simulation game, two advisers on a 3D diorama of orchard, wharf and port" loading="lazy" decoding="async">
-
-        <h3>BizOn: Business Simulation</h3>
-        <p><span class="lang-vi">Trò chơi mô phỏng kinh doanh 3D phong cách đất sét cho môn khởi nghiệp.</span><span class="lang-en">A 3D claymorphism business-simulation game for entrepreneurship education.</span><span class="lang-fr">Un jeu de simulation d'entreprise en 3D, style pâte à modeler, pour l'enseignement de l'entrepreneuriat.</span></p>
-        <p class="dc">bizonland.com · <a href="https://doi.org/10.5281/zenodo.21592241" target="_blank" rel="noopener">DOI 10.5281/zenodo.21592241</a></p>
-        <div class="nut"><a class="mo-web" href="https://bizonland.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.bizon" target="_blank" rel="noopener">Google Play ↗</a></span><span class="nhan play"><a href="https://apps.microsoft.com/detail/9MVDTHNNN8ZK" target="_blank" rel="noopener">Microsoft Store ↗</a></span></div>
+      <li class="app" id="ud-bizon" data-phim="assets/video/bizon-intro-en.mp4" data-dai="1:03">
+        <div class="ud-cua"><img class="app-anh" src="assets/img/bizon-gioi-thieu-v2.webp" width="1280" height="720" alt="BizOn introduction image: business simulation game, two advisers on a 3D diorama of orchard, wharf and port" loading="lazy" decoding="async"></div>
+        <div class="ud-than">
+          <img class="ud-bi" src="assets/img/xuong/bizon.webp" width="46" height="46" alt="" loading="lazy" decoding="async">
+          <h3>BizOn: Business Simulation</h3>
+          <p class="mo-ta"><span class="lang-vi">Trò chơi mô phỏng kinh doanh 3D phong cách đất sét cho môn khởi nghiệp.</span><span class="lang-en">A 3D claymorphism business-simulation game for entrepreneurship education.</span><span class="lang-fr">Un jeu de simulation d'entreprise en 3D, style pâte à modeler, pour l'enseignement de l'entrepreneuriat.</span></p>
+          <p class="dc">bizonland.com · <a href="https://doi.org/10.5281/zenodo.21592241" target="_blank" rel="noopener">DOI 10.5281/zenodo.21592241</a></p>
+          <div class="nut"><a class="mo-web" href="https://bizonland.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.bizon" target="_blank" rel="noopener">Google Play ↗</a></span><span class="nhan play"><a href="https://apps.microsoft.com/detail/9MVDTHNNN8ZK" target="_blank" rel="noopener">Microsoft Store ↗</a></span></div>
+        </div>
       </li>
-      <li class="app">
-        <img class="app-anh" src="assets/img/enquiz-intro-poster.webp" width="1000" height="562" alt="EnQuiz introduction poster: entrepreneurship quiz" loading="lazy" decoding="async">
-
-        <h3>EnQuiz: Entrepreneurship</h3>
-        <p><span class="lang-vi">Ứng dụng ôn tập trắc nghiệm song ngữ cho môn khởi nghiệp: chạy ngoại tuyến, 300 câu hỏi, cài được lên máy.</span><span class="lang-en">An offline-first bilingual quiz app for entrepreneurship revision: 300 questions, installable.</span><span class="lang-fr">Une application de révision bilingue hors ligne pour l'entrepreneuriat : 300 questions, installable.</span></p>
-        <p class="dc">enquiz.bizonland.com · <a href="https://doi.org/10.5281/zenodo.21850735" target="_blank" rel="noopener">DOI 10.5281/zenodo.21850735</a></p>
-        <div class="nut"><a class="mo-web" href="https://enquiz.bizonland.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.enquiz" target="_blank" rel="noopener">Google Play ↗</a></span><span class="nhan play"><a href="https://apps.microsoft.com/detail/9NDM44N15NPW" target="_blank" rel="noopener">Microsoft Store ↗</a></span></div>
+      <li class="app" id="ud-enquiz" data-phim="assets/video/enquiz-intro.mp4" data-dai="0:22">
+        <div class="ud-cua"><img class="app-anh" src="assets/img/enquiz-intro-poster.webp" width="1000" height="562" alt="EnQuiz introduction poster: entrepreneurship quiz" loading="lazy" decoding="async"></div>
+        <div class="ud-than">
+          <img class="ud-bi" src="assets/img/xuong/enquiz.webp" width="46" height="46" alt="" loading="lazy" decoding="async">
+          <h3>EnQuiz: Entrepreneurship</h3>
+          <p class="mo-ta"><span class="lang-vi">Ứng dụng ôn tập trắc nghiệm song ngữ cho môn khởi nghiệp: chạy ngoại tuyến, 300 câu hỏi, cài được lên máy.</span><span class="lang-en">An offline-first bilingual quiz app for entrepreneurship revision: 300 questions, installable.</span><span class="lang-fr">Une application de révision bilingue hors ligne pour l'entrepreneuriat : 300 questions, installable.</span></p>
+          <p class="dc">enquiz.bizonland.com · <a href="https://doi.org/10.5281/zenodo.21850735" target="_blank" rel="noopener">DOI 10.5281/zenodo.21850735</a></p>
+          <div class="nut"><a class="mo-web" href="https://enquiz.bizonland.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.enquiz" target="_blank" rel="noopener">Google Play ↗</a></span><span class="nhan play"><a href="https://apps.microsoft.com/detail/9NDM44N15NPW" target="_blank" rel="noopener">Microsoft Store ↗</a></span></div>
+        </div>
       </li>
-      <li class="app">
-        <img class="app-anh" src="assets/img/comdraft-app.webp" width="1080" height="578" alt="ComDraft app screen for drafting official documents" loading="lazy" decoding="async">
-
-        <h3>ComDraft</h3>
-        <p><span class="lang-vi">Trọn gói học liệu: năm bộ bài giảng, ba sổ thực hành, ngân hàng 200 câu hỏi, tám video có phụ đề và một ứng dụng ôn tập ngoại tuyến.</span><span class="lang-en">A full teaching package: five lecture decks, three lab workbooks, a 200-question bank, eight subtitled videos and an offline revision app.</span><span class="lang-fr">Un ensemble pédagogique complet : cinq diaporamas, trois cahiers d'exercices, une banque de 200 questions, huit vidéos sous-titrées et une application de révision hors ligne.</span></p>
-        <p class="dc">comdraft.jemappellehuong.com · <a href="https://doi.org/10.5281/zenodo.22003676" target="_blank" rel="noopener">DOI 10.5281/zenodo.22003676</a></p>
-        <div class="nut"><a class="mo-web" href="https://comdraft.jemappellehuong.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.comdraft" target="_blank" rel="noopener">Google Play ↗</a></span><span class="nhan play"><a href="https://apps.microsoft.com/detail/9PMVF1TWN4G9" target="_blank" rel="noopener">Microsoft Store ↗</a></span></div>
+      <li class="app" id="ud-comdraft" data-phim="assets/video/comdraft-promo.mp4" data-dai="0:10">
+        <div class="ud-cua"><img class="app-anh" src="assets/img/comdraft-app.webp" width="1080" height="578" alt="ComDraft app screen for drafting official documents" loading="lazy" decoding="async"></div>
+        <div class="ud-than">
+          <img class="ud-bi" src="assets/img/xuong/comdraft.webp" width="46" height="46" alt="" loading="lazy" decoding="async">
+          <h3>ComDraft</h3>
+          <p class="mo-ta"><span class="lang-vi">Trọn gói học liệu: năm bộ bài giảng, ba sổ thực hành, ngân hàng 200 câu hỏi, tám video có phụ đề và một ứng dụng ôn tập ngoại tuyến.</span><span class="lang-en">A full teaching package: five lecture decks, three lab workbooks, a 200-question bank, eight subtitled videos and an offline revision app.</span><span class="lang-fr">Un ensemble pédagogique complet : cinq diaporamas, trois cahiers d'exercices, une banque de 200 questions, huit vidéos sous-titrées et une application de révision hors ligne.</span></p>
+          <p class="dc">comdraft.jemappellehuong.com · <a href="https://doi.org/10.5281/zenodo.22003676" target="_blank" rel="noopener">DOI 10.5281/zenodo.22003676</a></p>
+          <div class="nut"><a class="mo-web" href="https://comdraft.jemappellehuong.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://play.google.com/store/apps/details?id=io.github.thuyhuongctu.comdraft" target="_blank" rel="noopener">Google Play ↗</a></span><span class="nhan play"><a href="https://apps.microsoft.com/detail/9PMVF1TWN4G9" target="_blank" rel="noopener">Microsoft Store ↗</a></span></div>
+        </div>
       </li>
-      <li class="app">
-        <img class="app-anh" src="assets/img/cham-tan-loc-poster.webp" width="1000" height="562" alt="CHAM Homestay case: one night on Tân Lộc island" loading="lazy" decoding="async">
-
-        <h3>CHAM Homestay: Business Case</h3>
-        <p><span class="lang-vi">Tình huống giảng dạy khởi sự doanh nghiệp: homestay sinh thái trên cù lao Tân Lộc, Cần Thơ, viết cùng PGS.TS. Phan Anh Tú.</span><span class="lang-en">A teaching case in new venture creation: an eco-homestay on Tân Lộc river island, Cần Thơ, written with Assoc. Prof. Dr. Phan Anh Tú.</span><span class="lang-fr">Une étude de cas en création d'entreprise : un écohébergement sur l'île fluviale de Tân Lộc, Cần Thơ, écrite avec Phan Anh Tú.</span></p>
-        <p class="dc">bizonland.com/cham · <a href="https://doi.org/10.5281/zenodo.23720576" target="_blank" rel="noopener">DOI 10.5281/zenodo.23720576</a></p>
-        <div class="nut"><a class="mo-web" href="https://bizonland.com/cham/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://apps.microsoft.com/detail/9PFB7G1X0M0C" target="_blank" rel="noopener">Microsoft Store ↗</a></span><span class="nhan kin"><span class="lang-vi">Android: đang thử nghiệm kín</span><span class="lang-en">Android: closed testing</span><span class="lang-fr">Android : test fermé</span></span></div>
+      <li class="app" id="ud-cham">
+        <div class="ud-cua"><img class="app-anh" src="assets/img/cham-tan-loc-poster.webp" width="1000" height="562" alt="CHAM Homestay case: one night on Tân Lộc island" loading="lazy" decoding="async"></div>
+        <div class="ud-than">
+          <img class="ud-bi" src="assets/img/xuong/cham.webp" width="46" height="46" alt="" loading="lazy" decoding="async">
+          <h3>CHAM Homestay: Business Case</h3>
+          <p class="mo-ta"><span class="lang-vi">Tình huống giảng dạy khởi sự doanh nghiệp: homestay sinh thái trên cù lao Tân Lộc, Cần Thơ, viết cùng PGS.TS. Phan Anh Tú.</span><span class="lang-en">A teaching case in new venture creation: an eco-homestay on Tân Lộc river island, Cần Thơ, written with Assoc. Prof. Dr. Phan Anh Tú.</span><span class="lang-fr">Une étude de cas en création d'entreprise : un écohébergement sur l'île fluviale de Tân Lộc, Cần Thơ, écrite avec Phan Anh Tú.</span></p>
+          <p class="dc">bizonland.com/cham · <a href="https://doi.org/10.5281/zenodo.23720576" target="_blank" rel="noopener">DOI 10.5281/zenodo.23720576</a></p>
+          <div class="nut"><a class="mo-web" href="https://bizonland.com/cham/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://apps.microsoft.com/detail/9PFB7G1X0M0C" target="_blank" rel="noopener">Microsoft Store ↗</a></span><span class="nhan kin"><span class="lang-vi">Android: đang thử nghiệm kín</span><span class="lang-en">Android: closed testing</span><span class="lang-fr">Android : test fermé</span></span></div>
+        </div>
       </li>
-      <li class="app">
-        <h3><span class="lang-vi">Cổng Trò Chơi Sử Việt</span><span class="lang-en">Vietnamese History Games</span><span class="lang-fr">Jeux d'histoire du Vietnam</span></h3>
-        <p><span class="lang-vi">Năm trò chơi lịch sử chạy trên trình duyệt: Vân Đồn (1149, 2D và 3D), Bắc Hải Đảo (1780, 2D và 3D), Chợ Nổi (thế kỷ XIX).</span><span class="lang-en">Five history games in the browser: Vân Đồn (1149, 2D and 3D), Bắc Hải Đảo (1780, 2D and 3D), Chợ Nổi (19th century).</span><span class="lang-fr">Cinq jeux d'histoire dans le navigateur : Vân Đồn (1149, 2D et 3D), Bắc Hải Đảo (1780, 2D et 3D), Chợ Nổi (XIXe siècle).</span></p>
-        <p class="dc">games.jemappellehuong.com · <a href="https://doi.org/10.5281/zenodo.21850564" target="_blank" rel="noopener">DOI 10.5281/zenodo.21850564</a></p>
-        <div class="nut"><a class="mo-web" href="https://games.jemappellehuong.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://apps.microsoft.com/detail/9NG29ZK443DG" target="_blank" rel="noopener">Microsoft Store ↗</a></span><span class="nhan kin"><span class="lang-vi">Android: đang thử nghiệm kín</span><span class="lang-en">Android: closed testing</span><span class="lang-fr">Android : test fermé</span></span></div>
+      <li class="app" id="ud-su-viet">
+        <div class="ud-cua"><img class="app-anh" src="assets/img/bia-ds-su-viet.webp" width="1280" height="720" alt="Vietnamese History Game Portal cover: a clay trading port with boats, stilt houses and market stalls" loading="lazy" decoding="async"></div>
+        <div class="ud-than">
+          <img class="ud-bi" src="assets/img/xuong/su-viet.webp" width="46" height="46" alt="" loading="lazy" decoding="async">
+          <h3><span class="lang-vi">Cổng Trò Chơi Sử Việt</span><span class="lang-en">Vietnamese History Games</span><span class="lang-fr">Jeux d'histoire du Vietnam</span></h3>
+          <p class="mo-ta"><span class="lang-vi">Năm trò chơi lịch sử chạy trên trình duyệt: Vân Đồn (1149, 2D và 3D), Bắc Hải Đảo (1780, 2D và 3D), Chợ Nổi (thế kỷ XIX).</span><span class="lang-en">Five history games in the browser: Vân Đồn (1149, 2D and 3D), Bắc Hải Đảo (1780, 2D and 3D), Chợ Nổi (19th century).</span><span class="lang-fr">Cinq jeux d'histoire dans le navigateur : Vân Đồn (1149, 2D et 3D), Bắc Hải Đảo (1780, 2D et 3D), Chợ Nổi (XIXe siècle).</span></p>
+          <p class="dc">games.jemappellehuong.com · <a href="https://doi.org/10.5281/zenodo.21850564" target="_blank" rel="noopener">DOI 10.5281/zenodo.21850564</a></p>
+          <div class="nut"><a class="mo-web" href="https://games.jemappellehuong.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://apps.microsoft.com/detail/9NG29ZK443DG" target="_blank" rel="noopener">Microsoft Store ↗</a></span><span class="nhan kin"><span class="lang-vi">Android: đang thử nghiệm kín</span><span class="lang-en">Android: closed testing</span><span class="lang-fr">Android : test fermé</span></span></div>
+        </div>
       </li>
     </ul>
   </section>
-  <section class="nhom" id="am-nhac" aria-labelledby="am-nhac-h">
+  <section class="nhom" id="am-nhac" data-nhom="an" data-loc aria-labelledby="am-nhac-h">
     <h2 id="am-nhac-h"><span class="lang-vi">Âm nhạc</span><span class="lang-en">Music</span><span class="lang-fr">Musique</span></h2>
     <p class="mo"><span class="lang-vi">Hai ứng dụng nghe nhạc có lời chạy theo bài.</span><span class="lang-en">Two music apps with lyrics that follow the song.</span><span class="lang-fr">Deux applications musicales dont les paroles suivent la chanson.</span></p>
     <ul class="luoi">
-      <li class="app">
-        <img class="app-anh" src="assets/img/chansonia-app-poster-v2.webp" width="1000" height="562" alt="Chansonia app screen: the lyric songbook" loading="lazy" decoding="async">
-
-        <h3>Chansonia: Lyric Songbook</h3>
-        <p><span class="lang-vi">Trình phát nhạc chạy lời theo nhịp cho album «La lampe, le fleuve et les couleurs».</span><span class="lang-en">A lyrics-synchronised player for the album «La lampe, le fleuve et les couleurs».</span><span class="lang-fr">Un lecteur aux paroles synchronisées pour l'album «La lampe, le fleuve et les couleurs».</span></p>
-        <p class="dc">chansonia.jemappellehuong.com · <a href="https://doi.org/10.5281/zenodo.22172794" target="_blank" rel="noopener">DOI 10.5281/zenodo.22172794</a></p>
-        <div class="nut"><a class="mo-web" href="https://chansonia.jemappellehuong.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://play.google.com/store/apps/details?id=com.jemappellehuong.songbook" target="_blank" rel="noopener">Google Play ↗</a></span><span class="nhan play"><a href="https://apps.microsoft.com/detail/9MVZ61RDPQXK" target="_blank" rel="noopener">Microsoft Store ↗</a></span></div>
+      <li class="app" id="ud-chansonia">
+        <div class="ud-cua"><img class="app-anh" src="assets/img/chansonia-app-poster-v2.webp" width="1000" height="562" alt="Chansonia app screen: the lyric songbook" loading="lazy" decoding="async"></div>
+        <div class="ud-than">
+          <img class="ud-bi" src="assets/img/xuong/chansonia.webp" width="46" height="46" alt="" loading="lazy" decoding="async">
+          <h3>Chansonia: Lyric Songbook</h3>
+          <p class="mo-ta"><span class="lang-vi">Trình phát nhạc chạy lời theo nhịp cho album «La lampe, le fleuve et les couleurs».</span><span class="lang-en">A lyrics-synchronised player for the album «La lampe, le fleuve et les couleurs».</span><span class="lang-fr">Un lecteur aux paroles synchronisées pour l'album «La lampe, le fleuve et les couleurs».</span></p>
+          <p class="dc">chansonia.jemappellehuong.com · <a href="https://doi.org/10.5281/zenodo.22172794" target="_blank" rel="noopener">DOI 10.5281/zenodo.22172794</a></p>
+          <div class="nut"><a class="mo-web" href="https://chansonia.jemappellehuong.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://play.google.com/store/apps/details?id=com.jemappellehuong.songbook" target="_blank" rel="noopener">Google Play ↗</a></span><span class="nhan play"><a href="https://apps.microsoft.com/detail/9MVZ61RDPQXK" target="_blank" rel="noopener">Microsoft Store ↗</a></span></div>
+        </div>
       </li>
-      <li class="app">
-        <img class="app-anh" src="assets/img/wct-trailer-poster.webp" width="672" height="448" alt="We Create Tomorrow trailer poster" loading="lazy" decoding="async">
-
-        <h3>We Create Tomorrow</h3>
-        <p><span class="lang-vi">Karaoke song ngữ cho bài ca của Trường Kinh tế, Đại học Cần Thơ, cùng PGS.TS. Phan Anh Tú.</span><span class="lang-en">Bilingual karaoke for the anthem of the School of Economics, Can Tho University, with Assoc. Prof. Dr. Phan Anh Tú.</span><span class="lang-fr">Karaoké bilingue de l'hymne de l'École d'économie, Université de Cần Thơ, avec Phan Anh Tú.</span></p>
-        <p class="dc">wct.jemappellehuong.com · <a href="https://doi.org/10.5281/zenodo.22080060" target="_blank" rel="noopener">DOI 10.5281/zenodo.22080060</a></p>
-        <div class="nut"><a class="mo-web" href="https://wct.jemappellehuong.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://chansonia.jemappellehuong.com/app/b/we-create-tomorrow/" target="_blank" rel="noopener"><span class="lang-vi">Có trong app Chansonia ↗</span><span class="lang-en">Also in the Chansonia app ↗</span><span class="lang-fr">Aussi dans l’appli Chansonia ↗</span></a></span></div>
+      <li class="app" id="ud-wct" data-phim="assets/video/wct-trailer.mp4" data-dai="0:06">
+        <div class="ud-cua"><img class="app-anh" src="assets/img/wct-trailer-poster.webp" width="672" height="448" alt="We Create Tomorrow trailer poster" loading="lazy" decoding="async"></div>
+        <div class="ud-than">
+          <img class="ud-bi" src="assets/img/xuong/wct.webp" width="46" height="46" alt="" loading="lazy" decoding="async">
+          <h3>We Create Tomorrow</h3>
+          <p class="mo-ta"><span class="lang-vi">Karaoke song ngữ cho bài ca của Trường Kinh tế, Đại học Cần Thơ, cùng PGS.TS. Phan Anh Tú.</span><span class="lang-en">Bilingual karaoke for the anthem of the School of Economics, Can Tho University, with Assoc. Prof. Dr. Phan Anh Tú.</span><span class="lang-fr">Karaoké bilingue de l'hymne de l'École d'économie, Université de Cần Thơ, avec Phan Anh Tú.</span></p>
+          <p class="dc">wct.jemappellehuong.com · <a href="https://doi.org/10.5281/zenodo.22080060" target="_blank" rel="noopener">DOI 10.5281/zenodo.22080060</a></p>
+          <div class="nut"><a class="mo-web" href="https://wct.jemappellehuong.com/" target="_blank" rel="noopener"><span class="lang-vi">Mở bản web</span><span class="lang-en">Open on the web</span><span class="lang-fr">Ouvrir sur le web</span> ↗</a><span class="nhan play"><a href="https://chansonia.jemappellehuong.com/app/b/we-create-tomorrow/" target="_blank" rel="noopener"><span class="lang-vi">Có trong app Chansonia ↗</span><span class="lang-en">Also in the Chansonia app ↗</span><span class="lang-fr">Aussi dans l’appli Chansonia ↗</span></a></span></div>
+        </div>
       </li>
     </ul>
   </section>
   <!-- 30/12/2026: công cụ của người khác. Dùng article.app và nút «mo-web ngoai» để không bị đếm vào số ứng dụng của trang. -->
-  <section class="nhom" id="tien-ich" aria-labelledby="tien-ich-h">
+  <section class="nhom" id="tien-ich" data-nhom="ti" aria-labelledby="tien-ich-h">
     <h2 id="tien-ich-h"><span class="lang-vi">Tiện ích tra cứu</span><span class="lang-en">Research utilities</span><span class="lang-fr">Outils de recherche</span></h2>
     <p class="mo"><span class="lang-vi">Công cụ của tác giả và cơ quan khác, hữu ích cho nghiên cứu sinh và học viên cao học.</span><span class="lang-en">Tools by other authors and agencies, useful for PhD and master’s students.</span><span class="lang-fr">Des outils d’autres auteurs et organismes, utiles en doctorat et en master.</span></p>
+    <div class="ud-tien-ich">
     <article class="app">
       <h3>EduFind</h3>
       <p><span class="lang-vi">Tra cứu tạp chí khoa học được Hội đồng Giáo sư nhà nước tính điểm theo Quyết định số 26/QĐ-HĐGSNN ngày 11/7/2025, đủ 28 ngành và liên ngành. Lọc theo mức điểm, năm đăng, Q1–Q4, Open Access và APC; đối chiếu ISSN và website của tạp chí. Tra cứu không cần tài khoản.</span><span class="lang-en">Look up the journals scored by Vietnam’s State Council for Professorship under Decision No. 26/QĐ-HĐGSNN of 11 July 2025, across all 28 disciplines. Filter by score, publication year, Q1–Q4, Open Access and APC; check ISSNs and journal websites. No account needed to search.</span><span class="lang-fr">Recherche des revues scientifiques notées par le Conseil d’État du professorat du Vietnam selon la décision n° 26/QĐ-HĐGSNN du 11 juillet 2025, pour les 28 disciplines. Filtres par note, année de parution, Q1–Q4, Open Access et APC&nbsp;; vérification des ISSN et des sites des revues. Aucun compte requis pour chercher.</span></p>
@@ -286,12 +302,13 @@ header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:
       <p class="dc"><span class="lang-vi">Mức điểm cụ thể do Hội đồng từng ngành quyết định. Trước khi nộp hồ sơ, cần đối chiếu với văn bản gốc.</span><span class="lang-en">The exact score is decided by each discipline’s council. Check the original decision before using it in an application.</span><span class="lang-fr">La note exacte est fixée par le conseil de chaque discipline. À vérifier dans la décision d’origine avant tout dépôt de dossier.</span></p>
       <div class="nut"><a class="mo-web ngoai" href="https://edufind.isavn.edu.vn/" target="_blank" rel="noopener"><span class="lang-vi">Mở EduFind</span><span class="lang-en">Open EduFind</span><span class="lang-fr">Ouvrir EduFind</span> ↗</a><span class="nhan play"><a href="https://edufind.isavn.edu.vn/kinh-te/" target="_blank" rel="noopener"><span class="lang-vi">Ngành Kinh tế ↗</span><span class="lang-en">Economics ↗</span><span class="lang-fr">Économie ↗</span></a></span><span class="nhan play"><a href="https://edufind.isavn.edu.vn/giao-duc/" target="_blank" rel="noopener"><span class="lang-vi">Khoa học Giáo dục ↗</span><span class="lang-en">Education ↗</span><span class="lang-fr">Éducation ↗</span></a></span></div>
     </article>
-    <article class="app" style="margin-top:14px">
+    <article class="app">
       <h3><span class="lang-vi">Kiểm tra văn bản ký số</span><span class="lang-en">Digital signature check</span><span class="lang-fr">Vérification de signature numérique</span></h3>
       <p><span class="lang-vi">Kiểm tra văn bản PDF hoặc XML đã ký số, chẳng hạn quyết định hay giấy chứng nhận bản điện tử, trên trang của Trung tâm Chứng thực điện tử quốc gia. Trên trang ấy, chọn mục «Kiểm tra văn bản ký số».</span><span class="lang-en">Check a digitally signed PDF or XML document, such as an electronic decision or certificate, on the website of Vietnam’s National Electronic Authentication Centre. On that site, choose «Kiểm tra văn bản ký số».</span><span class="lang-fr">Vérifiez un document PDF ou XML signé numériquement, par exemple une décision ou un certificat électronique, sur le site du Centre national d’authentification électronique du Vietnam. Sur ce site, choisissez «&nbsp;Kiểm tra văn bản ký số&nbsp;».</span></p>
       <p class="dc"><span class="lang-vi">Cơ quan: Trung tâm Chứng thực điện tử quốc gia (NEAC)</span><span class="lang-en">Agency: National Electronic Authentication Centre (NEAC)</span><span class="lang-fr">Organisme&nbsp;: Centre national d’authentification électronique (NEAC)</span> · neac.gov.vn</p>
       <div class="nut"><a class="mo-web ngoai" href="https://neac.gov.vn/vi" target="_blank" rel="noopener"><span class="lang-vi">Mở trang NEAC</span><span class="lang-en">Open the NEAC site</span><span class="lang-fr">Ouvrir le site du NEAC</span> ↗</a></div>
     </article>
+    </div>
   </section>
   <aside class="ghichu">
     <p><span class="lang-vi">Bản Android của phần lớn ứng dụng là lớp vỏ Trusted Web Activity: nó mở chính trang web của ứng dụng toàn màn hình, nên nội dung luôn khớp bản web. Chansonia là ngoại lệ: nhạc được đóng gói sẵn trong ứng dụng.</span><span class="lang-en">Most Android builds are Trusted Web Activity shells: they open the app's own website full screen, so the content always matches the web version. Chansonia is the exception: its music is packaged inside the app.</span><span class="lang-fr">La plupart des versions Android sont des coquilles Trusted Web Activity : elles ouvrent en plein écran le site de l'application, donc le contenu suit toujours la version web. Chansonia fait exception : sa musique est intégrée à l'application.</span></p>
@@ -304,8 +321,6 @@ header.page::after{content:"";display:block;margin:26px auto 0;width:84%;height:
 <script>document.getElementById('tg').addEventListener('click',function(){var r=document.documentElement;var c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('huong_theme',n);}catch(e){}});</script>
 <script>(function(){var r=document.documentElement;var b=document.querySelectorAll(".langtog button[data-lang]");function set(l){r.setAttribute("lang",l);b.forEach(function(x){x.classList.toggle("active",x.getAttribute("data-lang")===l);});try{localStorage.setItem("huong_lang",l);}catch(e){}}b.forEach(function(x){x.addEventListener("click",function(){set(x.getAttribute("data-lang"));});});var s="en";try{s=localStorage.getItem("huong_lang")||"en";}catch(e){}set(s);})();</script>
 <script src="assets/js/music.js" defer></script>
+<script src="assets/js/xuong-ung-dung.js" defer></script>
 <script src="assets/js/site-chrome.js" defer></script>
-<script src="assets/js/tranh-dong-2d.js" defer></script>
-<script src="assets/js/dia-cau-trang-con.js" defer></script>
-<script src="assets/js/song-dong.js" defer></script>
 </body></html>
