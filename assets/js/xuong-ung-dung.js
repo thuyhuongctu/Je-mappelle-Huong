@@ -34,11 +34,13 @@
       }
       a.addEventListener('click', function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        if (window.CHUYEN_BAY && CHUYEN_BAY.toi(a)) { clearTimeout(cho); e.preventDefault(); chon(a); return; }   // chuyen-bay.js: Hương bay tới, hành tinh mở thành quả cầu
         if (a === dang) { hienHet(); return; }          // bấm lần nữa (hoặc máy tính đã rê chuột vào): đi tới thẻ ứng dụng
         clearTimeout(cho); e.preventDefault(); chon(a);
       });
     });
     man.querySelector('.m-xem').addEventListener('click', function () { hienHet(); });
+    window.XUONG = { chon: chon };
     dang = ht[0]; dang.setAttribute('aria-current', 'true');   // bảng của ứng dụng đầu đã viết sẵn trong trang
   }
 
