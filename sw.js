@@ -139,7 +139,7 @@ const CORE = [
   'assets/img/huong_clay_portrait-216.webp',
   'assets/img/huong-ai-thuyen-v3-320.webp',
   // 16/12/2026: ảnh thẻ khối «Đi tiếp» (site-chrome.js), để đọc được khi mất mạng
-  // 31/12/2026: ba ảnh mới vuon-so-640-v3, hop-tac-640-v1, cong-bo-640-v2 (114 KB) không vào CORE để CORE dưới 3,5 MB; vẫn lưu đệm khi trang dùng tới.
+  // 31/12/2026: ba ảnh mới vuon-so-640-v3, hop-tac-640-v2, cong-bo-640-v2 (96 KB) không vào CORE để CORE dưới 3,5 MB; vẫn lưu đệm khi trang dùng tới.
   'assets/img/di-tiep/blog-480.webp',
   'assets/img/di-tiep/du-an-480.webp',
   'assets/img/di-tiep/trang-vien-480.webp',
