@@ -26,8 +26,6 @@
 .tap-chi header.page.co-anh .dau-anh .dia-cau-ve{position:absolute;left:24%;bottom:2%;width:min(460px,41vw);aspect-ratio:1;
   transform:translateX(-50%);pointer-events:none}
 .tap-chi header.page.co-anh .dau-anh.co-dia-cau-ve::before{display:none}
-/* Bản đồ Việt Nam chìm (site-chrome.js) dời sang trái để không bị Hương AI che ở các trang kiểu Tạp chí */
-@media (min-width:1151px){body:has(.wrap.tap-chi) #vnmark{right:auto;left:1.5%}}
 .tap-chi header.page.co-anh .dau-anh img{position:relative;height:clamp(300px,34vw,470px);max-width:none}
 
 /* Các mục: nhãn và số bên trái, nội dung bên phải */
