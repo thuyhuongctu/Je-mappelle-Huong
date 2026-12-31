@@ -2,7 +2,7 @@
 
 Duyệt 28/12/2026, chặng 5 sửa 29/12/2026, chị thu giọng 29/12/2026. Thay cho bản 3 (`loi-dan-bay-cung-huong-v3.md`).
 
-Giọng: `01-v7.mp3` … `06-v7.mp3` trong `assets/audio/bay-cung-huong/<vi|en|fr>/`, khai trong `danh-sach.json`; các bản cũ giữ nguyên.
+Giọng: `01-v7.mp3` … `06-v7.mp3` trong `assets/audio/bay-cung-huong/<vi|en|fr>/`, khai trong `danh-sach.json`; các bản cũ giữ nguyên. Riêng chặng 2 tiếng Việt dùng `02-v8.mp3` từ 31/12/2026: chị thu lại với «Phó giáo sư, tiến sĩ Phan Anh Tú».
 Phụ đề: mảng `LOI` trong `assets/js/bay-cung-huong.js`, giống từng chữ với lời dưới đây. Sửa lời thì phải thu lại tệp ấy, đổi cả hai cùng một lần.
 
 ## Tiếng Việt
@@ -13,7 +13,7 @@ Xin chào, tôi là Đỗ Thùy Hương, giảng viên và nhà nghiên cứu �
 
 ### 02 · Nghiên cứu
 
-Ra nước ngoài, doanh nghiệp có khá hơn không? Phó giáo sư Phan Anh Tú và tôi đã gộp kết quả của một trăm mười ba nghiên cứu để tìm câu trả lời. Tính trung bình, doanh nghiệp hoạt động ở nước ngoài nhiều hơn có kết quả tốt hơn, nhưng chỉ một chút. Còn từng nghiên cứu thì mỗi bài mỗi khác, như mỗi hành tinh đi một quỹ đạo riêng.
+Ra nước ngoài, doanh nghiệp có khá hơn không? Phó giáo sư, tiến sĩ Phan Anh Tú và tôi đã gộp kết quả của một trăm mười ba nghiên cứu để tìm câu trả lời. Tính trung bình, doanh nghiệp hoạt động ở nước ngoài nhiều hơn có kết quả tốt hơn, nhưng chỉ một chút. Còn từng nghiên cứu thì mỗi bài mỗi khác, như mỗi hành tinh đi một quỹ đạo riêng.
 
 ### 03 · Năm mươi nền kinh tế
 
