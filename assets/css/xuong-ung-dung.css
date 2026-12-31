@@ -194,7 +194,8 @@ html:is(.sc-san,.sc-co-menu) .dmnav ~ .wrap.xuong{padding-top:14px}
   .ud-man>.m-bia{display:none}.ud-man>.m-bi{display:block}
   .ud-man .m-ten{font-size:1.2rem}
   .ud-man .m-mo{font-size:.9rem;-webkit-line-clamp:2;min-height:3em}
-  .ud-man .m-nut{grid-column:1/-1;flex-direction:row}.ud-man .m-nut a{flex:1;padding:0 10px}
+  /* chừa góc phải cho nút nhạc nổi (site-chrome), để nó không đè lên «Xem chi tiết» */
+  .ud-man .m-nut{grid-column:1/-1;flex-direction:row;padding-right:58px}.ud-man .m-nut a{flex:1;padding:0 10px}
   .ud-loi{order:5;margin:16px 6px 4px;font-size:.95rem;max-width:none}
   .ud-dau::before{width:min(74%,320px);bottom:auto;top:clamp(400px,114vw,560px)}
   .xuong .nhom>h2::after{display:none}
@@ -205,4 +206,8 @@ html:is(.sc-san,.sc-co-menu) .dmnav ~ .wrap.xuong{padding-top:14px}
   .ud-tien-ich,.xuong .ghichu{grid-template-columns:minmax(0,1fr)}
 }
 @media (forced-colors:active){.ud-ht img{border:2px solid ButtonText}.ud-dau{border:1px solid CanvasText}}
+/* Bản đồ Việt Nam chìm của khung chung: khối nội dung trang này rộng, để nguyên bên phải thì chỉ ló ra nửa nhãn đảo. Đặt
+   gọn vào lề trái như các trang tạp chí; màn không đủ lề thì cất đi (bản đồ đủ vẫn có ở các trang khác). */
+@media (min-width:1151px) and (max-width:1719px){body:has(.wrap.xuong) #vnmark{display:none}}
+@media (min-width:1720px){body:has(.wrap.xuong) #vnmark{right:auto;left:1.5%}}
 @media print{.ud-quy-dao,.ud-man,.ud-loc,.ud-phim{display:none!important}.ud-dau{color:#000;background:none;box-shadow:none}.ud-chu h1,.ud-loi{color:#000}}
