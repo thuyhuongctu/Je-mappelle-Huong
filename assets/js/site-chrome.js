@@ -529,6 +529,7 @@
         '<div><a href="https://chansonia.jemappellehuong.com/" target="_blank" rel="noopener">Chansonia</a></div>' +
         '<div><a href="https://games.jemappellehuong.com/" target="_blank" rel="noopener">Su Viet Games</a></div>' +
         '<div><a href="https://bizonland.com/ho-chieu-sau-rieng.html" target="_blank" rel="noopener">Durian Passport</a></div>' +
+        '<div><a href="https://bizonland.com/xuong-nhan-hieu/" target="_blank" rel="noopener">Local Specialty Brand Lab</a></div>' +
         '<div><a href="https://bureau.jemappellehuong.com/" target="_blank" rel="noopener">Le Bureau de Huong</a></div>' +
         '<div><a href="https://domaine.jemappellehuong.com/" target="_blank" rel="noopener">Le Domaine de Huong</a></div></div>' +
         '</div>' +
