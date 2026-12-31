@@ -61,6 +61,28 @@ html:is(.sc-san,.sc-co-menu) .dmnav ~ .wrap.xuong{padding-top:14px}
 .ud-ht a:focus-visible{outline:3px solid #fff;outline-offset:7px}
 @media (hover:hover){.ud-ht a:hover img,.ud-ht a:hover::before{transform:scale(1.1)}}
 
+/* Chuyến bay của Hương (chuyen-bay.js): quả cầu thủy tinh, Hương bay và ba nút */
+.dang-bay .ud-ht li,.dang-bay .ud-huong{animation:none}
+.cb{position:absolute;inset:0;z-index:2}.cb[hidden]{display:none}
+.cb-cau,.cb-bong,.cb-huong{position:absolute;left:0;top:0;will-change:transform}
+.cb-cau{border-radius:50%;cursor:grab;touch-action:pan-y}.cb-cau:active{cursor:grabbing}
+.cb-bong{border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--cb-mau,#7fd1db) 42%,transparent) 66%,color-mix(in srgb,var(--cb-mau,#7fd1db) 12%,transparent) 82%,transparent)}
+.cb-huong{pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.cb-huong img{display:block;height:100%;width:auto;max-width:none}.cb-huong img+img{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+.cb-vet i{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 34% 28%,#fff6e0,#e8c48a 55%,#b9803f);box-shadow:0 2px 4px rgba(0,0,0,.35);pointer-events:none}
+/* giấy gấp dưới chân quả cầu */
+.cb-giay{position:absolute;left:0;right:0;bottom:15.5%;height:0;pointer-events:none}
+.cb-giay>div{position:absolute;transform-origin:50% 100%;will-change:transform;filter:drop-shadow(0 3px 3px rgba(9,10,30,.45))}
+.cb-giay svg{display:block;width:100%;height:100%;overflow:visible}
+.cb-dk{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:4px;border-radius:999px;background:rgba(9,13,27,.86);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.cb-dk button{min-width:44px;height:44px;padding:0;border:0;border-radius:999px;background:none;color:#f4f6f8;font:700 .84rem/1 var(--sans);cursor:pointer}
+.cb-dk .cb-ve{display:inline-flex;align-items:center;gap:8px;padding:0 13px 0 10px;white-space:nowrap;background:rgba(255,255,255,.1)}
+.cb-ve i{width:17px;height:17px;border:2px dotted #ffd27a;border-radius:50%;background:radial-gradient(circle,#ffd27a 0 2.6px,transparent 3.2px)}
+.cb-truoc::before,.cb-sau::before{content:"";display:inline-block;width:10px;height:10px;border:solid #ffd27a;border-width:2.5px 2.5px 0 0;transform:translateX(-2px) rotate(45deg)}
+.cb-truoc::before{transform:translateX(2px) rotate(-135deg)}
+.cb-dk button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+@media (hover:hover){.cb-dk button:hover{background:rgba(255,255,255,.18)}}
+
 /* Bảng hiện ứng dụng đang chọn */
 .ud-man{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:176px minmax(0,1fr) auto;gap:4px 22px;align-items:center;margin-top:18px;min-height:127px;padding:13px 18px 13px 13px;
   border-radius:22px;background:rgba(9,13,27,.9);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--nhom,#7fd1db) 45%,transparent),0 14px 30px rgba(0,0,0,.35)}
