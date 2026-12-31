@@ -53,11 +53,11 @@ html:is(.sc-san,.sc-co-menu) .dmnav ~ .wrap.xuong{padding-top:14px}
 /* bóng khối: hắt sáng góc trên trái, tối góc dưới phải, để ảnh phẳng trông như viên đất sét */
 .ud-ht a::before{content:"";position:absolute;inset:0;z-index:1;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.34),transparent 34%),radial-gradient(circle at 36% 30%,transparent 56%,rgba(6,8,22,.5) 100%);transition:transform .25s cubic-bezier(.2,.8,.3,1.2)}
-.ud-ht span{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);width:max-content;max-width:90px;text-align:center;
+.ud-ht span{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);width:max-content;max-width:90px;text-align:center;text-wrap:balance;
   font:700 11px/1.15 var(--sans);font-size:max(11px,2.2cqw);color:#f4f6f8;text-shadow:0 1px 3px #0a0d1c,0 0 8px #0a0d1c,0 0 2px #0a0d1c}
 .ud-ht a[aria-current] img{box-shadow:0 0 0 2.5px #1a1d33,0 0 0 6px var(--nhom),0 0 26px color-mix(in srgb,var(--nhom) 70%,transparent);transform:scale(1.1)}
 .ud-ht a[aria-current]::before{transform:scale(1.1)}
-.ud-ht a[aria-current] span{color:var(--nhom)}
+.ud-ht a[aria-current] span{color:var(--nhom);top:calc(100% + max(10px,2.6cqw))}   /* tên lùi xuống khỏi viền sáng của hành tinh đang chọn */
 .ud-ht a:focus-visible{outline:3px solid #fff;outline-offset:7px}
 @media (hover:hover){.ud-ht a:hover img,.ud-ht a:hover::before{transform:scale(1.1)}}
 
@@ -210,7 +210,7 @@ html:is(.sc-san,.sc-co-menu) .dmnav ~ .wrap.xuong{padding-top:14px}
   .ud-loc{min-height:96px;align-content:flex-start}
   .ud-dau{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:18px 12px 14px;border-radius:26px}
   .ud-chu,.ud-loi,.ud-quy-dao,.ud-man{grid-column:1;grid-row:auto}
-  .ud-chu{padding:0 6px}
+  .ud-chu{padding:0 6px;text-align:center}   /* tiêu đề thẳng trục với quỹ đạo và Hương ở giữa */
   .ud-chu h1{margin-top:9px;font-size:clamp(1.72rem,7.6vw,2.3rem)}
   .ud-quy-dao{max-width:460px;margin:22px auto 0}
   .ud-man{grid-template-columns:70px minmax(0,1fr);gap:10px 13px;margin-top:20px;padding:12px;min-height:0;align-items:start}

@@ -549,6 +549,7 @@ footer.wrap{position:relative;overflow:hidden}
 .gd-so-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:720px){.gd-so-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ch{margin:26px 0 22px}
+.ch #ch-td{scroll-margin-top:88px}
 .ch h3{margin:0 0 4px;font:600 1.35rem/1.25 var(--serif)}
 .ch-dan{margin:0 0 14px;color:var(--muted);font-size:.92rem;text-align:left!important}
 /* 29/12/2026: lưới 5 cột chia 2 + 3 – CH Play 2 × 3, Microsoft Store 3 × 3, hai thẻ cao bằng nhau; điện thoại thì cả hai thẻ 3 cột */
@@ -562,9 +563,10 @@ footer.wrap{position:relative;overflow:hidden}
 .ch-dau strong{font:600 2.3rem/1 var(--serif);color:var(--clay-ink)}
 .ch-the ul{flex:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:space-between;gap:6px 4px}
 .ch-play ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-/* 31/12/2026: Microsoft Store có 10 ứng dụng: 6 ô (3 cột), rồi 4 ô chỉ có trên Windows nằm một hàng; màn hẹp thì 2 × 2 */
+/* 31/12/2026: Microsoft Store có 10 ứng dụng: 6 ô (3 cột), rồi 4 ô chỉ có trên Windows nằm một hàng */
 .ch-ms ul{grid-template-columns:repeat(12,minmax(0,1fr))}.ch-ms li{grid-column:span 4}.ch-ms .ch-vach{grid-column:1/-1}.ch-ms .ch-vach~li{grid-column:span 3}
-@media(max-width:900px){.ch-ms .ch-vach~li{grid-column:span 6}}
+/* bốn ứng dụng chỉ có trên Windows nằm chung một hàng, tên dài thì xuống dòng ngay dưới biểu tượng */
+@media(max-width:900px){.ch-ms .ch-vach~li .ch-ten{white-space:normal;text-wrap:balance}}
 .ch-vach{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:2px 4px 0!important;color:var(--muted);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .ch-vach::before,.ch-vach::after{content:"";flex:1;height:1px;background:var(--line)}
 .ch-the li{margin:0;padding:0}
