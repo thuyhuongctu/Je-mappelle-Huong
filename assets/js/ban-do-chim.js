@@ -33,8 +33,11 @@
     '#vnmark svg{width:100%;height:auto;display:block}',
     '#vnmark .vm-bo{opacity:.2}#vnmark .vm-dao{opacity:.55}#vnmark .vm-moc{opacity:.36}#vnmark .vm-ten{opacity:.42}',
     '#vnmark.toi .vm-bo{opacity:.3}#vnmark.toi .vm-dao{opacity:.7}#vnmark.toi .vm-moc{opacity:.5}#vnmark.toi .vm-ten{opacity:.55}',
-    // cảnh 3D phủ kín màn hình: không có màu giấy của trang nên dùng nét sáng
-    '#vnmark.canh{color:#d9f1f4}#vnmark.canh .vm-bo{opacity:.26}#vnmark.canh .vm-dao{opacity:.6}#vnmark.canh .vm-ten{opacity:.45}',
+    // cảnh 3D ban ngày rất sáng, ban đêm lại tối: nét xanh đậm kèm quầng sáng mảnh để lúc nào cũng thấy
+    '#vnmark.canh{color:#0f4f58;filter:drop-shadow(0 0 1px rgba(255,255,255,.75))}',
+    '#vnmark.canh .vm-bo{opacity:.32}#vnmark.canh .vm-dao{opacity:.62}#vnmark.canh .vm-ten{opacity:.55}',
+    // nằm trên màn chào của cảnh (trang viên z 90, văn phòng z 60) và đèn biển đứng yên để không vẽ lại liên tục trên canvas
+    '#vnmark.canh{z-index:61}body:has(>#cong)>#vnmark.canh{z-index:91}#vnmark.canh .lh-light,#vnmark.canh .lh-halo{animation:none!important}',
     // bề rộng này đủ để hai quần đảo rơi vào lề phải và đường bờ không chạm hình Hương AI ở các trang kiểu Tạp chí
     // trang chủ giao diện Vũ trụ: nâng lên để mặt trời mọc không làm lóa Trường Sa
     '@media (min-width:1151px){body:has(.hero.vu-tru)>#vnmark{top:40%;width:min(26vw,360px)}}',
