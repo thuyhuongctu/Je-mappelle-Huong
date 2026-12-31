@@ -528,8 +528,8 @@
         '<div><a href="https://wct.jemappellehuong.com/" target="_blank" rel="noopener">We Create Tomorrow</a></div>' +
         '<div><a href="https://chansonia.jemappellehuong.com/" target="_blank" rel="noopener">Chansonia</a></div>' +
         '<div><a href="https://games.jemappellehuong.com/" target="_blank" rel="noopener">Su Viet Games</a></div>' +
-        '<div><a href="https://bureau.jemappellehuong.com/" target="_blank" rel="noopener">Le Bureau de Hương</a></div>' +
-        '<div><a href="https://domaine.jemappellehuong.com/" target="_blank" rel="noopener">Le Domaine de Hương</a></div></div>' +
+        '<div><a href="https://bureau.jemappellehuong.com/" target="_blank" rel="noopener">Le Bureau de Huong</a></div>' +
+        '<div><a href="https://domaine.jemappellehuong.com/" target="_blank" rel="noopener">Le Domaine de Huong</a></div></div>' +
         '</div>' +
 
         '</div>' +
