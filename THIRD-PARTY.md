@@ -89,7 +89,7 @@ riêng của tác giả ấy.
 
 | | |
 | --- | --- |
-| Sinh ra | `assets/img/vn-outline.svg` |
+| Sinh ra | `assets/img/vn-outline.svg`, `assets/js/vn-shape.js`; bản giản lược trong `assets/js/ban-do-chim.js` (bản đồ in chìm trên mọi trang, từ 01/01/2027) |
 | Sinh bởi | `scripts/make-vn-outline.py` |
 | Nguồn | <https://www.naturalearthdata.com/> |
 | Giấy phép | **Phạm vi công cộng** (public domain) — Natural Earth không giữ bản quyền nào |

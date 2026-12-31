@@ -229,8 +229,4 @@ html:is(.sc-san,.sc-co-menu) .dmnav ~ .wrap.xuong{padding-top:14px}
   .ud-tien-ich,.xuong .ghichu{grid-template-columns:minmax(0,1fr)}
 }
 @media (forced-colors:active){.ud-ht img{border:2px solid ButtonText}.ud-dau{border:1px solid CanvasText}}
-/* Bản đồ Việt Nam chìm của khung chung: khối nội dung trang này rộng, để nguyên bên phải thì chỉ ló ra nửa nhãn đảo. Đặt
-   gọn vào lề trái như các trang tạp chí; màn không đủ lề thì cất đi (bản đồ đủ vẫn có ở các trang khác). */
-@media (min-width:1151px) and (max-width:1719px){body:has(.wrap.xuong) #vnmark{display:none}}
-@media (min-width:1720px){body:has(.wrap.xuong) #vnmark{right:auto;left:1.5%}}
 @media print{.ud-quy-dao,.ud-man,.ud-loc,.ud-phim{display:none!important}.ud-dau{color:#000;background:none;box-shadow:none}.ud-chu h1,.ud-loi{color:#000}}
