@@ -527,7 +527,7 @@
         '<div><a href="https://bizonland.com/cham/" target="_blank" rel="noopener">CHAM Homestay</a></div>' +
         '<div><a href="https://wct.jemappellehuong.com/" target="_blank" rel="noopener">We Create Tomorrow</a></div>' +
         '<div><a href="https://chansonia.jemappellehuong.com/" target="_blank" rel="noopener">Chansonia</a></div>' +
-        '<div><a href="https://games.jemappellehuong.com/" target="_blank" rel="noopener">' + t('Trò Chơi Sử Việt', 'History Games', 'Jeux d\u2019histoire') + '</a></div>' +
+        '<div><a href="https://games.jemappellehuong.com/" target="_blank" rel="noopener">Su Viet Games</a></div>' +
         '<div><a href="https://bureau.jemappellehuong.com/" target="_blank" rel="noopener">Le Bureau de Hương</a></div>' +
         '<div><a href="https://domaine.jemappellehuong.com/" target="_blank" rel="noopener">Le Domaine de Hương</a></div></div>' +
         '</div>' +
