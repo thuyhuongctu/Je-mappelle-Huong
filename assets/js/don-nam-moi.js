@@ -2,7 +2,7 @@
  * chỉ có Hương và Mùi», «Như bên bizonland.com»). Phỏng theo js/don-nam-moi.js của kho BizOn. © 2026 Đỗ Thùy Hương & Phan Anh Tú.
  * Trang chủ tự mở một hộp có đồng hồ đếm ngược tới 0 giờ 1/1/2027 (giờ Việt Nam) và Hương cùng bé Mùi chào năm mới.
  * - Tự mở một lần mỗi phiên; đóng rồi thì còn thẻ nhỏ dưới hàng nút ở màn đầu để mở lại.
- * - PHIM rỗng: hộp hiện tranh Hương và Mùi. Có PHIM: hộp phát phim, tắt tiếng lúc tự chạy (trình duyệt buộc vậy), nút «Bật tiếng»
+ * - PHIM là đầu đường dẫn, nối thêm «vi.mp4», «vi-poster.webp»…; để rỗng thì hộp hiện tranh Hương và Mùi. Hộp phát phim, tắt tiếng lúc tự chạy (trình duyệt buộc vậy), nút «Bật tiếng»
  *   nằm dưới phim để không che chữ trên điện thoại; hộp mở lúc giao thừa thì phim nhảy tới đoạn đếm, pháo hoa nổ đúng 0 giờ.
  * - Hết 3/1/2027 thì không làm gì nữa. Khách bật «giảm chuyển động» hoặc «tiết kiệm dữ liệu»: không tự mở, chỉ có thẻ.
  * - Không khai trong CORE của sw.js: chỉ dùng bốn ngày, mà danh sách ấy đã sát mức 3,5 MB; tệp vẫn được lưu đệm khi trang dùng tới.
@@ -12,7 +12,7 @@
   var MOC = Date.UTC(2026, 11, 31, 17, 0, 0);          // 0 giờ 1/1/2027 giờ Việt Nam
   var TU = Date.UTC(2026, 11, 30, 17, 0, 0);           // từ 0 giờ 31/12/2026
   var DEN = Date.UTC(2027, 0, 3, 17, 0, 0);            // hết 3/1/2027
-  var PHIM = '', DEM = 18, KHOA = 'don_nam_moi_2027';  // DEM: giây của số «10» trong phim
+  var PHIM = 'assets/video/huong-mui-don-nam-moi-2027-v1-', DEM = 19, KHOA = 'don_nam_moi_2027';  // DEM: giây của số «10» trong phim
   var TRANH = 'assets/img/huong-be-mui-don-xuan-2027-v1.webp';
   function tinh(ms) {
     var s = Math.max(0, Math.ceil((MOC - ms) / 1000));
@@ -62,7 +62,8 @@
       v = tao('video'); v.muted = true; v.controls = true; v.preload = 'none'; v.setAttribute('playsinline', '');
       bat = tao('button', 'dnm-bat'); bat.type = 'button'; khung.appendChild(v);
     } else { var o_ = tao('div', 'dnm-tranh'); anh = tao('img'); anh.width = 787; anh.height = 560; anh.decoding = 'sync'; o_.appendChild(anh); khung.appendChild(o_); }
-    [dau, so, khung, bat, chuc].forEach(function (e) { if (e) trong.appendChild(e); }); hop.appendChild(trong); document.body.appendChild(hop);
+    // phim đã có lời chúc, bỏ dòng chúc cho hộp vừa màn hình
+    [dau, so, khung, bat, v ? null : chuc].forEach(function (e) { if (e) trong.appendChild(e); }); hop.appendChild(trong); document.body.appendChild(hop);
     var the = tao('button'); the.type = 'button'; the.id = 'dnm-the';
     var nut = document.querySelector('.hero .acts'); if (nut) nut.parentNode.insertBefore(the, nut.nextSibling);   // chèn ngay khi mã chạy, đừng chờ load kẻo màn đầu nhảy
 
