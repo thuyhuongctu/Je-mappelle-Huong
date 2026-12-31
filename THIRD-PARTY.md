@@ -632,6 +632,13 @@ dưới mái chèo, cắt mờ ở mép nước, chừa lề trong suốt quanh 
 phát xuôi rồi ngược (`"quaLai": true` trong tệp `.json`) nên không có khung hòa
 hình ở chỗ nối vòng. Các bản trước giữ nguyên, không ghi đè.
 
+### Ảnh thẻ «Đi tiếp» và tranh mục thiết kế website (31/12/2026)
+
+`di-tiep/vuon-so-640-v3.webp`, `di-tiep/hop-tac-640-v2.webp`, `di-tiep/cong-bo-640-v2.webp` cắt từ ba cảnh đã có trong kho:
+`khu-tuong-lai-xe-dap`, `huong-ao-dai-xuong-gom-v1`, `khu-hoc-thuat-an-thu`. `thiet-ke-website-v1.webp` ghép Hương AI cầm cuộn thư
+(`huong-ai-cuon-thu-v3`, làm mượt viền) với cửa sổ web và điện thoại đất sét dựng bằng three.js; ảnh trong cửa sổ là cảnh
+`khu-tuong-lai-xe-dap`. Không thêm nguồn ngoài.
+
 ---
 
 ## 5. Bộ chữ

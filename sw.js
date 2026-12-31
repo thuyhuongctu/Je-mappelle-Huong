@@ -1,5 +1,5 @@
 /* Service worker - Je m'appelle Hương (trang học thuật cá nhân) */
-const CACHE = 'jshuong-v538';
+const CACHE = 'jshuong-v539';
 /* 13/12/2026 – danh sách tải trước chỉ giữ thứ trang cần để mở được khi mất mạng: các trang HTML, CSS, JS,
    phông của trang chủ, dữ liệu nhỏ và ảnh từ 30 KB trở xuống (thêm ảnh tĩnh của cảnh mở đầu). Trước đây danh sách
    gồm cả tờ tranh động, bìa nhạc, biểu tượng 512 px, three.js và phông của trang con: khoảng 6,7 MB tải ngầm ở lần ghé
@@ -139,10 +139,9 @@ const CORE = [
   'assets/img/huong_clay_portrait-216.webp',
   'assets/img/huong-ai-thuyen-v3-320.webp',
   // 16/12/2026: ảnh thẻ khối «Đi tiếp» (site-chrome.js), để đọc được khi mất mạng
-  'assets/img/di-tiep/cong-bo-480.webp',
+  // 31/12/2026: ba ảnh mới vuon-so-640-v3, hop-tac-640-v2, cong-bo-640-v2 (96 KB) không vào CORE để CORE dưới 3,5 MB; vẫn lưu đệm khi trang dùng tới.
   'assets/img/di-tiep/blog-480.webp',
   'assets/img/di-tiep/du-an-480.webp',
-  'assets/img/di-tiep/vuon-so-480-v2.webp',
   'assets/img/di-tiep/trang-vien-480.webp',
   'assets/img/di-tiep/am-nhac-480.webp',
   'assets/img/di-tiep/hanh-trinh-480.webp',

@@ -781,18 +781,19 @@
      lien quan, de khach doc xong mot trang biet di dau tiep thay vi quay
      lai menu. Ban do lien quan nam o DI_TIEP; trang khong co trong bang
      (trang chu, trang vien, 404, chinh sach...) thi khong ve. Tat bang
-     data-chrome="no-next". Anh la ban nho 480x270 trong assets/img/di-tiep/
+     data-chrome="no-next". Anh la ban nho 16:9 (480x270, tu 31/12/2026 la 640x360) trong assets/img/di-tiep/;
+     dien thoai cat con gan vuong o giua, nen nhan vat phai dung giua anh
      (anh dung = nhan vat tach nen, ve "vua khung" tren nen mau).
      ============================================================ */
   var NOI = {
-    'publications.html': { nhom: ['Học thuật', 'Academic', 'Recherche'], ten: ['Công bố khoa học', 'Publications', 'Publications'], mo: ['Bài báo, chương sách, dữ liệu có DOI', 'Papers, chapters and data with DOIs', 'Articles, chapitres et données avec DOI'], anh: 'assets/img/di-tiep/cong-bo-480.webp' },
+    'publications.html': { nhom: ['Học thuật', 'Academic', 'Recherche'], ten: ['Công bố khoa học', 'Publications', 'Publications'], mo: ['Bài báo, chương sách, dữ liệu có DOI', 'Papers, chapters and data with DOIs', 'Articles, chapitres et données avec DOI'], anh: 'assets/img/di-tiep/cong-bo-640-v2.webp' },
     'cv.html': { nhom: ['Học thuật', 'Academic', 'Recherche'], ten: ['CV', 'CV', 'CV'], mo: ['Học vấn, giảng dạy, kinh nghiệm', 'Education, teaching, experience', 'Formation, enseignement, expérience'], anh: 'assets/img/huong-ai-chan-dung-v2.webp', vua: 1 },
     'blog.html': { nhom: ['Học thuật', 'Academic', 'Recherche'], ten: ['Blog học thuật', 'Academic blog', 'Blog académique'], mo: ['Ghi chép nghiên cứu, mỗi bài một DOI', 'Research notes, each with a DOI', 'Notes de recherche, chacune avec un DOI'], anh: 'assets/img/di-tiep/blog-480.webp' },
     'tin-tuc.html': { nhom: ['Học thuật', 'Academic', 'Recherche'], ten: ['Tin tức', 'News', 'Actualités'], mo: ['Hoạt động mới, xếp từ mới đến cũ', 'Latest activities, newest first', 'Activités récentes'], anh: 'assets/img/lumina-aodai-nhac-v2-tinh.webp', vua: 1 },
     'apps.html': { nhom: ['Dự án', 'Projects', 'Projets'], ten: ['Mọi ứng dụng', 'All apps', 'Toutes les applications'], mo: ['M-AIDA, BizOn, EnQuiz, ComDraft…', 'M-AIDA, BizOn, EnQuiz, ComDraft…', 'M-AIDA, BizOn, EnQuiz, ComDraft…'], anh: 'assets/img/di-tiep/du-an-480.webp' },
-    'hop-tac.html': { nhom: ['Dự án', 'Projects', 'Projets'], ten: ['Hợp tác &amp; dịch vụ', 'Workshops &amp; services', 'Ateliers &amp; services'], mo: ['Tập huấn, thỉnh giảng, khóa ngắn', 'Training, guest teaching, short courses', 'Formations, cours invités, cours courts'], anh: 'assets/img/lumina-somi-gioi-thieu-v2-tinh.webp', vua: 1 },
+    'hop-tac.html': { nhom: ['Dự án', 'Projects', 'Projets'], ten: ['Hợp tác &amp; dịch vụ', 'Workshops &amp; services', 'Ateliers &amp; services'], mo: ['Tập huấn, thỉnh giảng, thiết kế website', 'Training, guest teaching, website design', 'Formations, cours invités, sites web'], anh: 'assets/img/di-tiep/hop-tac-640-v2.webp' },
     'lien-he.html': { nhom: ['Liên hệ', 'Contact', 'Contact'], ten: ['Liên hệ', 'Contact', 'Contact'], mo: ['Thư điện tử, hẹn trao đổi', 'Email, book a conversation', 'E-mail, prendre rendez-vous'], anh: 'assets/img/huong-ai-cuon-thu-v3.webp', vua: 1 },
-    'garden.html': { nhom: ['Sáng tạo', 'Creative', 'Création'], ten: ['Vườn số', 'Digital garden', 'Jardin numérique'], mo: ['Lối vào mọi trò chơi và sáng tác', 'Entry to every game and creation', 'Entrée vers jeux et créations'], anh: 'assets/img/di-tiep/vuon-so-480-v2.webp' },
+    'garden.html': { nhom: ['Sáng tạo', 'Creative', 'Création'], ten: ['Vườn số', 'Digital garden', 'Jardin numérique'], mo: ['Lối vào mọi trò chơi và sáng tác', 'Entry to every game and creation', 'Entrée vers jeux et créations'], anh: 'assets/img/di-tiep/vuon-so-640-v3.webp' },
     'trangvien.html': { nhom: ['Sáng tạo', 'Creative', 'Création'], ten: ['Trang viên 3D', '3D estate', 'Domaine 3D'], mo: ['Đi bộ, đạp xe, chèo xuồng qua tám khu', 'Walk, cycle or paddle through eight areas', 'Marcher, pédaler ou ramer en huit zones'], anh: 'assets/img/di-tiep/trang-vien-480.webp' },
     'music.html': { nhom: ['Sáng tạo', 'Creative', 'Création'], ten: ['Âm nhạc', 'Music', 'Musique'], mo: ['Album, bài hát, MV', 'Albums, songs, music videos', 'Albums, chansons, clips'], anh: 'assets/img/di-tiep/am-nhac-480.webp' },
     'journey.html': { nhom: ['Sáng tạo', 'Creative', 'Création'], ten: ['Nhật ký sáng tạo', 'Creative journal', 'Journal créatif'], mo: ['Từ bản phác đất sét đến phần mềm có DOI', 'From clay sketch to software with a DOI', 'De l’esquisse en argile au logiciel avec DOI'], anh: 'assets/img/di-tiep/hanh-trinh-480.webp' },
