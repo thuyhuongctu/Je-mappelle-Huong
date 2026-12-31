@@ -43,7 +43,7 @@
   st.textContent =
     '#vu-tru h1{position:relative}' +
     '.lh-nut{position:absolute;inset:-9px 0;margin:auto;width:min(100%,15em);padding:0;border:0;background:none;cursor:pointer;border-radius:14px;-webkit-tap-highlight-color:transparent}' +
-    '.lh-nut:focus-visible{outline:2px solid #ffc46b;outline-offset:2px}' +
+    '.lh-nut:focus-visible{outline:0}.lh-nut:focus-visible::after{content:"";position:absolute;inset:4px -10px 3px;border:2px solid #ffc46b;border-radius:12px}' +
     '.lh-nut i{position:absolute;right:.1em;top:50%;width:1.05em;height:1.05em;margin-top:-.62em;pointer-events:none}' +
     '.lh-nut svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:#ffc46b;stroke-width:1.7;stroke-linecap:round}' +
     '.lh-nut path{stroke-dasharray:26;animation:lh-khoi 3.2s ease-in-out 1.4s 3 both}.lh-nut path+path{animation-delay:1.75s}' +
