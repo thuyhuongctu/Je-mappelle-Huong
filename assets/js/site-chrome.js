@@ -509,6 +509,13 @@
         '<div><a href="https://github.com/thuyhuongctu" target="_blank" rel="noopener">GitHub</a></div>' +
         '<div><a href="https://www.youtube.com/channel/UCNt0O_5hQ5nxsSGeTfRFAgA" target="_blank" rel="noopener">YouTube</a></div></div>' +
 
+        /* 31/12/2026 (chị: đưa mục Tiện ích ra chân trang cho dễ tìm, gộp kiểm tra văn bản ký số vào đó).
+           Công cụ của nơi khác, chỉ liên kết, không nhúng; giới thiệu đầy đủ ở apps.html#tien-ich. */
+        '<div class="sf-col"><div class="sf-ch">' + t('Tiện ích', 'Utilities', 'Outils') + '</div>' +
+        '<div><a href="apps.html#tien-ich">' + t('Mọi tiện ích', 'All utilities', 'Tous les outils') + '</a></div>' +
+        '<div><a href="https://edufind.isavn.edu.vn/" target="_blank" rel="noopener">' + t('Tra cứu tạp chí', 'Journal lookup', 'Recherche de revues') + '</a></div>' +
+        '<div><a href="https://neac.gov.vn/vi" target="_blank" rel="noopener">' + t('Kiểm tra ký số', 'Verify e-signatures', 'Vérifier une signature') + '</a></div></div>' +
+
         '<div class="sf-col"><div class="sf-ch">' + t('Dự án', 'Projects', 'Projets') + '</div>' +
         '<div><a href="apps.html">' + t('Mọi ứng dụng', 'All apps', 'Toutes les applications') + '</a></div>' +
         '<div><a href="https://maida.jemappellehuong.com/" target="_blank" rel="noopener">M-AIDA</a></div>' +
@@ -533,9 +540,6 @@
         /* 03/12/2026: hai trang nền theo chuẩn trang quốc tế */
         '<span><a href="chinh-sach-rieng-tu.html">' + t('Chính sách riêng tư', 'Privacy', 'Confidentialité') + '</a> · ' +
         '<a href="tiep-can.html">' + t('Tiếp cận', 'Accessibility', 'Accessibilité') + '</a></span>' +
-        /* 22/12/2026: tiện ích kiểm tra văn bản ký số của Trung tâm Chứng thực điện tử quốc gia (NEAC).
-           Văn bản ký số của tác giả (quyết định, giấy chứng nhận dạng PDF) ai cũng tự kiểm được ở đây. Chỉ liên kết, không nhúng. */
-        '<span><a href="https://neac.gov.vn/vi" target="_blank" rel="noopener">' + t('Kiểm tra văn bản ký số (NEAC) ↗', 'Verify a digitally signed document (NEAC) ↗', 'Vérifier un document signé numériquement (NEAC) ↗') + '</a></span>' +
         /* DOI khái niệm của chính trang này (mọi phiên bản), không phải của một bản
            phát hành lẻ. Trước đây chỉ có trong README và CITATION.cff, tức là
            người đọc trang không thấy đường nào để trích dẫn. */
