@@ -252,8 +252,8 @@ def check_so_dem() -> list[str]:
         if cho & dem[lop]:
             errors.append(f'index.html: the {lop} vua co link tai vua ghi «chờ duyệt»: {sorted(cho & dem[lop])}')
     chung, tong = len(dem['ch-play'] & dem['ch-ms']), len(dem['ch-play'] | dem['ch-ms'])
-    if (tong, chung) != (9, 6) or 'Chín ứng dụng, hai cửa hàng' not in chu or 'Sáu ứng dụng có mặt ở cả hai nơi' not in chu:
-        errors.append(f'index.html: khoi hai cua hang co {tong} ung dung, {chung} o ca hai — sua lai cau «Chín ứng dụng», «Sáu ứng dụng»')
+    if (tong, chung) != (10, 6) or 'Mười ứng dụng, hai cửa hàng' not in chu or 'Sáu ứng dụng có mặt ở cả hai nơi' not in chu:
+        errors.append(f'index.html: khoi hai cua hang co {tong} ung dung, {chung} o ca hai — sua lai cau «Mười ứng dụng», «Sáu ứng dụng»')
     if not errors:
         print('  trang chu: o so khop bang hoc phan va trang Ung dung — ' + ', '.join(f'{v} {k}' for k, v in dung.items()))
     return errors
